@@ -323,6 +323,7 @@
     .chapter {
       padding: 104px 0 32px;
       border-bottom: 1px solid var(--line);
+      scroll-margin-top: 64px;
     }
 
     .chapter:last-of-type {
@@ -421,12 +422,15 @@
     .frame {
       position: relative;
       cursor: pointer;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+      transition: opacity 600ms var(--ease), transform 600ms var(--ease);
     }
 
-    .frame.is-visible {
+    .frame.will-reveal {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .frame.will-reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
@@ -1444,16 +1448,37 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    // Reveal frames on scroll
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add("is-visible");
-          io.unobserve(e.target);
+    // Reveal frames on scroll (safe: never traps visible frames at opacity 0)
+    const frames = Array.from(document.querySelectorAll(".frame"));
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const vh = window.innerHeight || 900;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            io.unobserve(e.target);
+          }
+        });
+      }, { rootMargin: "140px 0px 140px 0px", threshold: 0.01 });
+
+      frames.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top > vh * 0.95) {
+          el.classList.add("will-reveal");
+          io.observe(el);
         }
       });
-    }, { rootMargin: "0px 0px -40px 0px", threshold: 0.06 });
-    document.querySelectorAll(".frame").forEach(el => io.observe(el));
+
+      // Fallback: when jumping by anchor/scroll, reveal anything above viewport bottom
+      window.addEventListener("scroll", () => {
+        const limit = window.innerHeight + 120;
+        frames.forEach(el => {
+          if (el.classList.contains("will-reveal") && !el.classList.contains("is-visible")) {
+            if (el.getBoundingClientRect().top < limit) el.classList.add("is-visible");
+          }
+        });
+      }, { passive: true });
+    }
 
     // Lightbox
     const lightbox = document.getElementById("lightbox");
