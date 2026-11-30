@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0c0e11" />
+  <title>Горы для Катрин</title>
+  <meta name="description" content="Шестнадцать кадров с горами из архива Ромы — снег, канатка в облаках, летние ущелья и ночные хребты." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Горы для Катрин" />
+  <meta property="og:description" content="Шестнадцать кадров с горами из архива Ромы — на смену осени." />
+  <meta property="og:image" content="https://ranopostarel.github.io/cult-p/katrin-mountains-d12a/img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400&family=Manrope:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0c0e11;
+      --surface: #13161b;
+      --surface-2: #181c22;
+      --ink: #eeeae2;
+      --ink-2: #a09c93;
+      --ink-3: #6a675f;
+      --line: rgba(238, 234, 226, 0.09);
+      --line-strong: rgba(238, 234, 226, 0.18);
+      --accent: #8fb0c7;
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Progress hairline */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 60;
+      pointer-events: none;
+      transition: width 80ms linear;
+    }
+
+    /* Top navigation */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      height: 60px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(12, 14, 17, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: background 240ms var(--ease);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+
+    .chapter-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .chapter-nav a {
+      font-size: 13px;
+      color: var(--ink-2);
+      transition: color 180ms var(--ease);
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .chapter-nav a:hover,
+    .chapter-nav a.is-active {
+      color: var(--ink);
+    }
+
+    .chapter-nav a.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .view-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .view-switch button {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: color 180ms var(--ease), background 180ms var(--ease);
+      white-space: nowrap;
+    }
+
+    .view-switch button.is-active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: min(100svh, 960px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 112px 28px 56px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      transform: scale(1.03);
+      will-change: transform;
+      filter: brightness(0.76) contrast(1.04);
+    }
+
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(12, 14, 17, 0.56) 0%, rgba(12, 14, 17, 0.14) 36%, rgba(12, 14, 17, 0.62) 72%, rgba(12, 14, 17, 0.96) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 32px;
+    }
+
+    .hero-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(44px, 7.6vw, 96px);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .hero-lead {
+      max-width: 520px;
+      font-size: clamp(15px, 1.5vw, 17px);
+      line-height: 1.65;
+      color: rgba(238, 234, 226, 0.84);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 500;
+      transition: transform 200ms var(--ease), opacity 200ms var(--ease);
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .hero-frame-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      cursor: pointer;
+      padding: 6px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: rgba(12, 14, 17, 0.55);
+      transition: border-color 180ms var(--ease), color 180ms var(--ease);
+    }
+
+    .hero-frame-tag:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    /* Main container */
+    .main {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Chapter sections (Story view) */
+    .chapter {
+      padding: 104px 0 32px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chapter:last-of-type {
+      border-bottom: none;
+    }
+
+    .chapter-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+      gap: 24px 48px;
+      align-items: end;
+      margin-bottom: 52px;
+    }
+
+    .chapter-index {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chapter-index span.sep {
+      color: var(--ink-3);
+    }
+
+    .chapter-title {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4.4vw, 56px);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+    }
+
+    .chapter-desc {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-2);
+    }
+
+    /* Editorial grids */
+    .grid-pair {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 36px;
+      align-items: start;
+      margin-bottom: 64px;
+    }
+
+    .grid-pair.reverse {
+      grid-template-columns: 0.92fr 1.08fr;
+    }
+
+    .grid-pair .offset-down {
+      margin-top: 72px;
+    }
+
+    .grid-triptych {
+      display: grid;
+      grid-template-columns: 0.92fr 1.16fr 0.92fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .grid-canyon-top {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+
+    .grid-canyon-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+
+    .grid-canyon-bottom .offset-down {
+      margin-top: 64px;
+    }
+
+    .scope-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    /* Photo figure */
+    .frame {
+      position: relative;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+    }
+
+    .frame.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .frame-box {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      transition: border-color 260ms var(--ease);
+    }
+
+    .frame:hover .frame-box {
+      border-color: var(--line-strong);
+    }
+
+    .frame-box img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      transition: transform 640ms var(--ease);
+    }
+
+    .frame:hover .frame-box img {
+      transform: scale(1.018);
+    }
+
+    .frame-box.ratio-4-5 img {
+      aspect-ratio: 4 / 5;
+    }
+
+    .frame-box.ratio-3-4 img {
+      aspect-ratio: 3 / 4;
+    }
+
+    .frame-box.ratio-9-14 img {
+      aspect-ratio: 9 / 14;
+    }
+
+    .frame-box.ratio-scope img {
+      aspect-ratio: 2.39 / 1;
+    }
+
+    .frame-expand {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(12, 14, 17, 0.72);
+      border: 1px solid var(--line-strong);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+      pointer-events: none;
+    }
+
+    .frame:hover .frame-expand {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .frame-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .frame-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .frame-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      flex-shrink: 0;
+    }
+
+    .frame-caption {
+      margin-top: 4px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-2);
+      max-width: 540px;
+    }
+
+    .frame-quote {
+      margin-top: 14px;
+      padding-left: 14px;
+      border-left: 1px solid var(--accent);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    /* Contact sheet view */
+    .contact-view {
+      display: none;
+      padding: 104px 0 80px;
+    }
+
+    .contact-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 36px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 400;
+    }
+
+    .contact-head span {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px 20px;
+    }
+
+    .contact-card {
+      cursor: pointer;
+    }
+
+    .contact-thumb {
+      aspect-ratio: 4 / 3;
+      background: #08090c;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: border-color 200ms var(--ease);
+    }
+
+    .contact-card:hover .contact-thumb {
+      border-color: var(--accent);
+    }
+
+    .contact-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .contact-info strong {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .contact-info span {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      flex-shrink: 0;
+    }
+
+    .contact-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    /* Mode toggle */
+    body.mode-contact .hero,
+    body.mode-contact .story-view,
+    body.mode-contact .chapter-nav {
+      display: none;
+    }
+
+    body.mode-contact .contact-view {
+      display: block;
+    }
+
+    /* Footer / epilogue */
+    .epilogue {
+      padding: 88px 0 96px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .epilogue-author {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .epilogue-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line-strong);
+      flex-shrink: 0;
+    }
+
+    .epilogue-text {
+      font-family: var(--serif);
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .epilogue-sub {
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .back-top {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      transition: border-color 180ms var(--ease), color 180ms var(--ease);
+    }
+
+    .back-top:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(8, 10, 13, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease);
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lb-top {
+      height: 60px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .lb-counter {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .lb-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      transition: border-color 180ms var(--ease), background 180ms var(--ease);
+    }
+
+    .lb-close:hover {
+      border-color: var(--line-strong);
+      background: var(--surface);
+    }
+
+    .lb-stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 68px;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 3px;
+      transition: opacity 180ms var(--ease);
+    }
+
+    .lb-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(12, 14, 17, 0.72);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      transition: border-color 180ms var(--ease), background 180ms var(--ease);
+    }
+
+    .lb-arrow:hover {
+      border-color: var(--line-strong);
+      background: var(--surface-2);
+    }
+
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+
+    .lb-bottom {
+      padding: 16px 24px max(20px, env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .lb-title {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .lb-caption {
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-top: 4px;
+      max-width: 640px;
+    }
+
+    .lb-date {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .chapter-nav {
+        display: none;
+      }
+      .chapter-head {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 36px;
+      }
+      .grid-triptych {
+        grid-template-columns: 1fr 1fr;
+      }
+      .grid-triptych .frame:nth-child(2) {
+        grid-column: 1 / -1;
+        order: -1;
+      }
+      .contact-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        padding: 0 16px;
+        height: 56px;
+      }
+      .brand-meta {
+        display: none;
+      }
+      .view-switch button {
+        padding: 5px 10px;
+        font-size: 11px;
+      }
+      .hero {
+        min-height: 100svh;
+        padding: 88px 16px 32px;
+      }
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+      }
+      .hero h1 {
+        font-size: clamp(38px, 11vw, 52px);
+        margin-bottom: 14px;
+      }
+      .hero-lead {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        width: 100%;
+      }
+      .hero-btn {
+        padding: 10px 16px;
+        font-size: 13px;
+      }
+      .hero-frame-tag {
+        font-size: 11px;
+        padding: 8px 10px;
+      }
+      .main {
+        padding: 0 16px;
+      }
+      .chapter {
+        padding: 72px 0 24px;
+      }
+      .grid-pair,
+      .grid-pair.reverse,
+      .grid-triptych,
+      .grid-canyon-top,
+      .grid-canyon-bottom {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        margin-bottom: 36px;
+      }
+      .grid-pair .offset-down,
+      .grid-canyon-bottom .offset-down {
+        margin-top: 0;
+      }
+      .scope-stack {
+        gap: 32px;
+      }
+      .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 12px;
+      }
+      .lb-stage {
+        padding: 12px 12px;
+      }
+      .lb-arrow {
+        width: 38px;
+        height: 38px;
+        background: rgba(12, 14, 17, 0.56);
+      }
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
+      .lb-bottom {
+        padding: 14px 16px max(18px, env(safe-area-inset-bottom));
+        gap: 8px;
+      }
+      .lb-title {
+        font-size: 20px;
+      }
+      .epilogue {
+        padding: 64px 0 72px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="#top" class="brand">
+      <span class="brand-title">Горы</span>
+      <span class="brand-meta">для Катрин · 16 кадров</span>
+    </a>
+
+    <nav class="chapter-nav" aria-label="Главы">
+      <a href="#polyana" data-section="polyana">Красная Поляна</a>
+      <a href="#sheregesh" data-section="sheregesh">Шерегеш</a>
+      <a href="#canyon" data-section="canyon">Кавказ</a>
+      <a href="#cinema" data-section="cinema">2.39:1</a>
+    </nav>
+
+    <div class="view-switch" role="tablist" aria-label="Режим просмотра">
+      <button type="button" id="btnStory" class="is-active" role="tab" aria-selected="true">История</button>
+      <button type="button" id="btnContact" role="tab" aria-selected="false">Контакт-лист</button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-media">
+      <img src="img/m01.jpg" alt="Силуэт на горной скале над облаками, Кавказ" fetchpriority="high" id="heroImg" />
+    </div>
+
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker">1 декабря · архив Ромы</div>
+        <h1>Горы для Катрин</h1>
+        <p class="hero-lead">
+          Осень закончилась. Собрал шестнадцать кадров из поездок и заметок — снег, канатка в облаках, летние ущелья и ночные хребты, на которых голова наконец выдыхает.
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="hero-frame-tag" data-open="0">Кадр 01 · Выше облаков</button>
+        <a href="#polyana" class="hero-btn">
+          <span>Смотреть серию</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M19 12l-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="story-view">
+      <!-- Глава 01 -->
+      <section class="chapter" id="polyana">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-index">
+              <span>01</span>
+              <span class="sep">/</span>
+              <span>Красная Поляна · Роза Хутор</span>
+            </div>
+            <h2 class="chapter-title">Депрессия закончилась</h2>
+          </div>
+          <p class="chapter-desc">
+            Осень внизу, снег на вершинах, канатка в белой дымке и балкон с пиццей напротив гор. Проверенный способ переключить сезон.
+          </p>
+        </div>
+
+        <div class="grid-pair">
+          <figure class="frame" data-open="1">
+            <div class="frame-box ratio-9-14">
+              <img src="img/m02.jpg" alt="Золотой осенний лес и заснеженные вершины Красной Поляны" loading="lazy" />
+              <div class="frame-expand" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </div>
+            </div>
+            <figcaption>
+              <div class="frame-meta">
+                <span class="frame-title">Снег и золото</span>
+                <span class="frame-num">02 · 4 ноября 2024</span>
+              </div>
+              <p class="frame-caption">Осень внизу ещё держится за склоны, а на вершинах уже настоящая зима</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame offset-down" data-open="2">
+            <div class="frame-box ratio-9-14">
+              <img src="img/m03.jpg" alt="Снежная горная вершина за ветвями деревьев под синим небом" loading="lazy" />
+              <div class="frame-expand" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </div>
+            </div>
+            <figcaption>
+              <div class="frame-meta">
+                <span class="frame-title">Просвет</span>
+                <span class="frame-num">03 · 5 ноября 2024</span>
+              </div>
+              <p class="frame-caption">Снежный гребень в окне между ветвями и тяжёлым синим небом</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="grid-pair reverse">
+          <figure class="frame" data-open="3">
+            <div class="frame-box ratio-9-14">
+              <img src="img/m04.jpg" alt="Кабинки канатной дороги над осенним лесом в тумане" loading="lazy" />
+              <div class="frame-expand" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </div>
+            </div>
+            <figcaption>
+              <div class="frame-meta">
+                <span class="frame-title">Канатка в облако</span>
+                <span class="frame-num">04 · 4 ноября 2024</span>
+              </div>
+              <p class="frame-caption">Две кабинки уходят вверх над осенним склоном прямо в белую дымку</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame offset-down" data-open="4">
+            <div class="frame-box ratio-3-4">
+              <img src="img/m05.jpg" alt="Балкон в Красной Поляне с пиццей, кофе и видом на заснеженные горы" loading="lazy" />
+              <div class="frame-expand" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </div>
+            </div>
+            <figcaption>
+              <div class="frame-meta">
+                <span class="frame-title">Балкон напротив гор</span>
+                <span class="frame-num">05 · 11 марта 2026</span>
+              </div>
+              <blockquote class="frame-quote">«Официально — депрессия закончилась»</blockquote>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Глава 02 -->
+      <section class="chapter" id="sheregesh">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-index">
+              <span>02</span>
+              <span class="sep">/</span>
+              <span>Шерегеш · ноябрь 2025</span>
+            </div>
+            <h2 class="chapter-title">Белая тишина</h2>
+          </div>
+          <p class="chapter-desc">
+            Сибирский снегопад, в котором кресельный подъёмник растворяется в молоке, сугробы выше машин, а единственный цвет на всю долину — оранжевый трактор.
+          </p>
+        </div>
+
+        <div class="grid-triptych">
+          <figure class="frame" data-open="5">
+            <div class="frame-box ratio-3-4">
+              <img src="img/m06.jpg" alt="Заснеженный склон и подъёмник в густом тумане, Шерегеш" loading="lazy" />
+              <div class="frame-expand" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </div>
+            </div>
+            <figcaption>
+              <div class="frame-meta">
+                <span class="frame-title">В молоко</span>
+                <span class="frame-num">06 · 24 ноября 2025</span>
+              </div>
+              <p class="frame-caption">Подъёмник уходит вверх и исчезает в плотном белом тумане</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame" data-open="6">
+            <div class="frame-box ratio-3-4">
+              <img src="img/m07.jpg" alt="Заснеженная долина Шерегеша и оранжевый трактор в тумане" loading="lazy" />
+              <div class="frame-expand" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </div>
+            </div>
+            <figcaption>
+              <div class="frame-meta">
+                <span class="frame-title">Один цвет на всю долину</span>
+                <span class="frame-num">07 · 25 ноября 2025</span>
+              </div>
+              <p class="frame-caption">Сосны в снежной дымке и трактор, который откапывает утро</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame" data-open="7">
+            <div class="frame-box ratio-3-4">
+              <img src="img/m08.jpg" alt="Занесённая снегом улица в Шерегеше под низким небом" loading="lazy" />
+              <div class="frame-expand" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </div>
+            </div>
+            <figcaption>
+              <div class="frame-meta">
+                <span class="frame-title">По пояс в снегу</span>
+                <span class="frame-num">08 · 25 ноября 2025</span>
+              </div>
+              <p class="frame-caption">Улица под низким серым небом, где снег накрыл всё до крыш</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Глава 03 -->
+      <section class="chapter" id="canyon">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-index">
+              <span>03</span>
+              <span class="sep">/</span>
+              <span>Кавказ · июнь 2024</span>
+            </div>
+            <h2 class="chapter-title">Зелёный каньон</h2>
+          </div>
+          <p class="chapter-desc">
+            Летние горы совсем другие: мокрый камень, холодный водопад в ущелье, старый домик среди зелени и край скалы, с которого не хочется спускаться.
+          </p>
+        </div>
+
+        <div class="grid-canyon-top">
+          <figure class="frame" data-open="8">
+            <div class="frame-box ratio-3-4">
+              <img src="img/m09.jpg" alt="Силуэт на краю горной скалы на фоне облаков" loading="lazy" />
+              <div class="frame-expand" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </div>
+            </div>
+            <figcaption>
+              <div class="frame-meta">
+                <span class="frame-title">На краю скалы</span>
+                <span class="frame-num">09 · 17 июня 2024</span>
+              </div>
+              <p class="frame-caption">Ветер, высокий гребень и ощущение, что спешить вообще некуда</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame" data-open="9">
+            <div class="frame-box ratio-9-14">
+              <img src="img/m10.jpg" alt="Горный водопад в зелёном ущелье и луч солнца" loading="lazy" />
+              <div class="frame-expand" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </div>
+            </div>
+            <figcaption>
+              <div class="frame-meta">
+                <span class="frame-title">Водопад в ущелье</span>
+                <span class="frame-num">10 · 16 июня 2024</span>
+              </div>
+              <p class="frame-caption">Холодная горная вода и луч солнца сквозь плотную листву</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="grid-canyon-bottom">
+          <figure class="frame" data-open="10">
+            <div class="frame-box ratio-9-14">
+              <img src="img/m11.jpg" alt="Привал на тёмных слоистых скалах в горах" loading="lazy" />
+              <div class="frame-expand" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </div>
+            </div>
+            <figcaption>
+              <div class="frame-meta">
+                <span class="frame-title">Камень</span>
+                <span class="frame-num">11 · 16 июня 2024</span>
+              </div>
+              <p class="frame-caption">Привал на тёмных слоистых скалах посреди подъёма</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame offset-down" data-open="11">
+            <div class="frame-box ratio-9-14">
+              <img src="img/m12.jpg" alt="Синий деревянный домик в густом горном лесу" loading="lazy" />
+              <div class="frame-expand" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </div>
+            </div>
+            <figcaption>
+              <div class="frame-meta">
+                <span class="frame-title">Дом в зелёных горах</span>
+                <span class="frame-num">12 · 14 июня 2024</span>
+              </div>
+              <p class="frame-caption">Затерянный синий домик, спрятанный в летнем лесу</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Глава 04 -->
+      <section class="chapter" id="cinema">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-index">
+              <span>04</span>
+              <span class="sep">/</span>
+              <span>2.39:1 · 28 октября 2024</span>
+            </div>
+            <h2 class="chapter-title">Самые успокаивающие виды</h2>
+          </div>
+          <p class="chapter-desc">
+            Четыре ночных широкоформатных кадра из личного канала — гроза над вершиной, облака на перевале и мягкий блик оптики.
+          </p>
+        </div>
+
+        <div class="scope-stack">
+          <figure class="frame" data-open="12">
+            <div class="frame-box ratio-scope">
+              <img src="img/m13.jpg" alt="Ночной снежный гребень в облачном вихре, формат 2.39:1" loading="lazy" />
+              <div class="frame-expand" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </div>
+            </div>
+            <figcaption>
+              <div class="frame-meta">
+                <span class="frame-title">Гребень в облаках</span>
+                <span class="frame-num">13 · 2.39:1</span>
+              </div>
+              <p class="frame-caption">Облачный поток перетекает через снежный перевал в лунном свете</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame" data-open="13">
+            <div class="frame-box ratio-scope">
+              <img src="img/m14.jpg" alt="Молния над тёмной горной вершиной, формат 2.39:1" loading="lazy" />
+              <div class="frame-expand" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </div>
+            </div>
+            <figcaption>
+              <div class="frame-meta">
+                <span class="frame-title">Гроза над вершиной</span>
+                <span class="frame-num">14 · 2.39:1</span>
+              </div>
+              <p class="frame-caption">Вспышка молнии в тяжёлом небе над тёмным силуэтом горы</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame" data-open="14">
+            <div class="frame-box ratio-scope">
+              <img src="img/m15.jpg" alt="Горные хребты сверху в сумерках, формат 2.39:1" loading="lazy" />
+              <div class="frame-expand" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </div>
+            </div>
+            <figcaption>
+              <div class="frame-meta">
+                <span class="frame-title">Хребты сверху</span>
+                <span class="frame-num">15 · 2.39:1</span>
+              </div>
+              <p class="frame-caption">Складки гор в сумерках, укутанные низкой облачностью</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame" data-open="15">
+            <div class="frame-box ratio-scope">
+              <img src="img/m16.jpg" alt="Тёмный горный массив и блик оптики, формат 2.39:1" loading="lazy" />
+              <div class="frame-expand" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </div>
+            </div>
+            <figcaption>
+              <div class="frame-meta">
+                <span class="frame-title">Ночной массив</span>
+                <span class="frame-num">16 · 2.39:1</span>
+              </div>
+              <p class="frame-caption">Тёмные склоны и тёплый блик оптики в тумане</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <!-- Contact sheet view -->
+    <section class="contact-view" aria-label="Контакт-лист">
+      <div class="contact-head">
+        <h2>Контакт-лист</h2>
+        <span>16 кадров · 2024–2026</span>
+      </div>
+      <div class="contact-grid" id="contactGrid"></div>
+    </section>
+
+    <footer class="epilogue">
+      <div class="epilogue-author">
+        <img src="img/roma.jpg" alt="Рома в горнолыжных очках на фоне зимнего неба" class="epilogue-avatar" loading="lazy" />
+        <div>
+          <p class="epilogue-text">С началом зимы, Катрин.</p>
+          <p class="epilogue-sub">Архив Ромы · 1 декабря 2026</p>
+        </div>
+      </div>
+
+      <a href="#top" class="back-top" id="backTop">Наверх ↑</a>
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lb-top">
+      <span class="lb-counter" id="lbCounter">01 / 16</span>
+      <button type="button" class="lb-close" id="lbClose" aria-label="Закрыть">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="lb-stage" id="lbStage">
+      <button type="button" class="lb-arrow lb-prev" id="lbPrev" aria-label="Предыдущий кадр">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <img src="" alt="" id="lbImg" />
+      <button type="button" class="lb-arrow lb-next" id="lbNext" aria-label="Следующий кадр">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="lb-bottom">
+      <div>
+        <div class="lb-title" id="lbTitle"></div>
+        <div class="lb-caption" id="lbCaption"></div>
+      </div>
+      <div class="lb-date" id="lbDate"></div>
+    </div>
+  </div>
+
+  <script>
+    const PHOTOS = [
+      { id: "01", src: "img/m01.jpg", title: "Выше облаков", caption: "Когда город остаётся глубоко внизу, а впереди только хребет и туман", date: "Июль 2024", location: "Кавказ" },
+      { id: "02", src: "img/m02.jpg", title: "Снег и золото", caption: "Осень внизу ещё держится за склоны, а на вершинах уже настоящая зима", date: "4 ноября 2024", location: "Красная Поляна" },
+      { id: "03", src: "img/m03.jpg", title: "Просвет", caption: "Снежный гребень в окне между ветвями и тяжёлым синим небом", date: "5 ноября 2024", location: "Красная Поляна" },
+      { id: "04", src: "img/m04.jpg", title: "Канатка в облако", caption: "Две кабинки уходят вверх над осенним склоном прямо в белую дымку", date: "4 ноября 2024", location: "Роза Хутор" },
+      { id: "05", src: "img/m05.jpg", title: "Балкон напротив гор", caption: "«Официально — депрессия закончилась»", date: "11 марта 2026", location: "Красная Поляна" },
+      { id: "06", src: "img/m06.jpg", title: "В молоко", caption: "Подъёмник уходит вверх и исчезает в плотном белом тумане", date: "24 ноября 2025", location: "Шерегеш" },
+      { id: "07", src: "img/m07.jpg", title: "Один цвет на всю долину", caption: "Сосны в снежной дымке и трактор, который откапывает утро", date: "25 ноября 2025", location: "Шерегеш" },
+      { id: "08", src: "img/m08.jpg", title: "По пояс в снегу", caption: "Улица под низким серым небом, где снег накрыл всё до крыш", date: "25 ноября 2025", location: "Шерегеш" },
+      { id: "09", src: "img/m09.jpg", title: "На краю скалы", caption: "Ветер, высокий гребень и ощущение, что спешить вообще некуда", date: "17 июня 2024", location: "Кавказ" },
+      { id: "10", src: "img/m10.jpg", title: "Водопад в ущелье", caption: "Холодная горная вода и луч солнца сквозь плотную листву", date: "16 июня 2024", location: "Кавказ" },
+      { id: "11", src: "img/m11.jpg", title: "Камень", caption: "Привал на тёмных слоистых скалах посреди подъёма", date: "16 июня 2024", location: "Кавказ" },
+      { id: "12", src: "img/m12.jpg", title: "Дом в зелёных горах", caption: "Затерянный синий домик, спрятанный в летнем лесу", date: "14 июня 2024", location: "Кавказ" },
+      { id: "13", src: "img/m13.jpg", title: "Гребень в облаках", caption: "Облачный поток перетекает через снежный перевал в лунном свете", date: "28 октября 2024", location: "2.39:1" },
+      { id: "14", src: "img/m14.jpg", title: "Гроза над вершиной", caption: "Вспышка молнии в тяжёлом небе над тёмным силуэтом горы", date: "28 октября 2024", location: "2.39:1" },
+      { id: "15", src: "img/m15.jpg", title: "Хребты сверху", caption: "Складки гор в сумерках, укутанные низкой облачностью", date: "28 октября 2024", location: "2.39:1" },
+      { id: "16", src: "img/m16.jpg", title: "Ночной массив", caption: "Тёмные склоны и тёплый блик оптики в тумане", date: "28 октября 2024", location: "2.39:1" },
+    ];
+
+    // Build Contact Sheet
+    const contactGrid = document.getElementById("contactGrid");
+    PHOTOS.forEach((p, i) => {
+      const card = document.createElement("div");
+      card.className = "contact-card";
+      card.dataset.open = i;
+      card.innerHTML = `
+        <div class="contact-thumb">
+          <img src="${p.src}" alt="${p.title}" loading="lazy" />
+        </div>
+        <div class="contact-info">
+          <strong>${p.title}</strong>
+          <span>${p.id}</span>
+        </div>
+        <div class="contact-sub">${p.location} · ${p.date}</div>
+      `;
+      contactGrid.appendChild(card);
+    });
+
+    // View mode switch
+    const btnStory = document.getElementById("btnStory");
+    const btnContact = document.getElementById("btnContact");
+    function setMode(mode) {
+      const isContact = mode === "contact";
+      document.body.classList.toggle("mode-contact", isContact);
+      btnStory.classList.toggle("is-active", !isContact);
+      btnContact.classList.toggle("is-active", isContact);
+      btnStory.setAttribute("aria-selected", String(!isContact));
+      btnContact.setAttribute("aria-selected", String(isContact));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    btnStory.addEventListener("click", () => setMode("story"));
+    btnContact.addEventListener("click", () => setMode("contact"));
+    document.getElementById("backTop").addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Scroll progress & subtle hero parallax & active nav
+    const progressBar = document.getElementById("progressBar");
+    const heroImg = document.getElementById("heroImg");
+    const sections = ["polyana", "sheregesh", "canyon", "cinema"].map(id => document.getElementById(id));
+    const navLinks = Array.from(document.querySelectorAll(".chapter-nav a"));
+
+    function onScroll() {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      progressBar.style.width = pct + "%";
+
+      if (heroImg && window.scrollY < window.innerHeight * 1.2) {
+        const y = window.scrollY * 0.14;
+        heroImg.style.transform = `translate3d(0, ${y}px, 0) scale(1.03)`;
+      }
+
+      const mid = window.scrollY + window.innerHeight * 0.35;
+      let activeId = "";
+      for (const sec of sections) {
+        if (sec && sec.offsetTop <= mid) activeId = sec.id;
+      }
+      navLinks.forEach(a => a.classList.toggle("is-active", a.dataset.section === activeId));
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Reveal frames on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-visible");
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -40px 0px", threshold: 0.06 });
+    document.querySelectorAll(".frame").forEach(el => io.observe(el));
+
+    // Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCounter = document.getElementById("lbCounter");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbCaption = document.getElementById("lbCaption");
+    const lbDate = document.getElementById("lbDate");
+    let current = 0;
+
+    function preload(idx) {
+      const p = PHOTOS[(idx + PHOTOS.length) % PHOTOS.length];
+      const img = new Image();
+      img.src = p.src;
+    }
+
+    function showSlide(idx) {
+      current = (idx + PHOTOS.length) % PHOTOS.length;
+      const p = PHOTOS[current];
+      lbImg.style.opacity = "0.25";
+      lbImg.src = p.src;
+      lbImg.alt = p.title;
+      lbImg.onload = () => { lbImg.style.opacity = "1"; };
+      lbCounter.textContent = `${p.id} / ${String(PHOTOS.length).padStart(2, "0")}`;
+      lbTitle.textContent = p.title;
+      lbCaption.textContent = p.caption;
+      lbDate.textContent = `${p.location} · ${p.date}`;
+      preload(current + 1);
+      preload(current - 1);
+    }
+
+    function openLightbox(idx) {
+      showSlide(idx);
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-open]");
+      if (trigger) {
+        openLightbox(Number(trigger.dataset.open));
+      }
+    });
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", () => showSlide(current - 1));
+    document.getElementById("lbNext").addEventListener("click", () => showSlide(current + 1));
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === document.getElementById("lbStage")) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowRight") showSlide(current + 1);
+      else if (e.key === "ArrowLeft") showSlide(current - 1);
+    });
+
+    // Touch swipe in Lightbox
+    let touchX = 0;
+    const lbStage = document.getElementById("lbStage");
+    lbStage.addEventListener("touchstart", (e) => {
+      touchX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    lbStage.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 44) {
+        showSlide(dx < 0 ? current + 1 : current - 1);
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
