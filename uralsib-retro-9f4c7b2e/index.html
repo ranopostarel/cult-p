@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Уралсиб · Новый год — Разбор проекта и план ретро</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --surface-subtle: #F0EDE6;
+      --ink: #18181B;
+      --ink-secondary: #4B4B52;
+      --ink-muted: #71717A;
+      --border: rgba(24, 24, 27, 0.10);
+      --border-strong: rgba(24, 24, 27, 0.18);
+      --accent: #9F1239;
+      --accent-soft: #FDF2F4;
+      --accent-border: rgba(159, 18, 57, 0.22);
+      --ok: #166534;
+      --ok-soft: #F0FDF4;
+      --ok-border: rgba(22, 101, 52, 0.20);
+      --warn: #92400E;
+      --warn-soft: #FFFBEB;
+      --warn-border: rgba(146, 64, 14, 0.22);
+      --radius-panel: 16px;
+      --radius-card: 12px;
+      --radius-ctrl: 8px;
+      --font-sans: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(159, 18, 57, 0.28);
+      transition: border-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    a:hover { border-bottom-color: var(--accent); }
+
+    /* Top navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 244, 239, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink);
+      white-space: nowrap;
+      border: none;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .brand-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a {
+      border: none;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: var(--radius-ctrl);
+      white-space: nowrap;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .nav a:hover {
+      background: rgba(24, 24, 27, 0.05);
+      color: var(--ink);
+    }
+
+    /* Main layout */
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 96px;
+    }
+
+    section {
+      margin-top: 56px;
+      scroll-margin-top: 76px;
+    }
+    section:first-of-type { margin-top: 0; }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.18;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    h2 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.35;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .lead {
+      margin: 12px 0 0;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      max-width: 760px;
+    }
+    .sec-sub {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 720px;
+    }
+
+    /* Hero dossier */
+    .hero-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: 28px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .doc-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    .doc-tag .sep { color: var(--ink-muted); }
+
+    /* Stats row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .stat-val {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .stat-val.accent { color: var(--accent); }
+    .stat-val.ok { color: var(--ok); }
+    .stat-note {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* Verdict box */
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: 22px 24px;
+    }
+    .box-subtle {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+    }
+    .box-accent {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+    }
+    .box-ok {
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+    }
+    .box-warn {
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+    }
+
+    .kv-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .kv-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+    .kv-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+    }
+    .kv-list li strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Timeline SVG chart */
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: 22px 24px 18px;
+      margin-top: 16px;
+    }
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .chart-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .chart-svg {
+      width: 100%;
+      min-width: 680px;
+      height: 196px;
+      display: block;
+    }
+    .chart-dot {
+      cursor: pointer;
+      transition: transform 140ms var(--ease);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .chart-dot:hover { transform: scale(1.22); }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .btn:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+    .btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .btn-copy {
+      font-size: 12px;
+      padding: 5px 10px;
+      background: var(--surface);
+    }
+    .btn-copy.copied {
+      background: var(--ok-soft);
+      border-color: var(--ok-border);
+      color: var(--ok);
+    }
+
+    /* Episode cards */
+    .episodes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ep-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+    }
+    .ep-card.highlight {
+      border-color: var(--accent);
+      background: #FFFDFD;
+    }
+    .ep-card.hidden { display: none; }
+    .ep-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .ep-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ep-stamp {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .ep-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .ep-cat {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      background: var(--bg);
+    }
+    .ep-cat.sev-high {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .ep-cat.sev-med {
+      color: var(--warn);
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+    }
+    .ep-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      margin-top: 12px;
+    }
+    .quote {
+      margin: 10px 0 0;
+      padding: 10px 14px;
+      border-left: 2px solid var(--accent);
+      background: var(--bg);
+      border-radius: 0 8px 8px 0;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .quote-src {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .meta-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .meta-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    /* Denis analysis */
+    .denis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .pattern-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pattern-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .pattern-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+    .denis-quotes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    /* Retro tabs */
+    .retro-tabs {
+      display: inline-flex;
+      padding: 4px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      gap: 4px;
+    }
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(24, 24, 27, 0.08);
+    }
+    .retro-pane { display: none; margin-top: 16px; }
+    .retro-pane.active { display: block; }
+
+    .agenda-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .agenda-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .agenda-time {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent);
+      padding-top: 2px;
+    }
+    .agenda-body h3 { margin-bottom: 5px; }
+    .agenda-body p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+    .agenda-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    /* Scripts */
+    .script-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      margin-top: 16px;
+    }
+    .script-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .script-text {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    /* Tough questions matrix */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+    }
+    .qa-q {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .qa-who {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .qa-cols {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 16px;
+    }
+    .qa-trap {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      padding: 13px 15px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .qa-trap .qa-lbl {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+    .qa-good {
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
+      border-radius: 8px;
+      padding: 13px 15px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .qa-good .qa-lbl {
+      color: var(--ok);
+      font-weight: 600;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    /* Rules & Books */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .rule-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+    }
+    .rule-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .rule-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ok);
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .rule-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .book-author {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .book-card p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Interactive Checklist */
+    .checklist {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: 22px 24px;
+      margin-top: 16px;
+    }
+    .check-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .check-progress {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 0;
+      border-top: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .check-item:first-of-type { border-top: none; padding-top: 4px; }
+    .check-item input {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item span {
+      font-size: 14px;
+      color: var(--ink);
+      transition: color 140ms var(--ease);
+    }
+    .check-item input:checked + span {
+      color: var(--ink-muted);
+      text-decoration: line-through;
+    }
+
+    .footer {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .verdict-grid, .ep-grid, .denis-grid, .denis-quotes, .qa-cols, .rules-grid { grid-template-columns: 1fr; }
+      .books-grid { grid-template-columns: 1fr; }
+      .agenda-row { grid-template-columns: 1fr; gap: 6px; }
+      h1 { font-size: 26px; }
+      .wrap { padding: 24px 16px 72px; }
+      .hero-panel { padding: 20px; }
+      .topbar-inner { padding: 0 16px; }
+      .brand-meta { display: none; }
+    }
+
+    @media print {
+      .topbar, .filter-bar, .btn-copy, .retro-tabs { display: none !important; }
+      .retro-pane { display: block !important; page-break-inside: avoid; }
+      body { background: #FFF; }
+      .hero-panel, .box, .ep-card, .pattern-card, .qa-card, .rule-card, .book-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#summary" class="brand">
+        <span class="brand-dot"></span>
+        <span>Уралсиб · Ретро-досье</span>
+        <span class="brand-meta">09.10 — 02.12.2026</span>
+      </a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#summary">Диагноз</a>
+        <a href="#chronology">7 эпизодов</a>
+        <a href="#denis">Разбор с Денисом</a>
+        <a href="#retro-plan">План двух ретро</a>
+        <a href="#qa">Жёсткие вопросы</a>
+        <a href="#system">Система и книги</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- 01. EXECUTIVE SUMMARY -->
+    <section id="summary">
+      <div class="hero-panel">
+        <div class="hero-top">
+          <div>
+            <div class="doc-tag">
+              <span>Приватный разбор для Ромы</span>
+              <span class="sep">/</span>
+              <span>CULT × Уралсиб НГ</span>
+              <span class="sep">/</span>
+              <span>обновлено 02.12 16:40 МСК</span>
+            </div>
+            <h1>Как пройти ретро по Уралсибу без саморазрушения и сохранить доверие</h1>
+            <p class="lead">
+              Полная фактура по перепискам с Вероникой, Денисом и командой за 55 дней проекта.
+              Главная цель на ближайшие два разговора — перевести разговор из поиска виноватых в ремонт процесса,
+              не спорить с очевидными пропусками и не уйти в крайность «я плохой продюсер, снимите меня».
+            </p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Срок проекта</div>
+            <div class="stat-val">55 дней</div>
+            <div class="stat-note">09.10 — 02.12, кинотеатры DCP по плану 10.12</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Бюджет vs объём</div>
+            <div class="stat-val">1 201 912 ₽</div>
+            <div class="stat-note">С НДС (~720к ин) на 5 роликов, 63 фасада и 18 видео-ТТ</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Критических сбоев</div>
+            <div class="stat-val accent">7 эпизодов</div>
+            <div class="stat-note">От договора 15.10 до хронов медиафасадов 02.12</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Итог сдачи на 02.12</div>
+            <div class="stat-val ok">118 / 118</div>
+            <div class="stat-note">Файлов на Google и Яндексе, 0 расхождений по MD5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="verdict-grid">
+        <div class="box">
+          <div class="sec-num">Честная диагностика</div>
+          <h3>Что на самом деле произошло</h3>
+          <ul class="kv-list">
+            <li><strong>Отношения не сожжены, сломан контур проверки.</strong> В самый тяжёлый момент (25.11, 22:28) сама Вероника написала: «У меня нет ни к кому личных претензий. И с Ромой, и с тобой комфортно общаться. Но где-то что-то точно сломано». А 30.11 просила твой домашний и офисный адреса.</li>
+            <li><strong>Корень всех 7 сбоев — один.</strong> Попытка вывезти объём 360-кампании в микро-бюджете без выделенного копирайтера, арт-директора и QC, совмещённая с 6–8 параллельными проектами. На усталости и скорости «быстрее отдать» выпадали базовые проверки.</li>
+            <li><strong>Главная точка трения с Денисом — не сам косяк, а первые 10 минут реакции.</strong> И 25.11, и 02.12 ты сначала заходил в защиту («нас прогнули», «в таблице расплывчато»), а Денис жёстко реагировал именно на защиту. Как только ты 25.11 ночью перешёл в спокойное владение ошибкой, он ответил максимальной поддержкой.</li>
+            <li><strong>Сильный козырь на руках прямо сейчас.</strong> Финальный пакет 02.12 (включая Метро 9:16 без титров, 63 фасада, 6 недостающих экранов и 7 Smart TV) сдан с побитовой сверкой 118/118 файлов. Это живое доказательство, что системный контроль работает.</li>
+          </ul>
+        </div>
+
+        <div class="box-warn">
+          <div class="sec-num">Ключевое правило до старта</div>
+          <h3>Два разных ретро — две разные тактики</h3>
+          <ul class="kv-list">
+            <li><strong>Ретро #1 (с Денисом и командой):</strong> идти первым, не ждать вызова «на ковёр». Показать не раскаяние, а трезвый инженерный разбор: где сломался процесс, почему молчал о перегрузе ради маржи и какие 4 предохранителя уже введены.</li>
+            <li><strong>Ретро #2 (с Вероникой):</strong> не защищаться по мелочам и не ловить её на собственных сбоях (путаница с датой кино 30.11, битые ссылки Майнд Медиа). Первым озвучить её усталость (Accusation Audit Восса), показать работающий QC-механизм и договориться о правилах на следующий проект.</li>
+            <li><strong>Запрещённый приём на обоих созвонах:</strong> произносить слово «но» сразу после признания ошибки. Сначала полная точка после факта промаха, и только отдельным блоком — системные условия на будущее.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tension chart -->
+      <div class="chart-card">
+        <div class="chart-head">
+          <h3>Карта эскалаций проекта (09.10 — 02.12)</h3>
+          <span class="chart-hint">Кликни по любой красной точке — страница прокрутится к разбору этого эпизода</span>
+        </div>
+        <div class="chart-wrap">
+          <svg class="chart-svg" viewBox="0 0 920 196" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="График эскалаций проекта Уралсиб">
+            <!-- Grid lines -->
+            <line x1="48" y1="30" x2="896" y2="30" stroke="rgba(24,24,27,0.08)" stroke-dasharray="3 4"/>
+            <line x1="48" y1="80" x2="896" y2="80" stroke="rgba(24,24,27,0.08)" stroke-dasharray="3 4"/>
+            <line x1="48" y1="130" x2="896" y2="130" stroke="rgba(24,24,27,0.12)"/>
+
+            <!-- Y labels -->
+            <text x="40" y="34" text-anchor="end" fill="#71717A" font-family="JetBrains Mono" font-size="10">Крит.</text>
+            <text x="40" y="84" text-anchor="end" fill="#71717A" font-family="JetBrains Mono" font-size="10">Трение</text>
+            <text x="40" y="134" text-anchor="end" fill="#71717A" font-family="JetBrains Mono" font-size="10">Норма</text>
+
+            <!-- Line path -->
+            <path d="M 68 124 L 138 78 L 230 84 L 352 68 L 468 28 L 570 112 L 642 46 L 716 24 L 774 44 L 832 108 L 876 26"
+                  stroke="#18181B" stroke-width="1.75" stroke-linejoin="round" fill="none" opacity="0.72"/>
+
+            <!-- Soft calm checkpoints -->
+            <circle cx="68" cy="124" r="4" fill="#71717A"/>
+            <text x="68" y="152" text-anchor="middle" fill="#71717A" font-family="JetBrains Mono" font-size="10">09.10</text>
+            <text x="68" y="166" text-anchor="middle" fill="#71717A" font-family="Golos Text" font-size="10">Старт</text>
+
+            <circle cx="570" cy="112" r="4" fill="#166534"/>
+            <text x="570" y="152" text-anchor="middle" fill="#166534" font-family="JetBrains Mono" font-size="10">19.11</text>
+            <text x="570" y="166" text-anchor="middle" fill="#166534" font-family="Golos Text" font-size="10">Боссы ок</text>
+
+            <circle cx="832" cy="108" r="4" fill="#166534"/>
+            <text x="832" y="152" text-anchor="middle" fill="#166534" font-family="JetBrains Mono" font-size="10">01.12</text>
+            <text x="832" y="166" text-anchor="middle" fill="#166534" font-family="Golos Text" font-size="10">Юристы ок</text>
+
+            <!-- 7 clickable incident points -->
+            <g class="chart-dot" data-target="ep-1">
+              <circle cx="138" cy="78" r="7" fill="#FFFFFF" stroke="#92400E" stroke-width="2.2"/>
+              <text x="138" y="64" text-anchor="middle" fill="#92400E" font-family="JetBrains Mono" font-size="10" font-weight="500">#1</text>
+              <text x="138" y="152" text-anchor="middle" fill="#52525B" font-family="JetBrains Mono" font-size="10">15.10</text>
+              <text x="138" y="166" text-anchor="middle" fill="#71717A" font-family="Golos Text" font-size="10">Договор</text>
+            </g>
+
+            <g class="chart-dot" data-target="ep-2">
+              <circle cx="230" cy="84" r="7" fill="#FFFFFF" stroke="#92400E" stroke-width="2.2"/>
+              <text x="230" y="70" text-anchor="middle" fill="#92400E" font-family="JetBrains Mono" font-size="10" font-weight="500">#2</text>
+              <text x="230" y="152" text-anchor="middle" fill="#52525B" font-family="JetBrains Mono" font-size="10">25.10</text>
+              <text x="230" y="166" text-anchor="middle" fill="#71717A" font-family="Golos Text" font-size="10">Срыв пт</text>
+            </g>
+
+            <g class="chart-dot" data-target="ep-3">
+              <circle cx="352" cy="68" r="7" fill="#FFFFFF" stroke="#92400E" stroke-width="2.2"/>
+              <text x="352" y="54" text-anchor="middle" fill="#92400E" font-family="JetBrains Mono" font-size="10" font-weight="500">#3</text>
+              <text x="352" y="152" text-anchor="middle" fill="#52525B" font-family="JetBrains Mono" font-size="10">09.11</text>
+              <text x="352" y="166" text-anchor="middle" fill="#71717A" font-family="Golos Text" font-size="10">«Плюс»</text>
+            </g>
+
+            <g class="chart-dot" data-target="ep-4">
+              <circle cx="468" cy="28" r="8" fill="#9F1239"/>
+              <text x="468" y="14" text-anchor="middle" fill="#9F1239" font-family="JetBrains Mono" font-size="10" font-weight="600">#4 АД/Копи</text>
+              <text x="468" y="152" text-anchor="middle" fill="#9F1239" font-family="JetBrains Mono" font-size="10" font-weight="500">16.11</text>
+              <text x="468" y="166" text-anchor="middle" fill="#71717A" font-family="Golos Text" font-size="10">Тег Дениса</text>
+            </g>
+
+            <g class="chart-dot" data-target="ep-5">
+              <circle cx="642" cy="46" r="7.5" fill="#9F1239"/>
+              <text x="642" y="34" text-anchor="middle" fill="#9F1239" font-family="JetBrains Mono" font-size="10" font-weight="600">#5</text>
+              <text x="642" y="152" text-anchor="middle" fill="#9F1239" font-family="JetBrains Mono" font-size="10" font-weight="500">23-24.11</text>
+              <text x="642" y="166" text-anchor="middle" fill="#71717A" font-family="Golos Text" font-size="10">Смарты</text>
+            </g>
+
+            <g class="chart-dot" data-target="ep-6">
+              <circle cx="716" cy="24" r="8.5" fill="#9F1239"/>
+              <text x="716" y="12" text-anchor="middle" fill="#9F1239" font-family="JetBrains Mono" font-size="10" font-weight="600">#6 Пик</text>
+              <text x="716" y="152" text-anchor="middle" fill="#9F1239" font-family="JetBrains Mono" font-size="10" font-weight="500">25-27.11</text>
+              <text x="716" y="166" text-anchor="middle" fill="#71717A" font-family="Golos Text" font-size="10">Фасад+тест</text>
+            </g>
+
+            <g class="chart-dot" data-target="ep-7">
+              <circle cx="876" cy="26" r="8.5" fill="#9F1239"/>
+              <text x="876" y="13" text-anchor="middle" fill="#9F1239" font-family="JetBrains Mono" font-size="10" font-weight="600">#7 ТТ</text>
+              <text x="876" y="152" text-anchor="middle" fill="#9F1239" font-family="JetBrains Mono" font-size="10" font-weight="500">02.12</text>
+              <text x="876" y="166" text-anchor="middle" fill="#71717A" font-family="Golos Text" font-size="10">5с vs 30с</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. CHRONOLOGY & 7 EPISODES -->
+    <section id="chronology">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">Раздел 01 · Фактура по чату с Вероникой</div>
+          <h2>7 эпизодов, где теряли доверие клиента</h2>
+          <p class="sec-sub">Только подтверждённые цитаты из «Уралсиб х CULT / Новый год» и корневая причина каждого сбоя — без общих слов.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Фильтр эпизодов">
+          <button class="btn active" data-filter="all">Все (7)</button>
+          <button class="btn" data-filter="qc">Внимательность и QC (4)</button>
+          <button class="btn" data-filter="comms">Коммуникация и ТЗ (2)</button>
+          <button class="btn" data-filter="timing">Сроки и ожидания (1)</button>
+        </div>
+      </div>
+
+      <div class="episodes">
+
+        <article class="ep-card" id="ep-1" data-cat="comms">
+          <div class="ep-top">
+            <div class="ep-id">
+              <span class="ep-stamp">Эпизод 01</span>
+              <span class="ep-date">15–16 октября</span>
+              <h3>Неверная сумма в договоре и сырой первый показ креатива</h3>
+            </div>
+            <span class="ep-cat sev-med">Коммуникация и ТЗ</span>
+          </div>
+          <div class="ep-grid">
+            <div>
+              <p style="margin:0; font-size:14px; color:var(--ink-secondary);">
+                В первый же рабочий день на пре-чек ушла презентация из генераций без синопсиса и перехода на банк (19.10 Денис сам отметил: «совсем забыли про банк»). В тот же день в договоре от бэкофиса улетела лишняя строка с другой суммой.
+              </p>
+              <blockquote class="quote">
+                «Пока что это выглядит как наш бриф, просто оформленный в презентацию. Тут нет идеи, есть только генерации. А почему сумма в договоре отличается от вашего КП?»
+                <span class="quote-src">Вероника · 15.10 · <a href="https://t.me/c/4495041768/50" target="_blank" rel="noopener">msg 50</a>, <a href="https://t.me/c/4495041768/55" target="_blank" rel="noopener">msg 55</a>, <a href="https://t.me/c/4495041768/61" target="_blank" rel="noopener">msg 61</a></span>
+              </blockquote>
+            </div>
+            <div class="meta-col">
+              <div>
+                <div class="meta-label">Корневая причина</div>
+                Ушли к клиенту без внутреннего пре-чека презентации с Денисом и без сверки итоговой цифры договора с КП.
+              </div>
+              <div>
+                <div class="meta-label">Последствие для проекта</div>
+                С первой недели у Вероники закрепился режим недоверия: «за ними нужно перепроверять даже базовые цифры».
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ep-card" id="ep-2" data-cat="timing">
+          <div class="ep-top">
+            <div class="ep-id">
+              <span class="ep-stamp">Эпизод 02</span>
+              <span class="ep-date">23–25 октября</span>
+              <h3>Обещанный материал на пятницу не ушёл и без предупреждения</h3>
+            </div>
+            <span class="ep-cat sev-med">Сроки и ожидания</span>
+          </div>
+          <div class="ep-grid">
+            <div>
+              <p style="margin:0; font-size:14px; color:var(--ink-secondary);">
+                23.10 утром пообещали раскадровку к вечеру пятницы. Материалы пришли от команды поздно ночью — их поставили в отложку на утро понедельника, не написав клиенту о сдвиге. В воскресенье утром Вероника пришла спрашивать сама, а ночью заметила, что в презентации не доделаны фасады.
+              </p>
+              <blockquote class="quote">
+                «А где обещанный в пятницу материал? ... Присылайте все сразу, а лучше вовремя.»
+                <span class="quote-src">Вероника · 25.10 · <a href="https://t.me/c/4495041768/100" target="_blank" rel="noopener">msg 100</a>, <a href="https://t.me/c/4495041768/102" target="_blank" rel="noopener">msg 102</a></span>
+              </blockquote>
+            </div>
+            <div class="meta-col">
+              <div>
+                <div class="meta-label">Корневая причина</div>
+                Решили «не беспокоить вечером в пятницу» вместо короткого статуса за 2 часа до дедлайна (классический MUM-эффект).
+              </div>
+              <div>
+                <div class="meta-label">Что сработало бы</div>
+                Одно сообщение в пятницу в 17:30: «Задерживаемся на 3 часа, пришлю на беззвучном в 22:00 или в понедельник к 09:00 — как удобнее?».
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ep-card" id="ep-3" data-cat="qc">
+          <div class="ep-top">
+            <div class="ep-id">
+              <span class="ep-stamp">Эпизод 03</span>
+              <span class="ep-date">09 ноября</span>
+              <h3>Повторный выход запрещённых слов «Мороз Плюс» и «подписка»</h3>
+            </div>
+            <span class="ep-cat sev-med">Внимательность и QC</span>
+          </div>
+          <div class="ep-grid">
+            <div>
+              <p style="margin:0; font-size:14px; color:var(--ink-secondary);">
+                В первой партии генераций в Фигме и в новых вариантах копирайта для ёлки снова остались «Мороз Плюс» и «подписки», хотя клиент просил убрать их с первой встречи (конкурентная отсылка к Яндексу).
+              </p>
+              <blockquote class="quote">
+                «Интересно, почему они так упорно оставляют мороз плюс везде, если их прям на первой встрече просили не делать... Очень много раз вас просили не использовать ни плюсов, ни подписок. А вы снова и снова это несете.»
+                <span class="quote-src">Вероника · 09.11 · <a href="https://t.me/c/4495041768/294" target="_blank" rel="noopener">msg 294</a>, <a href="https://t.me/c/4495041768/310" target="_blank" rel="noopener">msg 310–314</a></span>
+              </blockquote>
+            </div>
+            <div class="meta-col">
+              <div>
+                <div class="meta-label">Корневая причина</div>
+                Запреты клиента жили в головах и переписке, а не в закреплённом стоп-листе для генераторов и копирайтера.
+              </div>
+              <div>
+                <div class="meta-label">Последствие</div>
+                Быстро исправили за час, но в памяти клиента отложился паттерн «команда не запоминает запреты».
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ep-card" id="ep-4" data-cat="comms">
+          <div class="ep-top">
+            <div class="ep-id">
+              <span class="ep-stamp">Эпизод 04</span>
+              <span class="ep-date">12–16 ноября</span>
+              <h3>Конфликт по копирайтеру и первая эскалация на Дениса и Сашу</h3>
+            </div>
+            <span class="ep-cat sev-high">Коммуникация и ТЗ · Критично</span>
+          </div>
+          <div class="ep-grid">
+            <div>
+              <p style="margin:0; font-size:14px; color:var(--ink-secondary);">
+                13.11 Вероника написала Саше в продажи: думала, на проекте есть копирайтер, а в смете его не было (тексты писал режиссёр). 16.11 на медиафасадах принесли крутящегося Деда с «прилипшим» подарком, не уточнив заранее её коммент про сплошной фиолетовый фон и референсы.
+              </p>
+              <blockquote class="quote">
+                «У нас есть какой-то артдирекшн на проекте? Чем вы руководствовались, когда это пропускали? @denis_levakov @Skanderbeg. Если есть вопросы по комментариям, их надо задавать сразу, а не через три дня. Я реально со страхом жду от вас материалы уже. Вы пропускаете комменты и приносите халтуру.»
+                <span class="quote-src">Вероника · 16.11 · <a href="https://t.me/c/4495041768/614" target="_blank" rel="noopener">msg 614–616</a></span>
+              </blockquote>
+            </div>
+            <div class="meta-col">
+              <div>
+                <div class="meta-label">Корневая причина</div>
+                Несинхронизированные ожидания по составу команды (копирайтер/АД) и попытка угадать неясный коммент клиента вместо того, чтобы задать 2 уточняющих вопроса в день получения правки.
+              </div>
+              <div>
+                <div class="meta-label">Что важно на ретро</div>
+                Здесь впервые прозвучала фраза, которую Вероника повторит 02.12: «почему не спросили сразу».
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ep-card" id="ep-5" data-cat="qc">
+          <div class="ep-top">
+            <div class="ep-id">
+              <span class="ep-stamp">Эпизод 05</span>
+              <span class="ep-date">23–24 ноября</span>
+              <h3>Первый вывод ТТ Smart TV: мастер без музыки и лишние файлы в папке</h3>
+            </div>
+            <span class="ep-cat sev-high">Внимательность и QC · Критично</span>
+          </div>
+          <div class="ep-grid">
+            <div>
+              <p style="margin:0; font-size:14px; color:var(--ink-secondary);">
+                23.11 при первом выводе ТТ ушла 30-ка без музыки, не проверили процент площади дисклеймера. 24.11 при жёстком дедлайне на Smart TV в папку залили лишние форматы («с запасом», поверх списка клиента), а на Яндексе папка отображалась пустой (сбой Яндекса совпал с отсутствием финальной сверки).
+              </p>
+              <blockquote class="quote">
+                «А почему у вас нет музыки на мастере?! ... Повнимательнее, мне уже написывают тут ... В который раз прошу вас быть внимательными.»
+                <span class="quote-src">Вероника · 23–24.11 · <a href="https://t.me/c/4495041768/998" target="_blank" rel="noopener">msg 998</a>, <a href="https://t.me/c/4495041768/1139" target="_blank" rel="noopener">msg 1139</a>, <a href="https://t.me/c/4495041768/1152" target="_blank" rel="noopener">msg 1152</a></span>
+              </blockquote>
+            </div>
+            <div class="meta-col">
+              <div>
+                <div class="meta-label">Корневая причина</div>
+                Выдача файлов напрямую из рендера без контрольной прослушки и без сверки «1 строка списка клиента = 1 файл в папке».
+              </div>
+              <div>
+                <div class="meta-label">Реакция Дениса</div>
+                Спросил в ЛС: «А зачем загружать “файликов побольше”? Это вот что значит?» — первый раз у Дениса возник вопрос к аккуратности упаковки.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ep-card" id="ep-6" data-cat="qc">
+          <div class="ep-top">
+            <div class="ep-id">
+              <span class="ep-stamp">Эпизод 06</span>
+              <span class="ep-date">25 и 27 ноября</span>
+              <h3>Пик перегруза: неразвёрнутый Дед на фасаде и сырая Фигма 56 ресайзов</h3>
+            </div>
+            <span class="ep-cat sev-high">Внимательность и QC · Пик кризиса</span>
+          </div>
+          <div class="ep-grid">
+            <div>
+              <p style="margin:0; font-size:14px; color:var(--ink-secondary);">
+                25.11 днём пришёл удар по тестам роликов и тяжёлый спор про допкост (закрыли за счёт маржи CULT, 50к). Вечером в 21:59 (обещали до 19:00) выложили медиафасад, пропустив два прямых коммента 24.11: Деда не развернули влево, текст поставили мелким. 27.11 показали сырую Фигму ресайзов без внутреннего арт-дирекшена — 30.11 Вероника пересобрала 11 форматов сама.
+              </p>
+              <blockquote class="quote">
+                «@denis_levakov обрати внимание, какого рода правки приходится приносить. Добрая половина всего, что я пишу, не учитывается с первого раза. Я честно устала... Но у меня нет ни к кому личных претензий, где-то что-то точно сломано и мы постоянно буксуем.»
+                <span class="quote-src">Вероника · 25.11 и 27.11 · <a href="https://t.me/c/4495041768/1313" target="_blank" rel="noopener">msg 1313–1331</a>, <a href="https://t.me/c/4495041768/1497" target="_blank" rel="noopener">msg 1497</a></span>
+              </blockquote>
+            </div>
+            <div class="meta-col">
+              <div>
+                <div class="meta-label">Корневая причина</div>
+                Классический перегрев продюсера: 6–8 параллельных проектов, ночная работа руками, отправка WIP без сверки по списку вчерашних правок.
+              </div>
+              <div>
+                <div class="meta-label">Важная деталь</div>
+                25.11 Денис публично взял проект под свой контроль. А 27.11 в 15:28 Вероника писала «Топ! Успели 🥰» — то есть при чёткой подаче её негатив мгновенно снимается.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ep-card" id="ep-7" data-cat="qc">
+          <div class="ep-top">
+            <div class="ep-id">
+              <span class="ep-stamp">Эпизод 07</span>
+              <span class="ep-date">01–02 декабря</span>
+              <h3>Финальный удар по ТТ: не тот лигал юристам, 5 сек вместо 30 сек и 6 пропущенных экранов</h3>
+            </div>
+            <span class="ep-cat sev-high">Внимательность и QC · Свежая рана</span>
+          </div>
+          <div class="ep-grid">
+            <div>
+              <p style="margin:0; font-size:14px; color:var(--ink-secondary);">
+                Три накладки за сутки: (1) на согласование юристам 2 дня ходили ролики с коротким лигалом из Фигмы Вероники, хотя 24.11 она предупреждала, что лигалы там не трогала; (2) 57 медиафасадов вывели по 5 сек вместо 30 с / 10 с лупов из колонки «Хроно ролика» таблицы <code>Медиафасады_30.11.xlsx</code>; (3) отсутствие 5 гиперссылок Майнд Медиа и битый Якутск (404) всплыли уже после сдачи.
+              </p>
+              <blockquote class="quote">
+                «Я никак не пойму, почему я должна из-за вашей невнимательности все время получать... Вам как будто даже совсем простую вещь нельзя доверить — нужно было просто открыть таблицу и вывести всё как там написано... Я даже не знаю, как задавать вопросы по ТТ, когда мы их уже сдали. Вы меня так перед коллегами подставляете.»
+                <span class="quote-src">Вероника · 02.12 · <a href="https://t.me/c/4495041768/1627" target="_blank" rel="noopener">msg 1627</a>, <a href="https://t.me/c/4495041768/1643" target="_blank" rel="noopener">msg 1643–1651</a>, <a href="https://t.me/c/4495041768/1658" target="_blank" rel="noopener">msg 1658–1664</a></span>
+              </blockquote>
+            </div>
+            <div class="meta-col">
+              <div>
+                <div class="meta-label">Корневая причина</div>
+                Не было этапа «TT Pre-Flight» до старта рендера: работали по привычке («фасады = 5 с»), не прогнав таблицу построчно на пустые ячейки и длительность заранее.
+              </div>
+              <div>
+                <div class="meta-label">Как закрыли (козырь)</div>
+                За 3 часа полностью пересобрали все 63 экрана + 6 недостающих + Шоссе Энтузиастов + Метро 9:16 без титров и сверили 118/118 файлов по MD5 между Google и Яндексом.
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Objective context (not an excuse) -->
+      <div class="box-subtle" style="margin-top: 16px;">
+        <div class="sec-num">Для трезвой головы (не произносить как оправдание)</div>
+        <h3>Объективный контекст, который реально давил на проект</h3>
+        <ul class="kv-list">
+          <li><strong>Несоразмерный бюджет:</strong> 1 201 912 ₽ с НДС (~720к ин) на объём полноценной 360-кампании (креатив, 4 хронометража + спонсорская 10-ка, диктор и перезаписи, 63 анимированных фасада, 18 видео-ТТ, коллект AE) — физически не оставалось бюджета на отдельного копирайтера, арт-директора и пост-прод QC.</li>
+          <li><strong>Сверхплотный параллельный загруз:</strong> в ноябре ты одновременно тащил 6–8 проектов и тендеров (Яндекс «Свои Плюсы», Ozon Fresh, Авито, Самокат, ПИК ×2, Lamoda), причём Яндекс сдали в тот же день с отличным фидбеком клиента.</li>
+          <li><strong>Вводные со стороны клиента тоже ехали на ходу:</strong> тесты роликов после вывода ТТ (вне исходного тайминга), правка диктора от вице-президента 23.11, новый пэкшот и пересобранная Фигма 30.11, отсутствие 5 ссылок Майнд Медиа и битая ссылка Якутска в клиентской таблице, ошибка клиентки с датой сдачи кинотеатров 30.11 (назвала «завтра», через 3 часа извинилась — 10.12).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 03. MIRROR: DENIS DM ANALYSIS -->
+    <section id="denis">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">Раздел 02 · Зеркало переписки с Денисом (ЛС 121335318)</div>
+          <h2>Что ты рассказывал Денису и как это читается с его стороны</h2>
+          <p class="sec-sub">Самый полезный разбор перед внутренним ретро: где Денис полностью за тебя, а где твои сообщения случайно бьют по его доверию.</p>
+        </div>
+      </div>
+
+      <div class="denis-quotes">
+        <div class="box-ok">
+          <div class="meta-label" style="color:var(--ok);">Опора: что Денис реально ценит</div>
+          <blockquote class="quote" style="border-left-color:var(--ok); background:#FFFFFF;">
+            «Попытка взвалить всё на себя и вывезти в одного приводит к тому, что процессор перестаёт вывозить... Первое, что надо делать — приходить ко мне и просить о помощи. Это наоборот показывает тебя ответственным продюсером. Я первый заинтересован, чтобы тебе хватало сил.»
+            <span class="quote-src">Денис · 26.11 05:50 (msg 1816410) · а 01.12 20:57: «реально герой, что вывез и довёл до конца»</span>
+          </blockquote>
+        </div>
+
+        <div class="box-accent">
+          <div class="meta-label" style="color:var(--accent);">Болевая точка: что его реально разозлило сегодня</div>
+          <blockquote class="quote" style="background:#FFFFFF;">
+            «Я в таблице вижу чёрным по белому хрон. Тут нет никакой расплывчитости, как ты пишешь. Вы должны не вывести по умолчанию 5 сек, а спросить. Мы не роботы, которые работают по инструкции, мы профессионалы, которые вникают в задачи.»
+            <span class="quote-src">Денис · 02.12 13:29–13:33 (msg 1837740–1837753)</span>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="denis-grid">
+        <div class="pattern-card">
+          <div class="pattern-num">Паттерн 01 · Защита маржи ценой сервиса</div>
+          <h3>Молчание о перегрузе до внешнего пожара</h3>
+          <p>
+            Ты пытался удержать Уралсиб в рамках микро-сметы, закрывая дыры собой ночами, чтобы не приходить к Денису за допбюджетом на руки. В итоге Денис узнавал о перегрузе не от тебя заранее, а когда Вероника тегала его в общем чате (16.11, 25.11, 02.12). Для руководителя бизнеса это главный триггер: потеря клиента стоит дороже любой экономии 50–100к на ассистенте.
+          </p>
+        </div>
+
+        <div class="pattern-card">
+          <div class="pattern-num">Паттерн 02 · Эффект «вчера всё было супер»</div>
+          <h3>Слишком оптимистичные апдейты перед новым сбоем</h3>
+          <p>
+            19.11: «всё супер, пару минорных правок». 23.11: «всё ок снова, уже всё сделали корректно». 26.11: «ситуация выровнялась, процессы под контролем, Вероника хэппи». Когда на следующий день снова прилетает эскалация (24.11 смарты, 27.11 сырая Фигма, 02.12 таблица 30 с), у Дениса ломается калибровка: ему начинает казаться, что твоё «всё под контролем» не подкреплено реальной проверкой.
+          </p>
+        </div>
+
+        <div class="pattern-card">
+          <div class="pattern-num">Паттерн 03 · Первые 10 минут — защита</div>
+          <h3>Рефлекс «это не совсем наш косяк» поджигает конфликт</h3>
+          <p>
+            25.11 в 22:18 ты сначала ушёл в эмоции («нас прогнули на допкосте», «сними меня с проекта»), а 02.12 в 13:23 написал: «не совсем наш косяк, написано расплывчато, неделю никто не говорил про лупы». Денис оба раза жёстко ударил именно в момент защиты. Внутреннее правило на будущее: если открыл файл и увидел факт пропуска — первым сообщением пиши «Да, пропустили колонку Х. Фиксим за N часов».
+          </p>
+        </div>
+
+        <div class="pattern-card">
+          <div class="pattern-num">Паттерн 04 · Что уже сработало на 10 из 10</div>
+          <h3>Эталонное письмо 25.11 в 23:29</h3>
+          <p>
+            Когда ты остыл и прислал Денису честный разбор без оправданий («захотелось сыграть в отличника в марже → перегрев → начал упускать базовые вещи → вот конкретный план по 4 блокам»), Денис мгновенно сменил жёсткий тон на полное союзничество и снял с тебя входящий поток новых задач. Именно эту взрослую тональность нужно брать основой на оба ретро.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. TWO RETRO PLAYBOOKS -->
+    <section id="retro-plan">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">Раздел 03 · Боевые сценарии</div>
+          <h2>План идеального ретро: два отдельных разговора</h2>
+          <p class="sec-sub">Не смешивай внутренний разбор с клиентским. Сначала синхронизируйтесь с Денисом — потом выходите к Веронике единым фронтом.</p>
+        </div>
+        <div class="retro-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="internal" role="tab" aria-selected="true">Ретро #1 · Внутреннее с Денисом (45 мин)</button>
+          <button class="tab-btn" data-tab="client" role="tab" aria-selected="false">Ретро #2 · Клиентское с Вероникой (40 мин)</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: INTERNAL RETRO -->
+      <div class="retro-pane active" id="pane-internal">
+        <div class="box-subtle">
+          <strong>Стратегический ход за 12–24 часа до встречи:</strong> не жди, пока Денис сам назначит «разбор полётов». Напиши первым:
+          «Хочу провести ретро по Уралсибу, пока свежо. Я уже разобрал все наши сбои по датам и подготовил 4 изменения в процесс, чтобы больше так не спотыкаться. Когда удобно на 45 минут?».
+          Кто приносит разбор первым — тот управляет повесткой.
+        </div>
+
+        <div class="agenda-list">
+          <div class="agenda-row">
+            <div class="agenda-time">00 — 05 мин</div>
+            <div class="agenda-body">
+              <h3>Радикальная ответственность без слова «но»</h3>
+              <p>Сразу назови три реальные ошибки со своей стороны: (1) не просил помощи на перегрузе, спасая маржу; (2) выпускал материалы и ТТ без вторых глаз и без предполётного аудита таблицы; (3) сегодня и 25.11 сначала ушёл в защитную позицию вместо мгновенного признания пропуска.</p>
+              <span class="agenda-tag">Extreme Ownership · Jocko Willink</span>
+            </div>
+          </div>
+
+          <div class="agenda-row">
+            <div class="agenda-time">05 — 18 мин</div>
+            <div class="agenda-body">
+              <h3>Короткий разбор 4 системных дыр (без нытья про клиента)</h3>
+              <p>Переводи разговор с «я невнимательный» на системную архитектуру: почему один человек на 7 проектах в микро-бюджете без QC и копирайтера гарантированно пропустит детали на 118 файлах. Покажи хронологию 7 эпизодов: 5 из 7 лечатся одним и тем же чек-листом до отправки.</p>
+              <span class="agenda-tag">Blameless Postmortem · Google SRE</span>
+            </div>
+          </div>
+
+          <div class="agenda-row">
+            <div class="agenda-time">18 — 32 мин</div>
+            <div class="agenda-body">
+              <h3>Четыре конкретных правила, которые уже внедряются</h3>
+              <p>Приноси готовое решение, а не вопрос «что мне делать»: (1) TT Pre-Flight до первого рендера (таблица разбирается построчно в день получения); (2) правило вторых глаз (ни один файл не уходит без 5-минутного QC по списку правок); (3) жёлтый флаг Денису при перегрузе или нехватке рук за 48 ч; (4) честные светофоры статусов (не писать «всё хэппи», пока есть открытый риск).</p>
+              <span class="agenda-tag">The Checklist Manifesto · Atul Gawande</span>
+            </div>
+          </div>
+
+          <div class="agenda-row">
+            <div class="agenda-time">32 — 40 мин</div>
+            <div class="agenda-body">
+              <h3>Урок по сметной экономике и загрузке</h3>
+              <p>Зафиксировать с Денисом порог: на проектах класса 360 + десятки фасадов в смете обязаны быть отдельные строки под QC/техмонтаж и копирайт (или чёткая письменная граница в КП, что их нет). И проверить твой текущий загруз по активным проектам на декабрь, чтобы история не повторилась на Ozon / Самокате / ПИК.</p>
+              <span class="agenda-tag">Producer-OS · Ворота G0–G2</span>
+            </div>
+          </div>
+
+          <div class="agenda-row">
+            <div class="agenda-time">40 — 45 мин</div>
+            <div class="agenda-body">
+              <h3>Синхронизация позиции перед звонком с Вероникой</h3>
+              <p>Согласуйте с Денисом, кто ведёт клиентское ретро (лучше вдвоём: ты держишь фактуру и системные фиксы, Денис даёт вес продакшена и гарантию на будущие проекты) и какую форму ОС от Лизы ждём до созвона.</p>
+              <span class="agenda-tag">Единый фронт</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="script-card">
+          <div class="script-head">
+            <h3>Скрипт открытия внутреннего ретро с Денисом</h3>
+            <button class="btn btn-copy" data-copy="script-denis">Скопировать</button>
+          </div>
+          <div class="script-text" id="script-denis">Ден, спасибо, что нашёл время. Я сам хотел провести это ретро, пока всё свежо, и разобрал всю историю по чатам с октября до сегодня.
+
+Начну с главного, без отмазок. Ты сегодня был на 100% прав про таблицу медиафасадов — моя первая реакция «там было расплывчато» была защитной и неправильной. Хрон 30 сек и 10 сек стоял в таблице прямо, и мы должны были прогнать таблицу построчно до вывода и задать вопросы за три дня, включая 6 пропущенных экранов.
+
+Посмотрел на все 7 сбоев проекта целиком — там везде одна и та же системная поломка, а не разовая случайность:
+1) Я пытался удержать микро-бюджет в марже за счёт себя, не приходил к тебе заранее за усилением и тянул параллельно 6–7 проектов.
+2) Из-за перегруза мы отдавали материалы напрямую в чат без вторых глаз и без сверки по чек-листу правок.
+3) Я давал тебе слишком оптимистичные апдейты «всё выровнялось», хотя риски по ТТ и лигалам ещё не были закрыты.
+
+Обещать «в следующий раз буду внимательнее» бесполезно — это не работает под нагрузкой. Я собрал 4 конкретных правила в процесс, часть из них мы уже обкатали сегодня на финальной сдаче 118 файлов с нулём расхождений по MD5. Давай пройдёмся по ним, плюс обсудим, как спокойно провести ретро с Вероникой и удержать их как клиента.</div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CLIENT RETRO -->
+      <div class="retro-pane" id="pane-client">
+        <div class="box-subtle">
+          <strong>Главная цель клиентского ретро — включить Service Recovery Paradox.</strong>
+          Исследования клиентского сервиса показывают: клиенты, с которыми после тяжёлого проекта провели радикально честный разбор и показали конкретный ремонт процесса, часто становятся лояльнее, чем те, у кого всё прошло гладко. У вас для этого отличная база: Вероника сама сказала, что личных претензий нет, и 02.12 все 118 файлов закрыты чисто.
+        </div>
+
+        <div class="agenda-list">
+          <div class="agenda-row">
+            <div class="agenda-time">00 — 05 мин</div>
+            <div class="agenda-body">
+              <h3>Accusation Audit (обезоружить негатив первым)</h3>
+              <p>Не начинай с «давайте обсудим плюсы и минусы». Первым вслух назови всё самое жёсткое, что крутится у неё в голове: что она устала перепроверять базовые вещи, что мы подставляли её перед коллегами по ТТ и срокам, и что она сомневается, можно ли доверить нам следующий проект. Когда ты сам называешь её боль точнее, чем она успевает выстрелить, 80% агрессии уходит.</p>
+              <span class="agenda-tag">Chris Voss · Never Split the Difference</span>
+            </div>
+          </div>
+
+          <div class="agenda-row">
+            <div class="agenda-time">05 — 15 мин</div>
+            <div class="agenda-body">
+              <h3>Дать выговориться и не спорить с мелочами</h3>
+              <p>Спроси прямо: «Что из того, что произошло на проекте, болело сильнее всего и чего мы, возможно, даже не заметили?». Слушай, записывай, кивай. Жёсткий запрет на wrong-spotting: даже если она припишет нам лишнее (например, скажет, что все задержки только из-за нас), не перебивай и не доставай скриншоты чата. Фиксируй её восприятие: «Слышу тебя, особенно болезненно было то, что тебе приходилось объясняться перед коллегами».</p>
+              <span class="agenda-tag">Stone &amp; Heen · Thanks for the Feedback</span>
+            </div>
+          </div>
+
+          <div class="agenda-row">
+            <div class="agenda-time">15 — 25 мин</div>
+            <div class="agenda-body">
+              <h3>Короткий отчёт: что именно мы починили внутри CULT</h3>
+              <p>Не оправдывайся перегрузом, не жалуйся на маленький бюджет. Покажи 3 конкретных изменения, которые уже введены на вашей стороне: (1) предполётный аудит всех таблиц ТТ и ссылок в день получения — список вопросов уходит клиенту за 3–5 дней до рендера; (2) обязательный внутренний QC вторыми глазами по каждому пункту правок до отправки; (3) автоматическая техническая проверка и сверка MD5 между Google и Яндексом — именно так мы закрыли финальный пакет из 118 файлов 02.12.</p>
+              <span class="agenda-tag">The Checklist Manifesto · Факты вместо обещаний</span>
+            </div>
+          </div>
+
+          <div class="agenda-row">
+            <div class="agenda-time">25 — 35 мин</div>
+            <div class="agenda-body">
+              <h3>Калиброванные вопросы и мягкие правила на будущее</h3>
+              <p>Переведи разговор в соавторство через вопросы «Как / Что»: «Что нам важно встроить в старт следующего проекта, чтобы ты вообще не думала о проверке деталей за нами?». Только здесь, в формате совместного апгрейда процесса, мягко предложи 3 общие опоры: единая карточка с актуальным лигалом и ТТ (один источник правды), точка фиксации макетов до массовых ресайзов и отдельный буфер под тесты роликов в тайминге.</p>
+              <span class="agenda-tag">Crucial Conversations + Calibrated Questions</span>
+            </div>
+          </div>
+
+          <div class="agenda-row">
+            <div class="agenda-time">35 — 40 мин</div>
+            <div class="agenda-body">
+              <h3>Закрытие петли и обязательство по 10.12 (кинотеатры)</h3>
+              <p>Закройте разговор конкретным ближайшим тестом доверия: «Ближайший рубеж — сдача DCP кинотеатров к 10.12. Давай проведём его уже по новому протоколу: мы сами приносим чек-лист ТТ за 3 дня, показываем превью с двойной проверкой и отдаём без единой правки по технике». Плюс в течение 24 часов отправить короткое 5-пунктовое саммари итогов ретро в чат.</p>
+              <span class="agenda-tag">Service Recovery Paradox</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="script-card">
+          <div class="script-head">
+            <h3>Скрипт открытия клиентского ретро с Вероникой</h3>
+            <button class="btn btn-copy" data-copy="script-veronika-open">Скопировать</button>
+          </div>
+          <div class="script-text" id="script-veronika-open">Вероника, спасибо, что согласилась на этот разговор.
+
+Прежде чем мы начнём, хочу сам честно проговорить то, что точно накопилось за эти два месяца. У тебя наверняка осталось ощущение, что нам нельзя доверить даже базовую проверку таблицы ТТ, что половину комментариев приходилось повторять по два раза, а в финале мы подставили тебя перед коллегами с хронами медиафасадов, лигалом и недостающими экранами. Ты потратила на контроль за нами в разы больше нервов и времени, чем должна была.
+
+Мы не пришли оправдываться или списывать это на плотные сроки. Это наши сбои в проверке на нашей стороне, и мы их полностью признаём.
+
+Главная цель звонка сегодня — сначала услышать от тебя, что было самым болезненным, чего мы могли не заметить. А потом коротко показать, что именно мы уже перестроили внутри, чтобы на кинотеатрах к 10 декабря и на будущих проектах ты вообще не тратила силы на перепроверку за нами. Расскажи, пожалуйста, как этот проект ощущался с твоей стороны.</div>
+        </div>
+
+        <div class="script-card">
+          <div class="script-head">
+            <h3>Черновик сообщения Веронике с приглашением на ретро (без приветствия — если уже писали в этот день)</h3>
+            <button class="btn btn-copy" data-copy="script-veronika-invite">Скопировать</button>
+          </div>
+          <div class="script-text" id="script-veronika-invite">Вероника, основной пакет по роликам и медиафасадам закрыли, и пока всё свежо, хотим вместе с Денисом провести короткое ретро на 30–40 минут.
+
+Понимаем, что на проекте было много лишних нервов из-за наших пропусков на проверке комментариев и ТТ. Не хотим просто разойтись на этой ноте — хотим спокойно разобрать, где у нас сломался процесс, послушать твой честный фидбек и показать, что мы уже перестроили, чтобы дальше и на сдаче кино к 10.12 такого больше не случалось.
+
+Подскажи, пожалуйста, есть ли у тебя удобный слот в четверг или пятницу?</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. TOUGH QUESTIONS MATRIX -->
+    <section id="qa">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">Раздел 04 · Шпаргалка под давлением</div>
+          <h2>6 самых жёстких вопросов: ловушка и сильный ответ</h2>
+          <p class="sec-sub">Под стрессом мозг тянет защищаться или извиняться бесконечно. Держи перед глазами во время звонка.</p>
+        </div>
+      </div>
+
+      <div class="qa-list">
+
+        <div class="qa-card">
+          <div class="qa-q">
+            <h3>«Почему из-за вашей невнимательности я постоянно получаю от коллег?»</h3>
+            <span class="qa-who">Вероника</span>
+          </div>
+          <div class="qa-cols">
+            <div class="qa-trap">
+              <div class="qa-lbl">Ловушка (убьёт доверие)</div>
+              «Мы очень старались, у нас был сумасшедший объём, плюс в таблице не было ссылок и правки приходили в последний момент». — Звучит как перекладывание вины.
+            </div>
+            <div class="qa-good">
+              <div class="qa-lbl">Рабочий ответ</div>
+              «Ты не должна получать за наши ошибки, это факт. Проблема была не в том, что нам всё равно, а в том, что у нас отсутствовал обязательный шаг финальной проверки вторыми глазами до отправки. В результате на скорости проскакивали базовые вещи. Мы уже закрыли эту дыру: теперь ни один файл не уходит без чек-листа и сверки не тем человеком, кто его собирал».
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">
+            <h3>«Вы вообще открываете таблицы ТТ перед тем, как выводить файлы?»</h3>
+            <span class="qa-who">Вероника / Денис</span>
+          </div>
+          <div class="qa-cols">
+            <div class="qa-trap">
+              <div class="qa-lbl">Ловушка</div>
+              «Мы открывали, но весь проект делали 5 секунд, никто не напомнил про лупы, и в таблице Майнд Медиа не было гиперссылок». — Денис это уже жёстко срезал сегодня.
+            </div>
+            <div class="qa-good">
+              <div class="qa-lbl">Рабочий ответ</div>
+              «Сработали по инерции: держали в голове базовый ролик 5 секунд и не сверили колонку “Хроно ролика” и валидность всех ссылок до начала рендера. Это прямой пропуск. Поэтому теперь вводим жёсткий Pre-Flight: таблица ТТ разбирается построчно в день получения, и любые пустые ячейки, битые ссылки или спорные хроны мы выносим одним списком вопросов до старта вывода».
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">
+            <h3>«Кто у вас вообще отвечает за арт-дирекшн и проверку материалов?»</h3>
+            <span class="qa-who">Вероника</span>
+          </div>
+          <div class="qa-cols">
+            <div class="qa-trap">
+              <div class="qa-lbl">Ловушка</div>
+              «В этом бюджете арт-директора и копирайтера вообще не было, за 900к вы хотели подход как за 3 миллиона». — Превращает ретро в скандал про деньги.
+            </div>
+            <div class="qa-good">
+              <div class="qa-lbl">Рабочий ответ</div>
+              «На этом проекте мы допустили ошибку на старте: не проговорили прозрачно роли внутри команды и попытались закрыть арт-дирекшн и проверку силами режиссёра и продюсера в плотном графике. Когда объём ресайзов вырос до 63 форматов, этого не хватило — и в чат ушли сырые макеты. На следующем проекте мы сразу фиксируем владельца визуального контроля в команде, без этого макеты к вам не выходят».
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">
+            <h3>«Почему вы не спросили заранее, а пришли с вопросами уже после сдачи?»</h3>
+            <span class="qa-who">Вероника / Денис</span>
+          </div>
+          <div class="qa-cols">
+            <div class="qa-trap">
+              <div class="qa-lbl">Ловушка</div>
+              «Техмонтажер заметил только сегодня при перевыводе, не успели донести». — Подтверждает, что никто не смотрел на задачу сверху.
+            </div>
+            <div class="qa-good">
+              <div class="qa-lbl">Рабочий ответ</div>
+              «Потому что проверяли ТТ не на входе, а на выходе — в последний момент. Это худшая точка, когда время уже сожжено. Новое правило простое: 100% вопросов по комментам, лигалам и таблицам ТТ формулируются в первые 24 часа после получения материала. Непонятный коммент не угадывается — уточняется сразу».
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">
+            <h3>«Ты же вчера писал, что всё выровнялось и Вероника хэппи — откуда снова пожар?»</h3>
+            <span class="qa-who">Денис</span>
+          </div>
+          <div class="qa-cols">
+            <div class="qa-trap">
+              <div class="qa-lbl">Ловушка</div>
+              «У Вероники просто американские горки, она сама не знает, чего хочет, вчера всё было ок». — Снимает ответственность и злит руководителя.
+            </div>
+            <div class="qa-good">
+              <div class="qa-lbl">Рабочий ответ</div>
+              «Мой просчёт в том, как я давал тебе статусы: я писал “всё под контролем”, когда были согласованы креатив и монтаж, но до фактической проверки таблиц ТТ и лигалов на выводе. Это создавало ложное ощущение безопасности. Теперь в апдейтах буду разделять статус на две строки: “что закрыто и проверено руками” и “где ещё есть незакрытый риск”».
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">
+            <h3>«Почему я должна верить, что в следующий раз всё не повторится?»</h3>
+            <span class="qa-who">Вероника / Денис</span>
+          </div>
+          <div class="qa-cols">
+            <div class="qa-trap">
+              <div class="qa-lbl">Ловушка</div>
+              «Обещаю, мы все выводы сделали, такого точно больше не будет, будем в два раза внимательнее». — Клиент уже слышал это 25.11.
+            </div>
+            <div class="qa-good">
+              <div class="qa-lbl">Рабочий ответ</div>
+              «Не нужно верить на слово. Мы уже обкатали новый протокол на финальной сдаче сегодня: прогнали все 9 разделов и 118 файлов через автоматическую техпроверку и сверку MD5 между Google и Яндексом — расхождений ноль. Ближайший тест в бою — сдача кинотеатров к 10 декабря. Проверим на деле, а не на обещаниях».
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 06. SYSTEM SHIELD, BOOKS & PREP CHECKLIST -->
+    <section id="system">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">Раздел 05 · Инженерный выход</div>
+          <h2>Четыре правила вместо «буду внимательнее»</h2>
+          <p class="sec-sub">Именно эту систему стоит принести на ретро: она закрывает все 7 эпизодов Уралсиба структурно.</p>
+        </div>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="rule-head">
+            <h3>1. TT Pre-Flight в первые 24 часа</h3>
+            <span class="rule-badge">Лечит #5, #7</span>
+          </div>
+          <p>Таблица ТТ разбирается построчно до первого рендера: хроны, лупы, аудио, титры, лигал, рабочие гиперссылки. Если в строке пусто или есть расхождение с базовым хроном — фиксируется <code>MISSING_IN_TT</code> и уходит клиенту единым списком вопросов за 3–5 дней до вывода.</p>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-head">
+            <h3>2. Правило вторых глаз (DO-CONFIRM)</h3>
+            <span class="rule-badge">Лечит #1, #3, #5, #6</span>
+          </div>
+          <p>Ни одна презентация, Фигма или папка ТТ не уходит клиенту напрямую от того, кто её собирал. Обязательный 5-минутный прогон по 5 пунктам: стоп-слова клиента, отработка каждого прошлого коммента, звук, лигал, точное число файлов по списку.</p>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-head">
+            <h3>3. Жёлтый флаг Денису за 48 часов</h3>
+            <span class="rule-badge">Лечит перегруз</span>
+          </div>
+          <p>Если на тебе больше 3 активных продакшенов или смета не покрывает нужную роль (копирайт, АД, QC) — запрещено «вывозить ночами ради маржи». За 48 часов до риска приносишь Денису раскладку с ценой усиления. Потеря клиента всегда дороже ассистента.</p>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-head">
+            <h3>4. Единый источник правды и Master Lock</h3>
+            <span class="rule-badge">Лечит #3, #4, #7</span>
+          </div>
+          <p>Один закреплённый блок по проекту: актуальный лигал, список запретов, состав команды и утверждённые сроки. Массовые ресайзы (50+ форматов) не стартуют, пока клиент письменно не зафиксировал мастер и формулировку дисклеймера.</p>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin-top: 40px;">
+        <div>
+          <div class="sec-num">Методическая база</div>
+          <h2>6 книг, на которых собран этот план</h2>
+        </div>
+      </div>
+
+      <div class="books-grid">
+        <div class="book-card">
+          <span class="book-author">Chris Voss · Never Split the Difference</span>
+          <h3>Accusation Audit и калиброванные вопросы</h3>
+          <p>Назови первым все самые жёсткие претензии клиента — это снимает защитную злость. Затем переводи разговор в будущее вопросами «Как нам…» и «Что для тебя важно…».</p>
+        </div>
+
+        <div class="book-card">
+          <span class="book-author">Jocko Willink · Extreme Ownership</span>
+          <h3>Нулевые отмазки на старте</h3>
+          <p>Пока ты объясняешь, почему клиент или обстоятельства тоже виноваты, тебя не слышат. Полное принятие ответственности за систему мгновенно возвращает уважение и статус лидера.</p>
+        </div>
+
+        <div class="book-card">
+          <span class="book-author">Stone &amp; Heen · Thanks for the Feedback</span>
+          <h3>Контроль трёх триггеров критики</h3>
+          <p>Не спорь с мелкими неточностями разгневанного клиента (wrong-spotting) и не путай провал этапа со своей личностью («я плохой продюсер» — ложный триггер идентичности).</p>
+        </div>
+
+        <div class="book-card">
+          <span class="book-author">Atul Gawande · The Checklist Manifesto</span>
+          <h3>Чек-лист сильнее силы воли</h3>
+          <p>Даже хирурги и пилоты ошибаются на сложном не от глупости, а из-за перегрузки памяти. Короткий DO-CONFIRM чек-лист на 5–7 пунктов убирает ошибки невнимательности системно.</p>
+        </div>
+
+        <div class="book-card">
+          <span class="book-author">Google SRE · Blameless Postmortems</span>
+          <h3>Чиним механизм, не вешаем ярлыки</h3>
+          <p>Разбор строится вокруг хронологии фактов и вопроса «почему процесс позволил ошибке дойти до клиента», а не вокруг поиска крайнего. Так команда не скрывает будущие риски.</p>
+        </div>
+
+        <div class="book-card">
+          <span class="book-author">Patterson et al. · Crucial Conversations</span>
+          <h3>Безопасность и контрастирование</h3>
+          <p>Когда градус растёт, возвращай общую цель контрастом: «Я не хочу преуменьшать, сколько раз мы вас подвели с проверкой, и при этом хочу показать конкретный фикс, чтобы дальше работать спокойно».</p>
+        </div>
+      </div>
+
+      <!-- Interactive Prep Checklist -->
+      <div class="checklist">
+        <div class="check-head">
+          <div>
+            <h3>Чек-лист подготовки перед ретро</h3>
+            <span class="chart-hint">Отметки сохраняются локально в браузере</span>
+          </div>
+          <span class="check-progress" id="check-progress">0 / 7 готово</span>
+        </div>
+        <label class="check-item">
+          <input type="checkbox" data-key="c1">
+          <span>Дождаться ответа Вероники на сегодняшнюю сдачу Метро 9:16 и закрыть 2 хвоста (4 QA-файла в корне медиафасадов и битрейт Острова Мечты, если нужно).</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-key="c2">
+          <span>Прочитать анкету обратной связи, которую Лиза отправила Саше 01.12, если Вероника уже успела её заполнить.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-key="c3">
+          <span>Написать Денису первым и предложить слот на 45-минутное внутреннее ретро до клиентского звонка.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-key="c4">
+          <span>Перечитать вслух скрипт открытия для Дениса и убрать любые защитные оговорки («но», «расплывчато», «никто не просил»).</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-key="c5">
+          <span>Подготовить короткий список твоей текущей загрузки на декабрь (Ozon, Самокат, ПИК, Авито), чтобы сразу обсудить с Денисом, где нужна подстраховка.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-key="c6">
+          <span>Согласовать с Денисом роли на звонке с Вероникой (кто открывает Accusation Audit, кто фиксирует итоги, кто ведёт сдачу кино 10.12).</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-key="c7">
+          <span>Запланировать отправку 5-пунктового письменного саммари в чат Уралсиба в течение 24 часов после клиентского ретро.</span>
+        </label>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Внутренний материал CULT · только для подготовки к ретро</span>
+      <span>Источники: Уралсиб х CULT (-1004495041768), ЛС Дениса (121335318), Продакшн-департамент, карточка uralsib-ny.md</span>
+    </footer>
+
+  </main>
+
+  <script>
+    // Filter episodes
+    const filterBtns = document.querySelectorAll('[data-filter]');
+    const epCards = document.querySelectorAll('.ep-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        epCards.forEach(card => {
+          card.classList.toggle('hidden', f !== 'all' && card.dataset.cat !== f);
+        });
+      });
+    });
+
+    // Clickable chart points -> jump & highlight episode
+    document.querySelectorAll('.chart-dot').forEach(dot => {
+      dot.addEventListener('click', () => {
+        const id = dot.dataset.target;
+        const el = document.getElementById(id);
+        if (!el) return;
+        // Reset filter to all so episode is visible
+        filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+        epCards.forEach(c => { c.classList.remove('hidden'); c.classList.remove('highlight'); });
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('highlight');
+        setTimeout(() => el.classList.remove('highlight'), 2400);
+      });
+    });
+
+    // Retro tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panes = {
+      internal: document.getElementById('pane-internal'),
+      client: document.getElementById('pane-client')
+    };
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        Object.entries(panes).forEach(([k, p]) => p.classList.toggle('active', k === btn.dataset.tab));
+      });
+    });
+
+    // Copy buttons
+    document.querySelectorAll('.btn-copy').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const src = document.getElementById(btn.dataset.copy);
+        if (!src) return;
+        try {
+          await navigator.clipboard.writeText(src.innerText.trim());
+          const orig = btn.textContent;
+          btn.textContent = 'Скопировано';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove('copied');
+          }, 1800);
+        } catch (e) {
+          btn.textContent = 'Не удалось';
+        }
+      });
+    });
+
+    // Persistent checklist
+    const STORE_KEY = 'uralsib_retro_prep_v1';
+    const boxes = document.querySelectorAll('.check-item input[type="checkbox"]');
+    const progEl = document.getElementById('check-progress');
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) {}
+
+    function updateProgress() {
+      const done = Array.from(boxes).filter(b => b.checked).length;
+      progEl.textContent = `${done} / ${boxes.length} готово`;
+    }
+
+    boxes.forEach(box => {
+      if (saved[box.dataset.key]) box.checked = true;
+      box.addEventListener('change', () => {
+        saved[box.dataset.key] = box.checked;
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (e) {}
+        updateProgress();
+      });
+    });
+    updateProgress();
+  </script>
+</body>
+</html>
