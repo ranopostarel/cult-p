@@ -36,7 +36,7 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
 
     body {
       margin: 0;
@@ -47,6 +47,7 @@
       line-height: 1.58;
       -webkit-font-smoothing: antialiased;
       font-variant-numeric: tabular-nums;
+      overflow-x: clip;
     }
 
     a {
@@ -203,10 +204,12 @@
     }
     .doc-tag {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px 8px;
+      max-width: 100%;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--ink-secondary);
       background: var(--surface-subtle);
       padding: 5px 10px;
@@ -218,7 +221,7 @@
     /* Stats row */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
       margin-top: 24px;
     }
@@ -338,7 +341,9 @@
     }
     .chart-wrap {
       width: 100%;
+      max-width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .chart-svg {
       width: 100%;
@@ -805,14 +810,18 @@
     }
 
     @media (max-width: 900px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .verdict-grid, .ep-grid, .denis-grid, .denis-quotes, .qa-cols, .rules-grid { grid-template-columns: 1fr; }
-      .books-grid { grid-template-columns: 1fr; }
-      .agenda-row { grid-template-columns: 1fr; gap: 6px; }
-      h1 { font-size: 26px; }
-      .wrap { padding: 24px 16px 72px; }
-      .hero-panel { padding: 20px; }
-      .topbar-inner { padding: 0 16px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .verdict-grid, .ep-grid, .denis-grid, .denis-quotes, .qa-cols, .rules-grid { grid-template-columns: minmax(0, 1fr); }
+      .books-grid { grid-template-columns: minmax(0, 1fr); }
+      .agenda-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .retro-tabs { display: flex; flex-direction: column; width: 100%; }
+      .tab-btn { width: 100%; text-align: left; }
+      h1 { font-size: 24px; }
+      h2 { font-size: 20px; }
+      .stat-val { font-size: 20px; }
+      .wrap { padding: 20px 14px 64px; }
+      .hero-panel, .box, .chart-card, .ep-card, .pattern-card, .qa-card, .rule-card, .book-card, .script-card, .checklist { padding: 16px; min-width: 0; }
+      .topbar-inner { padding: 0 14px; gap: 12px; }
       .brand-meta { display: none; }
     }
 
