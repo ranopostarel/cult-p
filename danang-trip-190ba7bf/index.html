@@ -1101,7 +1101,7 @@
       font-weight: 500;
       cursor: pointer;
       flex-shrink: 0;
-      max-width: 48%;
+      max-width: 52%;
     }
 
     .chip-strip {
@@ -1288,10 +1288,6 @@
       justify-content: center;
       padding: 0 10px;
       font-size: 12.5px;
-    }
-    .map-legend-food {
-      flex-wrap: wrap;
-      row-gap: 4px;
     }
     .fchip-action.is-loading {
       opacity: 0.72;
@@ -1527,14 +1523,11 @@
 
     .map-legend-food {
       display: flex;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 6px 12px;
       width: 100%;
-      overflow-x: auto;
-      scrollbar-width: none;
     }
-    .map-legend-food::-webkit-scrollbar { display: none; }
 
     .map-legend-item {
       display: inline-flex;
@@ -2130,8 +2123,8 @@
             <option value="danya_rating">Даня + рейтинг</option>
             <option value="nearest">Сначала рядом</option>
             <option value="rating">По рейтингу</option>
-            <option value="reviews">Больше отзывов</option>
-            <option value="open_longest">Открыты дольше</option>
+            <option value="reviews">По отзывам</option>
+            <option value="open_longest">По закрытию</option>
           </select>
         </div>
 
