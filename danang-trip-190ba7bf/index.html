@@ -3268,7 +3268,14 @@
         const schedMain = getTodayScheduleLabel(p, clk);
         const hrsParts = [];
         if (schedMain) hrsParts.push('<span>' + escHtml(schedMain) + '</span>');
-        if (p.last_order) hrsParts.push('<span class="food-hours-sub">· последний заказ ' + escHtml(p.last_order) + '</span>');
+        if (p.last_order) {
+          const closeMin = getCloseMinuteToday(p, clk);
+          let loMin = parseHm(p.last_order);
+          if (loMin != null && closeMin > 1440 && loMin < 420) loMin += 1440;
+          if (loMin != null && closeMin > 0 && loMin < closeMin && schedMain !== ('до ' + p.last_order)) {
+            hrsParts.push('<span class="food-hours-sub">· последний заказ ' + escHtml(p.last_order) + '</span>');
+          }
+        }
         if (p.fri) hrsParts.push('<span class="food-warn-badge">В плане Пт</span>');
         if (p.late_night && !nightOnPhoto) hrsParts.push('<span class="food-hours-sub">· до ночи</span>');
         const soonHtml = (foodState.openNow && openSt.closingSoon)
