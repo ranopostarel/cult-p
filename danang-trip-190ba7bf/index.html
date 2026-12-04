@@ -17,7 +17,7 @@
       --border-strong: rgba(255, 255, 255, 0.16);
       --text: #f1f4f9;
       --muted: #9aa5b6;
-      --dim: #738096;
+      --dim: #9aa5b6;
       --d1: #f59e0b;
       --d2: #38bdf8;
       --d3: #fb7185;
@@ -25,6 +25,9 @@
       --warn-bg: rgba(245, 158, 11, 0.12);
       --warn-border: rgba(245, 158, 11, 0.35);
       --warn-text: #fcd34d;
+      --ok-bg: rgba(52, 211, 153, 0.14);
+      --ok-border: rgba(52, 211, 153, 0.38);
+      --ok-text: #6ee7b7;
       --radius: 14px;
     }
 
@@ -202,12 +205,12 @@
     }
 
     .legend-home {
-      width: 15px;
-      height: 15px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: #f1f4f9;
       color: #0b0e13;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -361,8 +364,8 @@
     }
 
     .photo-credit {
-      font-size: 11px;
-      color: var(--dim);
+      font-size: 12px;
+      color: var(--muted);
     }
 
     /* Spot cards */
@@ -453,6 +456,12 @@
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
       color: var(--warn-text);
+    }
+
+    .spot-badge.is-confirmed {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
     }
 
     .spot-desc {
@@ -641,7 +650,7 @@
       padding-top: 16px;
       border-top: 1px solid var(--border);
       font-size: 12px;
-      color: var(--dim);
+      color: var(--muted);
       line-height: 1.5;
     }
 
@@ -691,7 +700,7 @@
     }
 
     .popup-day {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -716,7 +725,7 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      min-height: 36px;
+      min-height: 44px;
       padding: 0 12px;
       border-radius: 8px;
       background: #f1f4f9;
@@ -756,9 +765,9 @@
     }
 
     .leaflet-control-attribution {
-      background: rgba(11, 14, 19, 0.78) !important;
-      color: var(--dim) !important;
-      font-size: 10px !important;
+      background: rgba(11, 14, 19, 0.85) !important;
+      color: var(--muted) !important;
+      font-size: 12px !important;
     }
 
     .leaflet-control-attribution a {
@@ -909,6 +918,13 @@
             </div>
           </div>
           <p class="spot-desc">Широкая набережная вдоль океана в нескольких минутах от дома. После спа удобно пройтись по песку на закате и сесть ужинать свежими морепродуктами на первой линии.</p>
+          <figure class="photo-card" style="margin-top:4px;">
+            <img src="img/my_khe.jpg" alt="Побережье пляжа Мишэ в Дананге" loading="lazy" />
+            <figcaption>
+              <span class="photo-place">Побережье Мишэ</span>
+              <span class="photo-credit">Ray in Manila · CC BY 2.0</span>
+            </figcaption>
+          </figure>
           <div class="spot-actions">
             <a class="btn-route" data-route-id="4" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
             <button type="button" class="btn-map" data-focus="4">На карте</button>
@@ -1018,10 +1034,10 @@
 
       <div class="photo-grid cols-2">
         <figure class="photo-card">
-          <img src="img/an_bang.jpg" alt="Пляж Анбанг возле Хойана" loading="lazy" />
+          <img src="img/an_bang.jpg" alt="Чистый песчаный берег пляжа Анбанг возле Хойана" loading="lazy" />
           <figcaption>
             <span class="photo-place">Пляж Анбанг</span>
-            <span class="photo-credit">Alexkom000 · CC BY 4.0</span>
+            <span class="photo-credit">Mig Gilbert · CC BY-SA 2.0</span>
           </figcaption>
         </figure>
         <figure class="photo-card">
@@ -1104,10 +1120,10 @@
           </figcaption>
         </figure>
         <figure class="photo-card">
-          <img src="img/my_khe.jpg" alt="Побережье Мишэ рядом с домом" loading="lazy" />
+          <img src="img/marble_cave.jpg" alt="Лучи солнца в пещере Хуен Кхонг в Мраморных горах" loading="lazy" />
           <figcaption>
-            <span class="photo-place">Побережье Мишэ</span>
-            <span class="photo-credit">Ray in Manila · CC BY 2.0</span>
+            <span class="photo-place">Пещера Хуен Кхонг</span>
+            <span class="photo-credit">Vyacheslav Argenberg · CC BY 2.0</span>
           </figcaption>
         </figure>
       </div>
@@ -1138,7 +1154,7 @@
                 <h3 class="spot-name">ORIENT Dental — удаление двух зубов мудрости</h3>
                 <span class="spot-eta">10 мин от дома</span>
               </div>
-              <span class="spot-badge">Ориентир 13:30 — время ждёт подтверждения клиники</span>
+              <span class="spot-badge is-confirmed">Запись на 13:30 (09:30 МСК) — подтверждено клиникой</span>
             </div>
           </div>
           <p class="spot-desc">Адрес: 84 Châu Thị Vĩnh Tế, Дананг. Туда и обратно лучше ехать на Grab, чтобы не садиться за руль байка после анестезии. Вечер проводим дома: холод к щеке, мягкая прохладная еда и отдых.</p>
@@ -1198,7 +1214,7 @@
 
         <div class="useful-card">
           <h3>Клиника ORIENT Dental</h3>
-          <p>84 Châu Thị Vĩnh Tế, Bắc Mỹ Phú, Ngũ Hành Sơn, Дананг. Ориентир в пн 07.12 — 13:30 (ждёт подтверждения).</p>
+          <p>84 Châu Thị Vĩnh Tế, Bắc Mỹ Phú, Ngũ Hành Sơn, Дананг. Понедельник 07.12 в 13:30 (09:30 МСК) — запись подтверждена.</p>
           <div class="useful-links">
             <a class="btn-secondary" data-route-id="12" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
             <button type="button" class="btn-secondary" data-copy="ORIENT Dental, 84 Chau Thi Vinh Te, Da Nang">Скопировать адрес</button>
@@ -1248,16 +1264,16 @@
       const SPOTS = [
         { id: 1, day: 1, name: "Пагода Линь Ынг (Сонча)", eta: "15 мин от дома", lat: 16.100157, lon: 108.278411 },
         { id: 2, day: 1, name: "Серпантин Сонча и вершина Банко", eta: "25 мин от дома", lat: 16.118929, lon: 108.272004 },
-        { id: 3, day: 1, name: "Herbal Spa / Moc Huong", eta: "5 мин от дома", lat: 16.068817, lon: 108.242684 },
+        { id: 3, day: 1, name: "Herbal Spa / Moc Huong", eta: "5 мин от дома", lat: 16.069111, lon: 108.236489 },
         { id: 4, day: 1, name: "Пляж Мишэ (закат и ужин)", eta: "5 мин от дома", lat: 16.075625, lon: 108.246878 },
         { id: 5, day: 2, name: "Перевал Хайван (Hải Vân Quan)", eta: "45 мин от дома", lat: 16.187747, lon: 108.131290 },
-        { id: 6, day: 2, name: "Лагуна Ланго", eta: "60 мин от дома", lat: 16.269270, lon: 108.062178 },
+        { id: 6, day: 2, name: "Лагуна Ланго (берег и устрицы)", eta: "60 мин от дома", lat: 16.245299, lon: 108.074904 },
         { id: 7, day: 2, name: "Источники Тханьтай (в дождь)", eta: "45 мин от дома", lat: 15.968126, lon: 108.019630 },
         { id: 8, day: 3, name: "Деревня Чакуэ (огороды)", eta: "35–40 мин от дома", lat: 15.902715, lon: 108.336022 },
         { id: 9, day: 3, name: "Пляж Анбанг", eta: "40 мин от дома", lat: 15.914316, lon: 108.339264 },
         { id: 10, day: 3, name: "Старый город Хойан", eta: "45–50 мин от дома", lat: 15.877154, lon: 108.326003 },
         { id: 11, day: 4, name: "Мраморные горы", eta: "15 мин от дома", lat: 16.004020, lon: 108.262775 },
-        { id: 12, day: 4, name: "ORIENT Dental (ориентир 13:30)", eta: "10 мин от дома", lat: 16.046755, lon: 108.241564 }
+        { id: 12, day: 4, name: "ORIENT Dental (13:30 · подтверждено)", eta: "10 мин от дома · 84 Châu Thị Vĩnh Tế", lat: 16.051250, lon: 108.240170 }
       ];
 
       const spotsById = {};
@@ -1323,7 +1339,11 @@
             '<div class="popup-title">' + s.name + '</div>' +
             '<div class="popup-eta">' + s.eta + '</div>' +
             '<a class="popup-btn" href="' + routeUrl(s.lat, s.lon) + '" target="_blank" rel="noopener">Маршрут от дома</a>';
-          const m = L.marker([s.lat, s.lon], { icon: icon }).addTo(map).bindPopup(popupHtml);
+          const m = L.marker([s.lat, s.lon], { icon: icon }).addTo(map).bindPopup(popupHtml, {
+            maxWidth: 235,
+            autoPanPaddingTopLeft: [50, 12],
+            autoPanPaddingBottomRight: [12, 12]
+          });
           markers[s.id] = { marker: m, spot: s };
         });
 
