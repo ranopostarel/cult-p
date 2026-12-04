@@ -130,14 +130,27 @@
       color: var(--text);
     }
 
-    /* Primary navigation tabs — 4 tabs fit 375px cleanly without scroll/clipping */
+    /* Primary navigation tabs — 2 clean rows (4 + 3) fit 375px with zero clipping */
     .tab-nav {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0;
+      display: flex;
+      flex-direction: column;
       border-bottom: 1px solid var(--border);
       margin: 0 0 14px;
       padding: 0;
+    }
+
+    .tab-row {
+      display: grid;
+      gap: 0;
+    }
+
+    .tab-row-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-row-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .tab-btn {
@@ -147,7 +160,7 @@
       border: 0;
       background: transparent;
       color: var(--text-ter);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       white-space: nowrap;
       cursor: pointer;
@@ -446,6 +459,21 @@
       pointer-events: none;
     }
 
+    .media-badge {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(13, 13, 15, 0.78);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.25;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
     .spot-body {
       padding: 13px 15px 15px;
       display: flex;
@@ -459,6 +487,76 @@
       font-weight: 500;
       color: var(--text-ter);
       margin-bottom: 2px;
+    }
+
+    .spot-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .spot-meta-row .spot-time {
+      margin-bottom: 0;
+    }
+
+    .danya-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .spot-warn {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .spot-note {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-ter);
+      line-height: 1.42;
+    }
+
+    .spot-note strong {
+      color: var(--text-sec);
+      font-weight: 500;
+    }
+
+    .sub-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; }
+
+    .phrase-vn {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .phrase-tr {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-ter);
+      margin-top: 1px;
     }
 
     .spot-name {
@@ -923,9 +1021,9 @@
   </style>
 </head>
 <body>
-  <main class="container" data-ux-screen="danang_trip_v3_2" data-ux-state="ideal">
+  <main class="container" data-ux-screen="danang_trip_v4" data-ux-state="ideal">
     <header class="hero">
-      <p class="hero-eyebrow">Путеводитель · 4–7 декабря 2026</p>
+      <p class="hero-eyebrow">Путеводитель · 4–7 декабря 2026 · v4</p>
       <h1>Дананг без суеты</h1>
       <p class="hero-meta">
         Старт: <strong>ЖК Brio Ventura</strong> (30 An Đồn 5) · Только <strong>Grab</strong> и <strong>авто с водителем</strong>
@@ -937,10 +1035,17 @@
     </header>
 
     <nav class="tab-nav" id="dayTabs" role="tablist" aria-label="Разделы поездки">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="fri">Пт 4</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sat">Сб 5</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sunmon">Вс–Пн</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="legal">Транспорт</button>
+      <div class="tab-row tab-row-4">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="fri">Пт 4</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sat">Сб 5</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sunmon">Вс–Пн</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="legal">Транспорт</button>
+      </div>
+      <div class="tab-row tab-row-3">
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="breakfast">Завтраки</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="lunch">Обеды</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="spa">Бани и массаж</button>
+      </div>
     </nav>
 
     <section class="map-section" aria-label="Карта маршрута">
@@ -1010,7 +1115,7 @@
               <p>Madame Lân: 04 Bạch Đằng (без записи). Ăn Thôi: 114 Bạch Đằng (живая очередь). Спешелти-кофе: XLIII Coffee (Lot 422 Ngô Thì Sĩ, 8–10 мин Grab).</p>
             </details>
             <div class="spot-actions">
-              <a class="btn-sec" data-route-id="madame_lan" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+              <a class="btn-sec" data-route-id="madame_lan" href="https://www.google.com/maps/search/?api=1&query=Madame%20Lan%20Restaurant%2C%2004%20Bach%20Dang%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
               <button type="button" class="btn-ghost" data-focus="madame_lan">На карте</button>
             </div>
           </div>
@@ -1034,7 +1139,7 @@
               <p>36 Bạch Đằng, 09:00–21:00 (последняя запись 19:30), цены с налогами. Сауна — только после ответа врача. Пеший резерв у дома: Herbal Spa (4 мин пешком, 630–970 тыс.).</p>
             </details>
             <div class="spot-actions">
-              <a class="btn-sec" data-route-id="inbalance" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+              <a class="btn-sec" data-route-id="inbalance" href="https://www.google.com/maps/search/?api=1&query=InBalance%20Spa%20Novotel%20Danang%20Premier%20Han%20River%2C%2036%20Bach%20Dang%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
               <button type="button" class="btn-ghost" data-focus="inbalance">На карте</button>
             </div>
           </div>
@@ -1054,7 +1159,7 @@
             <p class="spot-desc">Тихий променад вдоль реки без океанского ветра — ровно 1,1 км от Novotel до террасы на закат.</p>
             <p class="spot-budget">Бесплатно <span>· выход к террасе к 16:40</span></p>
             <div class="spot-actions">
-              <a class="btn-sec" data-route-id="bach_dang" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+              <a class="btn-sec" data-route-id="bach_dang" href="https://www.google.com/maps/search/?api=1&query=Bach%20Dang%20Walking%20Street%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
               <button type="button" class="btn-ghost" data-focus="bach_dang">На карте</button>
             </div>
           </div>
@@ -1084,8 +1189,8 @@
               <p>Пляж Микхе смотрит на восток (солнце садится за дома), а SKY36 открывается в 17:30 — уже после заката. Brilliant работает с 16:00 (162 Bạch Đằng), Horizon — с 10:00 (Four Points 36F).</p>
             </details>
             <div class="spot-actions">
-              <a class="btn-sec" data-route-id="brilliant" href="https://www.google.com/maps" target="_blank" rel="noopener">В Brilliant 17F</a>
-              <a class="btn-sec" data-route-id="horizon" href="https://www.google.com/maps" target="_blank" rel="noopener">В Horizon 36F</a>
+              <a class="btn-sec" data-route-id="brilliant" href="https://www.google.com/maps/search/?api=1&query=Brilliant%20Top%20Bar%2C%20162%20Bach%20Dang%2C%20Da%20Nang" target="_blank" rel="noopener">В Brilliant 17F</a>
+              <a class="btn-sec" data-route-id="horizon" href="https://www.google.com/maps/search/?api=1&query=Horizon%20Bar%20Four%20Points%20by%20Sheraton%2C%20118-120%20Vo%20Nguyen%20Giap%2C%20Da%20Nang" target="_blank" rel="noopener">В Horizon 36F</a>
             </div>
             <div class="spot-actions">
               <button type="button" class="btn-ghost" style="flex:1" data-focus="brilliant">Brilliant на карте</button>
@@ -1112,7 +1217,7 @@
               <p>26 Tô Hiến Thành, Sơn Trà (10:30–22:30). Если хочется стейков — Olivia's Prime Steakhouse (Indochina Mall 1F, 500 тыс.–2 млн+ VND).</p>
             </details>
             <div class="spot-actions">
-              <a class="btn-sec" data-route-id="moc_quan" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+              <a class="btn-sec" data-route-id="moc_quan" href="https://www.google.com/maps/search/?api=1&query=Moc%20Quan%20Seafood%2C%2026%20To%20Hien%20Thanh%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
               <button type="button" class="btn-ghost" data-focus="moc_quan">На карте</button>
             </div>
           </div>
@@ -1188,7 +1293,7 @@
               <p>Авто с ожиданием 6–8 ч: седан 700–900 тыс., SUV 750 тыс.–1 млн. Билет с обедом ~755 тыс. (с грязью ~935 тыс.). Покупать в день визита и только после допуска стоматолога. Отмена при ливне на QL14G.</p>
             </details>
             <div class="spot-actions">
-              <a class="btn-sec" data-route-id="than_tai" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+              <a class="btn-sec" data-route-id="than_tai" href="https://www.google.com/maps/search/?api=1&query=Nui%20Than%20Tai%20Hot%20Springs%20Park%2C%20Hoa%20Phu%2C%20Hoa%20Vang%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
               <button type="button" class="btn-ghost" data-focus="than_tai">На карте</button>
             </div>
           </div>
@@ -1226,7 +1331,7 @@
               <p>Авто 9–10 ч: седан 1,65–2,0 млн, SUV 1,9–2,2 млн (вкл. туннель обратно 110 тыс.). Banyan Tree Spa (10:00–21:00, spa-langco@banyantree.com, +84 234 3695 822): 90–120 мин от 3,5 млн++ (~4,04 млн), комбо от 2,18 млн++. Альтернатива: Angsana Spa.</p>
             </details>
             <div class="spot-actions">
-              <a class="btn-sec" data-route-id="laguna" href="https://www.google.com/maps" target="_blank" rel="noopener">В Laguna Spa</a>
+              <a class="btn-sec" data-route-id="laguna" href="https://www.google.com/maps/search/?api=1&query=Laguna%20Lang%20Co%2C%20Cu%20Du%2C%20Loc%20Vinh%2C%20Phu%20Loc%2C%20Thua%20Thien%20Hue" target="_blank" rel="noopener">В Laguna Spa</a>
               <button type="button" class="btn-ghost" data-focus="laguna">На карте</button>
             </div>
           </div>
@@ -1264,7 +1369,7 @@
               <p>Вход внешним гостям строго по подтверждённой брони: misolspa@icdanang.com, +84 236 393 8888. Массаж 60–90 мин 2,688–4,388 млн++ (~3,1–5,1 млн с налогами). Авто на полдня 600–800 тыс. (обратный Grab из IC не гарантирован).</p>
             </details>
             <div class="spot-actions">
-              <a class="btn-sec" data-route-id="intercon" href="https://www.google.com/maps" target="_blank" rel="noopener">В InterContinental</a>
+              <a class="btn-sec" data-route-id="intercon" href="https://www.google.com/maps/search/?api=1&query=Mi%20Sol%20Spa%20InterContinental%20Danang%20Sun%20Peninsula%20Resort%2C%20Son%20Tra%2C%20Da%20Nang" target="_blank" rel="noopener">В InterContinental</a>
               <button type="button" class="btn-ghost" data-focus="intercon">На карте</button>
             </div>
           </div>
@@ -1296,7 +1401,7 @@
               <p>Дневной пакет 2,5 млн VND или массаж 75 мин 1,95 млн VND. Нужна бронь за 24 часа — лучше написать сегодня и уточнить бесплатную отмену.</p>
             </details>
             <div class="spot-actions">
-              <a class="btn-sec" data-route-id="maia" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+              <a class="btn-sec" data-route-id="maia" href="https://www.google.com/maps/search/?api=1&query=Maia%20Spa%20Fusion%20Resort%20%26%20Villas%20Da%20Nang%2C%20Truong%20Sa%2C%20Ngu%20Hanh%20Son%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
               <button type="button" class="btn-ghost" data-focus="maia">На карте</button>
             </div>
           </div>
@@ -1316,7 +1421,7 @@
             <p class="spot-desc">Камерный городской массаж 60–90 мин без перегрева и без поездок — можно записаться в день визита.</p>
             <p class="spot-budget">0,65–1,35 млн VND / чел <span>· 60 мин от 630 тыс.</span></p>
             <div class="spot-actions">
-              <a class="btn-sec" data-route-id="herbal" href="https://www.google.com/maps" target="_blank" rel="noopener">В Herbal Spa</a>
+              <a class="btn-sec" data-route-id="herbal" href="https://www.google.com/maps/search/?api=1&query=Herbal%20Spa%2C%20201%20Duong%20Dinh%20Nghe%2C%20Da%20Nang" target="_blank" rel="noopener">В Herbal Spa</a>
               <button type="button" class="btn-ghost" data-focus="herbal">На карте</button>
             </div>
           </div>
@@ -1355,7 +1460,7 @@
               <p>22–28 км от дома. Обратный Grab есть, но с 17:00 до 19:00 бывает наценка +20–50%.</p>
             </details>
             <div class="spot-actions">
-              <a class="btn-sec" data-route-id="hoi_an" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут в Хойан</a>
+              <a class="btn-sec" data-route-id="hoi_an" href="https://www.google.com/maps/search/?api=1&query=Hoi%20An%20Ancient%20Town%2C%20Quang%20Nam" target="_blank" rel="noopener">Маршрут в Хойан</a>
               <button type="button" class="btn-ghost" data-focus="hoi_an">На карте</button>
             </div>
           </div>
@@ -1374,7 +1479,7 @@
             <p class="spot-desc">Известняковые пещеры и храмы в 10 км от дома — удобно успеть спокойно до клиники.</p>
             <p class="spot-budget">GrabCar 120–170 тыс. в сторону <span>· авто с ожиданием 2 ч 500–600 тыс.</span></p>
             <div class="spot-actions">
-              <a class="btn-sec" data-route-id="marble" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+              <a class="btn-sec" data-route-id="marble" href="https://www.google.com/maps/search/?api=1&query=Marble%20Mountains%20Thuy%20Son%2C%2081%20Huyen%20Tran%20Cong%20Chua%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
               <button type="button" class="btn-ghost" data-focus="marble">На карте</button>
             </div>
           </div>
@@ -1389,7 +1494,7 @@
             <p>1) Допустимы ли источники и сауна в субботу; 2) местная анестезия или седация и ограничения по еде; 3) режим лекарств (антикоагулянты самостоятельно не отменять); 4) ограничения после удаления и план при осложнениях.</p>
           </details>
           <div class="spot-actions">
-            <a class="btn-sec" data-route-id="orient" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут в клинику</a>
+            <a class="btn-sec" data-route-id="orient" href="https://www.google.com/maps/search/?api=1&query=Orient%20Dental%20Clinic%2C%2084%20Chau%20Thi%20Vinh%20Te%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут в клинику</a>
             <button type="button" class="btn-ghost" data-focus="orient">На карте</button>
           </div>
         </article>
@@ -1481,6 +1586,671 @@
       </div>
     </section>
 
+    <!-- ЗАВТРАКИ (6 мест, все из карты Дани) -->
+    <section class="panel" id="panel-breakfast" role="tabpanel" aria-label="Завтраки и кофейни">
+      <div class="section-head">
+        <p class="section-kicker">Завтраки и спешелти-кофе · 6 мест из карты Дани</p>
+        <h2 class="section-title">Завтраки без промахов</h2>
+        <p class="section-lead">Три фаворита (The Hideout, Sodo, Tabiji) стоят в одном переулке 72 Nguyễn Văn Thoại — удобно совместить завтрак, выпечку и работу.</p>
+      </div>
+
+      <div class="cards-stack">
+        <!-- B1. The Hideout Cafe -->
+        <article class="spot-card">
+          <div class="card-media-single">
+            <img src="img/hideout.jpg" alt="Смузи-боул с фруктами и гранолой на завтрак в The Hideout Cafe" loading="lazy" />
+            <span class="media-cap">The Hideout Cafe · 4.7★</span>
+            <span class="media-badge">Из карты Дани</span>
+          </div>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">07:00–22:00 · Grab ~7 мин (2,1 км)</span>
+              <h3 class="spot-name">The Hideout Cafe</h3>
+            </div>
+            <p class="spot-desc">Спрятанное зелёное кафе-дворик и главный бранч-фаворит Дани с собственной далатской арабикой.</p>
+            <p class="spot-budget">120–250 тыс. ₫ (~400–825 ₽) <span>· завтрак с напитком</span></p>
+            <p class="spot-note"><strong>Что брать:</strong> Full English, Eggs Benedict, Avocado Toast или панкейки + кокосовый/яичный кофе.</p>
+            <details class="mini-details">
+              <summary>Адрес и бронь</summary>
+              <p>72/24 Nguyễn Văn Thoại, An Thượng (~4 мин от Mỹ Khê). Бронь не нужна.</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="hideout" href="https://www.google.com/maps/search/?api=1&query=The%20Hideout%20Cafe%2C%2072/24%20Nguyen%20Van%20Thoai%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="hideout">На карте</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- B2. Sodo Sourdough & drinks -->
+        <article class="spot-card">
+          <div class="card-media-single">
+            <img src="img/sodo.jpg" alt="Пекарня Sodo Sourdough с витриной свежей выпечки" style="object-position: center 42%" loading="lazy" />
+            <span class="media-cap">Sodo Sourdough · 4.8★</span>
+            <span class="media-badge">Из карты Дани</span>
+          </div>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">08:00–17:00 · соседняя дверь с Hideout</span>
+              <h3 class="spot-name">Sodo Sourdough &amp; drinks</h3>
+            </div>
+            <p class="spot-desc">Ремесленная пекарня на закваске и слоёная выпечка из фаворитов Дани — пекут до распродажи, лучше приходить до обеда.</p>
+            <p class="spot-budget">40–180 тыс. ₫ (~130–595 ₽) <span>· кофе от 40 тыс. ₫</span></p>
+            <p class="spot-note"><strong>Что брать:</strong> круассан с лососем и яйцом (145 тыс. ₫), фокачча с мортаделлой (179 тыс. ₫), миндальный круассан (59 тыс. ₫).</p>
+            <details class="mini-details">
+              <summary>Адрес и бронь</summary>
+              <p>72/26 Nguyễn Văn Thoại, An Thượng (~7 мин Grab от дома). Бронь не нужна.</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="sodo" href="https://www.google.com/maps/search/?api=1&query=Sodo%20Sourdough%20%26%20drinks%2C%2072/26%20Nguyen%20Van%20Thoai%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="sodo">На карте</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- B3. Tabiji Coffee -->
+        <article class="spot-card">
+          <div class="card-media-single">
+            <img src="img/tabiji.jpg" alt="Фасад и вход минималистичной кофейни Tabiji Coffee" loading="lazy" />
+            <span class="media-cap">Tabiji Coffee · 4.8★</span>
+            <span class="media-badge">Из карты Дани</span>
+          </div>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">07:30–19:30 · тот же переулок 72</span>
+              <h3 class="spot-name">Tabiji Coffee</h3>
+            </div>
+            <p class="spot-desc">Спокойная кофейня в стиле Japandi с быстрым Wi-Fi и розетками — лучший вариант поработать после завтрака.</p>
+            <p class="spot-budget">70–130 тыс. ₫ (~230–430 ₽) <span>· напиток и десерт</span></p>
+            <p class="spot-note"><strong>Что брать:</strong> матча-латте, Tokyo Latte, эспрессо с апельсином + баскский или японский чизкейк.</p>
+            <details class="mini-details">
+              <summary>Адрес и бронь</summary>
+              <p>K 72/36 Nguyễn Văn Thoại, An Thượng (~7 мин Grab от дома). Бронь не нужна.</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="tabiji" href="https://www.google.com/maps/search/?api=1&query=Tabiji%20Coffee%2C%20K%2072/36%20Nguyen%20Van%20Thoai%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="tabiji">На карте</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- B4. Oslow Coffee -->
+        <article class="spot-card">
+          <div class="card-media-single">
+            <img src="img/oslow.jpg" alt="Веранда и витрина спешелти-кофейни Oslow Coffee" loading="lazy" />
+            <span class="media-cap">Oslow Coffee · 4.9★ · 7 мин пешком</span>
+            <span class="media-badge">Из карты Дани</span>
+          </div>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">07:00–22:00 (в будни иногда до 19:00) · 620 м</span>
+              <h3 class="spot-name">Oslow Coffee</h3>
+            </div>
+            <p class="spot-desc">Ближайшая к дому спешелти-кофейня с европейской подачей, уютной верандой и сильными десертами; декаф и овсяное молоко без доплаты.</p>
+            <p class="spot-budget">45–110 тыс. ₫ (~150–365 ₽) <span>· кофе и выпечка</span></p>
+            <p class="spot-note"><strong>Что брать:</strong> фильтр или латте на овсяном молоке + чизкейк или свежая выпечка с витрины.</p>
+            <details class="mini-details">
+              <summary>Адрес и бронь</summary>
+              <p>89 Sương Nguyệt Anh, An Hải (~7 мин пешком / 3 мин Grab от дома). Бронь не нужна.</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="oslow" href="https://www.google.com/maps/search/?api=1&query=Oslow%20Coffee%2C%2089%20Suong%20Nguyet%20Anh%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="oslow">На карте</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- B5. Ùmm Banh Mi & Cafe -->
+        <article class="spot-card">
+          <div class="card-media-single">
+            <img src="img/umm_banh_mi.jpg" alt="Зелёный фасад кафе Ùmm Banh Mi and Cafe" style="object-position: center 45%" loading="lazy" />
+            <span class="media-cap">Ùmm Banh Mi &amp; Cafe · 4.7★</span>
+            <span class="media-badge">Из карты Дани</span>
+          </div>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">07:00–22:00 · Grab ~8 мин (2,6 км)</span>
+              <h3 class="spot-name">Ùmm Banh Mi &amp; Cafe</h3>
+            </div>
+            <p class="spot-desc">Чистое современное вьетнамское кафе со свежим хрустящим бань ми и кофе — без уличного риска для желудка.</p>
+            <p class="spot-budget">45–70 тыс. ₫ (~150–230 ₽) бань ми <span>· кофе 30–70 тыс. ₫ (~100–230 ₽)</span></p>
+            <p class="spot-note"><strong>Что брать:</strong> фирменный Brie Cheese Banh Mi (бри + паштет), свинина гриль Heo Quay + холодный кокосовый кофе.</p>
+            <details class="mini-details">
+              <summary>Адрес и бронь</summary>
+              <p>179 Lê Quang Đạo, An Thượng (~4 мин от Mỹ Khê). Бронь не нужна.</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="umm_banh_mi" href="https://www.google.com/maps/search/?api=1&query=Umm%20Banh%20Mi%20%26%20Cafe%2C%20179%20Le%20Quang%20Dao%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="umm_banh_mi">На карте</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- B6. Little HaNoi Egg Coffee -->
+        <article class="spot-card">
+          <div class="card-media-single">
+            <img src="img/little_hanoi.jpg" alt="Зал кофейни Little HaNoi Egg Coffee в Дананге" style="object-position: center 55%" loading="lazy" />
+            <span class="media-cap">Little HaNoi Egg Coffee · 4.7★</span>
+            <span class="media-badge">Из карты Дани</span>
+          </div>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">07:00–22:00 · Grab ~8 мин (2,4 км)</span>
+              <h3 class="spot-name">Little HaNoi Egg Coffee</h3>
+            </div>
+            <p class="spot-desc">Ханойский яичный кофе по классическому рецепту 1946 года и полноценная кухня завтраков с тостами и яйцами.</p>
+            <p class="spot-budget">110–220 тыс. ₫ (~365–725 ₽) <span>· завтрак с кофе</span></p>
+            <p class="spot-note"><strong>Что брать:</strong> Egg Coffee (40 тыс. ₫), солёный/кокосовый кофе (55 тыс. ₫), тост Бенедикт или авокадо (70–180 тыс. ₫).</p>
+            <details class="mini-details">
+              <summary>Адрес и бронь</summary>
+              <p>65 Đỗ Bá, Bắc Mỹ An / An Thượng (~4 мин от Mỹ Khê). Бронь не нужна.</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="little_hanoi" href="https://www.google.com/maps/search/?api=1&query=Little%20HaNoi%20Egg%20Coffee%2C%2065%20Do%20Ba%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="little_hanoi">На карте</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ОБЕДЫ (6 мест, все из карты Дани, без дублей v3.2) -->
+    <section class="panel" id="panel-lunch" role="tabpanel" aria-label="Обеды">
+      <div class="section-head">
+        <p class="section-kicker">Обеды · 6 мест из карты Дани · без дублей пятницы</p>
+        <h2 class="section-title">Где пообедать по настроению</h2>
+        <p class="section-lead">Япония, южный Вьетнам, пельмени, морепродукты у пляжа и фьюжн в центре. У Maruten и Reden есть дневной перерыв.</p>
+      </div>
+
+      <div class="cards-stack">
+        <!-- L1. Maruten Sushi-Soba -->
+        <article class="spot-card">
+          <div class="card-media-single">
+            <img src="img/maruten.jpg" alt="Вечерний фасад японского ресторана Maruten Sushi-Soba" loading="lazy" />
+            <span class="media-cap">Maruten Sushi-Soba · 4.7★</span>
+            <span class="media-badge">Из карты Дани</span>
+          </div>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">11:00–15:00 и 17:00–22:00 · <span class="spot-warn">перерыв 15:00–17:00</span></span>
+              <h3 class="spot-name">Maruten Sushi-Soba</h3>
+            </div>
+            <p class="spot-desc">Аутентичный японский ресторан из фаворитов Дани: ручная гречневая лапша соба, свежие суши и сашими без туристической халтуры.</p>
+            <p class="spot-budget">300–550 тыс. ₫ (~990–1 815 ₽) <span>· блюда от 100–250 тыс. ₫</span></p>
+            <p class="spot-note"><strong>Что брать:</strong> холодная или горячая соба с темпурой/гребешком, сеты нигири и сашими.</p>
+            <details class="mini-details">
+              <summary>Адрес и бронь</summary>
+              <p>127 Lê Quang Đạo, An Thượng (~8 мин Grab от дома). На обед обычно без брони, на ужин лучше бронировать.</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="maruten" href="https://www.google.com/maps/search/?api=1&query=Maruten%20Sushi-Soba%2C%20127%20Le%20Quang%20Dao%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="maruten">На карте</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- L2. Thìa Gỗ Restaurant -->
+        <article class="spot-card">
+          <div class="card-media-single">
+            <img src="img/thia_go.jpg" alt="Светлый двухэтажный зал ресторана Thìa Gỗ в Дананге" style="object-position: center 55%" loading="lazy" />
+            <span class="media-cap">Thìa Gỗ · 4.7★ · Michelin Bib Gourmand</span>
+            <span class="media-badge">Из карты Дани</span>
+          </div>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">10:00–21:45 без перерыва · Grab ~7 мин</span>
+              <h3 class="spot-name">Thìa Gỗ Restaurant Da Nang</h3>
+            </div>
+            <p class="spot-desc">Вьетнамская кухня юга и дельты Меконга с отметкой Michelin Bib Gourmand — честные цены и стабильная кухня без свинины.</p>
+            <p class="spot-budget">100–200 тыс. ₫ (~330–660 ₽) <span>· на человека</span></p>
+            <p class="spot-note"><strong>Что брать:</strong> хрустящий Bánh Xèo (105–170 тыс. ₫), южный Phở, свежие спринг-роллы (65–90 тыс. ₫).</p>
+            <details class="mini-details">
+              <summary>Адрес и бронь</summary>
+              <p>53 Phan Thúc Duyện, An Thượng (2,2 км от дома). Бронь не нужна.</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="thia_go" href="https://www.google.com/maps/search/?api=1&query=Thia%20Go%20Restaurant%2C%2053%20Phan%20Thuc%20Duyen%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="thia_go">На карте</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- L3. Nhất Đại Sủi Cảo -->
+        <article class="spot-card">
+          <div class="card-media-single">
+            <img src="img/nhat_dai.jpg" alt="Фасад китайской пельменной Nhất Đại Sủi Cảo" style="object-position: center 35%" loading="lazy" />
+            <span class="media-cap">Nhất Đại Sủi Cảo · 4.8★</span>
+            <span class="media-badge">Из карты Дани</span>
+          </div>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">~10:00–22:00 ежедневно · Grab ~8 мин</span>
+              <h3 class="spot-name">Nhất Đại Sủi Cảo (一大饺子)</h3>
+            </div>
+            <p class="spot-desc">Локальная китайская пельменная с ручной лепкой — быстрый, сытный и недорогой обед без туристических наценок.</p>
+            <p class="spot-budget">100–200 тыс. ₫ (~330–660 ₽) <span>· порция 50–100 тыс. ₫ (~165–330 ₽)</span></p>
+            <p class="spot-note"><strong>Что брать:</strong> жареные и паровые цзяоцзы (свинина, креветка с кукурузой), вонтоны в бульоне.</p>
+            <details class="mini-details">
+              <summary>Адрес и бронь</summary>
+              <p>N23 An Thượng 34, Ngũ Hành Sơn (2,6 км от дома). Бронь не нужна.</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="nhat_dai" href="https://www.google.com/maps/search/?api=1&query=Nhat%20Dai%20Sui%20Cao%2C%20N23%20An%20Thuong%2034%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="nhat_dai">На карте</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- L4. Miss NHI -->
+        <article class="spot-card">
+          <div class="card-media-single">
+            <img src="img/miss_nhi.jpg" alt="Фасад вьетнамского ресторана Miss NHI вечером с фонарями" loading="lazy" />
+            <span class="media-cap">Miss NHI · 4.7★</span>
+            <span class="media-badge">Из карты Дани</span>
+          </div>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">10:00–00:00 без перерыва · Grab ~8 мин</span>
+              <h3 class="spot-name">Miss NHI</h3>
+            </div>
+            <p class="spot-desc">Домашняя вьетнамская кухня в центре An Thượng — работает с утра до полуночи без дневного перерыва.</p>
+            <p class="spot-budget">120–220 тыс. ₫ (~400–725 ₽) <span>· на человека</span></p>
+            <p class="spot-note"><strong>Что брать:</strong> паровые роллы Bánh Cuốn (~80 тыс. ₫), Phở Bò / Gà (60–80 тыс. ₫), Bánh Xèo (120–150 тыс. ₫).</p>
+            <details class="mini-details">
+              <summary>Адрес и бронь</summary>
+              <p>39 An Thượng 30, Ngũ Hành Sơn (2,5 км от дома). Бронь не нужна.</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="miss_nhi" href="https://www.google.com/maps/search/?api=1&query=Miss%20NHI%2C%2039%20An%20Thuong%2030%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="miss_nhi">На карте</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- L5. Ăn Thôi Hải Sản -->
+        <article class="spot-card">
+          <div class="card-media-single">
+            <img src="img/an_thoi_haisan.jpg" alt="Открытая терраса ресторана морепродуктов Ăn Thôi Hải Sản на набережной" loading="lazy" />
+            <span class="media-cap">Ăn Thôi Hải Sản · 4.8★ · первая линия</span>
+            <span class="media-badge">Из карты Дани</span>
+          </div>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">Днём до 22:30 без перерыва · Grab ~8 мин</span>
+              <h3 class="spot-name">Ăn Thôi Hải Sản</h3>
+            </div>
+            <p class="spot-desc">Отдельный пляжный морепродуктовый филиал на Võ Nguyên Giáp (не точка на 114 Bạch Đằng из пятницы): открытая витрина свежих морепродуктов.</p>
+            <p class="spot-budget">350–700 тыс. ₫ (~1 155–2 310 ₽) <span>· обед с морепродуктами</span></p>
+            <p class="spot-note"><strong>Что брать:</strong> креветки и кальмары на гриле, мидии с зелёным луком и арахисом, краб в соусе тамаринд.</p>
+            <details class="mini-details">
+              <summary>Адрес и бронь</summary>
+              <p>290 Võ Nguyên Giáp, первая линия Mỹ Khê (2,6 км от дома). Днём без брони, на вечер лучше бронь (an-thoi.vn).</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="an_thoi_haisan" href="https://www.google.com/maps/search/?api=1&query=An%20Thoi%20Hai%20San%2C%20290%20Vo%20Nguyen%20Giap%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="an_thoi_haisan">На карте</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- L6. Reden Restaurant -->
+        <article class="spot-card">
+          <div class="card-media-single">
+            <img src="img/reden.jpg" alt="Вход и терраса ресторана Reden на 10 Nguyễn Chí Thanh" loading="lazy" />
+            <span class="media-cap">Reden Restaurant · 4.6★ · центр</span>
+            <span class="media-badge">Из карты Дани</span>
+          </div>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">Обед до 14:30, ужин с 17:00 · <span class="spot-warn">перерыв 14:30–17:00</span></span>
+              <h3 class="spot-name">Reden Restaurant</h3>
+            </div>
+            <p class="spot-desc">Современный фьюжн в центре Hải Châu (вьетнамские продукты и европейские техники) — спокойная посадка для неспешного обеда.</p>
+            <p class="spot-budget">200–600 тыс. ₫ (~660–1 980 ₽) <span>· ужин мин. 300 тыс. ₫ (~990 ₽)</span></p>
+            <p class="spot-note"><strong>Что брать:</strong> дневные основные блюда фьюжн (рыба, мясо, авторские соусы) и безалкогольные коктейли. Успевать до 14:00.</p>
+            <details class="mini-details">
+              <summary>Адрес и бронь</summary>
+              <p>10 Nguyễn Chí Thanh, Hải Châu (~9 мин Grab от дома). Бронь рекомендуется (reden.vn).</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="reden" href="https://www.google.com/maps/search/?api=1&query=Reden%20Restaurant%2C%2010%20Nguyen%20Chi%20Thanh%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="reden">На карте</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="callout callout-neutral">
+        <span class="callout-title">Не ехать впустую днём (ещё 3 точки из карты Дани)</span>
+        Phở 139 открывается в 16:30, M Kitchen — только с 17:00. Старая точка Bikini Bottom Express закрыта, работает новый филиал Warehouse (116–118 Mai Thúc Lân, до 22:45).
+      </div>
+    </section>
+
+    <!-- БАНИ, ОНСЭН И ЖЁСТКИЙ МАССАЖ (10 мест: 4 + 6) -->
+    <section class="panel" id="panel-spa" role="tabpanel" aria-label="Бани, онсэн и жёсткий массаж">
+      <div class="section-head">
+        <p class="section-kicker">Бани, онсэн и силовой массаж · 10 мест</p>
+        <h2 class="section-title">Прогрев и реально жёсткий массаж</h2>
+        <p class="section-lead">Выбирай режим: контрастные бани/онсэн или сухая силовая проработка спины и поясницы локтями и коленями.</p>
+      </div>
+
+      <div class="callout" role="alert">
+        <span class="callout-title">Перед банями и онсэном 04–06.12</span>
+        Уточнить допуск к тепловым процедурам в ORIENT Dental (удаление зубов в пн 07.12 в 13:30).
+      </div>
+
+      <div class="sub-bar" id="spaTabs" role="tablist" aria-label="Группы бань и массажа">
+        <button type="button" class="cluster-btn active" role="tab" aria-selected="true" data-spagroup="A">
+          <span class="cluster-btn-title">A · Бани и онсэн</span>
+          <span class="cluster-btn-price">4 комплекса</span>
+        </button>
+        <button type="button" class="cluster-btn" role="tab" aria-selected="false" data-spagroup="B">
+          <span class="cluster-btn-title">B · Жёсткий массаж</span>
+          <span class="cluster-btn-price">6 салонов + фразы</span>
+        </button>
+      </div>
+
+      <!-- ГРУППА A: БАНИ, ОНСЭН, ЧИМЧИЛЬБАН (4 места) -->
+      <div class="sub-panel active" id="spa-A">
+        <div class="cards-stack">
+          <!-- A1. Mikazuki -->
+          <article class="spot-card">
+            <div class="card-media-single">
+              <img src="img/mikazuki.jpg" alt="Курорт Da Nang Mikazuki Japanese Resorts and Spa с онсэном" loading="lazy" />
+              <span class="media-cap">Mikazuki Hinoki Onsen · 4.7★</span>
+            </div>
+            <div class="spot-body">
+              <div>
+                <span class="spot-time"><span class="spot-warn">09:00–19:00 для внешних гостей</span> · уличная зона до 17:00</span>
+                <h3 class="spot-name">Da Nang Mikazuki (Hinoki Onsen)</h3>
+              </div>
+              <p class="spot-desc">Японский онсэн на 4-м этаже: горячие и холодные минеральные купели, сауна хиноки и соляная сауна. Есть раздельные зоны без купальников и общая в купальниках; к умеренным тату лояльны.</p>
+              <p class="spot-budget">333–456 тыс. ₫ (~1 100–1 505 ₽) <span>· комбо с буфетом 685–980 тыс. ₫ (~2 260–3 235 ₽)</span></p>
+              <p class="spot-note"><strong>Что брать:</strong> Day Pass «Onsen + Water Park 365» (безлимит на парные и купели).</p>
+              <details class="mini-details">
+                <summary>Адрес, дорога и бронь</summary>
+                <p>Nguyễn Tất Thành, Hải Vân (~25–30 мин Grab, 12 км от дома). До 22:00 только для гостей отеля. Билет на месте или на mikazuki.com.vn.</p>
+              </details>
+              <div class="spot-actions">
+                <a class="btn-sec" data-route-id="mikazuki" href="https://www.google.com/maps/search/?api=1&query=Da%20Nang%20Mikazuki%20Japanese%20Resorts%20%26%20Spa%2C%20Nguyen%20Tat%20Thanh%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+                <button type="button" class="btn-ghost" data-focus="mikazuki">На карте</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- A2. Cham Riverside -->
+          <article class="spot-card">
+            <div class="card-media-single">
+              <img src="img/cham_riverside.jpg" alt="Интерьер и бассейн комплекса Cham Riverside Onsen and Jjimjilbang" loading="lazy" />
+              <span class="media-cap">Cham Riverside · 4.2★ · 11 парных</span>
+            </div>
+            <div class="spot-body">
+              <div>
+                <span class="spot-time">07:00–22:00 без лимита · Grab ~15 мин (6 км)</span>
+                <h3 class="spot-name">Cham Riverside: Onsen &amp; Jjimjilbang</h3>
+              </div>
+              <p class="spot-desc">Крупнейший банный комплекс города у реки (~4 000 м²): корейский чимчильбан на 11 парных (соляная, снежная, Ganbanyoku, сухая), японский онсэн и травяные бочки Red Dao. Ехать именно за банями.</p>
+              <p class="spot-budget">290 тыс. ₫ (~960 ₽) <span>· с бочкой Red Dao 450 тыс. ₫ (~1 485 ₽)</span></p>
+              <p class="spot-note"><strong>Что брать:</strong> безлимитный вход Onsen + Jjimjilbang или комбо с травяной бочкой.</p>
+              <details class="mini-details">
+                <summary>Адрес и бронь</summary>
+                <p>05 Lê Quang Hòa, Hòa Xuân. На бани без брони, на массаж лучше записаться (chamriverside.com; отзывы на массаж спорные).</p>
+              </details>
+              <div class="spot-actions">
+                <a class="btn-sec" data-route-id="cham_riverside" href="https://www.google.com/maps/search/?api=1&query=Cham%20Spa%20%26%20Massage%2C%2005%20Le%20Quang%20Hoa%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+                <button type="button" class="btn-ghost" data-focus="cham_riverside">На карте</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- A3. Recharged Da Nang -->
+          <article class="spot-card">
+            <div class="card-media-single">
+              <img src="img/recharged.jpg" alt="Тропический сад и парная клуба Recharged Da Nang" style="object-position: center 45%" loading="lazy" />
+              <span class="media-cap">Recharged · 4.7★ · 90°C ↔ 3–4°C</span>
+            </div>
+            <div class="spot-body">
+              <div>
+                <span class="spot-time">Пн–Чт 10:00–20:00 · Пт–Вс 10:00–21:00 · 5 мин Grab</span>
+                <h3 class="spot-name">Recharged Da Nang (Sauna &amp; Ice Bath)</h3>
+              </div>
+              <p class="spot-desc">Скандинавский контрастный клуб в тропическом саду с карпами кои: жаркая кедровая сауна 90°C+, паровая и настоящая ледяная купель 3–4°C.</p>
+              <p class="spot-budget">400 тыс. ₫ (~1 320 ₽) <span>· Day Pass</span></p>
+              <p class="spot-note"><strong>Что брать:</strong> Day Pass на контрастные циклы сауна 90°C+ ↔ купель 3–4°C.</p>
+              <details class="mini-details">
+                <summary>Адрес и бронь</summary>
+                <p>15 Mỹ Khê 6, An Hải (1,5 км от дома). Лучше бронировать слот заранее (rechargeddanang.com / Fresha).</p>
+              </details>
+              <div class="spot-actions">
+                <a class="btn-sec" data-route-id="recharged" href="https://www.google.com/maps/search/?api=1&query=Recharged%20Da%20Nang%2C%2015%20My%20Khe%206%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+                <button type="button" class="btn-ghost" data-focus="recharged">На карте</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- A4. Oneness Retreat -->
+          <article class="spot-card">
+            <div class="card-media-single">
+              <img src="img/oneness.jpg" alt="Ледяная купель 5 градусов в Oneness Retreat Da Nang" style="object-position: center 45%" loading="lazy" />
+              <span class="media-cap">Oneness Retreat · 4.5★ · 4 мин пешком</span>
+            </div>
+            <div class="spot-body">
+              <div>
+                <span class="spot-time">11:00–22:00 ежедневно · 350 м от дома</span>
+                <h3 class="spot-name">Oneness Retreat Da Nang</h3>
+              </div>
+              <p class="spot-desc">Ближайшая к дому контрастная баня: большая сауна на вулканических камнях (элементы Aufguss), мягкая Zen-сауна, тёплая ванна и купели 16°C и 5°C (глубина 1,4 м).</p>
+              <p class="spot-budget">350–650 тыс. ₫ (~1 155–2 145 ₽) <span>· точный тариф на стойке</span></p>
+              <p class="spot-note"><strong>Что брать:</strong> контрастная сессия Main Sauna + ледяная купель 5°C.</p>
+              <details class="mini-details">
+                <summary>Адрес и бронь</summary>
+                <p>30 Chính Hữu, An Hải (4 мин пешком / 2 мин Grab от дома). Лучше написать заранее на onenessretreat.com.vn.</p>
+              </details>
+              <div class="spot-actions">
+                <a class="btn-sec" data-route-id="oneness" href="https://www.google.com/maps/search/?api=1&query=Oneness%20Retreat%20Da%20Nang%2C%2030%20Chinh%20Huu%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+                <button type="button" class="btn-ghost" data-focus="oneness">На карте</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- ГРУППА B: РЕАЛЬНО ЖЁСТКИЙ СИЛОВОЙ МАССАЖ (6 мест + памятка фраз) -->
+      <div class="sub-panel" id="spa-B">
+        <div class="spoiler" data-spoiler>
+          <button type="button" class="spoiler-btn" aria-expanded="false">
+            <span>Памятка фраз для жёсткого массажа (показать мастеру)</span>
+            <svg class="spoiler-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="spoiler-body">
+            <div class="kv-list">
+              <div class="kv-row">
+                <span class="kv-name">На ресепшене (англ.)</span>
+                <span class="kv-sub">I need maximum strong pressure, dry massage without oil — elbows, knees, deep stretching. Focus on my back and lower back. Please assign your strongest therapist.</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-name">Очень сильно, без поглаживаний</span>
+                <span class="phrase-vn">Làm thật mạnh, không cần nhẹ nhàng</span>
+                <span class="phrase-tr">Лам тхат мань, кхонг кан нье нянг</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-name">Без масла, сухой массаж и растяжка</span>
+                <span class="phrase-vn">Không dùng dầu, mát-xa khô và kéo giãn</span>
+                <span class="phrase-tr">Кхонг зунг зау, мат-са кхо ва кео зан</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-name">Фокус на спину и поясницу</span>
+                <span class="phrase-vn">Tập trung vào lưng và thắt lưng (đau lưng dưới)</span>
+                <span class="phrase-tr">Тап чунг вао лынг ва тхат лынг / дау лынг зыой</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-name">Давите локтями и коленями в спину</span>
+                <span class="phrase-vn">Dùng khuỷu tay và đầu gối ấn mạnh vào lưng</span>
+                <span class="phrase-tr">Зунг кхую тай ва дау гой ан мань вао лынг</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-name">Регулировка в процессе</span>
+                <span class="phrase-vn">Mạnh hơn nữa! · Rất tốt, giữ lực như vậy</span>
+                <span class="phrase-tr">Ещё сильнее (Мань хын ныа) · Держи так (Зат тот, зы лык ны вай). Больно, чуть мягче: Chỗ này đau, nhẹ hơn một chút.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-stack">
+          <!-- M1. KiaSu Spa -->
+          <article class="spot-card">
+            <div class="card-media-single">
+              <img src="img/kiasu.jpg" alt="Вход в салон KiaSu Spa Da Nang" loading="lazy" />
+              <span class="media-cap">KiaSu Spa · 4.9★ · сухой Shiatsu и Thai</span>
+            </div>
+            <div class="spot-body">
+              <div>
+                <span class="spot-time">09:00–02:00 · Grab ~5 мин (1,3 км) · Happy Hour -15% 09–17</span>
+                <h3 class="spot-name">KiaSu Spa Da Nang</h3>
+              </div>
+              <p class="spot-desc">Главный выбор в Дананге для сухой силовой проработки спины и поясницы без масла: глубокий японский Shiatsu и сухой Traditional Thai на мате с локтями, коленями и жёсткими скрутками.</p>
+              <p class="spot-budget">589–799 тыс. ₫ (~1 945–2 635 ₽) <span>· 60–90 мин Shiatsu; Thai от 485 тыс. ₫ (~1 600 ₽), чаевые включены</span></p>
+              <p class="spot-note"><strong>Что брать:</strong> Japanese Shiatsu (90 мин) или Traditional Thai (dry, no oil, hard pressure) — на стойке просить самого сильного мастера.</p>
+              <details class="mini-details">
+                <summary>Адрес и бронь</summary>
+                <p>433/1 Trần Hưng Đạo, An Hải (у моста Дракона). Бронь желательна (kiasuspa.com). 120 мин Shiatsu — 999 тыс. ₫ (~3 300 ₽).</p>
+              </details>
+              <div class="spot-actions">
+                <a class="btn-sec" data-route-id="kiasu" href="https://www.google.com/maps/search/?api=1&query=KiaSu%20Spa%20Da%20Nang%2C%20433/1%20Tran%20Hung%20Dao%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+                <button type="button" class="btn-ghost" data-focus="kiasu">На карте</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- M2. Panda Spa -->
+          <article class="spot-card">
+            <div class="card-media-single">
+              <img src="img/panda_spa.jpg" alt="Ресепшен салона Panda Spa Body and Foot Massage" style="object-position: center 45%" loading="lazy" />
+              <span class="media-cap">Panda Spa · 4.9★ · Shiatsu и Thai</span>
+            </div>
+            <div class="spot-body">
+              <div>
+                <span class="spot-time">09:00–23:00 ежедневно · Grab ~6 мин (2,0 км)</span>
+                <h3 class="spot-name">Panda Spa Body &amp; Foot Massage</h3>
+              </div>
+              <p class="spot-desc">Отдельная программа интенсивного японского шиацу на снятие мышечных блоков и сухой тайский массаж с глубокими скрутками и растяжкой поясницы.</p>
+              <p class="spot-budget">450–850 тыс. ₫ (~1 485–2 805 ₽) <span>· за 60–90 мин</span></p>
+              <p class="spot-note"><strong>Что брать:</strong> Japanese Shiatsu Intensive Pain Relief или Traditional Thai (no oil, maximum pressure) на 90 мин.</p>
+              <details class="mini-details">
+                <summary>Адрес и бронь</summary>
+                <p>229 Nguyễn Văn Thoại, An Hải (~3 мин от Mỹ Khê). Лучше бронировать заранее (pandaspa.vn).</p>
+              </details>
+              <div class="spot-actions">
+                <a class="btn-sec" data-route-id="panda_spa" href="https://www.google.com/maps/search/?api=1&query=Panda%20Spa%20Body%20%26%20Foot%2C%20229%20Nguyen%20Van%20Thoai%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+                <button type="button" class="btn-ghost" data-focus="panda_spa">На карте</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- M3. Hội Người Mù (Ассоциация незрячих) -->
+          <article class="spot-card">
+            <div class="card-media-single">
+              <img src="img/hoi_nguoi_mu.jpg" alt="Вывеска центра незрячих массажистов Hội Người Mù Q. Hải Châu" loading="lazy" />
+              <span class="media-cap">Hội Người Mù · 4.2★ · лечебная акупрессура</span>
+            </div>
+            <div class="spot-body">
+              <div>
+                <span class="spot-time">08:00–21:00 · без брони · Grab ~10 мин (2,6 км)</span>
+                <h3 class="spot-name">Ассоциация незрячих (Hội Người Mù)</h3>
+              </div>
+              <p class="spot-desc">Официальный центр незрячих физиотерапевтов: без спа-поглаживаний, жёсткая вьетнамская акупрессура пальцами, костяшками и локтями по глубоким триггерам спины.</p>
+              <p class="spot-budget">150–250 тыс. ₫ (~495–825 ₽) <span>· за 60 мин (наличные, парилка входит)</span></p>
+              <p class="spot-note"><strong>Что брать:</strong> Bấm huyệt vùng cột sống thắt lưng (позвоночник и поясница) или toàn thân 60–90 мин. Показать памятку фраз выше.</p>
+              <details class="mini-details">
+                <summary>Адрес и детали</summary>
+                <p>425 Hoàng Diệu, Hải Châu (центр). Иметь под рукой Google Translate, тел. 0236 387 3476.</p>
+              </details>
+              <div class="spot-actions">
+                <a class="btn-sec" data-route-id="hoi_nguoi_mu" href="https://www.google.com/maps/search/?api=1&query=Hoi%20Nguoi%20Mu%20Quan%20Hai%20Chau%2C%20425%20Hoang%20Dieu%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+                <button type="button" class="btn-ghost" data-focus="hoi_nguoi_mu">На карте</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- M4. L Spa -->
+          <article class="spot-card">
+            <div class="card-media-single">
+              <img src="img/l_spa.jpg" alt="Интерьер лобби салона L Spa в An Thượng" loading="lazy" />
+              <span class="media-cap">L Spa · 4.7★ · сильные руки</span>
+            </div>
+            <div class="spot-body">
+              <div>
+                <span class="spot-time">09:00–21:00 ежедневно · Grab ~8 мин (2,5 км)</span>
+                <h3 class="spot-name">L Spa (An Thượng 4)</h3>
+              </div>
+              <p class="spot-desc">Фаворит экспатов и кроссфитеров за реально мощные руки — продавливают тяжёлые спазмы в пояснице и ягодицах без жалости.</p>
+              <p class="spot-budget">890 тыс.–1,32 млн ₫ (~2 940–4 355 ₽) <span>· за 90–120 мин (чай и перекус включены)</span></p>
+              <p class="spot-note"><strong>Что брать:</strong> Traditional Thai (no oil, hard), Chinese Acupressure или Bamboo Deep Pressure 90–120 мин.</p>
+              <details class="mini-details">
+                <summary>Адрес и бронь</summary>
+                <p>05 An Thượng 4, Ngũ Hành Sơn (~4 мин от Mỹ Khê). Лучше бронировать (lspadanang.com), на стойке просить самого сильного мастера.</p>
+              </details>
+              <div class="spot-actions">
+                <a class="btn-sec" data-route-id="l_spa" href="https://www.google.com/maps/search/?api=1&query=L%20Spa%2C%2005%20An%20Thuong%204%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+                <button type="button" class="btn-ghost" data-focus="l_spa">На карте</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- M5. Charm Spa Grand -->
+          <article class="spot-card">
+            <div class="card-media-single">
+              <img src="img/charm_spa.jpg" alt="Интерьер салона Charm Spa Grand Da Nang" loading="lazy" />
+              <span class="media-cap">Charm Spa Grand · 4.8★ · бамбук и Shiatsu</span>
+            </div>
+            <div class="spot-body">
+              <div>
+                <span class="spot-time">09:00–22:00 ежедневно · Grab ~8 мин (1,8 км)</span>
+                <h3 class="spot-name">Charm Spa Grand Da Nang</h3>
+              </div>
+              <p class="spot-desc">Глубокая силовая проработка спины и поясницы твёрдыми прогретыми бамбуковыми валиками (равномерное давление глубже ладоней), а также Shiatsu и сухой тайский.</p>
+              <p class="spot-budget">550–950 тыс. ₫ (~1 815–3 135 ₽) <span>· за 60–90 мин</span></p>
+              <p class="spot-note"><strong>Что брать:</strong> Bamboo Massage (strong, focus back &amp; lower back), Japanese Shiatsu или Traditional Thai.</p>
+              <details class="mini-details">
+                <summary>Адрес и бронь</summary>
+                <p>36 Thái Phiên, Hải Châu (центр). Бронь рекомендуется (charmspagrand.com).</p>
+              </details>
+              <div class="spot-actions">
+                <a class="btn-sec" data-route-id="charm_spa" href="https://www.google.com/maps/search/?api=1&query=Charm%20Spa%20Grand%20Da%20Nang%2C%2036%20Thai%20Phien%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+                <button type="button" class="btn-ghost" data-focus="charm_spa">На карте</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- M6. Nguon Spa (Из карты Дани — с честной пометкой) -->
+          <article class="spot-card">
+            <div class="card-media-single">
+              <img src="img/nguon_spa.jpg" alt="Бамбуковый фасад Nguon Spa на 15 Trần Bạch Đằng" style="object-position: center 35%" loading="lazy" />
+              <span class="media-cap">Nguon Spa · 5.0★ · Deep Tissue с маслом</span>
+            <span class="media-badge">Из карты Дани</span>
+            </div>
+            <div class="spot-body">
+              <div>
+                <span class="spot-time">09:00–22:30 · Grab ~5 мин (1,6 км)</span>
+                <h3 class="spot-name">Nguon Spa Da Nang</h3>
+              </div>
+              <p class="spot-desc">Единственный спа из карты Дани (фикс-цена с чаевыми, анкета силы). <span class="spot-warn">Важно:</span> это салонный Deep Tissue с маслом и травами, а не сухое хождение по спине — для жёсткой силовой без масла лучше KiaSu, Panda или Hội Người Mù.</p>
+              <p class="spot-budget">650–950 тыс. ₫ (~2 145–3 135 ₽) <span>· чаевые включены</span></p>
+              <p class="spot-note"><strong>Что брать:</strong> Da Nang Signature Massage (90 мин) — в анкете отметить Strong и обвести спину/поясницу.</p>
+              <details class="mini-details">
+                <summary>Адрес и бронь</summary>
+                <p>15 Trần Bạch Đằng, Sơn Trà (~2 мин от Mỹ Khê). На вечер обязательна бронь (Klook / WhatsApp / FB).</p>
+              </details>
+              <div class="spot-actions">
+                <a class="btn-sec" data-route-id="nguon_spa" href="https://www.google.com/maps/search/?api=1&query=Nguon%20Spa%20Da%20Nang%2C%2015%20Tran%20Bach%20Dang%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
+                <button type="button" class="btn-ghost" data-focus="nguon_spa">На карте</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <footer class="page-footer">
       Актуально на 04.12.2026 (Дананг) · Координаты проверены по OpenStreetMap на суше · Тарифы спа и авто подтверждать письменно.
     </footer>
@@ -1501,97 +2271,252 @@
         madame_lan: {
           id: 'madame_lan', num: '1', group: 'fri',
           tag: 'Пт · Обед 13:00', name: 'Madame Lân (Michelin Selected)',
-          eta: '8–10 мин Grab · 04 Bạch Đằng', lat: 16.081355, lon: 108.222967
+          eta: '8–10 мин Grab · 04 Bạch Đằng', lat: 16.081355, lon: 108.222967,
+          mapsQuery: 'Madame Lan Restaurant, 04 Bach Dang, Da Nang'
         },
         inbalance: {
           id: 'inbalance', num: '2', group: 'fri',
           tag: 'Пт · Спа 14:25', name: 'InBalance Spa (Novotel 6F)',
-          eta: 'Вид на реку Хан · 36 Bạch Đằng', lat: 16.077460, lon: 108.223560
+          eta: 'Вид на реку Хан · 36 Bạch Đằng', lat: 16.077460, lon: 108.223560,
+          mapsQuery: 'InBalance Spa Novotel Danang Premier Han River, 36 Bach Dang, Da Nang'
         },
         bach_dang: {
           id: 'bach_dang', num: '3', group: 'fri',
           tag: 'Пт · Прогулка 16:05', name: 'Набережная Bạch Đằng',
-          eta: 'Променад вдоль реки · 1,1 км пешком', lat: 16.071800, lon: 108.224420
+          eta: 'Променад вдоль реки · 1,1 км пешком', lat: 16.071800, lon: 108.224420,
+          mapsQuery: 'Bach Dang Walking Street, Da Nang'
         },
         brilliant: {
           id: 'brilliant', num: '4', group: 'fri',
           tag: 'Пт · Закат 17:14', name: 'Brilliant Top Bar (17F)',
-          eta: 'Приходить к 16:40 · 162 Bạch Đằng', lat: 16.066673, lon: 108.224712
+          eta: 'Приходить к 16:40 · 162 Bạch Đằng', lat: 16.066673, lon: 108.224712,
+          mapsQuery: 'Brilliant Top Bar, 162 Bach Dang, Da Nang'
         },
         horizon: {
           id: 'horizon', num: 'H', group: 'fri',
           tag: 'Пт · Альтернатива заката 360°', name: 'Horizon Bar (Four Points 36F)',
-          eta: '4 мин от дома · 118–120 Võ Nguyên Giáp', lat: 16.077872, lon: 108.245174
+          eta: '4 мин от дома · 118–120 Võ Nguyên Giáp', lat: 16.077872, lon: 108.245174,
+          mapsQuery: 'Horizon Bar Four Points by Sheraton, 118-120 Vo Nguyen Giap, Da Nang'
         },
         moc_quan: {
           id: 'moc_quan', num: '5', group: 'fri',
           tag: 'Пт · Ужин 18:15', name: 'Mộc Quán Seafood',
-          eta: '4 мин от дома · 26 Tô Hiến Thành', lat: 16.063950, lon: 108.241490
+          eta: '4 мин от дома · 26 Tô Hiến Thành', lat: 16.063950, lon: 108.241490,
+          mapsQuery: 'Moc Quan Seafood, 26 To Hien Thanh, Da Nang'
         },
         herbal: {
           id: 'herbal', num: 'R', group: 'satD',
           tag: 'Резерв · 4 мин пешком', name: 'Herbal Spa',
-          eta: '350 м от дома · 201 Dương Đình Nghệ', lat: 16.069110, lon: 108.236490
+          eta: '350 м от дома · 201 Dương Đình Nghệ', lat: 16.069110, lon: 108.236490,
+          mapsQuery: 'Herbal Spa, 201 Duong Dinh Nghe, Da Nang'
         },
         than_tai: {
           id: 'than_tai', num: 'A', group: 'satA',
           tag: 'Сб · Кластер A', name: 'Источники Núi Thần Tài',
-          eta: '45–60 мин авто · только после врача', lat: 15.968126, lon: 108.019630
+          eta: '45–60 мин авто · только после врача', lat: 15.968126, lon: 108.019630,
+          mapsQuery: 'Nui Than Tai Hot Springs Park, Hoa Phu, Hoa Vang, Da Nang'
         },
         hai_van: {
           id: 'hai_van', num: '1', group: 'satB',
           tag: 'Сб · Кластер B', name: 'Перевал Хайван (Hải Vân Quan)',
-          eta: '50–65 мин авто · только ясно', lat: 16.187747, lon: 108.131290
+          eta: '50–65 мин авто · только ясно', lat: 16.187747, lon: 108.131290,
+          mapsQuery: 'Hai Van Quan, Hai Van Pass, Da Nang'
         },
         lap_an: {
           id: 'lap_an', num: '2', group: 'satB',
           tag: 'Сб · Кластер B', name: 'Берег лагуны Лап Ан',
-          eta: 'Суша · ул. Nguyễn Văn', lat: 16.236791, lon: 108.078659
+          eta: 'Суша · ул. Nguyễn Văn', lat: 16.236791, lon: 108.078659,
+          mapsQuery: 'Lap An Lagoon, Lang Co, Phu Loc, Thua Thien Hue'
         },
         laguna: {
           id: 'laguna', num: '3', group: 'satB',
           tag: 'Сб · Кластер B', name: 'Laguna Lăng Cô (Banyan Tree / Angsana)',
-          eta: '65–75 мин авто · спа по брони', lat: 16.338052, lon: 107.953753
+          eta: '65–75 мин авто · спа по брони', lat: 16.338052, lon: 107.953753,
+          mapsQuery: 'Laguna Lang Co, Cu Du, Loc Vinh, Phu Loc, Thua Thien Hue'
         },
         linh_ung: {
           id: 'linh_ung', num: '1', group: 'satC',
           tag: 'Сб · Кластер C', name: 'Пагода Линь Ынг (Сонча)',
-          eta: '15–20 мин авто · нижняя дорога', lat: 16.100157, lon: 108.278411
+          eta: '15–20 мин авто · нижняя дорога', lat: 16.100157, lon: 108.278411,
+          mapsQuery: 'Linh Ung Pagoda Son Tra, Da Nang'
         },
         intercon: {
           id: 'intercon', num: '2', group: 'satC',
           tag: 'Сб · Кластер C', name: 'Mi Sol Spa (InterContinental)',
-          eta: '25–30 мин + КПП · бронь заранее', lat: 16.121088, lon: 108.306136
+          eta: '25–30 мин + КПП · бронь заранее', lat: 16.121088, lon: 108.306136,
+          mapsQuery: 'Mi Sol Spa InterContinental Danang Sun Peninsula Resort, Son Tra, Da Nang'
         },
         maia: {
           id: 'maia', num: 'D', group: 'satD',
           tag: 'Сб · Резерв на ливень', name: 'Maia Spa (Fusion Resort & Villas)',
-          eta: '20–25 мин Grab · крытый бассейн', lat: 15.972420, lon: 108.282290
+          eta: '20–25 мин Grab · крытый бассейн', lat: 15.972420, lon: 108.282290,
+          mapsQuery: 'Maia Spa Fusion Resort & Villas Da Nang, Truong Sa, Ngu Hanh Son, Da Nang'
         },
         tra_que: {
           id: 'tra_que', num: '1', group: 'sunmon',
           tag: 'Вс · Хойан', name: 'Деревня Чакуэ',
-          eta: '35–40 мин GrabCar', lat: 15.902715, lon: 108.336022
+          eta: '35–40 мин GrabCar', lat: 15.902715, lon: 108.336022,
+          mapsQuery: 'Tra Que Vegetable Village, Hoi An'
         },
         an_bang: {
           id: 'an_bang', num: '2', group: 'sunmon',
           tag: 'Вс · Хойан', name: 'Пляж Анбанг',
-          eta: '40 мин GrabCar', lat: 15.914316, lon: 108.339264
+          eta: '40 мин GrabCar', lat: 15.914316, lon: 108.339264,
+          mapsQuery: 'An Bang Beach, Hoi An'
         },
         hoi_an: {
           id: 'hoi_an', num: '3', group: 'sunmon',
           tag: 'Вс · Хойан', name: 'Старый город Хойан',
-          eta: '45–50 мин GrabCar', lat: 15.877154, lon: 108.326003
+          eta: '45–50 мин GrabCar', lat: 15.877154, lon: 108.326003,
+          mapsQuery: 'Hoi An Ancient Town, Quang Nam'
         },
         marble: {
           id: 'marble', num: '4', group: 'sunmon',
           tag: 'Пн · Утром', name: 'Мраморные горы (Thủy Sơn)',
-          eta: '18–25 мин Grab · точка на суше', lat: 16.004020, lon: 108.262775
+          eta: '18–25 мин Grab · точка на суше', lat: 16.004020, lon: 108.262775,
+          mapsQuery: 'Marble Mountains Thuy Son, 81 Huyen Tran Cong Chua, Da Nang'
         },
         orient: {
           id: 'orient', num: '5', group: 'sunmon',
           tag: 'Пн · 13:30 Клиника', name: 'ORIENT Dental',
-          eta: '10 мин Grab · 84 Châu Thị Vĩnh Tế', lat: 16.046755, lon: 108.241564
+          eta: '10 мин Grab · 84 Châu Thị Vĩnh Tế', lat: 16.046755, lon: 108.241564,
+          mapsQuery: 'Orient Dental Clinic, 84 Chau Thi Vinh Te, Da Nang'
+        },
+        /* Завтраки (6, все из карты Дани) */
+        hideout: {
+          id: 'hideout', num: '1', group: 'breakfast',
+          tag: 'Завтрак · Из карты Дани', name: 'The Hideout Cafe',
+          eta: '07:00–22:00 · 72/24 Nguyễn Văn Thoại', lat: 16.053405, lon: 108.240431,
+          mapsQuery: 'The Hideout Cafe, 72/24 Nguyen Van Thoai, Da Nang'
+        },
+        sodo: {
+          id: 'sodo', num: '2', group: 'breakfast',
+          tag: 'Выпечка · Из карты Дани', name: 'Sodo Sourdough & drinks',
+          eta: '08:00–17:00 · 72/26 Nguyễn Văn Thoại', lat: 16.053353, lon: 108.240401,
+          mapsQuery: 'Sodo Sourdough & drinks, 72/26 Nguyen Van Thoai, Da Nang'
+        },
+        tabiji: {
+          id: 'tabiji', num: '3', group: 'breakfast',
+          tag: 'Кофе и работа · Из карты Дани', name: 'Tabiji Coffee',
+          eta: '07:30–19:30 · K 72/36 Nguyễn Văn Thoại', lat: 16.053107, lon: 108.240499,
+          mapsQuery: 'Tabiji Coffee, K 72/36 Nguyen Van Thoai, Da Nang'
+        },
+        oslow: {
+          id: 'oslow', num: '4', group: 'breakfast',
+          tag: 'Кофе у дома · Из карты Дани', name: 'Oslow Coffee',
+          eta: '07:00–22:00 · 7 мин пешком · 89 Sương Nguyệt Anh', lat: 16.068397, lon: 108.242516,
+          mapsQuery: 'Oslow Coffee, 89 Suong Nguyet Anh, Da Nang'
+        },
+        umm_banh_mi: {
+          id: 'umm_banh_mi', num: '5', group: 'breakfast',
+          tag: 'Бань ми · Из карты Дани', name: 'Ùmm Banh Mi & Cafe',
+          eta: '07:00–22:00 · 179 Lê Quang Đạo', lat: 16.049643, lon: 108.245805,
+          mapsQuery: 'Umm Banh Mi & Cafe, 179 Le Quang Dao, Da Nang'
+        },
+        little_hanoi: {
+          id: 'little_hanoi', num: '6', group: 'breakfast',
+          tag: 'Яичный кофе · Из карты Дани', name: 'Little HaNoi Egg Coffee',
+          eta: '07:00–22:00 · 65 Đỗ Bá', lat: 16.051266, lon: 108.244758,
+          mapsQuery: 'Little HaNoi Egg Coffee, 65 Do Ba, Da Nang'
+        },
+        /* Обеды (6, все из карты Дани) */
+        maruten: {
+          id: 'maruten', num: '1', group: 'lunch',
+          tag: 'Япония · Из карты Дани', name: 'Maruten Sushi-Soba',
+          eta: '11–15 и 17–22 (перерыв 15–17) · 127 Lê Quang Đạo', lat: 16.052304, lon: 108.244935,
+          mapsQuery: 'Maruten Sushi-Soba, 127 Le Quang Dao, Da Nang'
+        },
+        thia_go: {
+          id: 'thia_go', num: '2', group: 'lunch',
+          tag: 'Michelin Bib · Из карты Дани', name: 'Thìa Gỗ Restaurant',
+          eta: '10:00–21:45 · 53 Phan Thúc Duyện', lat: 16.052987, lon: 108.241578,
+          mapsQuery: 'Thia Go Restaurant, 53 Phan Thuc Duyen, Da Nang'
+        },
+        nhat_dai: {
+          id: 'nhat_dai', num: '3', group: 'lunch',
+          tag: 'Пельмени · Из карты Дани', name: 'Nhất Đại Sủi Cảo',
+          eta: '~10:00–22:00 · N23 An Thượng 34', lat: 16.049871, lon: 108.245211,
+          mapsQuery: 'Nhat Dai Sui Cao, N23 An Thuong 34, Da Nang'
+        },
+        miss_nhi: {
+          id: 'miss_nhi', num: '4', group: 'lunch',
+          tag: 'Вьетнамская · Из карты Дани', name: 'Miss NHI',
+          eta: '10:00–00:00 · 39 An Thượng 30', lat: 16.051145, lon: 108.245732,
+          mapsQuery: 'Miss NHI, 39 An Thuong 30, Da Nang'
+        },
+        an_thoi_haisan: {
+          id: 'an_thoi_haisan', num: '5', group: 'lunch',
+          tag: 'Морепродукты · Из карты Дани', name: 'Ăn Thôi Hải Sản',
+          eta: 'Днём до 22:30 · 290 Võ Nguyên Giáp', lat: 16.051289, lon: 108.248216,
+          mapsQuery: 'An Thoi Hai San, 290 Vo Nguyen Giap, Da Nang'
+        },
+        reden: {
+          id: 'reden', num: '6', group: 'lunch',
+          tag: 'Фьюжн · Из карты Дани', name: 'Reden Restaurant',
+          eta: 'Обед до 14:30 (перерыв 14:30–17) · 10 Nguyễn Chí Thanh', lat: 16.078955, lon: 108.219972,
+          mapsQuery: 'Reden Restaurant, 10 Nguyen Chi Thanh, Da Nang'
+        },
+        /* Группа A: Бани и онсэн (4) */
+        mikazuki: {
+          id: 'mikazuki', num: '1', group: 'spaA',
+          tag: 'Онсэн · 09:00–19:00 внешним', name: 'Da Nang Mikazuki (Hinoki Onsen)',
+          eta: '25–30 мин Grab · Nguyễn Tất Thành', lat: 16.0987, lon: 108.1286,
+          mapsQuery: 'Da Nang Mikazuki Japanese Resorts & Spa, Nguyen Tat Thanh, Da Nang'
+        },
+        cham_riverside: {
+          id: 'cham_riverside', num: '2', group: 'spaA',
+          tag: 'Чимчильбан · 11 парных', name: 'Cham Riverside: Onsen & Jjimjilbang',
+          eta: '07:00–22:00 · 05 Lê Quang Hòa', lat: 16.024049, lon: 108.225001,
+          mapsQuery: 'Cham Spa & Massage, 05 Le Quang Hoa, Da Nang'
+        },
+        recharged: {
+          id: 'recharged', num: '3', group: 'spaA',
+          tag: 'Сауна 90°C + купель 3°C', name: 'Recharged Da Nang',
+          eta: '5 мин Grab · 15 Mỹ Khê 6', lat: 16.06, lon: 108.244,
+          mapsQuery: 'Recharged Da Nang, 15 My Khe 6, Da Nang'
+        },
+        oneness: {
+          id: 'oneness', num: '4', group: 'spaA',
+          tag: 'Баня у дома · 4 мин пешком', name: 'Oneness Retreat Da Nang',
+          eta: '11:00–22:00 · 30 Chính Hữu', lat: 16.071, lon: 108.241,
+          mapsQuery: 'Oneness Retreat Da Nang, 30 Chinh Huu, Da Nang'
+        },
+        /* Группа B: Жёсткий массаж (6) */
+        kiasu: {
+          id: 'kiasu', num: '1', group: 'spaB',
+          tag: 'Сухой Shiatsu и Thai', name: 'KiaSu Spa Da Nang',
+          eta: '09:00–02:00 · 433/1 Trần Hưng Đạo', lat: 16.063, lon: 108.23,
+          mapsQuery: 'KiaSu Spa Da Nang, 433/1 Tran Hung Dao, Da Nang'
+        },
+        panda_spa: {
+          id: 'panda_spa', num: '2', group: 'spaB',
+          tag: 'Интенсивный Shiatsu и Thai', name: 'Panda Spa Body & Foot',
+          eta: '09:00–23:00 · 229 Nguyễn Văn Thoại', lat: 16.055, lon: 108.245,
+          mapsQuery: 'Panda Spa Body & Foot, 229 Nguyen Van Thoai, Da Nang'
+        },
+        hoi_nguoi_mu: {
+          id: 'hoi_nguoi_mu', num: '3', group: 'spaB',
+          tag: 'Акупрессура · незрячие мастера', name: 'Hội Người Mù Q. Hải Châu',
+          eta: '08:00–21:00 · 425 Hoàng Diệu', lat: 16.057, lon: 108.219,
+          mapsQuery: 'Hoi Nguoi Mu Quan Hai Chau, 425 Hoang Dieu, Da Nang'
+        },
+        l_spa: {
+          id: 'l_spa', num: '4', group: 'spaB',
+          tag: 'Жёсткий Thai и Acupressure', name: 'L Spa (An Thượng 4)',
+          eta: '09:00–21:00 · 05 An Thượng 4', lat: 16.051, lon: 108.245,
+          mapsQuery: 'L Spa, 05 An Thuong 4, Da Nang'
+        },
+        charm_spa: {
+          id: 'charm_spa', num: '5', group: 'spaB',
+          tag: 'Бамбуковые валики и Shiatsu', name: 'Charm Spa Grand Da Nang',
+          eta: '09:00–22:00 · 36 Thái Phiên', lat: 16.065148, lon: 108.22273,
+          mapsQuery: 'Charm Spa Grand Da Nang, 36 Thai Phien, Da Nang'
+        },
+        nguon_spa: {
+          id: 'nguon_spa', num: '6', group: 'spaB',
+          tag: 'Deep Tissue с маслом · Из карты Дани', name: 'Nguon Spa Da Nang',
+          eta: '09:00–22:30 · 15 Trần Bạch Đằng', lat: 16.058869, lon: 108.24481,
+          mapsQuery: 'Nguon Spa Da Nang, 15 Tran Bach Dang, Da Nang'
         }
       };
 
@@ -1601,14 +2526,16 @@
         satB: { label: 'Суббота · Кластер B (Хайван → Лап Ан → Laguna)', ids: ['hai_van', 'lap_an', 'laguna'] },
         satC: { label: 'Суббота · Кластер C (Сонча → Mi Sol Spa IC)', ids: ['linh_ung', 'intercon'] },
         sunmon: { label: 'Воскресенье и понедельник · Хойан, горы и клиника', ids: ['tra_que', 'an_bang', 'hoi_an', 'marble', 'orient'] },
-        legal: { label: 'Все ключевые точки поездки', ids: ['madame_lan', 'inbalance', 'brilliant', 'than_tai', 'hai_van', 'lap_an', 'laguna', 'intercon', 'maia', 'hoi_an', 'marble', 'orient'] }
+        legal: { label: 'Все ключевые точки поездки', ids: ['madame_lan', 'inbalance', 'brilliant', 'than_tai', 'hai_van', 'lap_an', 'laguna', 'intercon', 'maia', 'hoi_an', 'marble', 'orient'], noLine: true },
+        breakfast: { label: 'Завтраки из карты Дани · 6 мест', ids: ['hideout', 'sodo', 'tabiji', 'oslow', 'umm_banh_mi', 'little_hanoi'], noLine: true },
+        lunch: { label: 'Обеды из карты Дани · 6 мест', ids: ['maruten', 'thia_go', 'nhat_dai', 'miss_nhi', 'an_thoi_haisan', 'reden'], noLine: true },
+        spaA: { label: 'Бани, онсэн и ледяные купели · 4 места', ids: ['mikazuki', 'cham_riverside', 'recharged', 'oneness'], noLine: true },
+        spaB: { label: 'Жёсткий силовой массаж · 6 мест', ids: ['kiasu', 'panda_spa', 'hoi_nguoi_mu', 'l_spa', 'charm_spa', 'nguon_spa'], noLine: true }
       };
 
       function buildMapsUrl(spot) {
-        return 'https://www.google.com/maps/dir/?api=1&origin=' +
-          HOME.lat + ',' + HOME.lon +
-          '&destination=' + spot.lat + ',' + spot.lon +
-          '&travelmode=driving';
+        const q = (spot && spot.mapsQuery) ? spot.mapsQuery : ((spot && spot.name ? spot.name : 'Da Nang') + ', Da Nang');
+        return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
       }
 
       document.querySelectorAll('[data-route-id]').forEach(function (link) {
@@ -1621,9 +2548,11 @@
       let markerById = {};
       let activeTab = 'fri';
       let activeCluster = 'A';
+      let activeSpaGroup = 'A';
 
       function getCurrentGroupKey() {
         if (activeTab === 'sat') return 'sat' + activeCluster;
+        if (activeTab === 'spa') return 'spa' + activeSpaGroup;
         return activeTab;
       }
 
@@ -1649,6 +2578,7 @@
         const bounds = [[HOME.lat, HOME.lon]];
 
         const homeMarker = L.marker([HOME.lat, HOME.lon], {
+          zIndexOffset: 1000,
           icon: L.divIcon({ className: '', html: '<div class="pin-home">Д</div>', iconSize: [30, 30], iconAnchor: [15, 15] })
         }).bindPopup(
           '<div class="popup-tag">Старт</div>' +
@@ -1662,7 +2592,7 @@
           const s = SPOTS[id];
           if (!s) return;
           bounds.push([s.lat, s.lon]);
-          if (connectLine && groupKey !== 'legal') lineCoords.push([s.lat, s.lon]);
+          if (connectLine && !cfg.noLine) lineCoords.push([s.lat, s.lon]);
 
           const m = L.marker([s.lat, s.lon], {
             icon: L.divIcon({
@@ -1726,6 +2656,19 @@
         if (activeTab === 'sat') renderMapGroup('sat' + clusterId);
       }
 
+      function switchSpaGroup(groupId) {
+        activeSpaGroup = groupId;
+        document.querySelectorAll('#spaTabs .cluster-btn').forEach(function (b) {
+          const on = b.dataset.spagroup === groupId;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('.sub-panel').forEach(function (p) {
+          p.classList.toggle('active', p.id === 'spa-' + groupId);
+        });
+        if (activeTab === 'spa') renderMapGroup('spa' + groupId);
+      }
+
       document.addEventListener('click', function (e) {
         const tabBtn = e.target.closest('#dayTabs .tab-btn');
         if (tabBtn) {
@@ -1746,6 +2689,12 @@
           return;
         }
 
+        const spaBtn = e.target.closest('#spaTabs .cluster-btn');
+        if (spaBtn) {
+          switchSpaGroup(spaBtn.dataset.spagroup);
+          return;
+        }
+
         const focusBtn = e.target.closest('[data-focus]');
         if (focusBtn) {
           const id = focusBtn.dataset.focus;
@@ -1758,7 +2707,7 @@
           const mapEl = document.querySelector('.map-section');
           if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
           setTimeout(function () {
-            map.setView([s.lat, s.lon], 15, { animate: true });
+            map.setView([s.lat, s.lon], 17, { animate: true });
             if (markerById[id]) markerById[id].openPopup();
           }, 260);
           return;
