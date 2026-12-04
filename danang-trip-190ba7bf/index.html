@@ -1418,9 +1418,9 @@
   </style>
 </head>
 <body>
-  <main class="container" data-ux-screen="danang_trip_v5" data-ux-state="ideal">
+  <main class="container" data-ux-screen="danang_trip_v6" data-ux-state="ideal">
     <header class="hero">
-      <p class="hero-eyebrow">Путеводитель · 4–7 декабря 2026 · v5</p>
+      <p class="hero-eyebrow">Путеводитель · 4–7 декабря 2026 · v6</p>
       <h1>Дананг без суеты</h1>
       <p class="hero-meta">
         Старт: <strong>ЖК Brio Ventura</strong> (30 An Đồn 5) · Только <strong>Grab</strong> и <strong>авто с водителем</strong>
@@ -2004,6 +2004,7 @@
 
         <div class="chip-strip" id="foodCatChips" role="group" aria-label="Категории еды">
           <button type="button" class="fchip active" data-cat="all">Все <span class="fchip-cnt">102</span></button>
+          <button type="button" class="fchip" data-cat="dinner">Ужин <span class="fchip-cnt">29</span></button>
           <button type="button" class="fchip" data-cat="breakfast">Завтраки <span class="fchip-cnt">14</span></button>
           <button type="button" class="fchip" data-cat="coffee">Кофе <span class="fchip-cnt">21</span></button>
           <button type="button" class="fchip" data-cat="vietnamese">Вьетнамская <span class="fchip-cnt">19</span></button>
@@ -2685,6 +2686,8 @@
       const FOOD_BY_ID = Object.create(null);
       FOOD_CATALOG.forEach(function (item) { FOOD_BY_ID[item.id] = item; });
 
+      const DINNER_IDS = new Set([36, 38, 39, 40, 43, 44, 45, 55, 56, 57, 58, 62, 63, 64, 65, 67, 68, 71, 78, 80, 81, 84, 85, 88, 89, 93, 94, 95, 101]);
+
       const FOOD_CAT_META = {
         breakfast: { label: 'Завтраки', color: '#e5a93c' },
         coffee: { label: 'Кофе', color: '#c7956d' },
@@ -2738,10 +2741,26 @@
         return 'Michelin';
       }
 
+      function shortCloseTime(hrs) {
+        if (!hrs) return '';
+        const mDo = hrs.match(/до\s+(\d{1,2}:\d{2})/i);
+        if (mDo) return 'до ' + mDo[1];
+        const matches = hrs.match(/[–-]\s*(\d{1,2}:\d{2})/g);
+        if (matches && matches.length) {
+          const last = matches[matches.length - 1].match(/(\d{1,2}:\d{2})/);
+          if (last) return 'до ' + last[1];
+        }
+        return '';
+      }
+
       function getFilteredFood() {
         const q = foodState.q.trim().toLowerCase();
         const res = FOOD_CATALOG.filter(function (p) {
-          if (foodState.cat !== 'all' && p.cat !== foodState.cat) return false;
+          if (foodState.cat === 'dinner') {
+            if (!DINNER_IDS.has(p.id)) return false;
+          } else if (foodState.cat !== 'all' && p.cat !== foodState.cat) {
+            return false;
+          }
           if (foodState.danya && !p.danya) return false;
           if (foodState.michelin && !p.mich) return false;
           if (foodState.dist !== 'all') {
@@ -2782,6 +2801,7 @@
       function renderFoodCard(p) {
         const catMeta = FOOD_CAT_META[p.cat] || { label: p.cat, color: '#e5a93c' };
         const distLbl = FOOD_DIST_LABEL[p.dist] || 'Дананг';
+        const closeLbl = shortCloseTime(p.hrs);
         const leftBadges = [];
         if (p.fri) leftBadges.push('<span class="media-badge-pill pill-fri">В плане Пт</span>');
         if (p.mich) leftBadges.push('<span class="media-badge-pill pill-mich">' + escHtml(shortMich(p.mich)) + '</span>');
@@ -2806,7 +2826,7 @@
             '<div class="spot-body">' +
               '<div class="food-meta-top">' +
                 '<span class="food-rating">★ ' + escHtml(p.rat) + ' <span class="food-rating-rev">(' + fmtNum(p.rev) + ')</span></span>' +
-                '<span>' + escHtml(catMeta.label) + '</span>' +
+                '<span>' + escHtml(catMeta.label) + (closeLbl ? ' · ' + escHtml(closeLbl) : '') + '</span>' +
                 '<span>' + escHtml(distLbl) + ' · ' + fmtKm(p.km) + ' · ~' + escHtml(p.min) + ' мин Grab</span>' +
               '</div>' +
               '<h3 class="spot-name">' + escHtml(p.name) + '</h3>' +
