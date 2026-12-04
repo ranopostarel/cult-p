@@ -14,13 +14,12 @@
       --surface-2: #1c1c20;
       --surface-hover: #242429;
       --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.18);
       --text: #f2f2f5;
       --text-sec: #b8b8c0;
       --text-ter: #9e9ea8;
       --accent: #e5a93c;
-      --accent-soft: rgba(229, 169, 60, 0.10);
-      --accent-border: rgba(229, 169, 60, 0.32);
+      --accent-soft: rgba(229, 169, 60, 0.09);
       --cta-bg: #f2f2f5;
       --cta-fg: #0d0d0f;
       --radius: 14px;
@@ -47,15 +46,13 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
       font-size: 15px;
-      line-height: 1.5;
+      line-height: 1.46;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       font-variant-numeric: tabular-nums;
     }
 
-    a {
-      color: inherit;
-    }
+    a { color: inherit; }
 
     button {
       font-family: inherit;
@@ -65,26 +62,26 @@
     .container {
       max-width: 780px;
       margin: 0 auto;
-      padding: max(18px, var(--safe-top)) 16px max(48px, var(--safe-bottom));
+      padding: max(16px, var(--safe-top)) 16px max(48px, var(--safe-bottom));
     }
 
     /* Header */
     .hero {
-      padding: 2px 0 16px;
+      padding: 2px 0 14px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero-eyebrow {
       margin: 0 0 4px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       color: var(--text-ter);
     }
 
     .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(24px, 6.4vw, 34px);
+      margin: 0 0 6px;
+      font-size: clamp(23px, 6.2vw, 32px);
       font-weight: 600;
       letter-spacing: -0.025em;
       line-height: 1.14;
@@ -95,7 +92,7 @@
       margin: 0;
       font-size: 13.5px;
       color: var(--text-sec);
-      line-height: 1.45;
+      line-height: 1.42;
     }
 
     .hero-meta strong {
@@ -103,51 +100,55 @@
       font-weight: 500;
     }
 
-    /* Callout — quiet left bar, no glowing boxes */
+    /* Callouts: amber strictly for real alerts, neutral in quiet monochrome */
     .callout {
-      margin: 14px 0 16px;
-      padding: 12px 14px;
+      margin: 12px 0 0;
+      padding: 11px 13px;
       border-radius: var(--radius-sm);
       background: var(--accent-soft);
       border-left: 2px solid var(--accent);
-      color: var(--text);
-      font-size: 13.5px;
-      line-height: 1.48;
+      color: var(--text-sec);
+      font-size: 13px;
+      line-height: 1.44;
     }
 
     .callout-title {
       display: block;
       font-weight: 600;
       color: var(--accent);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .callout-neutral {
+      margin: 14px 0 0;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 2px solid var(--accent);
+      border-left: 2px solid var(--border-strong);
+      color: var(--text-sec);
     }
 
-    /* Primary navigation tabs — underline style */
+    .callout-neutral .callout-title {
+      color: var(--text);
+    }
+
+    /* Primary navigation tabs — quiet underline */
     .tab-nav {
       display: flex;
       gap: 4px;
       overflow-x: auto;
       scrollbar-width: none;
       border-bottom: 1px solid var(--border);
-      margin: 0 -16px 16px;
+      margin: 0 -16px 14px;
       padding: 0 16px;
     }
 
-    .tab-nav::-webkit-scrollbar {
-      display: none;
-    }
+    .tab-nav::-webkit-scrollbar { display: none; }
 
     .tab-btn {
       flex-shrink: 0;
       position: relative;
       min-height: 44px;
-      padding: 0 12px 2px;
+      padding: 0 11px 2px;
       border: 0;
       background: transparent;
       color: var(--text-ter);
@@ -157,13 +158,10 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       transition: color 0.15s ease;
     }
 
-    .tab-btn:hover {
-      color: var(--text);
-    }
+    .tab-btn:hover { color: var(--text); }
 
     .tab-btn.active {
       color: var(--text);
@@ -183,7 +181,7 @@
 
     /* Map block */
     .map-section {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .map-header {
@@ -191,18 +189,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .map-title {
       margin: 0;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--text-sec);
     }
 
     .map-reset-btn {
-      min-height: 40px;
+      min-height: 44px;
       padding: 0 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
@@ -214,9 +212,7 @@
       cursor: pointer;
     }
 
-    .map-reset-btn:hover {
-      background: var(--surface-2);
-    }
+    .map-reset-btn:hover { background: var(--surface-2); }
 
     .map-wrap {
       border-radius: var(--radius);
@@ -227,7 +223,7 @@
 
     #tripMap {
       width: 100%;
-      height: 300px;
+      height: 240px;
       background: #121215;
     }
 
@@ -237,9 +233,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-top: 1px solid var(--border);
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-ter);
     }
 
@@ -247,14 +243,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
       background: var(--cta-bg);
       color: var(--cta-fg);
       font-size: 11px;
       font-weight: 700;
-      margin-right: 6px;
+      margin-right: 5px;
       vertical-align: middle;
     }
 
@@ -264,33 +260,26 @@
       height: 8px;
       border-radius: 50%;
       background: var(--accent);
-      margin-right: 6px;
+      margin-right: 5px;
       vertical-align: middle;
     }
 
     /* Panels */
-    .panel {
-      display: none;
-    }
+    .panel { display: none; }
+    .panel.active { display: block; }
 
-    .panel.active {
-      display: block;
-    }
-
-    .section-head {
-      margin-bottom: 16px;
-    }
+    .section-head { margin-bottom: 14px; }
 
     .section-kicker {
-      margin: 0 0 4px;
-      font-size: 13px;
+      margin: 0 0 3px;
+      font-size: 12.5px;
       font-weight: 500;
-      color: var(--accent);
+      color: var(--text-sec);
     }
 
     .section-title {
-      margin: 0 0 6px;
-      font-size: 21px;
+      margin: 0 0 4px;
+      font-size: 20px;
       font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.22;
@@ -299,54 +288,71 @@
 
     .section-lead {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-sec);
-      line-height: 1.5;
+      line-height: 1.44;
     }
 
-    /* Action checklist before 13:30 */
+    /* Compact checklist spoiler */
     .checklist-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+      overflow: hidden;
     }
 
-    .checklist-title {
-      margin: 0 0 10px;
-      font-size: 14.5px;
+    .checklist-card summary {
+      list-style: none;
+      min-height: 44px;
+      padding: 10px 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .checklist-card summary::-webkit-details-marker { display: none; }
+
+    .checklist-hint {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--text-ter);
     }
 
     .checklist {
       margin: 0;
-      padding: 0;
+      padding: 0 14px 12px;
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
     }
 
     .checklist li {
       display: flex;
-      gap: 10px;
+      gap: 9px;
       align-items: flex-start;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-sec);
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     .checklist-num {
       flex-shrink: 0;
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
       background: var(--surface-2);
       border: 1px solid var(--border-strong);
       color: var(--text);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -359,74 +365,168 @@
       font-weight: 500;
     }
 
-    /* Timeline / Spot cards */
+    /* Visual-first spot cards */
     .cards-stack {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
     .spot-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 10px;
     }
 
-    .spot-top {
+    /* Media blocks inside cards */
+    .card-media-single {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .card-media-single img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-media-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2px;
+      background: var(--bg);
+    }
+
+    .card-media-trio {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      gap: 2px;
+      background: var(--bg);
+    }
+
+    .card-media-tile {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .card-media-tile.wide {
+      aspect-ratio: 16 / 10;
+    }
+
+    .card-media-tile img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-cap {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      max-width: calc(100% - 16px);
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(13, 13, 15, 0.78);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    .spot-body {
+      padding: 13px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
 
     .spot-time {
-      display: inline-block;
+      display: block;
       font-size: 12.5px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 3px;
+      font-weight: 500;
+      color: var(--text-ter);
+      margin-bottom: 2px;
     }
 
     .spot-name {
       margin: 0;
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 600;
-      letter-spacing: -0.01em;
-      line-height: 1.28;
+      letter-spacing: -0.015em;
+      line-height: 1.24;
       color: var(--text);
-    }
-
-    .spot-meta {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text-ter);
-      line-height: 1.4;
     }
 
     .spot-desc {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-sec);
-      line-height: 1.5;
+      line-height: 1.44;
     }
 
-    .spot-note {
+    .spot-budget {
       margin: 0;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
       font-size: 13px;
-      color: var(--text-ter);
-      line-height: 1.45;
-    }
-
-    .spot-note strong {
       color: var(--text);
       font-weight: 500;
+    }
+
+    .spot-budget span {
+      color: var(--text-ter);
+      font-weight: 400;
+    }
+
+    /* Compact inline spoiler inside card */
+    .mini-details {
+      border-top: 1px solid var(--border);
+      padding-top: 7px;
+      margin-top: 1px;
+    }
+
+    .mini-details summary {
+      list-style: none;
+      font-size: 12.5px;
+      color: var(--text-ter);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 28px;
+    }
+
+    .mini-details summary::-webkit-details-marker { display: none; }
+
+    .mini-details summary::after {
+      content: "+";
+      font-size: 14px;
+      color: var(--text-ter);
+    }
+
+    .mini-details[open] summary::after {
+      content: "−";
+    }
+
+    .mini-details p {
+      margin: 6px 0 0;
+      font-size: 12.5px;
+      color: var(--text-sec);
+      line-height: 1.44;
     }
 
     .spot-actions {
@@ -450,17 +550,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       cursor: pointer;
     }
 
-    .btn-sec:hover {
-      background: var(--surface-hover);
-    }
+    .btn-sec:hover { background: var(--surface-hover); }
 
     .btn-ghost {
       min-height: 44px;
-      padding: 0 14px;
+      padding: 0 13px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: transparent;
@@ -471,7 +568,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       cursor: pointer;
     }
 
@@ -495,69 +591,21 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       cursor: pointer;
     }
 
-    .btn-primary:hover {
-      opacity: 0.92;
-    }
-
-    /* Photos */
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    @media (max-width: 420px) {
-      .photo-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .photo-card {
-      margin: 0;
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .photo-card img {
-      display: block;
-      width: 100%;
-      height: 176px;
-      object-fit: cover;
-      background: var(--surface-2);
-    }
-
-    .photo-card figcaption {
-      padding: 9px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      font-size: 12.5px;
-      color: var(--text-ter);
-    }
-
-    .photo-place {
-      color: var(--text);
-      font-weight: 500;
-    }
+    .btn-primary:hover { opacity: 0.92; }
 
     /* Cluster selector (Saturday) */
     .cluster-bar {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
-      margin-bottom: 16px;
+      margin: 14px 0;
     }
 
     .cluster-btn {
-      min-height: 54px;
+      min-height: 52px;
       padding: 8px 9px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
@@ -590,49 +638,42 @@
     }
 
     .cluster-btn.active .cluster-btn-price {
-      color: var(--accent);
+      color: var(--text-sec);
     }
 
-    .cluster-panel {
-      display: none;
-    }
-
-    .cluster-panel.active {
-      display: block;
-    }
+    .cluster-panel { display: none; }
+    .cluster-panel.active { display: block; }
 
     /* Summary / budget row */
     .budget-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-      margin: 12px 0 18px;
+      margin: 10px 0 16px;
     }
 
     @media (max-width: 420px) {
-      .budget-grid {
-        grid-template-columns: 1fr;
-      }
+      .budget-grid { grid-template-columns: 1fr; }
     }
 
     .budget-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 12px 14px;
+      padding: 11px 13px;
     }
 
     .budget-label {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-ter);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .budget-val {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 600;
       color: var(--text);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .budget-sub {
@@ -644,40 +685,58 @@
     /* Rain reserve block */
     .divider-head {
       margin: 22px 0 12px;
-      padding-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
     }
 
     .divider-head h3 {
-      margin: 0 0 4px;
-      font-size: 17px;
+      margin: 0 0 3px;
+      font-size: 16.5px;
       font-weight: 600;
       color: var(--text);
     }
 
     .divider-head p {
       margin: 0;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-sec);
     }
 
-    /* Collapsible details */
+    /* Clinic card (alert-styled confirmation) */
+    .clinic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .clinic-kicker {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Collapsible details (legal tab) */
     .spoiler {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       overflow: hidden;
     }
 
     .spoiler-btn {
       width: 100%;
-      min-height: 48px;
-      padding: 0 16px;
+      min-height: 46px;
+      padding: 0 15px;
       border: 0;
       background: transparent;
       color: var(--text);
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 500;
       display: flex;
       align-items: center;
@@ -689,17 +748,12 @@
 
     .spoiler-body {
       display: none;
-      padding: 0 16px 16px;
+      padding: 0 15px 14px;
       border-top: 1px solid var(--border);
     }
 
-    .spoiler.open .spoiler-body {
-      display: block;
-    }
-
-    .spoiler.open .spoiler-chev {
-      transform: rotate(180deg);
-    }
+    .spoiler.open .spoiler-body { display: block; }
+    .spoiler.open .spoiler-chev { transform: rotate(180deg); }
 
     .spoiler-chev {
       flex-shrink: 0;
@@ -707,18 +761,17 @@
       color: var(--text-ter);
     }
 
-    /* Clean data rows instead of ASCII/crowded tables */
     .kv-list {
       display: flex;
       flex-direction: column;
     }
 
     .kv-row {
-      padding: 12px 0;
+      padding: 10px 0;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .kv-row:last-child {
@@ -735,31 +788,31 @@
     }
 
     .kv-name {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text);
     }
 
     .kv-val {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      color: var(--accent);
+      color: var(--text);
     }
 
     .kv-sub {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-sec);
-      line-height: 1.45;
+      line-height: 1.42;
     }
 
     /* Footer */
     .page-footer {
-      margin-top: 28px;
-      padding-top: 16px;
+      margin-top: 24px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-ter);
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
     /* Leaflet dark overrides */
@@ -778,9 +831,7 @@
       border-bottom: 1px solid var(--border) !important;
     }
 
-    .leaflet-bar a:hover {
-      background: #242429 !important;
-    }
+    .leaflet-bar a:hover { background: #242429 !important; }
 
     .leaflet-popup-content-wrapper,
     .leaflet-popup-tip {
@@ -791,10 +842,10 @@
     }
 
     .leaflet-popup-content {
-      margin: 12px 14px;
+      margin: 11px 13px;
       font-size: 13px;
-      line-height: 1.42;
-      min-width: 190px;
+      line-height: 1.4;
+      min-width: 185px;
     }
 
     .leaflet-container a.leaflet-popup-close-button {
@@ -805,21 +856,21 @@
     .popup-tag {
       font-size: 12px;
       font-weight: 500;
-      color: var(--accent);
-      margin-bottom: 3px;
+      color: var(--text-sec);
+      margin-bottom: 2px;
     }
 
     .popup-title {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--text);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .popup-eta {
       font-size: 12.5px;
       color: var(--text-sec);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .popup-btn {
@@ -832,7 +883,7 @@
       border-radius: 8px;
       background: var(--cta-bg);
       color: var(--cta-fg) !important;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       text-decoration: none;
     }
@@ -870,16 +921,14 @@
     .leaflet-control-attribution {
       background: rgba(13, 13, 15, 0.88) !important;
       color: var(--text-ter) !important;
-      font-size: 12px !important;
+      font-size: 11.5px !important;
     }
 
-    .leaflet-control-attribution a {
-      color: var(--text-ter) !important;
-    }
+    .leaflet-control-attribution a { color: var(--text-ter) !important; }
   </style>
 </head>
 <body>
-  <main class="container" data-ux-screen="danang_trip_v3" data-ux-state="ideal">
+  <main class="container" data-ux-screen="danang_trip_v3_1" data-ux-state="ideal">
     <header class="hero">
       <p class="hero-eyebrow">Путеводитель · 4–7 декабря 2026</p>
       <h1>Дананг без суеты</h1>
@@ -888,15 +937,15 @@
       </p>
       <div class="callout" role="note">
         <span class="callout-title">За руль байка не садиться</span>
-        Индонезийские права не закрывают Венскую конвенцию 1968 года во Вьетнаме. В городе ездим на GrabCar, за город — машиной с водителем и ожиданием.
+        Индонезийские права во Вьетнаме не действуют. По городу — GrabCar, за город — машина с водителем.
       </div>
     </header>
 
     <nav class="tab-nav" id="dayTabs" role="tablist" aria-label="Разделы поездки">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="fri">Пт 4 · Чил и закат</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sat">Сб 5 · Виды и спа</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sunmon">Вс–Пн · Хойан и клиника</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="legal">Транспорт и правила</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sunmon">Вс–Пн · Хойан</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="legal">Транспорт</button>
     </nav>
 
     <section class="map-section" aria-label="Карта маршрута">
@@ -908,148 +957,201 @@
         <div id="tripMap" aria-label="Интерактивная карта точек Дананга"></div>
         <div class="map-caption">
           <span><span class="legend-home">Д</span>Дом (Brio Ventura)</span>
-          <span><span class="legend-pin"></span>Точки выбранного дня (координаты на суше)</span>
+          <span><span class="legend-pin"></span>Точки маршрута (суша)</span>
         </div>
       </div>
     </section>
 
-    <!-- ПЯТНИЦА 04.12 (ПЕРВАЯ СТРАНИЦА) -->
+    <!-- ПЯТНИЦА 04.12 -->
     <section class="panel active" id="panel-fri" role="tabpanel" aria-label="Пятница, 4 декабря">
       <div class="section-head">
-        <p class="section-kicker">Пятница, 4 декабря · без Сонча, всё на Grab</p>
-        <h2 class="section-title">Обед, спа с видом на реку и закат в 17:14</h2>
-        <p class="section-lead">Спокойный городской день без серпантинов. В декабре солнце садится в 17:14 на запад-юго-западе — к точке заката выходим к 16:40.</p>
+        <p class="section-kicker">Пятница, 4 декабря · всё на Grab, закат в 17:14</p>
+        <h2 class="section-title">Обед, спа у реки и терраса на закат</h2>
       </div>
 
-      <div class="checklist-card">
-        <h3 class="checklist-title">Три дела сегодня до 13:30</h3>
+      <details class="checklist-card">
+        <summary>
+          <span>Три дела сегодня до 13:30</span>
+          <span class="checklist-hint">развернуть</span>
+        </summary>
         <ol class="checklist">
           <li>
             <span class="checklist-num">1</span>
-            <span><strong>Написать в ORIENT Dental:</strong> допустимы ли горячие источники и сауна в субботу (за 40–53 ч до удаления зубов). Без ответа врача тепловые пакеты не оплачивать.</span>
+            <span><strong>ORIENT Dental:</strong> уточнить допуск к источникам и сауне в субботу (до ответа тепло не оплачивать).</span>
           </li>
           <li>
             <span class="checklist-num">2</span>
-            <span><strong>Запросить бронь субботнего спа:</strong> подтверждением считается письменный ответ с итоговой суммой с учётом налогов (+5% и +10%). Для Maia Spa нужна бронь за 24 ч.</span>
+            <span><strong>Бронь субботнего спа:</strong> получить письменное подтверждение с итоговой ценой (+5% и +10%).</span>
           </li>
           <li>
             <span class="checklist-num">3</span>
-            <span><strong>Зафиксировать водителя на субботу:</strong> под один выбранный кластер — часы, километраж, туннель (110 тыс.) и бесплатную отмену при ливне.</span>
+            <span><strong>Водитель на субботу:</strong> зафиксировать часы, километраж, туннель (110 тыс.) и отмену при ливне.</span>
           </li>
         </ol>
-      </div>
+      </details>
 
       <div class="cards-stack">
+        <!-- 1. Обед -->
         <article class="spot-card">
-          <div class="spot-top">
-            <div>
-              <span class="spot-time">13:00–14:10 · Обед · Grab 8–10 мин</span>
-              <h3 class="spot-name">Ăn Thôi или Madame Lân</h3>
+          <div class="card-media-pair">
+            <div class="card-media-tile">
+              <img src="img/madame_lan.jpg" alt="Интерьер ресторана Madame Lân у реки Хан" loading="eager" />
+              <span class="media-cap">Madame Lân · зал</span>
+            </div>
+            <div class="card-media-tile">
+              <img src="img/madame_lan_food.jpg" alt="Блюда центральновьетнамской кухни в Madame Lân" loading="eager" />
+              <span class="media-cap">Кухня · Michelin</span>
             </div>
           </div>
-          <p class="spot-meta">114 Bạch Đằng / 04 Bạch Đằng · Michelin Bib Gourmand и Michelin Selected</p>
-          <p class="spot-desc">Центральновьетнамская кухня на западном берегу реки Хан. В Ăn Thôi живая очередь и обед ~200–350 тыс. VND, в Madame Lân просторный двор и блюда по 30–275 тыс. VND (можно без записи). Для спешелти-кофе и бранча — XLIII Coffee (Lot 422 Ngô Thì Sĩ, 8–10 мин Grab).</p>
-          <div class="spot-actions">
-            <a class="btn-sec" data-route-id="an_thoi" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-ghost" data-focus="an_thoi">На карте</button>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">13:00–14:10 · Обед · Grab 8–10 мин</span>
+              <h3 class="spot-name">Madame Lân или Ăn Thôi</h3>
+            </div>
+            <p class="spot-desc">Просторный тёплый двор у реки Хан (Madame Lân) или камерный дом Michelin Bib Gourmand (Ăn Thôi).</p>
+            <p class="spot-budget">200–350 тыс. VND / чел <span>· 400–700 тыс. вдвоём</span></p>
+            <details class="mini-details">
+              <summary>Адреса и кофе рядом</summary>
+              <p>Madame Lân: 04 Bạch Đằng (без записи). Ăn Thôi: 114 Bạch Đằng (живая очередь). Спешелти-кофе: XLIII Coffee (Lot 422 Ngô Thì Sĩ, 8–10 мин Grab).</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="madame_lan" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="madame_lan">На карте</button>
+            </div>
           </div>
         </article>
 
+        <!-- 2. Спа с видом -->
         <article class="spot-card">
-          <div class="spot-top">
+          <div class="card-media-single">
+            <img src="img/inbalance_spa.jpg" alt="Кабинет InBalance Spa в Novotel Danang с видом на реку Хан" loading="eager" />
+            <span class="media-cap">InBalance Spa · Novotel 6F</span>
+          </div>
+          <div class="spot-body">
             <div>
               <span class="spot-time">14:25–16:05 · Спа с видом · 3 мин от обеда</span>
               <h3 class="spot-name">InBalance Spa (Novotel, 6-й этаж)</h3>
             </div>
-          </div>
-          <p class="spot-meta">6F, 36 Bạch Đằng · 09:00–21:00 (последняя запись 19:30)</p>
-          <p class="spot-desc">Прямой вид на реку Хан, открыт внешним гостям. Итоговые цены с налогами: 60 мин ~790 тыс., 90 мин 1,09–1,19 млн, 120 мин 1,89–2,39 млн VND. Закладывай 20 мин на регистрацию, 60 мин массаж и 20 мин спокойного отдыха (сауну — только если врач не против).</p>
-          <p class="spot-note"><strong>Пеший резерв без вида:</strong> Herbal Spa (201 Dương Đình Nghệ, 350 м / 4 мин пешком от дома) — 60 мин 630–680 тыс., 90 мин от 970 тыс. VND. <strong>TIA Wellness</strong> не продаёт дневной вход внешним гостям.</p>
-          <div class="spot-actions">
-            <a class="btn-sec" data-route-id="inbalance" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-ghost" data-focus="inbalance">На карте</button>
+            <p class="spot-desc">Панорамные окна прямо на реку Хан, открыт внешним гостям. Берём массаж 60–90 мин без перегрева.</p>
+            <p class="spot-budget">790 тыс.–1,19 млн VND / чел <span>· 120 мин 1,89–2,39 млн</span></p>
+            <details class="mini-details">
+              <summary>Условия и пеший резерв</summary>
+              <p>36 Bạch Đằng, 09:00–21:00 (последняя запись 19:30), цены с налогами. Сауна — только после ответа врача. Пеший резерв у дома: Herbal Spa (4 мин пешком, 630–970 тыс.).</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="inbalance" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="inbalance">На карте</button>
+            </div>
           </div>
         </article>
 
+        <!-- 3. Набережная -->
         <article class="spot-card">
-          <div class="spot-top">
+          <div class="card-media-single">
+            <img src="img/bach_dang.jpg" alt="Западная набережная Bạch Đằng вдоль реки Хан на закате" loading="eager" />
+            <span class="media-cap">Набережная Bạch Đằng · река Хан</span>
+          </div>
+          <div class="spot-body">
             <div>
               <span class="spot-time">16:05–16:35 · Прогулка · 1,1 км пешком</span>
               <h3 class="spot-name">Западная набережная Bạch Đằng</h3>
             </div>
-          </div>
-          <p class="spot-meta">От Моста реки Хан до Моста Дракона · тихий берег</p>
-          <p class="spot-desc">Спокойный променад вдоль реки, защищённый от океанского ветра. От Novotel до Brilliant Top Bar ровно 1,1 км пешком без спешки — выходишь к террасе аккурат к 16:40.</p>
-          <div class="spot-actions">
-            <a class="btn-sec" data-route-id="brilliant" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-ghost" data-focus="brilliant">На карте</button>
+            <p class="spot-desc">Тихий променад вдоль реки без океанского ветра — ровно 1,1 км от Novotel до террасы на закат.</p>
+            <p class="spot-budget">Бесплатно <span>· выход к террасе к 16:40</span></p>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="brilliant" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="brilliant">На карте</button>
+            </div>
           </div>
         </article>
 
+        <!-- 4. Закат 17:14 (2 фото: Brilliant + Horizon) -->
         <article class="spot-card">
-          <div class="spot-top">
+          <div class="card-media-pair">
+            <div class="card-media-tile">
+              <img src="img/brilliant_bar.jpg" alt="Открытая терраса Brilliant Top Bar на 17 этаже над рекой Хан" loading="eager" />
+              <span class="media-cap">Brilliant Top Bar · 17F</span>
+            </div>
+            <div class="card-media-tile">
+              <img src="img/horizon_bar.jpg" alt="Терраса и лаунжи Horizon Bar на 36 этаже Four Points Danang" loading="eager" />
+              <span class="media-cap">Horizon Bar · 36F</span>
+            </div>
+          </div>
+          <div class="spot-body">
             <div>
               <span class="spot-time">16:40–17:45 · Закат в 17:14 · выбрать один бар</span>
               <h3 class="spot-name">Brilliant Top Bar (17F) или Horizon Bar (36F)</h3>
             </div>
-          </div>
-          <p class="spot-meta">Brilliant: 162 Bạch Đằng (с 16:00) · Horizon: Four Points 36F, 4 мин от дома (с 10:00)</p>
-          <p class="spot-desc"><strong>Brilliant Top Bar</strong> — на западном берегу реки, открывается за час до заката, коктейли 150–500 тыс.+ VND, лучше просить край террасы. <strong>Horizon Bar 36F</strong> — панорама 360° поверх всей застройки на западные горы и реку, напитки от 75–200 тыс.+ VND (добираться 15–20 мин на GrabCar от Novotel).</p>
-          <p class="spot-note"><strong>Почему не пляж и не SKY36:</strong> пляж Микхе смотрит на восток (солнце уходит за здания), а SKY36 открывается в 17:30 — уже после заката.</p>
-          <div class="spot-actions">
-            <a class="btn-sec" data-route-id="horizon" href="https://www.google.com/maps" target="_blank" rel="noopener">В Horizon Bar</a>
-            <button type="button" class="btn-ghost" data-focus="horizon">На карте</button>
+            <p class="spot-desc">Brilliant — уютная терраса прямо над рекой в конце прогулки. Horizon — панорама 360° над городом и океаном в 4 мин от дома.</p>
+            <p class="spot-budget">150–500 тыс. VND / чел <span>· Horizon от 75–200 тыс.+</span></p>
+            <details class="mini-details">
+              <summary>Почему не пляж и не SKY36</summary>
+              <p>Пляж Микхе смотрит на восток (солнце садится за дома), а SKY36 открывается в 17:30 — уже после заката. Brilliant работает с 16:00 (162 Bạch Đằng), Horizon — с 10:00 (Four Points 36F).</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="horizon" href="https://www.google.com/maps" target="_blank" rel="noopener">В Horizon Bar</a>
+              <button type="button" class="btn-ghost" data-focus="horizon">На карте</button>
+            </div>
           </div>
         </article>
 
+        <!-- 5. Ужин -->
         <article class="spot-card">
-          <div class="spot-top">
+          <div class="card-media-single">
+            <img src="img/moc_quan.jpg" alt="Свежий краб в соусе в ресторане Mộc Quán Seafood" loading="eager" />
+            <span class="media-cap">Mộc Quán Seafood · Michelin Selected</span>
+          </div>
+          <div class="spot-body">
             <div>
               <span class="spot-time">18:15–20:00 · Ужин · 4 мин от дома</span>
               <h3 class="spot-name">Mộc Quán Seafood</h3>
             </div>
-          </div>
-          <p class="spot-meta">26 Tô Hiến Thành, Sơn Trà · Michelin Selected · 10:30–22:30</p>
-          <p class="spot-desc">Живые морепродукты по весу и блюда от 100 тыс. VND, ужин ~500–800 тыс. VND на человека, на вечер лучше забронировать стол. Альтернатива для стейков — Olivia's Prime Steakhouse (Indochina Mall 1F, 500 тыс.–2 млн+ VND).</p>
-          <div class="spot-actions">
-            <a class="btn-sec" data-route-id="moc_quan" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-ghost" data-focus="moc_quan">На карте</button>
+            <p class="spot-desc">Живые морепродукты по весу и гриль в 4 минутах от ЖК Brio Ventura. На вечер лучше забронировать стол.</p>
+            <p class="spot-budget">500–800 тыс. VND / чел <span>· 1,0–1,6 млн вдвоём</span></p>
+            <details class="mini-details">
+              <summary>Адрес и альтернатива для стейков</summary>
+              <p>26 Tô Hiến Thành, Sơn Trà (10:30–22:30). Если хочется стейков — Olivia's Prime Steakhouse (Indochina Mall 1F, 500 тыс.–2 млн+ VND).</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="moc_quan" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="moc_quan">На карте</button>
+            </div>
           </div>
         </article>
       </div>
 
       <div class="budget-grid">
         <div class="budget-box">
-          <div class="budget-label">Базовый бюджет пятницы</div>
+          <div class="budget-label">Пятница · базовый день</div>
           <div class="budget-val">2,1–2,5 млн VND</div>
-          <div class="budget-sub">На 1 чел (вдвоём 1,9–2,3 млн/чел): Ăn Thôi + InBalance 60 мин + коктейль + Mộc Quán + Grab.</div>
+          <div class="budget-sub">1 чел (вдвоём 1,9–2,3 млн/чел): обед + InBalance 60 мин + закат + ужин + Grab.</div>
         </div>
         <div class="budget-box">
-          <div class="budget-label">Расширенный бюджет</div>
+          <div class="budget-label">Пятница · расширенный</div>
           <div class="budget-val">4,5–5,5 млн VND</div>
-          <div class="budget-sub">На человека: InBalance 120 мин (2,39 млн) + стейк в Olivia's Prime + коктейли на закате.</div>
+          <div class="budget-sub">На человека: InBalance 120 мин + стейк в Olivia's Prime + коктейли.</div>
         </div>
       </div>
 
-      <button type="button" class="btn-primary" data-goto-tab="sat" data-ux-primary="1">Перейти к выбору субботы (3 кластера)</button>
+      <button type="button" class="btn-primary" data-goto-tab="sat" data-ux-primary="1">Выбрать субботу по фото (3 кластера)</button>
     </section>
 
-    <!-- СУББОТА 05.12 (3 КЛАСТЕРА + РЕЗЕРВ НА ЛИВЕНЬ) -->
+    <!-- СУББОТА 05.12 -->
     <section class="panel" id="panel-sat" role="tabpanel" aria-label="Суббота, 5 декабря">
       <div class="section-head">
         <p class="section-kicker">Суббота, 5 декабря · частный водитель с ожиданием</p>
-        <h2 class="section-title">Выбери один из трёх кластеров</h2>
-        <p class="section-lead">За городом обратный Grab не гарантирован — едем машиной с водителем. Утром в 08:00 проверяем погоду: в ливень переключаемся на резерв внизу.</p>
+        <h2 class="section-title">Выбери кластер глазами</h2>
+        <p class="section-lead">За городом обратный Grab не гарантирован — едем с водителем. В ливень переключаемся на резерв внизу.</p>
       </div>
 
       <div class="callout" role="alert">
-        <span class="callout-title">Важно перед удалением зубов (ORIENT Dental, пн 07.12 13:30)</span>
-        Тепловые процедуры (горячие источники, сауны, прогрев) оплачивать только после ответа клиники. Если ответа нет — выбирать обычный массаж без перегрева.
+        <span class="callout-title">Перед удалением зубов (ORIENT Dental, пн 07.12 13:30)</span>
+        Горячие источники и сауны оплачивать только после ответа врача. Без ответа — обычный массаж без перегрева.
       </div>
 
       <div class="cluster-bar" id="satClusters" role="tablist" aria-label="Кластеры субботы">
         <button type="button" class="cluster-btn active" role="tab" aria-selected="true" data-cluster="A">
-          <span class="cluster-btn-title">A · Источники</span>
+          <span class="cluster-btn-title">A · Онсэн</span>
           <span class="cluster-btn-price">1,5–1,9 млн</span>
         </button>
         <button type="button" class="cluster-btn" role="tab" aria-selected="false" data-cluster="B">
@@ -1064,93 +1166,108 @@
 
       <!-- КЛАСТЕР A -->
       <div class="cluster-panel active" id="cluster-A">
-        <div class="photo-card" style="margin-bottom:14px;">
-          <img src="img/than_tai.jpg" alt="Парк горячих источников Núi Thần Tài в горах к западу от Дананга" loading="lazy" />
-          <figcaption>
-            <span class="photo-place">Источники Núi Thần Tài</span>
-            <span>Linhvvn · CC BY-SA 4.0</span>
-          </figcaption>
-        </div>
-
         <article class="spot-card">
-          <div>
-            <span class="spot-time">09:30–17:00 · ~7,5 ч · Облачно или прохладно</span>
-            <h3 class="spot-name">Кластер A: горячие источники Núi Thần Tài</h3>
+          <div class="card-media-trio">
+            <div class="card-media-tile wide">
+              <img src="img/than_tai_onsen.jpg" alt="Каменные купели японского онсэна Núi Thần Tài в тропической зелени" loading="eager" />
+              <span class="media-cap">Японский онсэн · Núi Thần Tài</span>
+            </div>
+            <div class="card-media-tile wide">
+              <img src="img/than_tai.jpg" alt="Панорама парка горячих источников Núi Thần Tài в горах" loading="eager" />
+              <span class="media-cap">Территория парка в горах</span>
+            </div>
           </div>
-          <p class="spot-meta">Phú Túc, Hòa Vang · ~30 км (45–60 мин) · 08:30–17:30</p>
-          <p class="spot-desc">Природные горячие купели, японский онсэн, соляная и парная сауны, грязевые ванны. Авто с ожиданием 6–8 ч: седан 700–900 тыс. или SUV 750 тыс.–1 млн VND. Билет с обедом Tích Lộc ~755 тыс. (или Nạp Khí с грязью ~935 тыс. VND). Покупать билеты только в день визита и строго после допуска стоматолога.</p>
-          <p class="spot-note"><strong>Бюджет:</strong> 1,5–1,9 млн VND на 1 чел · 1,1–1,4 млн VND/чел вдвоём. Отмена при ливне на трассе QL14G.</p>
-          <div class="spot-actions">
-            <a class="btn-sec" data-route-id="than_tai" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-ghost" data-focus="than_tai">На карте</button>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">09:30–17:00 · ~7,5 ч · Облачно или прохладно</span>
+              <h3 class="spot-name">Кластер A: горячие источники Núi Thần Tài</h3>
+            </div>
+            <p class="spot-desc">Открытые каменные купели в горном лесу, японский онсэн, парные и грязевые ванны в 45–60 мин от дома.</p>
+            <p class="spot-budget">1,5–1,9 млн VND / 1 чел <span>· 1,1–1,4 млн/чел вдвоём</span></p>
+            <details class="mini-details">
+              <summary>Тарифы авто, билеты и отмена</summary>
+              <p>Авто с ожиданием 6–8 ч: седан 700–900 тыс., SUV 750 тыс.–1 млн. Билет с обедом ~755 тыс. (с грязью ~935 тыс.). Покупать в день визита и только после допуска стоматолога. Отмена при ливне на QL14G.</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="than_tai" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="than_tai">На карте</button>
+            </div>
           </div>
         </article>
       </div>
 
       <!-- КЛАСТЕР B -->
       <div class="cluster-panel" id="cluster-B">
-        <div class="photo-grid">
-          <figure class="photo-card">
-            <img src="img/hai_van.jpg" alt="Серпантин перевала Хайван над заливом" loading="lazy" />
-            <figcaption>
-              <span class="photo-place">Перевал Хайван</span>
-              <span>CC BY-SA 4.0</span>
-            </figcaption>
-          </figure>
-          <figure class="photo-card">
-            <img src="img/lang_co.jpg" alt="Берег лагуны Лап Ан и бухта Лангко" loading="lazy" />
-            <figcaption>
-              <span class="photo-place">Лагуна Лап Ан</span>
-              <span>CC BY 4.0</span>
-            </figcaption>
-          </figure>
-        </div>
-
         <article class="spot-card">
-          <div>
-            <span class="spot-time">09:00–18:30 · 9–10 ч · Только ясная погода без тумана</span>
-            <h3 class="spot-name">Кластер B: Хайван → берег Лап Ан → Laguna Lăng Cô</h3>
+          <div class="card-media-trio">
+            <div class="card-media-tile wide">
+              <img src="img/laguna_spa.jpg" alt="Панорамный павильон Banyan Tree Spa в курорте Laguna Lăng Cô" loading="eager" />
+              <span class="media-cap">Banyan Tree Spa · Laguna Lăng Cô</span>
+            </div>
+            <div class="card-media-pair">
+              <div class="card-media-tile">
+                <img src="img/hai_van.jpg" alt="Серпантин перевала Хайван над заливом" loading="eager" />
+                <span class="media-cap">Перевал Хайван</span>
+              </div>
+              <div class="card-media-tile">
+                <img src="img/lang_co.jpg" alt="Берег лагуны Лап Ан и бухта Лангко" loading="eager" />
+                <span class="media-cap">Лагуна Лап Ан</span>
+              </div>
+            </div>
           </div>
-          <p class="spot-meta">Хайван (ворота 70 тыс.) → берег ул. Nguyễn Văn → Banyan Tree / Angsana Spa</p>
-          <p class="spot-desc">Главная видовая дорога региона. Авто на день 9–10 ч: седан 1,65–2,0 млн или SUV 1,9–2,2 млн VND (включая туннель обратно 110 тыс.). В Banyan Tree Spa (10:00–21:00, spa-langco@banyantree.com, +84 234 3695 822) ритуалы 90–120 мин от 3,5 млн++ (~4,04 млн с налогами), сезонные комбо от 2,18 млн++ VND. Альтернатива — Angsana Spa (spa-langco@angsana.com).</p>
-          <p class="spot-note"><strong>Бюджет:</strong> 6,2–6,6 млн VND (с комбо 4,7–5,1 млн) на 1 чел · 5,4–5,6 млн (с комбо 3,9–4,1 млн) на чел вдвоём. Запрос в спа отправлять сегодня.</p>
-          <div class="spot-actions">
-            <a class="btn-sec" data-route-id="laguna" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут до Laguna</a>
-            <button type="button" class="btn-ghost" data-focus="lap_an">Берег Лап Ан</button>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">09:00–18:30 · 9–10 ч · Только ясная погода без тумана</span>
+              <h3 class="spot-name">Кластер B: Хайван → Лап Ан → Laguna Lăng Cô</h3>
+            </div>
+            <p class="spot-desc">Главная видовая дорога над заливом, берег лагуны и спа-павильон Banyan Tree / Angsana в курорте Лангко.</p>
+            <p class="spot-budget">4,7–6,6 млн VND / 1 чел <span>· 3,9–5,6 млн/чел вдвоём</span></p>
+            <details class="mini-details">
+              <summary>Бронь спа, налоги и авто</summary>
+              <p>Авто 9–10 ч: седан 1,65–2,0 млн, SUV 1,9–2,2 млн (вкл. туннель обратно 110 тыс.). Banyan Tree Spa (10:00–21:00, spa-langco@banyantree.com, +84 234 3695 822): 90–120 мин от 3,5 млн++ (~4,04 млн), комбо от 2,18 млн++. Альтернатива: Angsana Spa.</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="laguna" href="https://www.google.com/maps" target="_blank" rel="noopener">В Laguna Spa</a>
+              <button type="button" class="btn-ghost" data-focus="lap_an">На карте</button>
+            </div>
           </div>
         </article>
       </div>
 
       <!-- КЛАСТЕР C -->
       <div class="cluster-panel" id="cluster-C">
-        <div class="photo-grid">
-          <figure class="photo-card">
-            <img src="img/son_tra.jpg" alt="Полуостров Сонча и залив Дананга" loading="lazy" />
-            <figcaption>
-              <span class="photo-place">Полуостров Сонча</span>
-              <span>CC BY-SA 4.0</span>
-            </figcaption>
-          </figure>
-          <figure class="photo-card">
-            <img src="img/linh_ung.jpg" alt="Пагода Линь Ынг на склоне Сонча" loading="lazy" />
-            <figcaption>
-              <span class="photo-place">Пагода Линь Ынг</span>
-              <span>CC BY-SA 3.0</span>
-            </figcaption>
-          </figure>
-        </div>
-
         <article class="spot-card">
-          <div>
-            <span class="spot-time">5–6 ч · Облачно или ясно · отмена гор при ливне</span>
-            <h3 class="spot-name">Кластер C: Сонча и Mi Sol Spa (InterContinental)</h3>
+          <div class="card-media-trio">
+            <div class="card-media-tile wide">
+              <img src="img/misol_spa.jpg" alt="Купольные спа-виллы Mi Sol Spa в лагуне InterContinental Danang" loading="eager" />
+              <span class="media-cap">Mi Sol Spa · InterContinental</span>
+            </div>
+            <div class="card-media-pair">
+              <div class="card-media-tile">
+                <img src="img/son_tra.jpg" alt="Полуостров Сонча и залив Дананга" loading="eager" />
+                <span class="media-cap">Полуостров Сонча</span>
+              </div>
+              <div class="card-media-tile">
+                <img src="img/linh_ung.jpg" alt="Пагода Линь Ынг на склоне Сонча" loading="eager" />
+                <span class="media-cap">Пагода Линь Ынг</span>
+              </div>
+            </div>
           </div>
-          <p class="spot-meta">Пагода Линь Ынг → Bãi Bắc, InterContinental (13–15 км, 25–30 мин + 10 мин КПП)</p>
-          <p class="spot-desc">Актуальное название спа в InterContinental — <strong>Mi Sol Spa</strong> (вместо прежнего HARNN). Внешних гостей пускают строго по подтверждённой брони: misolspa@icdanang.com, +84 236 393 8888. Массажи 60–90 мин 2,688–4,388 млн++ (~3,1–5,1 млн с налогами). Авто на полдня 600–800 тыс. VND (обратный Grab из IC не гарантирован).</p>
-          <p class="spot-note"><strong>Бюджет:</strong> 4,4–6,6 млн VND на 1 чел · 4,1–6,2 млн/чел вдвоём. Открытие верхних горных участков уточнить у водителя утром.</p>
-          <div class="spot-actions">
-            <a class="btn-sec" data-route-id="intercon" href="https://www.google.com/maps" target="_blank" rel="noopener">В InterContinental</a>
-            <button type="button" class="btn-ghost" data-focus="intercon">На карте</button>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">5–6 ч · Облачно или ясно · 25–30 мин + КПП</span>
+              <h3 class="spot-name">Кластер C: Сонча и Mi Sol Spa (InterContinental)</h3>
+            </div>
+            <p class="spot-desc">Короткий выезд на полуостров Сонча и спа-виллы в тропической лагуне InterContinental без долгой дороги.</p>
+            <p class="spot-budget">4,4–6,6 млн VND / 1 чел <span>· 4,1–6,2 млн/чел вдвоём</span></p>
+            <details class="mini-details">
+              <summary>Бронь Mi Sol Spa и авто</summary>
+              <p>Вход внешним гостям строго по подтверждённой брони: misolspa@icdanang.com, +84 236 393 8888. Массаж 60–90 мин 2,688–4,388 млн++ (~3,1–5,1 млн с налогами). Авто на полдня 600–800 тыс. (обратный Grab из IC не гарантирован).</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="intercon" href="https://www.google.com/maps" target="_blank" rel="noopener">В InterContinental</a>
+              <button type="button" class="btn-ghost" data-focus="intercon">На карте</button>
+            </div>
           </div>
         </article>
       </div>
@@ -1158,33 +1275,51 @@
       <!-- РЕЗЕРВ НА ЛИВЕНЬ -->
       <div class="divider-head">
         <h3>Резерв на ливень (если в 08:00 горы закрыты)</h3>
-        <p>При сильном дожде, тумане или предупреждении об оползнях в горы не едем — выбираем один из двух тёплых вариантов.</p>
+        <p>При сильном дожде или тумане в горы не едем — выбираем один из двух тёплых вариантов.</p>
       </div>
 
       <div class="cards-stack">
+        <!-- D1 -->
         <article class="spot-card">
-          <div>
-            <span class="spot-time">Резерв D1 · 4–5 ч · Любая погода</span>
-            <h3 class="spot-name">Maia Spa (Fusion Resort &amp; Villas)</h3>
+          <div class="card-media-single">
+            <img src="img/maia_spa.jpg" alt="Крытый подогреваемый бассейн с водопадом в Maia Spa, Fusion Resort and Villas Danang" loading="eager" />
+            <span class="media-cap">Maia Spa · крытый тёплый бассейн 261 м²</span>
           </div>
-          <p class="spot-meta">Ocean Drive / Trường Sa · ~20–25 мин Grab · крытый подогреваемый бассейн 261 м²</p>
-          <p class="spot-desc">Дневной пакет 2,5 млн VND или массаж 75 мин 1,95 млн VND. Вместе с GrabCar туда-обратно (~400 тыс.) и обедом (~500 тыс.) выходит ~3,4 млн VND (3,2 млн/чел вдвоём). Требует брони за 24 часа — лучше написать сегодня и уточнить бесплатную отмену.</p>
-          <div class="spot-actions">
-            <a class="btn-sec" data-route-id="maia" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-ghost" data-focus="maia">На карте</button>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">Резерв D1 · 4–5 ч · Grab 20–25 мин · любая погода</span>
+              <h3 class="spot-name">Maia Spa (Fusion Resort &amp; Villas)</h3>
+            </div>
+            <p class="spot-desc">Крытый подогреваемый солёный бассейн с водопадами в саду под крышей и полноценный спа-день.</p>
+            <p class="spot-budget">~3,4 млн VND / 1 чел <span>· 3,2 млн/чел вдвоём (с Grab и обедом)</span></p>
+            <details class="mini-details">
+              <summary>Пакеты и правило 24 часов</summary>
+              <p>Дневной пакет 2,5 млн VND или массаж 75 мин 1,95 млн VND. Нужна бронь за 24 часа — лучше написать сегодня и уточнить бесплатную отмену.</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="maia" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="maia">На карте</button>
+            </div>
           </div>
         </article>
 
+        <!-- D2 -->
         <article class="spot-card">
-          <div>
-            <span class="spot-time">Резерв D2 · 2–3 ч · Шторм / ливень</span>
-            <h3 class="spot-name">Городской спа: InBalance (Novotel) или Herbal Spa</h3>
+          <div class="card-media-single">
+            <img src="img/herbal_spa.jpg" alt="Уютный интерьер городского Herbal Spa в Дананге" loading="eager" />
+            <span class="media-cap">Herbal Spa · 4 мин пешком от дома</span>
           </div>
-          <p class="spot-meta">Herbal — 4 мин пешком от дома · InBalance — 8–10 мин Grab</p>
-          <p class="spot-desc">Массаж 60–90 мин без перегрева: 630 тыс.–1,19 млн VND, итоговый бюджет 0,65–1,35 млн VND. Можно записаться в день визита.</p>
-          <div class="spot-actions">
-            <a class="btn-sec" data-route-id="herbal" href="https://www.google.com/maps" target="_blank" rel="noopener">В Herbal Spa</a>
-            <button type="button" class="btn-ghost" data-focus="herbal">На карте</button>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">Резерв D2 · 2–3 ч · Шторм / ливень</span>
+              <h3 class="spot-name">Herbal Spa или InBalance (Novotel)</h3>
+            </div>
+            <p class="spot-desc">Камерный городской массаж 60–90 мин без перегрева и без поездок — можно записаться в день визита.</p>
+            <p class="spot-budget">0,65–1,35 млн VND / чел <span>· 60 мин от 630 тыс.</span></p>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="herbal" href="https://www.google.com/maps" target="_blank" rel="noopener">В Herbal Spa</a>
+              <button type="button" class="btn-ghost" data-focus="herbal">На карте</button>
+            </div>
           </div>
         </article>
       </div>
@@ -1194,68 +1329,66 @@
     <section class="panel" id="panel-sunmon" role="tabpanel" aria-label="Воскресенье и понедельник">
       <div class="section-head">
         <p class="section-kicker">Воскресенье 06.12 и понедельник 07.12</p>
-        <h2 class="section-title">Спокойный Хойан, Мраморные горы и клиника</h2>
-        <p class="section-lead">Воскресенье оставляем лёгким и без перегрева. В понедельник в 13:30 подтверждённый приём в ORIENT Dental.</p>
-      </div>
-
-      <div class="photo-grid">
-        <figure class="photo-card">
-          <img src="img/an_bang.jpg" alt="Песчаный берег пляжа Анбанг возле Хойана" loading="lazy" />
-          <figcaption>
-            <span class="photo-place">Пляж Анбанг</span>
-            <span>CC BY-SA 2.0</span>
-          </figcaption>
-        </figure>
-        <figure class="photo-card">
-          <img src="img/hoi_an.jpg" alt="Старый город Хойан с фонарями на реке" loading="lazy" />
-          <figcaption>
-            <span class="photo-place">Старый город Хойан</span>
-            <span>CC0</span>
-          </figcaption>
-        </figure>
+        <h2 class="section-title">Хойан, Мраморные горы и клиника</h2>
       </div>
 
       <div class="cards-stack">
         <article class="spot-card">
-          <div>
-            <span class="spot-time">Вс 06.12 · GrabCar 280–380 тыс. или авто на день 1,2–1,5 млн</span>
-            <h3 class="spot-name">Чакуэ → пляж Анбанг → Старый город Хойан</h3>
+          <div class="card-media-pair">
+            <div class="card-media-tile">
+              <img src="img/an_bang.jpg" alt="Песчаный берег пляжа Анбанг возле Хойана" loading="eager" />
+              <span class="media-cap">Пляж Анбанг</span>
+            </div>
+            <div class="card-media-tile">
+              <img src="img/hoi_an.jpg" alt="Старый город Хойан с фонарями на реке" loading="eager" />
+              <span class="media-cap">Старый город Хойан</span>
+            </div>
           </div>
-          <p class="spot-meta">22–28 км от дома (30–50 мин) · Grab обратно есть, но в 17:00–19:00 наценка +20–50%</p>
-          <p class="spot-desc">Зелёная деревня трав Чакуэ, спокойный обед на пляже Анбанг и вечерняя прогулка по старому Хойану. Возвращаться лучше до поздней ночи, чтобы выспаться перед стоматологией.</p>
-          <div class="spot-actions">
-            <a class="btn-sec" data-route-id="hoi_an" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут в Хойан</a>
-            <button type="button" class="btn-ghost" data-focus="hoi_an">На карте</button>
-          </div>
-        </article>
-
-        <article class="spot-card">
-          <div>
-            <span class="spot-time">Пн 07.12 · Утром (по желанию) · Grab 18–25 мин</span>
-            <h3 class="spot-name">Мраморные горы (Thủy Sơn)</h3>
-          </div>
-          <p class="spot-meta">16.004020, 108.262775 · GrabCar 120–170 тыс. VND в одну сторону</p>
-          <p class="spot-desc">Известняковые пещеры и храмы в 10 км от дома. Обратный Grab проще поймать у главной трассы; если хочется без спешки до клиники, можно взять авто туда-обратно с ожиданием 2 ч (500–600 тыс. VND).</p>
-          <div class="photo-card" style="margin-top:4px;">
-            <img src="img/marble_cave.jpg" alt="Пещера в Мраморных горах Thủy Sơn" loading="lazy" />
-            <figcaption>
-              <span class="photo-place">Мраморные горы (Thủy Sơn)</span>
-              <span>CC BY-SA 4.0</span>
-            </figcaption>
-          </div>
-          <div class="spot-actions">
-            <a class="btn-sec" data-route-id="marble" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-ghost" data-focus="marble">На карте</button>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">Вс 06.12 · 30–50 мин GrabCar · лёгкий день без перегрева</span>
+              <h3 class="spot-name">Чакуэ → пляж Анбанг → Старый город Хойан</h3>
+            </div>
+            <p class="spot-desc">Спокойный обед у моря на Анбанге и вечерние фонари старого Хойана. Возвращаемся не поздно перед клиникой.</p>
+            <p class="spot-budget">GrabCar 280–380 тыс. в сторону <span>· или авто на день 1,2–1,5 млн</span></p>
+            <details class="mini-details">
+              <summary>Обратный трансфер</summary>
+              <p>22–28 км от дома. Обратный Grab есть, но с 17:00 до 19:00 бывает наценка +20–50%.</p>
+            </details>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="hoi_an" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут в Хойан</a>
+              <button type="button" class="btn-ghost" data-focus="hoi_an">На карте</button>
+            </div>
           </div>
         </article>
 
         <article class="spot-card">
-          <div>
-            <span class="spot-time">Пн 07.12 · 13:30 · Подтверждённый приём</span>
-            <h3 class="spot-name">ORIENT Dental — удаление зубов</h3>
+          <div class="card-media-single">
+            <img src="img/marble_cave.jpg" alt="Пещера со светом в Мраморных горах Thủy Sơn" loading="eager" />
+            <span class="media-cap">Мраморные горы · Thủy Sơn</span>
           </div>
-          <p class="spot-meta">84 Châu Thị Vĩnh Tế · ~10 мин на Grab от дома</p>
-          <p class="spot-desc">Четыре вопроса клинике заранее: 1) допустимы ли источники и сауна в субботу; 2) местная анестезия или седация и ограничения по еде; 3) режим лекарств (антикоагулянты самостоятельно не отменять); 4) ограничения после удаления и план при осложнениях.</p>
+          <div class="spot-body">
+            <div>
+              <span class="spot-time">Пн 07.12 · Утром (по желанию) · Grab 18–25 мин</span>
+              <h3 class="spot-name">Мраморные горы (Thủy Sơn)</h3>
+            </div>
+            <p class="spot-desc">Известняковые пещеры и храмы в 10 км от дома — удобно успеть спокойно до клиники.</p>
+            <p class="spot-budget">GrabCar 120–170 тыс. в сторону <span>· авто с ожиданием 2 ч 500–600 тыс.</span></p>
+            <div class="spot-actions">
+              <a class="btn-sec" data-route-id="marble" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+              <button type="button" class="btn-ghost" data-focus="marble">На карте</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="clinic-card">
+          <span class="clinic-kicker">Пн 07.12 · 13:30 · Подтверждённый приём</span>
+          <h3 class="spot-name">ORIENT Dental — удаление зубов</h3>
+          <p class="spot-desc">84 Châu Thị Vĩnh Tế (~10 мин Grab от дома). Написать заранее, чтобы подтвердить режим до и после операции.</p>
+          <details class="mini-details">
+            <summary>4 вопроса клинике заранее</summary>
+            <p>1) Допустимы ли источники и сауна в субботу; 2) местная анестезия или седация и ограничения по еде; 3) режим лекарств (антикоагулянты самостоятельно не отменять); 4) ограничения после удаления и план при осложнениях.</p>
+          </details>
           <div class="spot-actions">
             <a class="btn-sec" data-route-id="orient" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут в клинику</a>
             <button type="button" class="btn-ghost" data-focus="orient">На карте</button>
@@ -1268,8 +1401,8 @@
     <section class="panel" id="panel-legal" role="tabpanel" aria-label="Транспорт и правила">
       <div class="section-head">
         <p class="section-kicker">Законный транспорт и статус прав · 04.12.2026</p>
-        <h2 class="section-title">Как ездим и почему без байка за рулём</h2>
-        <p class="section-lead">Все поездки — пассажиром на Grab или в частной машине с водителем. Это снимает риски штрафов, задержания байка и отказа по страховке.</p>
+        <h2 class="section-title">Как ездим без байка за рулём</h2>
+        <p class="section-lead">Все поездки — пассажиром на Grab или в авто с водителем. Это снимает риски штрафов, задержания ТС и отказа по страховке.</p>
       </div>
 
       <div class="spoiler open" data-spoiler>
@@ -1281,24 +1414,24 @@
           <div class="kv-list">
             <div class="kv-row">
               <div class="kv-head">
-                <span class="kv-name">GrabCar Rent (по городу)</span>
+                <span class="kv-name">GrabCar Rent (город)</span>
                 <span class="kv-val">~650 тыс. / 4 ч</span>
               </div>
-              <div class="kv-sub">4 ч / 60 км ~650 тыс. VND, 8 ч / 100 км ~1,2 млн (4 места) или 1,3 млн (7 мест). Завершение строго в пределах Дананга.</div>
+              <div class="kv-sub">4 ч / 60 км ~650 тыс., 8 ч / 100 км ~1,2 млн (4 места) или 1,3 млн (7 мест). Завершение в пределах Дананга.</div>
             </div>
             <div class="kv-row">
               <div class="kv-head">
-                <span class="kv-name">Частное авто с водителем</span>
+                <span class="kv-name">Авто с водителем</span>
                 <span class="kv-val">600 тыс.–2,0 млн</span>
               </div>
-              <div class="kv-sub">Сонча 3–4 ч: 600–800 тыс.; Núi Thần Tài 6–8 ч: 700–900 тыс.; Хайван + Laguna 9–10 ч: 1,65–2,0 млн (вкл. туннель 110 тыс.). Операторы: Da Nang Chill Ride, Danang to Hoi An, VM Car, Klook.</div>
+              <div class="kv-sub">Сонча 3–4 ч: 600–800 тыс.; Núi Thần Tài 6–8 ч: 700–900 тыс.; Хайван + Laguna 9–10 ч: 1,65–2,0 млн (вкл. туннель 110 тыс.).</div>
             </div>
             <div class="kv-row">
               <div class="kv-head">
                 <span class="kv-name">Easy Rider (пассажиром)</span>
                 <span class="kv-val">1,2–1,35 млн / чел</span>
               </div>
-              <div class="kv-sub">Лицензированный водитель, шлем, дождевик (8 ч кольцо). До поездки обязательно проверить покрытие пассажира мотоцикла в личном страховом полисе.</div>
+              <div class="kv-sub">Лицензированный водитель, шлем, дождевик (8 ч). Проверить покрытие пассажира мотоцикла в страховке.</div>
             </div>
           </div>
         </div>
@@ -1316,14 +1449,14 @@
                 <span class="kv-name">Почему права не подходят</span>
                 <span class="kv-val">UNTC 04.12.2026</span>
               </div>
-              <div class="kv-sub">Индонезия не ратифицировала Венскую конвенцию 1968 года и не участвует в Женевской 1949 года. В мае 2026 в Кханьхоа полиция задержала байк гражданина РФ с индонезийскими правами и оштрафовала владельца; в Дананге с мая идут усиленные проверки на побережье и Сонча.</div>
+              <div class="kv-sub">Индонезия не ратифицировала Венскую конвенцию 1968 года и не участвует в Женевской 1949 года. Во Вьетнаме такие права не признаются.</div>
             </div>
             <div class="kv-row">
               <div class="kv-head">
                 <span class="kv-name">Байк до 125 см³ без прав</span>
                 <span class="kv-val">2–4 млн VND</span>
               </div>
-              <div class="kv-sub">Decree 168/2024, ст. 18 п. 5 + временное задержание байка до вынесения постановления.</div>
+              <div class="kv-sub">Decree 168/2024, ст. 18 п. 5 + временное задержание байка.</div>
             </div>
             <div class="kv-row">
               <div class="kv-head">
@@ -1334,10 +1467,10 @@
             </div>
             <div class="kv-row">
               <div class="kv-head">
-                <span class="kv-name">Передача байка без прав (владелец)</span>
+                <span class="kv-name">Передача байка без прав</span>
                 <span class="kv-val">8–20 млн VND</span>
               </div>
-              <div class="kv-sub">8–10 млн VND для физлица и 16–20 млн VND для юрлица (ст. 32 п. 10) плюс расходы за простой и эвакуацию.</div>
+              <div class="kv-sub">8–10 млн для физлица, 16–20 млн для юрлица (ст. 32 п. 10) плюс простой и эвакуация.</div>
             </div>
           </div>
         </div>
@@ -1345,12 +1478,12 @@
 
       <div class="callout callout-neutral">
         <span class="callout-title">Что закрепить письменно при заказе авто</span>
-        Итоговый маршрут и остановки, лимит часов и километров, ставку переработки, включён ли туннель Хайван (110 тыс. VND) и бесплатную отмену утром при ливне.
+        Маршрут и остановки, лимит часов и километров, переработку, туннель Хайван (110 тыс. VND) и бесплатную отмену при ливне.
       </div>
     </section>
 
     <footer class="page-footer">
-      Актуально на 04.12.2026 (местное время Дананг) · Координаты проверены по OpenStreetMap на суше · Тарифы спа и авто подтверждать письменно перед оплатой.
+      Актуально на 04.12.2026 (Дананг) · Координаты проверены по OpenStreetMap на суше · Тарифы спа и авто подтверждать письменно.
     </footer>
   </main>
 
@@ -1373,7 +1506,7 @@
         },
         madame_lan: {
           id: 'madame_lan', num: '2', group: 'fri',
-          tag: 'Пт · Обед (альтернатива)', name: 'Madame Lân (Michelin Selected)',
+          tag: 'Пт · Обед 13:00', name: 'Madame Lân (Michelin Selected)',
           eta: '8–10 мин Grab · 04 Bạch Đằng', lat: 16.081355, lon: 108.222967
         },
         inbalance: {
