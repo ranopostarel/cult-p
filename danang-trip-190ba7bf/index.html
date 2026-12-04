@@ -1018,12 +1018,409 @@
     }
 
     .leaflet-control-attribution a { color: var(--text-ter) !important; }
+  
+    /* === v5 Food Catalog (102 places) === */
+    .tab-row-3-top {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid var(--border);
+    }
+
+    .food-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    #panel-food .section-head {
+      margin-bottom: 12px;
+    }
+
+    .food-search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .food-search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .food-search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 42px 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .food-search-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .food-search-input::placeholder { color: var(--text-ter); }
+    .food-search-input:focus { border-color: var(--text); }
+
+    .food-search-clear {
+      position: absolute;
+      right: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border: 0;
+      background: transparent;
+      color: var(--text-sec);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .food-search-clear.visible { display: inline-flex; }
+
+    .food-sort-select {
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      flex-shrink: 0;
+      max-width: 48%;
+    }
+
+    .chip-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 1px;
+    }
+
+    .chip-strip::-webkit-scrollbar { display: none; }
+
+    .fchip {
+      min-height: 40px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sec);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .fchip:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .fchip.active {
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      border-color: var(--cta-bg);
+      font-weight: 600;
+    }
+
+    .fchip .fchip-cnt {
+      font-size: 12px;
+      color: var(--text-ter);
+    }
+
+    .fchip.active .fchip-cnt {
+      color: #3a3a42;
+    }
+
+    .fchip-toggle.active {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .fchip-toggle.active .fchip-cnt {
+      color: var(--text-sec);
+    }
+
+    .food-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-sec);
+      padding: 2px 0;
+    }
+
+    .food-reset-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .food-reset-link:hover { background: var(--surface-2); }
+
+    .media-badges-left {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      max-width: calc(100% - 138px);
+      pointer-events: none;
+    }
+
+    .media-badge-pill {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(13, 13, 15, 0.82);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .media-badge-pill.pill-fri {
+      color: var(--accent);
+      border: 1px solid rgba(229, 169, 60, 0.45);
+    }
+
+    .media-badge-pill.pill-mich {
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .food-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 12.5px;
+      color: var(--text-sec);
+    }
+
+    .food-rating {
+      color: var(--text);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .food-rating-rev {
+      color: var(--text-ter);
+      font-weight: 400;
+    }
+
+    .food-hours-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      font-size: 12.5px;
+      color: var(--text-ter);
+    }
+
+    .food-warn-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 169, 60, 0.32);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .food-order {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-sec);
+      line-height: 1.42;
+    }
+
+    .food-order strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .food-danya-note {
+      margin: 0;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-sec);
+      line-height: 1.4;
+    }
+
+    .food-danya-note strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .food-more-wrap {
+      margin-top: 14px;
+    }
+
+    .food-empty {
+      padding: 28px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+      color: var(--text-sec);
+      font-size: 14px;
+    }
+
+    .food-empty p {
+      margin: 0 0 12px;
+    }
+
+    .pin-food {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #3a3a44;
+      color: #0d0d0f;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1.5px solid #a8a8b4;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    .pin-food.is-danya {
+      width: 22px;
+      height: 22px;
+      background: #e5a93c;
+      color: #0d0d0f;
+      font-size: 11px;
+      border: 1.5px solid #f2f2f5;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .legend-danya {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #e5a93c;
+      color: #0d0d0f;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid #f2f2f5;
+      flex-shrink: 0;
+    }
+
+    .legend-research {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #3a3a44;
+      border: 1.5px solid #a8a8b4;
+      flex-shrink: 0;
+    }
+
+    .popup-food-head {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .popup-photo {
+      display: block;
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #141416;
+    }
+
+    .popup-food-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .popup-food-info .popup-title {
+      margin-bottom: 2px;
+      line-height: 1.22;
+    }
+
+    .popup-food-info .popup-eta {
+      margin-bottom: 0;
+      font-size: 12px;
+    }
+
+    .map-legend-food {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .map-legend-food::-webkit-scrollbar { display: none; }
+
+    .map-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-ter);
+      white-space: nowrap;
+    }
+
   </style>
 </head>
 <body>
-  <main class="container" data-ux-screen="danang_trip_v4" data-ux-state="ideal">
+  <main class="container" data-ux-screen="danang_trip_v5" data-ux-state="ideal">
     <header class="hero">
-      <p class="hero-eyebrow">Путеводитель · 4–7 декабря 2026 · v4</p>
+      <p class="hero-eyebrow">Путеводитель · 4–7 декабря 2026 · v5</p>
       <h1>Дананг без суеты</h1>
       <p class="hero-meta">
         Старт: <strong>ЖК Brio Ventura</strong> (30 An Đồn 5) · Только <strong>Grab</strong> и <strong>авто с водителем</strong>
@@ -1035,16 +1432,15 @@
     </header>
 
     <nav class="tab-nav" id="dayTabs" role="tablist" aria-label="Разделы поездки">
-      <div class="tab-row tab-row-4">
+      <div class="tab-row tab-row-3-top">
         <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="fri">Пт 4</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sat">Сб 5</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sunmon">Вс–Пн</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="legal">Транспорт</button>
       </div>
       <div class="tab-row tab-row-3">
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="breakfast">Завтраки</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="lunch">Обеды</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="food">Еда · 102</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="spa">Бани и массаж</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="legal">Транспорт</button>
       </div>
     </nav>
 
@@ -1055,8 +1451,8 @@
       </div>
       <div class="map-wrap">
         <div id="tripMap" aria-label="Интерактивная карта точек Дананга"></div>
-        <div class="map-caption">
-          <span><span class="legend-home">Д</span>Дом (Brio Ventura)</span>
+        <div class="map-caption" id="mapCaption">
+          <span><span class="legend-home"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M8 2.2 2 7.2h1.7V13h3.1V9.5h2.4V13h3.1V7.2H14L8 2.2z"/></svg></span>Дом (Brio Ventura)</span>
           <span><span class="legend-pin"></span>Точки маршрута (суша)</span>
         </div>
       </div>
@@ -1586,342 +1982,58 @@
       </div>
     </section>
 
-    <!-- ЗАВТРАКИ (6 мест, все из карты Дани) -->
-    <section class="panel" id="panel-breakfast" role="tabpanel" aria-label="Завтраки и кофейни">
+    <!-- КАТАЛОГ ЕДЫ · 102 МЕСТА (v5) -->
+    <section class="panel" id="panel-food" role="tabpanel" aria-label="Каталог еды Дананга, 102 места">
       <div class="section-head">
-        <p class="section-kicker">Завтраки и спешелти-кофе · 6 мест из карты Дани</p>
-        <h2 class="section-title">Завтраки без промахов</h2>
-        <p class="section-lead">Три фаворита (The Hideout, Sodo, Tabiji) стоят в одном переулке 72 Nguyễn Văn Thoại — удобно совместить завтрак, выпечку и работу.</p>
+        <p class="section-kicker">Каталог еды · 45 с карты Дани + 57 новых мест</p>
+        <h2 class="section-title">Где есть и пить кофе в Дананге</h2>
+        <p class="section-lead">Все 102 места проверены на декабрь 2026. Карта сверху обновляется под выбранные фильтры.</p>
       </div>
 
-      <div class="cards-stack">
-        <!-- B1. The Hideout Cafe -->
-        <article class="spot-card">
-          <div class="card-media-single">
-            <img src="img/hideout.jpg" alt="Смузи-боул с фруктами и гранолой на завтрак в The Hideout Cafe" loading="lazy" />
-            <span class="media-cap">The Hideout Cafe · 4.7★</span>
-            <span class="media-badge">Из карты Дани</span>
+      <div class="food-controls" id="foodControls">
+        <div class="food-search-row">
+          <div class="food-search-wrap">
+            <input type="text" inputmode="search" id="foodSearch" class="food-search-input" placeholder="Поиск" autocomplete="off" aria-label="Поиск по каталогу еды" />
+            <button type="button" id="foodSearchClear" class="food-search-clear" aria-label="Очистить поиск">×</button>
           </div>
-          <div class="spot-body">
-            <div>
-              <span class="spot-time">07:00–22:00 · Grab ~7 мин (2,1 км)</span>
-              <h3 class="spot-name">The Hideout Cafe</h3>
-            </div>
-            <p class="spot-desc">Спрятанное зелёное кафе-дворик и главный бранч-фаворит Дани с собственной далатской арабикой.</p>
-            <p class="spot-budget">120–250 тыс. ₫ (~400–825 ₽) <span>· завтрак с напитком</span></p>
-            <p class="spot-note"><strong>Что брать:</strong> Full English, Eggs Benedict, Avocado Toast или панкейки + кокосовый/яичный кофе.</p>
-            <details class="mini-details">
-              <summary>Адрес и бронь</summary>
-              <p>72/24 Nguyễn Văn Thoại, An Thượng (~4 мин от Mỹ Khê). Бронь не нужна.</p>
-            </details>
-            <div class="spot-actions">
-              <a class="btn-sec" data-route-id="hideout" href="https://www.google.com/maps/search/?api=1&query=The%20Hideout%20Cafe%2C%2072/24%20Nguyen%20Van%20Thoai%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
-              <button type="button" class="btn-ghost" data-focus="hideout">На карте</button>
-            </div>
-          </div>
-        </article>
+          <select id="foodSort" class="food-sort-select" aria-label="Сортировка">
+            <option value="danya_rating">Даня + рейтинг</option>
+            <option value="nearest">Ближе к Brio</option>
+          </select>
+        </div>
 
-        <!-- B2. Sodo Sourdough & drinks -->
-        <article class="spot-card">
-          <div class="card-media-single">
-            <img src="img/sodo.jpg" alt="Пекарня Sodo Sourdough с витриной свежей выпечки" style="object-position: center 42%" loading="lazy" />
-            <span class="media-cap">Sodo Sourdough · 4.8★</span>
-            <span class="media-badge">Из карты Дани</span>
-          </div>
-          <div class="spot-body">
-            <div>
-              <span class="spot-time">08:00–17:00 · соседняя дверь с Hideout</span>
-              <h3 class="spot-name">Sodo Sourdough &amp; drinks</h3>
-            </div>
-            <p class="spot-desc">Ремесленная пекарня на закваске и слоёная выпечка из фаворитов Дани — пекут до распродажи, лучше приходить до обеда.</p>
-            <p class="spot-budget">40–180 тыс. ₫ (~130–595 ₽) <span>· кофе от 40 тыс. ₫</span></p>
-            <p class="spot-note"><strong>Что брать:</strong> круассан с лососем и яйцом (145 тыс. ₫), фокачча с мортаделлой (179 тыс. ₫), миндальный круассан (59 тыс. ₫).</p>
-            <details class="mini-details">
-              <summary>Адрес и бронь</summary>
-              <p>72/26 Nguyễn Văn Thoại, An Thượng (~7 мин Grab от дома). Бронь не нужна.</p>
-            </details>
-            <div class="spot-actions">
-              <a class="btn-sec" data-route-id="sodo" href="https://www.google.com/maps/search/?api=1&query=Sodo%20Sourdough%20%26%20drinks%2C%2072/26%20Nguyen%20Van%20Thoai%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
-              <button type="button" class="btn-ghost" data-focus="sodo">На карте</button>
-            </div>
-          </div>
-        </article>
+        <div class="chip-strip" id="foodCatChips" role="group" aria-label="Категории еды">
+          <button type="button" class="fchip active" data-cat="all">Все <span class="fchip-cnt">102</span></button>
+          <button type="button" class="fchip" data-cat="breakfast">Завтраки <span class="fchip-cnt">14</span></button>
+          <button type="button" class="fchip" data-cat="coffee">Кофе <span class="fchip-cnt">21</span></button>
+          <button type="button" class="fchip" data-cat="vietnamese">Вьетнамская <span class="fchip-cnt">19</span></button>
+          <button type="button" class="fchip" data-cat="seafood">Морепродукты <span class="fchip-cnt">7</span></button>
+          <button type="button" class="fchip" data-cat="asia">Азия <span class="fchip-cnt">16</span></button>
+          <button type="button" class="fchip" data-cat="euro_grill">Европа и гриль <span class="fchip-cnt">13</span></button>
+          <button type="button" class="fchip" data-cat="dinner_bars">Ужины и бары <span class="fchip-cnt">12</span></button>
+        </div>
 
-        <!-- B3. Tabiji Coffee -->
-        <article class="spot-card">
-          <div class="card-media-single">
-            <img src="img/tabiji.jpg" alt="Фасад и вход минималистичной кофейни Tabiji Coffee" loading="lazy" />
-            <span class="media-cap">Tabiji Coffee · 4.8★</span>
-            <span class="media-badge">Из карты Дани</span>
-          </div>
-          <div class="spot-body">
-            <div>
-              <span class="spot-time">07:30–19:30 · тот же переулок 72</span>
-              <h3 class="spot-name">Tabiji Coffee</h3>
-            </div>
-            <p class="spot-desc">Спокойная кофейня в стиле Japandi с быстрым Wi-Fi и розетками — лучший вариант поработать после завтрака.</p>
-            <p class="spot-budget">70–130 тыс. ₫ (~230–430 ₽) <span>· напиток и десерт</span></p>
-            <p class="spot-note"><strong>Что брать:</strong> матча-латте, Tokyo Latte, эспрессо с апельсином + баскский или японский чизкейк.</p>
-            <details class="mini-details">
-              <summary>Адрес и бронь</summary>
-              <p>K 72/36 Nguyễn Văn Thoại, An Thượng (~7 мин Grab от дома). Бронь не нужна.</p>
-            </details>
-            <div class="spot-actions">
-              <a class="btn-sec" data-route-id="tabiji" href="https://www.google.com/maps/search/?api=1&query=Tabiji%20Coffee%2C%20K%2072/36%20Nguyen%20Van%20Thoai%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
-              <button type="button" class="btn-ghost" data-focus="tabiji">На карте</button>
-            </div>
-          </div>
-        </article>
+        <div class="chip-strip" id="foodFlagChips" role="group" aria-label="Фильтры Дани и Michelin">
+          <button type="button" class="fchip fchip-toggle" id="toggleDanya" aria-pressed="false">Из карты Дани <span class="fchip-cnt">45</span></button>
+          <button type="button" class="fchip fchip-toggle" id="toggleMichelin" aria-pressed="false">Michelin <span class="fchip-cnt">18</span></button>
+        </div>
 
-        <!-- B4. Oslow Coffee -->
-        <article class="spot-card">
-          <div class="card-media-single">
-            <img src="img/oslow.jpg" alt="Веранда и витрина спешелти-кофейни Oslow Coffee" loading="lazy" />
-            <span class="media-cap">Oslow Coffee · 4.9★ · 7 мин пешком</span>
-            <span class="media-badge">Из карты Дани</span>
-          </div>
-          <div class="spot-body">
-            <div>
-              <span class="spot-time">07:00–22:00 (в будни иногда до 19:00) · 620 м</span>
-              <h3 class="spot-name">Oslow Coffee</h3>
-            </div>
-            <p class="spot-desc">Ближайшая к дому спешелти-кофейня с европейской подачей, уютной верандой и сильными десертами; декаф и овсяное молоко без доплаты.</p>
-            <p class="spot-budget">45–110 тыс. ₫ (~150–365 ₽) <span>· кофе и выпечка</span></p>
-            <p class="spot-note"><strong>Что брать:</strong> фильтр или латте на овсяном молоке + чизкейк или свежая выпечка с витрины.</p>
-            <details class="mini-details">
-              <summary>Адрес и бронь</summary>
-              <p>89 Sương Nguyệt Anh, An Hải (~7 мин пешком / 3 мин Grab от дома). Бронь не нужна.</p>
-            </details>
-            <div class="spot-actions">
-              <a class="btn-sec" data-route-id="oslow" href="https://www.google.com/maps/search/?api=1&query=Oslow%20Coffee%2C%2089%20Suong%20Nguyet%20Anh%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
-              <button type="button" class="btn-ghost" data-focus="oslow">На карте</button>
-            </div>
-          </div>
-        </article>
+        <div class="chip-strip" id="foodDistChips" role="group" aria-label="Районы Дананга">
+          <button type="button" class="fchip active" data-dist="all">Все районы</button>
+          <button type="button" class="fchip" data-dist="an_thuong">Ан Тхыонг</button>
+          <button type="button" class="fchip" data-dist="hai_chau">Хайтяу</button>
+          <button type="button" class="fchip" data-dist="son_tra">Шонча</button>
+        </div>
 
-        <!-- B5. Ùmm Banh Mi & Cafe -->
-        <article class="spot-card">
-          <div class="card-media-single">
-            <img src="img/umm_banh_mi.jpg" alt="Зелёный фасад кафе Ùmm Banh Mi and Cafe" style="object-position: center 45%" loading="lazy" />
-            <span class="media-cap">Ùmm Banh Mi &amp; Cafe · 4.7★</span>
-            <span class="media-badge">Из карты Дани</span>
-          </div>
-          <div class="spot-body">
-            <div>
-              <span class="spot-time">07:00–22:00 · Grab ~8 мин (2,6 км)</span>
-              <h3 class="spot-name">Ùmm Banh Mi &amp; Cafe</h3>
-            </div>
-            <p class="spot-desc">Чистое современное вьетнамское кафе со свежим хрустящим бань ми и кофе — без уличного риска для желудка.</p>
-            <p class="spot-budget">45–70 тыс. ₫ (~150–230 ₽) бань ми <span>· кофе 30–70 тыс. ₫ (~100–230 ₽)</span></p>
-            <p class="spot-note"><strong>Что брать:</strong> фирменный Brie Cheese Banh Mi (бри + паштет), свинина гриль Heo Quay + холодный кокосовый кофе.</p>
-            <details class="mini-details">
-              <summary>Адрес и бронь</summary>
-              <p>179 Lê Quang Đạo, An Thượng (~4 мин от Mỹ Khê). Бронь не нужна.</p>
-            </details>
-            <div class="spot-actions">
-              <a class="btn-sec" data-route-id="umm_banh_mi" href="https://www.google.com/maps/search/?api=1&query=Umm%20Banh%20Mi%20%26%20Cafe%2C%20179%20Le%20Quang%20Dao%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
-              <button type="button" class="btn-ghost" data-focus="umm_banh_mi">На карте</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- B6. Little HaNoi Egg Coffee -->
-        <article class="spot-card">
-          <div class="card-media-single">
-            <img src="img/little_hanoi.jpg" alt="Зал кофейни Little HaNoi Egg Coffee в Дананге" style="object-position: center 55%" loading="lazy" />
-            <span class="media-cap">Little HaNoi Egg Coffee · 4.7★</span>
-            <span class="media-badge">Из карты Дани</span>
-          </div>
-          <div class="spot-body">
-            <div>
-              <span class="spot-time">07:00–22:00 · Grab ~8 мин (2,4 км)</span>
-              <h3 class="spot-name">Little HaNoi Egg Coffee</h3>
-            </div>
-            <p class="spot-desc">Ханойский яичный кофе по классическому рецепту 1946 года и полноценная кухня завтраков с тостами и яйцами.</p>
-            <p class="spot-budget">110–220 тыс. ₫ (~365–725 ₽) <span>· завтрак с кофе</span></p>
-            <p class="spot-note"><strong>Что брать:</strong> Egg Coffee (40 тыс. ₫), солёный/кокосовый кофе (55 тыс. ₫), тост Бенедикт или авокадо (70–180 тыс. ₫).</p>
-            <details class="mini-details">
-              <summary>Адрес и бронь</summary>
-              <p>65 Đỗ Bá, Bắc Mỹ An / An Thượng (~4 мин от Mỹ Khê). Бронь не нужна.</p>
-            </details>
-            <div class="spot-actions">
-              <a class="btn-sec" data-route-id="little_hanoi" href="https://www.google.com/maps/search/?api=1&query=Little%20HaNoi%20Egg%20Coffee%2C%2065%20Do%20Ba%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
-              <button type="button" class="btn-ghost" data-focus="little_hanoi">На карте</button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ОБЕДЫ (6 мест, все из карты Дани, без дублей v3.2) -->
-    <section class="panel" id="panel-lunch" role="tabpanel" aria-label="Обеды">
-      <div class="section-head">
-        <p class="section-kicker">Обеды · 6 мест из карты Дани · без дублей пятницы</p>
-        <h2 class="section-title">Где пообедать по настроению</h2>
-        <p class="section-lead">Япония, южный Вьетнам, пельмени, морепродукты у пляжа и фьюжн в центре. У Maruten и Reden есть дневной перерыв.</p>
+        <div class="food-status-bar">
+          <span id="foodCountLabel">Показано 20 из 102</span>
+          <button type="button" id="foodResetBtn" class="food-reset-link" style="display:none">Сбросить</button>
+        </div>
       </div>
 
-      <div class="cards-stack">
-        <!-- L1. Maruten Sushi-Soba -->
-        <article class="spot-card">
-          <div class="card-media-single">
-            <img src="img/maruten.jpg" alt="Вечерний фасад японского ресторана Maruten Sushi-Soba" loading="lazy" />
-            <span class="media-cap">Maruten Sushi-Soba · 4.7★</span>
-            <span class="media-badge">Из карты Дани</span>
-          </div>
-          <div class="spot-body">
-            <div>
-              <span class="spot-time">11:00–15:00 и 17:00–22:00 · <span class="spot-warn">перерыв 15:00–17:00</span></span>
-              <h3 class="spot-name">Maruten Sushi-Soba</h3>
-            </div>
-            <p class="spot-desc">Аутентичный японский ресторан из фаворитов Дани: ручная гречневая лапша соба, свежие суши и сашими без туристической халтуры.</p>
-            <p class="spot-budget">300–550 тыс. ₫ (~990–1 815 ₽) <span>· блюда от 100–250 тыс. ₫</span></p>
-            <p class="spot-note"><strong>Что брать:</strong> холодная или горячая соба с темпурой/гребешком, сеты нигири и сашими.</p>
-            <details class="mini-details">
-              <summary>Адрес и бронь</summary>
-              <p>127 Lê Quang Đạo, An Thượng (~8 мин Grab от дома). На обед обычно без брони, на ужин лучше бронировать.</p>
-            </details>
-            <div class="spot-actions">
-              <a class="btn-sec" data-route-id="maruten" href="https://www.google.com/maps/search/?api=1&query=Maruten%20Sushi-Soba%2C%20127%20Le%20Quang%20Dao%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
-              <button type="button" class="btn-ghost" data-focus="maruten">На карте</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- L2. Thìa Gỗ Restaurant -->
-        <article class="spot-card">
-          <div class="card-media-single">
-            <img src="img/thia_go.jpg" alt="Светлый двухэтажный зал ресторана Thìa Gỗ в Дананге" style="object-position: center 55%" loading="lazy" />
-            <span class="media-cap">Thìa Gỗ · 4.7★ · Michelin Bib Gourmand</span>
-            <span class="media-badge">Из карты Дани</span>
-          </div>
-          <div class="spot-body">
-            <div>
-              <span class="spot-time">10:00–21:45 без перерыва · Grab ~7 мин</span>
-              <h3 class="spot-name">Thìa Gỗ Restaurant Da Nang</h3>
-            </div>
-            <p class="spot-desc">Вьетнамская кухня юга и дельты Меконга с отметкой Michelin Bib Gourmand — честные цены и стабильная кухня без свинины.</p>
-            <p class="spot-budget">100–200 тыс. ₫ (~330–660 ₽) <span>· на человека</span></p>
-            <p class="spot-note"><strong>Что брать:</strong> хрустящий Bánh Xèo (105–170 тыс. ₫), южный Phở, свежие спринг-роллы (65–90 тыс. ₫).</p>
-            <details class="mini-details">
-              <summary>Адрес и бронь</summary>
-              <p>53 Phan Thúc Duyện, An Thượng (2,2 км от дома). Бронь не нужна.</p>
-            </details>
-            <div class="spot-actions">
-              <a class="btn-sec" data-route-id="thia_go" href="https://www.google.com/maps/search/?api=1&query=Thia%20Go%20Restaurant%2C%2053%20Phan%20Thuc%20Duyen%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
-              <button type="button" class="btn-ghost" data-focus="thia_go">На карте</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- L3. Nhất Đại Sủi Cảo -->
-        <article class="spot-card">
-          <div class="card-media-single">
-            <img src="img/nhat_dai.jpg" alt="Фасад китайской пельменной Nhất Đại Sủi Cảo" style="object-position: center 35%" loading="lazy" />
-            <span class="media-cap">Nhất Đại Sủi Cảo · 4.8★</span>
-            <span class="media-badge">Из карты Дани</span>
-          </div>
-          <div class="spot-body">
-            <div>
-              <span class="spot-time">~10:00–22:00 ежедневно · Grab ~8 мин</span>
-              <h3 class="spot-name">Nhất Đại Sủi Cảo (一大饺子)</h3>
-            </div>
-            <p class="spot-desc">Локальная китайская пельменная с ручной лепкой — быстрый, сытный и недорогой обед без туристических наценок.</p>
-            <p class="spot-budget">100–200 тыс. ₫ (~330–660 ₽) <span>· порция 50–100 тыс. ₫ (~165–330 ₽)</span></p>
-            <p class="spot-note"><strong>Что брать:</strong> жареные и паровые цзяоцзы (свинина, креветка с кукурузой), вонтоны в бульоне.</p>
-            <details class="mini-details">
-              <summary>Адрес и бронь</summary>
-              <p>N23 An Thượng 34, Ngũ Hành Sơn (2,6 км от дома). Бронь не нужна.</p>
-            </details>
-            <div class="spot-actions">
-              <a class="btn-sec" data-route-id="nhat_dai" href="https://www.google.com/maps/search/?api=1&query=Nhat%20Dai%20Sui%20Cao%2C%20N23%20An%20Thuong%2034%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
-              <button type="button" class="btn-ghost" data-focus="nhat_dai">На карте</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- L4. Miss NHI -->
-        <article class="spot-card">
-          <div class="card-media-single">
-            <img src="img/miss_nhi.jpg" alt="Фасад вьетнамского ресторана Miss NHI вечером с фонарями" loading="lazy" />
-            <span class="media-cap">Miss NHI · 4.7★</span>
-            <span class="media-badge">Из карты Дани</span>
-          </div>
-          <div class="spot-body">
-            <div>
-              <span class="spot-time">10:00–00:00 без перерыва · Grab ~8 мин</span>
-              <h3 class="spot-name">Miss NHI</h3>
-            </div>
-            <p class="spot-desc">Домашняя вьетнамская кухня в центре An Thượng — работает с утра до полуночи без дневного перерыва.</p>
-            <p class="spot-budget">120–220 тыс. ₫ (~400–725 ₽) <span>· на человека</span></p>
-            <p class="spot-note"><strong>Что брать:</strong> паровые роллы Bánh Cuốn (~80 тыс. ₫), Phở Bò / Gà (60–80 тыс. ₫), Bánh Xèo (120–150 тыс. ₫).</p>
-            <details class="mini-details">
-              <summary>Адрес и бронь</summary>
-              <p>39 An Thượng 30, Ngũ Hành Sơn (2,5 км от дома). Бронь не нужна.</p>
-            </details>
-            <div class="spot-actions">
-              <a class="btn-sec" data-route-id="miss_nhi" href="https://www.google.com/maps/search/?api=1&query=Miss%20NHI%2C%2039%20An%20Thuong%2030%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
-              <button type="button" class="btn-ghost" data-focus="miss_nhi">На карте</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- L5. Ăn Thôi Hải Sản -->
-        <article class="spot-card">
-          <div class="card-media-single">
-            <img src="img/an_thoi_haisan.jpg" alt="Открытая терраса ресторана морепродуктов Ăn Thôi Hải Sản на набережной" loading="lazy" />
-            <span class="media-cap">Ăn Thôi Hải Sản · 4.8★ · первая линия</span>
-            <span class="media-badge">Из карты Дани</span>
-          </div>
-          <div class="spot-body">
-            <div>
-              <span class="spot-time">Днём до 22:30 без перерыва · Grab ~8 мин</span>
-              <h3 class="spot-name">Ăn Thôi Hải Sản</h3>
-            </div>
-            <p class="spot-desc">Отдельный пляжный морепродуктовый филиал на Võ Nguyên Giáp (не точка на 114 Bạch Đằng из пятницы): открытая витрина свежих морепродуктов.</p>
-            <p class="spot-budget">350–700 тыс. ₫ (~1 155–2 310 ₽) <span>· обед с морепродуктами</span></p>
-            <p class="spot-note"><strong>Что брать:</strong> креветки и кальмары на гриле, мидии с зелёным луком и арахисом, краб в соусе тамаринд.</p>
-            <details class="mini-details">
-              <summary>Адрес и бронь</summary>
-              <p>290 Võ Nguyên Giáp, первая линия Mỹ Khê (2,6 км от дома). Днём без брони, на вечер лучше бронь (an-thoi.vn).</p>
-            </details>
-            <div class="spot-actions">
-              <a class="btn-sec" data-route-id="an_thoi_haisan" href="https://www.google.com/maps/search/?api=1&query=An%20Thoi%20Hai%20San%2C%20290%20Vo%20Nguyen%20Giap%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
-              <button type="button" class="btn-ghost" data-focus="an_thoi_haisan">На карте</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- L6. Reden Restaurant -->
-        <article class="spot-card">
-          <div class="card-media-single">
-            <img src="img/reden.jpg" alt="Вход и терраса ресторана Reden на 10 Nguyễn Chí Thanh" loading="lazy" />
-            <span class="media-cap">Reden Restaurant · 4.6★ · центр</span>
-            <span class="media-badge">Из карты Дани</span>
-          </div>
-          <div class="spot-body">
-            <div>
-              <span class="spot-time">Обед до 14:30, ужин с 17:00 · <span class="spot-warn">перерыв 14:30–17:00</span></span>
-              <h3 class="spot-name">Reden Restaurant</h3>
-            </div>
-            <p class="spot-desc">Современный фьюжн в центре Hải Châu (вьетнамские продукты и европейские техники) — спокойная посадка для неспешного обеда.</p>
-            <p class="spot-budget">200–600 тыс. ₫ (~660–1 980 ₽) <span>· ужин мин. 300 тыс. ₫ (~990 ₽)</span></p>
-            <p class="spot-note"><strong>Что брать:</strong> дневные основные блюда фьюжн (рыба, мясо, авторские соусы) и безалкогольные коктейли. Успевать до 14:00.</p>
-            <details class="mini-details">
-              <summary>Адрес и бронь</summary>
-              <p>10 Nguyễn Chí Thanh, Hải Châu (~9 мин Grab от дома). Бронь рекомендуется (reden.vn).</p>
-            </details>
-            <div class="spot-actions">
-              <a class="btn-sec" data-route-id="reden" href="https://www.google.com/maps/search/?api=1&query=Reden%20Restaurant%2C%2010%20Nguyen%20Chi%20Thanh%2C%20Da%20Nang" target="_blank" rel="noopener">Маршрут</a>
-              <button type="button" class="btn-ghost" data-focus="reden">На карте</button>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="callout callout-neutral">
-        <span class="callout-title">Не ехать впустую днём (ещё 3 точки из карты Дани)</span>
-        Phở 139 открывается в 16:30, M Kitchen — только с 17:00. Старая точка Bikini Bottom Express закрыта, работает новый филиал Warehouse (116–118 Mai Thúc Lân, до 22:45).
+      <div class="cards-stack" id="foodCards"></div>
+      <div class="food-more-wrap" id="foodMoreWrap">
+        <button type="button" class="btn-sec" id="foodMoreBtn" style="width:100%">Показать ещё 20</button>
       </div>
     </section>
 
@@ -2567,7 +2679,298 @@
         renderMapGroup(getCurrentGroupKey());
       }
 
+      
+      // === v5 FOOD CATALOG (102 places) ===
+      const FOOD_CATALOG = [{"id":1,"name":"Voi's Kitchen 1","cat":"breakfast","dist":"son_tra","danya":true,"dnote":"базовое завтрачное криворучкочел","fri":false,"mich":"","rat":4.9,"rev":1441,"addr":"108 Thủ Khoa Huân, An Hai, An Hải, Đà Nẵng 550000, Vietnam","lat":16.055445,"lng":108.241635,"km":1.89,"min":8,"maps":"https://www.google.com/maps/search/?api=1&query=Voi%27s%20Kitchen%201%2C%20108%20Th%E1%BB%A7%20Khoa%20Hu%C3%A2n%2C%20An%20Hai%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"07:00–17:00 ежедневно","bw":"Закрывается в 17:00","chk":"90–180 тыс. ₫ (~295–595 ₽)","sum":"Уютная завтрачная кухня в Ан Хай: большие порции, вьетнамские и европейские завтраки. К обеду бывает людно.","ord":["бань ми","яичница с багетом","боул с курицей","кокосовый кофе"],"img":"img/food/f001.jpg"},{"id":2,"name":"Six On Six Cafe","cat":"breakfast","dist":"an_thuong","danya":true,"dnote":"завтрачное","fri":false,"mich":"","rat":4.7,"rev":2852,"addr":"64 Bà Huyện Thanh Quan, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.043234,"lng":108.244228,"km":3.27,"min":13,"maps":"https://www.google.com/maps/search/?api=1&query=Six%20On%20Six%20Cafe%2C%2064%20B%C3%A0%20Huy%E1%BB%87n%20Thanh%20Quan%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"08:00–21:00 ежедневно","bw":"","chk":"100–180 тыс. ₫ (~330–595 ₽)","sum":"Завтрачное место с большими порциями и оживлённым залом.","ord":["завтрак-сет","яйца бенедикт","панкейки","cà phê sữa đá"],"img":"img/food/f002.jpg"},{"id":3,"name":"iVegan Supershop","cat":"breakfast","dist":"an_thuong","danya":true,"dnote":"смузибольная в рилсах чел советовал","fri":false,"mich":"","rat":4.7,"rev":1831,"addr":"Lô 31 An Thượng 4, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.048768,"lng":108.246459,"km":2.74,"min":11,"maps":"https://www.google.com/maps/search/?api=1&query=iVegan%20Supershop%2C%20L%C3%B4%2031%20An%20Th%C6%B0%E1%BB%A3ng%204%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 21:30","bw":"","chk":"100–200 тыс. ₫ (~330–660 ₽)","sum":"Веганская кухня и смузи, лёгкое место для перезагрузки.","ord":["смузи-боул","веган-бургер","салат с тофу","фреш"],"img":"img/food/f003.jpg"},{"id":4,"name":"The Hideout Cafe","cat":"breakfast","dist":"an_thuong","danya":true,"dnote":"завтрак место одно из бест","fri":false,"mich":"","rat":4.7,"rev":1255,"addr":"72/24 Nguyễn Văn Thoại, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.053405,"lng":108.240431,"km":2.09,"min":9,"maps":"https://www.google.com/maps/search/?api=1&query=The%20Hideout%20Cafe%2C%2072/24%20Nguy%E1%BB%85n%20V%C4%83n%20Tho%E1%BA%A1i%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"07:00–22:00 ежедневно","bw":"","chk":"120–250 тыс. ₫ (~395–825 ₽)","sum":"Популярное место для завтраков: большие порции, западные и вьетнамские блюда, много мест. Утром людно, но очередь движется.","ord":["яйца бенедикт","панкейки","смузи-боул","вьетнамский кофе"],"img":"img/food/f004.jpg"},{"id":5,"name":"Little Hanoi Egg Coffee","cat":"breakfast","dist":"an_thuong","danya":true,"dnote":"«лучшее место для завтрака» по мнению чела из комментов криворучко","fri":false,"mich":"","rat":4.7,"rev":673,"addr":"65 Đỗ Bá, Ngũ Hành Sơn, Đà Nẵng 55200, Vietnam","lat":16.051266,"lng":108.244759,"km":2.42,"min":10,"maps":"https://www.google.com/maps/search/?api=1&query=Little%20Hanoi%20Egg%20Coffee%2C%2065%20%C4%90%E1%BB%97%20B%C3%A1%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%2055200%2C%20Vietnam","hrs":"07:00–17:00 ежедневно","bw":"Закрывается в 17:00","chk":"100–220 тыс. ₫ (~330–725 ₽)","sum":"Завтраки и яичный кофе в Нгу Хань Шоне: плотно, сладко, по-ханойски. Утром лучше приходить до наплыва.","ord":["яичный кофе","бань ми с яйцом","тост с авокадо","кокосовый кофе"],"img":"img/food/f005.jpg"},{"id":6,"name":"Danasol Eatery & Cafe","cat":"breakfast","dist":"son_tra","danya":true,"dnote":"завтрачная история криворучкочел","fri":false,"mich":"","rat":4.5,"rev":1873,"addr":"117 Đặng Vũ Hỷ, An Hải, Đà Nẵng 550000, Vietnam","lat":16.057765,"lng":108.240443,"km":1.61,"min":7,"maps":"https://www.google.com/maps/search/?api=1&query=Danasol%20Eatery%20%26%20Cafe%2C%20117%20%C4%90%E1%BA%B7ng%20V%C5%A9%20H%E1%BB%B7%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"08:00–20:00 ежедневно","bw":"","chk":"120–200 тыс. ₫ (~395–660 ₽)","sum":"Завтрачная база в Ан Хай: яйца, тосты, боулы и кофе. Спокойно, много света, удобно до пляжа.","ord":["яйца бенедикт","боул с авокадо","тост с лососем","флэт уайт"],"img":"img/food/f006.jpg"},{"id":7,"name":"Hômnay Eatery & Cafe","cat":"breakfast","dist":"an_thuong","danya":true,"dnote":"","fri":false,"mich":"","rat":4.5,"rev":1281,"addr":"31 An Thượng 29, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.051949,"lng":108.245624,"km":2.38,"min":10,"maps":"https://www.google.com/maps/search/?api=1&query=H%C3%B4mnay%20Eatery%20%26%20Cafe%2C%2031%20An%20Th%C6%B0%E1%BB%A3ng%2029%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 22:00","bw":"","chk":"100–200 тыс. ₫ (~330–660 ₽)","sum":"Завтраки и кафе на An Thượng: светлый зал, боулы, популярно у экспатов.","ord":["завтрак-боул","яйца бенедикт","смузи-боул","cà phê sữa đá"],"img":"img/food/f007.jpg"},{"id":8,"name":"Solis Coffee Brunch & Beer","cat":"breakfast","dist":"an_thuong","danya":true,"dnote":"хелси место кушать","fri":false,"mich":"","rat":4.5,"rev":696,"addr":"36 An Thượng 30, Ngũ Hành Sơn, Đà Nẵng 50000, Vietnam","lat":16.051174,"lng":108.245831,"km":2.46,"min":10,"maps":"https://www.google.com/maps/search/?api=1&query=Solis%20Coffee%20Brunch%20%26%20Beer%2C%2036%20An%20Th%C6%B0%E1%BB%A3ng%2030%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%2050000%2C%20Vietnam","hrs":"до 22:30","bw":"","chk":"120–250 тыс. ₫ (~395–825 ₽)","sum":"Бранч-кафе с хелси-уклоном: боулы, салаты, тосты и кофе. Есть пиво, веранда, спокойный темп.","ord":["боул с киноа","тост с авокадо и яйцом","зелёный смузи","крафтовое пиво"],"img":"img/food/f008.jpg"},{"id":9,"name":"Lately Coffee & Breakfast","cat":"breakfast","dist":"an_thuong","danya":true,"dnote":"кофе пит криворучко","fri":false,"mich":"","rat":4.5,"rev":237,"addr":"11 An Thượng 40, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.050622,"lng":108.243619,"km":2.46,"min":10,"maps":"https://www.google.com/maps/search/?api=1&query=Lately%20Coffee%20%26%20Breakfast%2C%2011%20An%20Th%C6%B0%E1%BB%A3ng%2040%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 21:00","bw":"","chk":"80–180 тыс. ₫ (~265–595 ₽)","sum":"Небольшая кофейня-завтрачная в Ан Тхыонге: кофе, тосты и яйца. Простое место без пафоса.","ord":["капучино","тост с авокадо","яичница","смузи-боул"],"img":"img/food/f009.jpg"},{"id":10,"name":"Roots Plant-Based Cafe","cat":"breakfast","dist":"an_thuong","danya":false,"dnote":"","fri":false,"mich":"","rat":4.7,"rev":4040,"addr":"266 Trần Bạch Đằng, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.048674,"lng":108.247786,"km":2.8,"min":11,"maps":"https://www.google.com/maps/search/?api=1&query=Roots%20Plant-Based%20Cafe%2C%20266%20Tr%E1%BA%A7n%20B%E1%BA%A1ch%20%C4%90%E1%BA%B1ng%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"07:30–22:30 ежедневно","bw":"","chk":"120–220 тыс. ₫ (~395–725 ₽)","sum":"Растительное кафе в Нгу Хань Шоне: боулы, смузи, веганские десерты. Светло, зелено, много здоровых опций.","ord":["боул с тофу","смузи-боул","веганский бургер","зелёный сок"],"img":"img/food/f010.jpg"},{"id":11,"name":"Cửa Ngõ Cafe","cat":"breakfast","dist":"son_tra","danya":false,"dnote":"","fri":false,"mich":"","rat":4.7,"rev":1740,"addr":"65/115, Tô Hiến Thành, An Hải, Đà Nẵng 550000, Vietnam","lat":16.059578,"lng":108.244598,"km":1.55,"min":7,"maps":"https://www.google.com/maps/search/?api=1&query=C%E1%BB%ADa%20Ng%C3%B5%20Cafe%2C%2065/115%2C%20T%C3%B4%20Hi%E1%BA%BFn%20Th%C3%A0nh%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 21:30","bw":"","chk":"50–120 тыс. ₫ (~165–395 ₽)","sum":"Камерный кафе-двор в An Hải: кофе, завтраки и много местных за столиками. Атмосфера домашняя, без пафоса.","ord":["cà phê sữa đá","bạc xỉu","завтрак с яйцом","круассан"],"img":"img/food/f011.jpg"},{"id":12,"name":"Leafy Kitchen","cat":"breakfast","dist":"son_tra","danya":false,"dnote":"","fri":false,"mich":"","rat":4.7,"rev":622,"addr":"42 Đ. An Mỹ, phường, Sơn Trà, Đà Nẵng 550000, Vietnam","lat":16.063143,"lng":108.231084,"km":1.25,"min":6,"maps":"https://www.google.com/maps/search/?api=1&query=Leafy%20Kitchen%2C%2042%20%C4%90.%20An%20M%E1%BB%B9%2C%20ph%C6%B0%E1%BB%9Dng%2C%20S%C6%A1n%20Tr%C3%A0%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"утро–день, уточнить в Maps","bw":"","chk":"100–250 тыс. ₫ (~330–825 ₽)","sum":"Светлое место в Son Tra для завтраков и боулов: много зелени, спокойный темп, удобно начать день. Кухня простая и свежая, без тяжести.","ord":["боул с авокадо","смузи-боул","тост с авокадо","свежевыжатый сок"],"img":"img/food/f012.jpg"},{"id":13,"name":"Jeremy's Kitchen","cat":"breakfast","dist":"an_thuong","danya":false,"dnote":"","fri":false,"mich":"","rat":4.5,"rev":1656,"addr":"P10103 Panoma Tower 1, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.051922,"lng":108.236587,"km":2.25,"min":10,"maps":"https://www.google.com/maps/search/?api=1&query=Jeremy%27s%20Kitchen%2C%20P10103%20Panoma%20Tower%201%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 21:00","bw":"","chk":"100–250 тыс. ₫ (~330–825 ₽)","sum":"Пекарня-кухня в Panoma Tower: выпечка, завтраки, сэндвичи. Удобно для быстрого утра.","ord":["круассан","сэндвич с курицей","яйца бенедикт","капучино"],"img":"img/food/f013.jpg"},{"id":14,"name":"Wonderlust Danang","cat":"breakfast","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"","rat":4.5,"rev":1573,"addr":"96 Trần Phú, Hải Châu, Đà Nẵng 840236, Vietnam","lat":16.069156,"lng":108.223843,"km":1.56,"min":7,"maps":"https://www.google.com/maps/search/?api=1&query=Wonderlust%20Danang%2C%2096%20Tr%E1%BA%A7n%20Ph%C3%BA%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20840236%2C%20Vietnam","hrs":"до 19:30","bw":"","chk":"100–220 тыс. ₫ (~330–725 ₽)","sum":"Кофейня-завтрачная на Чан Фу: кофе, тосты, яйца, десерты. Центрально, но рано закрывается.","ord":["флэт уайт","тост с авокадо","яичница","чизкейк"],"img":"img/food/f014.jpg"},{"id":15,"name":"Oslow Coffee","cat":"coffee","dist":"son_tra","danya":true,"dnote":"«любимая кофейня. европейский вайб, суперские десерты и кофе, есть декаф и овс.молоко без доплаты, уютная веранда» по мнению чела из комментов криворучко","fri":false,"mich":"","rat":4.9,"rev":606,"addr":"89 Sương Nguyệt Anh, An Hải, Đà Nẵng 553457, Vietnam","lat":16.068397,"lng":108.242516,"km":0.62,"min":4,"maps":"https://www.google.com/maps/search/?api=1&query=Oslow%20Coffee%2C%2089%20S%C6%B0%C6%A1ng%20Nguy%E1%BB%87t%20Anh%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20553457%2C%20Vietnam","hrs":"07:00–22:00 ежедневно","bw":"","chk":"45–110 тыс. ₫ (~150–365 ₽)","sum":"Любимая кофейня с европейским вайбом: десерты, кофе, декаф и овсяное молоко без доплаты. Уютная веранда.","ord":["флэт уайт","декаф-капучино","чизкейк","круассан"],"img":"img/food/f015.jpg"},{"id":16,"name":"Góc Nhỏ Cà Phê","cat":"coffee","dist":"an_thuong","danya":true,"dnote":"посидеть прикольно","fri":false,"mich":"","rat":4.9,"rev":303,"addr":"26XV+VR8, An Thượng 39, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.049653,"lng":108.244524,"km":2.58,"min":11,"maps":"https://www.google.com/maps/search/?api=1&query=G%C3%B3c%20Nh%E1%BB%8F%20C%C3%A0%20Ph%C3%AA%2C%2026XV%2BVR8%2C%20An%20Th%C6%B0%E1%BB%A3ng%2039%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 18:00","bw":"Закрывается в 18:00","chk":"50–100 тыс. ₫ (~165–330 ₽)","sum":"Уютная кофейня в переулке Ань Тхыонг: маленький сад, тихо, местные. Закрывается рано, лучше днём.","ord":["вьетнамский кофе со льдом","кокосовый кофе","чай с лимоном"],"img":"img/food/f016.jpg"},{"id":17,"name":"Lumi Lab Coffee","cat":"coffee","dist":"an_thuong","danya":true,"dnote":"","fri":false,"mich":"","rat":4.9,"rev":85,"addr":"78-80 Lê Đình Chinh, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":15.987021,"lng":108.234605,"km":9.46,"min":34,"maps":"https://www.google.com/maps/search/?api=1&query=Lumi%20Lab%20Coffee%2C%2078-80%20L%C3%AA%20%C4%90%C3%ACnh%20Chinh%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"утро–день, уточнить в Maps","bw":"","chk":"60–120 тыс. ₫ (~200–395 ₽)","sum":"Маленькая кофейня в Ань Тхыонге: спешелти-кофе, минималистичный интерьер. Мест мало, лучше не в час пик.","ord":["фильтр-кофе","флэт уайт","матча-латте"],"img":"img/food/f017.jpg"},{"id":18,"name":"Fu:ong Coffee","cat":"coffee","dist":"an_thuong","danya":true,"dnote":"","fri":false,"mich":"","rat":4.9,"rev":79,"addr":"114 Mai Thúc Lân, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.051111,"lng":108.242275,"km":2.37,"min":10,"maps":"https://www.google.com/maps/search/?api=1&query=Fu%3Aong%20Coffee%2C%20114%20Mai%20Th%C3%BAc%20L%C3%A2n%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 19:30","bw":"","chk":"60–120 тыс. ₫ (~200–395 ₽)","sum":"Небольшая кофейня на Май Тхук Лан: современный кофе, спокойный интерьер. Хорошо для короткой паузы.","ord":["латте","холодный брю","круассан"],"img":"img/food/f018.jpg"},{"id":19,"name":"Tabiji Coffee","cat":"coffee","dist":"an_thuong","danya":true,"dnote":"ворк место приятное","fri":false,"mich":"","rat":4.8,"rev":278,"addr":"K 72/36 Nguyễn Văn Thoại, Ngũ Hành Sơn, Đà Nẵng 556920, Vietnam","lat":16.053107,"lng":108.240499,"km":2.12,"min":9,"maps":"https://www.google.com/maps/search/?api=1&query=Tabiji%20Coffee%2C%20K%2072/36%20Nguy%E1%BB%85n%20V%C4%83n%20Tho%E1%BA%A1i%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20556920%2C%20Vietnam","hrs":"07:30–19:30 ежедневно","bw":"","chk":"70–130 тыс. ₫ (~230–430 ₽)","sum":"Тихая кофейня под Ань Тхыонгом, удобно работать: розетки, стабильный Wi-Fi, негромкая музыка. Кофе простой, без пафоса.","ord":["кокосовый кофе","латте","холодный брю"],"img":"img/food/f019.jpg"},{"id":20,"name":"Daisy Cakes","cat":"coffee","dist":"hai_chau","danya":true,"dnote":"в рилсах советовали пекарню","fri":false,"mich":"","rat":4.8,"rev":239,"addr":"K36/1B Nguyễn Hữu Thọ, Hòa Cường, Đà Nẵng 550000, Vietnam","lat":16.049362,"lng":108.20867,"km":4.03,"min":16,"maps":"https://www.google.com/maps/search/?api=1&query=Daisy%20Cakes%2C%20K36/1B%20Nguy%E1%BB%85n%20H%E1%BB%AFu%20Th%E1%BB%8D%2C%20H%C3%B2a%20C%C6%B0%E1%BB%9Dng%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 21:30","bw":"","chk":"80–180 тыс. ₫ (~265–595 ₽)","sum":"Пекарня в Хоа Кыонг: торты, круассаны, выпечка на вынос. Сладко, аккуратно, берут к кофе.","ord":["круассан","чизкейк","торт с фруктами","кофе"],"img":"img/food/f020.jpg"},{"id":21,"name":"Sodo Sourdough & Drinks","cat":"coffee","dist":"an_thuong","danya":true,"dnote":"вкусная выпечка","fri":false,"mich":"","rat":4.8,"rev":174,"addr":"72/26 Nguyễn Văn Thoại, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.053353,"lng":108.240401,"km":2.09,"min":9,"maps":"https://www.google.com/maps/search/?api=1&query=Sodo%20Sourdough%20%26%20Drinks%2C%2072/26%20Nguy%E1%BB%85n%20V%C4%83n%20Tho%E1%BA%A1i%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"08:00–17:00 ежедневно","bw":"Закрывается в 17:00; лучше приходить до обеда","chk":"60–180 тыс. ₫ (~200–595 ₽)","sum":"Небольшая пекарня на Нгуен Ван Тхоай: хлеб на закваске, выпечка и кофе. Утром выбор лучше, к вечеру всё разбирают.","ord":["хлеб на закваске","круассан","фильтр-кофе"],"img":"img/food/f021.jpg"},{"id":22,"name":"Lofi Garden","cat":"coffee","dist":"an_thuong","danya":true,"dnote":"дворик сидеть мило","fri":false,"mich":"","rat":4.8,"rev":171,"addr":"216 Đỗ Bá, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.049952,"lng":108.2397,"km":2.46,"min":10,"maps":"https://www.google.com/maps/search/?api=1&query=Lofi%20Garden%2C%20216%20%C4%90%E1%BB%97%20B%C3%A1%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 22:30","bw":"","chk":"70–150 тыс. ₫ (~230–495 ₽)","sum":"Кофейня с двориком на Дỗ Ба: много зелени, спокойный лофай-вайб. Хорошо сидеть с ноутбуком или книгой.","ord":["кокосовый кофе","матча","чизкейк"],"img":"img/food/f022.jpg"},{"id":23,"name":"Fkafe","cat":"coffee","dist":"an_thuong","danya":true,"dnote":"","fri":false,"mich":"","rat":4.8,"rev":50,"addr":"180 Hồ Huân Nghiệp, Ngũ Hành Sơn, Đà Nẵng, Vietnam","lat":16.03651,"lng":108.238168,"km":3.95,"min":15,"maps":"https://www.google.com/maps/search/?api=1&query=Fkafe%2C%20180%20H%E1%BB%93%20Hu%C3%A2n%20Nghi%E1%BB%87p%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%2C%20Vietnam","hrs":"до 22:00","bw":"","chk":"50–120 тыс. ₫ (~165–395 ₽)","sum":"Небольшая кофейня с локальным кофе и спокойным темпом.","ord":["cà phê sữa đá","bạc xỉu","cold brew"],"img":"img/food/f023.jpg"},{"id":24,"name":"XLIII Specialty Coffee","cat":"coffee","dist":"an_thuong","danya":true,"dnote":"","fri":false,"mich":"","rat":4.7,"rev":10526,"addr":"422 Ngô Thì Sĩ, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.048087,"lng":108.246023,"km":2.8,"min":11,"maps":"https://www.google.com/maps/search/?api=1&query=XLIII%20Specialty%20Coffee%2C%20422%20Ng%C3%B4%20Th%C3%AC%20S%C4%A9%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"06:30–22:30 ежедневно","bw":"","chk":"100–250 тыс. ₫ (~330–825 ₽)","sum":"Спешелти-кофейня в Нгу Хань Шоне: зерно, фильтр, просторный зал и много света. Популярное место для работы и неспешного завтрака.","ord":["фильтр-кофе","эспрессо-тоник","круассан","завтрак с яйцами"],"img":"img/food/f024.jpg"},{"id":25,"name":"Aeroco Coffee","cat":"coffee","dist":"an_thuong","danya":true,"dnote":"","fri":false,"mich":"","rat":4.7,"rev":151,"addr":"9 An Thượng 40, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.050597,"lng":108.243467,"km":2.45,"min":10,"maps":"https://www.google.com/maps/search/?api=1&query=Aeroco%20Coffee%2C%209%20An%20Th%C6%B0%E1%BB%A3ng%2040%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 19:00","bw":"","chk":"50–120 тыс. ₫ (~165–395 ₽)","sum":"Кофейня с локальным кофе, закрывается рано.","ord":["cà phê muối","cold brew","bạc xỉu","выпечка"],"img":"img/food/f025.jpg"},{"id":26,"name":"Login Coffee","cat":"coffee","dist":"an_thuong","danya":true,"dnote":"проходили мимо прикольно","fri":false,"mich":"","rat":4.6,"rev":580,"addr":"120A Nguyễn Văn Thoại, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.055111,"lng":108.243192,"km":1.96,"min":9,"maps":"https://www.google.com/maps/search/?api=1&query=Login%20Coffee%2C%20120A%20Nguy%E1%BB%85n%20V%C4%83n%20Tho%E1%BA%A1i%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 22:30","bw":"","chk":"70–150 тыс. ₫ (~230–495 ₽)","sum":"Кофейня на Нгуен Ван Тхоай: просторно, много столиков, работает допоздна. Кофе и десерты, удобно для встреч.","ord":["кокосовый кофе","латте","чизкейк"],"img":"img/food/f026.jpg"},{"id":27,"name":"Magicha Zenbar","cat":"coffee","dist":"hai_chau","danya":true,"dnote":"рилс","fri":false,"mich":"","rat":4.6,"rev":340,"addr":"75/2 Lê Hồng Phong, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.064006,"lng":108.219259,"km":2.21,"min":9,"maps":"https://www.google.com/maps/search/?api=1&query=Magicha%20Zenbar%2C%2075/2%20L%C3%AA%20H%E1%BB%93ng%20Phong%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 22:00","bw":"","chk":"50–120 тыс. ₫ (~165–395 ₽)","sum":"Кофейня-бар с матчей и спокойным залом.","ord":["cà phê muối","матча-латте","cold brew","чай"],"img":"img/food/f027.jpg"},{"id":28,"name":"Dune 45","cat":"coffee","dist":"other","danya":true,"dnote":"рилс","fri":false,"mich":"","rat":4.6,"rev":328,"addr":"24 Tân An 1, Hòa Cường, Đà Nẵng 550000, Vietnam","lat":16.037846,"lng":108.211046,"km":4.78,"min":18,"maps":"https://www.google.com/maps/search/?api=1&query=Dune%2045%2C%2024%20T%C3%A2n%20An%201%2C%20H%C3%B2a%20C%C6%B0%E1%BB%9Dng%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 22:30","bw":"","chk":"60–150 тыс. ₫ (~200–495 ₽)","sum":"Кофейня в Хоа Кыонге: зерно, десерты, спокойный зал. Место для ноутбука и кофе без суеты.","ord":["фильтр-кофе","латте","чизкейк","круассан"],"img":"img/food/f028.jpg"},{"id":29,"name":"Lighthouse Cafe","cat":"coffee","dist":"son_tra","danya":true,"dnote":"из рилсов","fri":false,"mich":"","rat":4.4,"rev":1880,"addr":"12 D. Đình Nghệ, An Hải, Đà Nẵng 550000, Vietnam","lat":16.068957,"lng":108.242352,"km":0.57,"min":4,"maps":"https://www.google.com/maps/search/?api=1&query=Lighthouse%20Cafe%2C%2012%20D.%20%C4%90%C3%ACnh%20Ngh%E1%BB%87%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 22:00","bw":"","chk":"50–120 тыс. ₫ (~165–395 ₽)","sum":"Светлая кофейня, популярная у туристов, кофе и десерты.","ord":["cà phê sữa đá","bạc xỉu","смузи","чизкейк"],"img":"img/food/f029.jpg"},{"id":30,"name":"D Coffee","cat":"coffee","dist":"an_thuong","danya":true,"dnote":"кофейню посоветовал дима","fri":false,"mich":"","rat":4.2,"rev":271,"addr":"60 An Thượng 29, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.051621,"lng":108.243694,"km":2.35,"min":10,"maps":"https://www.google.com/maps/search/?api=1&query=D%20Coffee%2C%2060%20An%20Th%C6%B0%E1%BB%A3ng%2029%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 22:00","bw":"","chk":"50–120 тыс. ₫ (~165–395 ₽)","sum":"Простая кофейня в Ан Тхыонге: кофе, холодные напитки, десерты. Зайти по пути к пляжу.","ord":["вьетнамский кофе со льдом","капучино","чай с молоком","тост"],"img":"img/food/f030.jpg"},{"id":31,"name":"Trình Cà Phê","cat":"coffee","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"","rat":4.8,"rev":7979,"addr":"25 Phạm Hồng Thái, Hải Châu, Đà Nẵng 55000, Vietnam","lat":16.067383,"lng":108.221733,"km":1.83,"min":8,"maps":"https://www.google.com/maps/search/?api=1&query=Tr%C3%ACnh%20C%C3%A0%20Ph%C3%AA%2C%2025%20Ph%E1%BA%A1m%20H%E1%BB%93ng%20Th%C3%A1i%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%2055000%2C%20Vietnam","hrs":"до 23:00","bw":"","chk":"50–100 тыс. ₫ (~165–330 ₽)","sum":"Популярная кофейня в Hải Châu с современным вьетнамским кофе и оживлённым залом. Хорошо для короткой паузы в центре.","ord":["cà phê muối","cà phê sữa đá","cold brew","bạc xỉu"],"img":"img/food/f031.jpg"},{"id":32,"name":"Puna Specialty Coffee","cat":"coffee","dist":"an_thuong","danya":false,"dnote":"","fri":false,"mich":"","rat":4.7,"rev":1370,"addr":"132 Lê Quang Đạo, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.047028,"lng":108.246434,"km":2.92,"min":12,"maps":"https://www.google.com/maps/search/?api=1&query=Puna%20Specialty%20Coffee%2C%20132%20L%C3%AA%20Quang%20%C4%90%E1%BA%A1o%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 22:00","bw":"","chk":"60–120 тыс. ₫ (~200–395 ₽)","sum":"Спешелти-кофейня в Ngũ Hành Sơn: зерно на выбор, аккуратная экстракция и спокойный зал. Для тех, кто ищет не только вьетнамский кофе.","ord":["filter coffee","flat white","cold brew","espresso tonic"],"img":"img/food/f032.jpg"},{"id":33,"name":"Brewman Coffee Concept","cat":"coffee","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"","rat":4.6,"rev":795,"addr":"K27a/21 Thái Phiên, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.064277,"lng":108.222936,"km":1.84,"min":8,"maps":"https://www.google.com/maps/search/?api=1&query=Brewman%20Coffee%20Concept%2C%20K27a/21%20Th%C3%A1i%20Phi%C3%AAn%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 18:00","bw":"Закрывается в 18:00","chk":"60–120 тыс. ₫ (~200–395 ₽)","sum":"Небольшая спешелти-точка в Hải Châu с коротким меню и фокусом на зерно. Закрывается рано, лучше приходить до вечера.","ord":["flat white","cold brew","espresso","filter coffee"],"img":"img/food/f033.jpg"},{"id":34,"name":"Nia Coffee","cat":"coffee","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"","rat":4.3,"rev":2545,"addr":"Phan Thành Tài, Hòa Cường, Đà Nẵng 550000, Vietnam","lat":16.053074,"lng":108.221504,"km":2.76,"min":11,"maps":"https://www.google.com/maps/search/?api=1&query=Nia%20Coffee%2C%20Phan%20Th%C3%A0nh%20T%C3%A0i%2C%20H%C3%B2a%20C%C6%B0%E1%BB%9Dng%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 22:00","bw":"","chk":"50–100 тыс. ₫ (~165–330 ₽)","sum":"Кофейня в Hòa Cường с локальным ритмом: немного столиков, быстрый Wi-Fi, кофе на каждый день. Без туристического глянца.","ord":["cà phê sữa đá","bạc xỉu","cold brew","тропический чай"],"img":"img/food/f034.jpg"},{"id":35,"name":"Cộng Cà Phê Bạch Đằng","cat":"coffee","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"","rat":4.1,"rev":10284,"addr":"98-96 Bạch Đằng, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.069049,"lng":108.224877,"km":1.45,"min":7,"maps":"https://www.google.com/maps/search/?api=1&query=C%E1%BB%99ng%20C%C3%A0%20Ph%C3%AA%20B%E1%BA%A1ch%20%C4%90%E1%BA%B1ng%2C%2098-96%20B%E1%BA%A1ch%20%C4%90%E1%BA%B1ng%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 23:30","bw":"","chk":"50–100 тыс. ₫ (~165–330 ₽)","sum":"Сетевая кофейня на набережной Bạch Đằng: вид на реку, кондиционер и узнаваемый стиль Cộng. Место скорее за атмосферой и видом.","ord":["cà phê cốt dừa","cà phê sữa đá","кокосовый кофе","чай с лимоном"],"img":"img/food/f035.jpg"},{"id":36,"name":"Ăn Thôi","cat":"vietnamese","dist":"hai_chau","danya":true,"dnote":"корейское место советовал ютубчел","fri":true,"mich":"Michelin Bib Gourmand","rat":4.8,"rev":8368,"addr":"114 Bạch Đằng, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.068247,"lng":108.224804,"km":1.49,"min":7,"maps":"https://www.google.com/maps/search/?api=1&query=%C4%82n%20Th%C3%B4i%2C%20114%20B%E1%BA%A1ch%20%C4%90%E1%BA%B1ng%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"10:30–21:30 ежедневно","bw":"","chk":"150–300 тыс. ₫ (~495–990 ₽)","sum":"Вьетнамский ресторан на Бах Данг, Michelin Bib Gourmand. Домашняя центральная кухня, просто и вкусно, вечером людно.","ord":["ми куанг","бань сео","свежие спринг-роллы","морепродукты"],"img":"img/food/f036.jpg"},{"id":37,"name":"Madame Lân","cat":"vietnamese","dist":"hai_chau","danya":false,"dnote":"","fri":true,"mich":"Michelin Bib Gourmand","rat":4.3,"rev":15122,"addr":"04 Bạch Đằng, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.081406,"lng":108.223253,"km":1.9,"min":8,"maps":"https://www.google.com/maps/search/?api=1&query=Madame%20L%C3%A2n%2C%2004%20B%E1%BA%A1ch%20%C4%90%E1%BA%B1ng%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"06:30–21:30 ежедневно","bw":"","chk":"250–450 тыс. ₫ (~825–1485 ₽)","sum":"Большой вьетнамский ресторан на набережной: классика центрального Вьетнама, морепродукты, семейные порции. Шумно, парадно, подходит для знакомства с кухней.","ord":["жареные спринг-роллы","свинина в глиняной чашке","рыба в карамели","жареный рис с морепродуктами"],"img":"img/food/f037.jpg"},{"id":38,"name":"Mộc Lê Restaurant","cat":"vietnamese","dist":"son_tra","danya":true,"dnote":"веьтнамская кухня рилсочел","fri":false,"mich":"","rat":4.9,"rev":883,"addr":"131 Tô Hiến Thành, An Hải, Đà Nẵng 50000, Vietnam","lat":16.057504,"lng":108.244017,"km":1.74,"min":8,"maps":"https://www.google.com/maps/search/?api=1&query=M%E1%BB%99c%20L%C3%AA%20Restaurant%2C%20131%20T%C3%B4%20Hi%E1%BA%BFn%20Th%C3%A0nh%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%2050000%2C%20Vietnam","hrs":"до 21:00","bw":"","chk":"150–300 тыс. ₫ (~495–990 ₽)","sum":"Вьетнамское бистро с домашней подачей: bánh xèo, спринг-роллы, спокойный зал.","ord":["bánh xèo","bò lá lốt","mì quảng","свежие спринг-роллы"],"img":"img/food/f038.jpg"},{"id":39,"name":"Thìa Gỗ Restaurant","cat":"vietnamese","dist":"an_thuong","danya":true,"dnote":"вьетнамский еда рядом с нами","fri":false,"mich":"Michelin Bib Gourmand","rat":4.7,"rev":7759,"addr":"53 Phan Thúc Duyện, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.052987,"lng":108.241578,"km":2.15,"min":9,"maps":"https://www.google.com/maps/search/?api=1&query=Th%C3%ACa%20G%E1%BB%97%20Restaurant%2C%2053%20Phan%20Th%C3%BAc%20Duy%E1%BB%87n%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"10:00–21:45 ежедневно","bw":"","chk":"100–200 тыс. ₫ (~330–660 ₽)","sum":"Вьетнамская классика в туристическом районе: bánh xèo, cao lầu, шумно и сытно. Michelin Bib Gourmand.","ord":["bánh xèo","cao lầu","mì quảng","nem lụi"],"img":"img/food/f039.jpg"},{"id":40,"name":"Miss Nhi","cat":"vietnamese","dist":"an_thuong","danya":true,"dnote":"вьетнамская кухня по мнению криворучкочела вкусно","fri":false,"mich":"","rat":4.7,"rev":3254,"addr":"39 An Thượng 30, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.051145,"lng":108.245732,"km":2.46,"min":10,"maps":"https://www.google.com/maps/search/?api=1&query=Miss%20Nhi%2C%2039%20An%20Th%C6%B0%E1%BB%A3ng%2030%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"10:00–23:55 ежедневно","bw":"","chk":"120–220 тыс. ₫ (~395–725 ₽)","sum":"Вьетнамская кухня в Ан Тхыонге: морепродукты, жареный рис, горячие котлы. Работает допоздна, вечером шумно и оживлённо.","ord":["жареный рис с морепродуктами","горячий котёл с рыбой","свинина в глиняной чашке","свежие спринг-роллы"],"img":"img/food/f040.jpg"},{"id":41,"name":"Ùmm Bánh Mì & Cafe","cat":"vietnamese","dist":"an_thuong","danya":true,"dnote":"лучшие бань ми по мнению криворучкочела","fri":false,"mich":"","rat":4.7,"rev":2478,"addr":"179 Lê Quang Đạo, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.049643,"lng":108.245805,"km":2.62,"min":11,"maps":"https://www.google.com/maps/search/?api=1&query=%C3%99mm%20B%C3%A1nh%20M%C3%AC%20%26%20Cafe%2C%20179%20L%C3%AA%20Quang%20%C4%90%E1%BA%A1o%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"07:00–22:00 ежедневно","bw":"","chk":"50–120 тыс. ₫ (~165–395 ₽)","sum":"Бань ми и кофе в Нгу Хань Шоне: хрустящий багет, свежие начинки, быстрый перекус. Очереди, но двигаются бойко.","ord":["бань ми с жареной свининой","бань ми с курицей","вьетнамский кофе со сгущёнкой","свежий сок"],"img":"img/food/f041.jpg"},{"id":42,"name":"Phở 139","cat":"vietnamese","dist":"an_thuong","danya":true,"dnote":"фобошная для местных от рилсчела","fri":false,"mich":"","rat":4.4,"rev":116,"addr":"139 Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.042395,"lng":108.241173,"km":3.32,"min":13,"maps":"https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%9F%20139%2C%20139%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"16:30–22:30","bw":"Открывается только с 16:30 (днём закрыто)","chk":"50–90 тыс. ₫ (~165–295 ₽)","sum":"Фо для местных, вечерний старт, просто и без пафоса.","ord":["phở bò","phở gà","quẩy"],"img":"img/food/f042.jpg"},{"id":43,"name":"Bếp Cuốn Đà Nẵng","cat":"vietnamese","dist":"son_tra","danya":false,"dnote":"","fri":false,"mich":"","rat":4.9,"rev":19264,"addr":"31-33 Trần Bạch Đằng, An Hải, Đà Nẵng 550000, Vietnam","lat":16.057963,"lng":108.24515,"km":1.74,"min":8,"maps":"https://www.google.com/maps/search/?api=1&query=B%E1%BA%BFp%20Cu%E1%BB%91n%20%C4%90%C3%A0%20N%E1%BA%B5ng%2C%2031-33%20Tr%E1%BA%A7n%20B%E1%BA%A1ch%20%C4%90%E1%BA%B1ng%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"10:30–21:00 ежедневно","bw":"","chk":"180–350 тыс. ₫ (~595–1155 ₽)","sum":"Стильный вьетнамский ресторан в Sơn Trà с более чем 19 тысячами отзывов и оценкой 4,9. Уютная посадка с зеленью, идеальный вариант для первого знакомства с кухней Центрального Вьетнама.","ord":["Mẹt Bếp Cuốn (дегустационный сет роллов)","хрустящий Bánh Xèo","жареная курица с лемонграссом и чили"],"img":"img/food/f043.jpg"},{"id":44,"name":"LUK LAK Da Nang","cat":"vietnamese","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"Michelin Selected","rat":4.6,"rev":1986,"addr":"28 Bạch Đằng, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.078695,"lng":108.2237,"km":1.71,"min":8,"maps":"https://www.google.com/maps/search/?api=1&query=LUK%20LAK%20Da%20Nang%2C%2028%20B%E1%BA%A1ch%20%C4%90%E1%BA%B1ng%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"07:00–22:00 ежедневно","bw":"","chk":"250–450 тыс. ₫ (~825–1485 ₽)","sum":"Современный вьетнамский ресторан на Bạch Đằng: знакомые вкусы в аккуратной подаче, вид на реку и живой зал. Подходит для ужина без гастрономического пафоса.","ord":["bánh xèo","bò lá lốt","gỏi cuốn","cơm tấm"],"img":"img/food/f044.jpg"},{"id":45,"name":"Bếp Hên","cat":"vietnamese","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"Michelin Bib Gourmand","rat":4.4,"rev":1106,"addr":"47 Lê Hồng Phong, Hải Châu, Đà Nẵng 84236, Vietnam","lat":16.063916,"lng":108.221036,"km":2.04,"min":9,"maps":"https://www.google.com/maps/search/?api=1&query=B%E1%BA%BFp%20H%C3%AAn%2C%2047%20L%C3%AA%20H%E1%BB%93ng%20Phong%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%2084236%2C%20Vietnam","hrs":"с 17:00","bw":"Открывается только с 17:00","chk":"150–300 тыс. ₫ (~495–990 ₽)","sum":"Уютный ресторан в Hải Châu с вьетнамской домашней кухней и аккуратной подачей. Открывается только к ужину, столики лучше бронировать.","ord":["thịt kho trứng","cá kho tộ","canh chua","bò lá lốt"],"img":"img/food/f045.jpg"},{"id":46,"name":"Bánh Xèo Bà Dưỡng","cat":"vietnamese","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"Michelin Bib Gourmand","rat":4.3,"rev":10979,"addr":"280/23 Hoàng Diệu, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.058877,"lng":108.216166,"km":2.77,"min":11,"maps":"https://www.google.com/maps/search/?api=1&query=B%C3%A1nh%20X%C3%A8o%20B%C3%A0%20D%C6%B0%E1%BB%A1ng%2C%20280/23%20Ho%C3%A0ng%20Di%E1%BB%87u%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"09:30–21:30 ежедневно","bw":"","chk":"80–150 тыс. ₫ (~265–495 ₽)","sum":"Легендарная bánh xèo в переулке Hải Châu: хрустящие блины, много зелени и соус nước chấm. Вечером людно, но очередь движется.","ord":["bánh xèo","nem lụi","bánh xèo tôm thịt","rau sống"],"img":"img/food/f046.jpg"},{"id":47,"name":"Phở Hồng","cat":"vietnamese","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"Michelin Selected","rat":4.3,"rev":4732,"addr":"10 Lý Tự Trọng, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.077659,"lng":108.221917,"km":1.84,"min":8,"maps":"https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%9F%20H%E1%BB%93ng%2C%2010%20L%C3%BD%20T%E1%BB%B1%20Tr%E1%BB%8Dng%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 20:00","bw":"","chk":"40–70 тыс. ₫ (~130–230 ₽)","sum":"Фо в Hải Châu с крепким бульоном и большими порциями. Утром и в обед много местных, к вечеру закрывается рано.","ord":["phở bò","phở tái","phở gà","quẩy"],"img":"img/food/f047.jpg"},{"id":48,"name":"Bánh Mì Cô Tiên","cat":"vietnamese","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"","rat":4.3,"rev":2181,"addr":"Kiệt 80/10 Trần Phú, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.06964,"lng":108.223545,"km":1.58,"min":7,"maps":"https://www.google.com/maps/search/?api=1&query=B%C3%A1nh%20M%C3%AC%20C%C3%B4%20Ti%C3%AAn%2C%20Ki%E1%BB%87t%2080/10%20Tr%E1%BA%A7n%20Ph%C3%BA%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"08:00–20:00 ежедневно","bw":"","chk":"20–40 тыс. ₫ (~65–130 ₽)","sum":"Bánh mì в переулке Hải Châu: хрустящий багет, паштет и мясо, без лишних церемоний. Берут с собой и едят на ходу.","ord":["bánh mì thịt","bánh mì trứng","bánh mì chả","bánh mì pate"],"img":"img/food/f048.jpg"},{"id":49,"name":"Bún Chả Cá Bà Lữ","cat":"vietnamese","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"Michelin Selected","rat":4.3,"rev":434,"addr":"319 Hùng Vương, Thanh Khê, Đà Nẵng 550000, Vietnam","lat":16.066592,"lng":108.211144,"km":2.95,"min":12,"maps":"https://www.google.com/maps/search/?api=1&query=B%C3%BAn%20Ch%E1%BA%A3%20C%C3%A1%20B%C3%A0%20L%E1%BB%AF%2C%20319%20H%C3%B9ng%20V%C6%B0%C6%A1ng%2C%20Thanh%20Kh%C3%AA%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"круглосуточно","bw":"","chk":"30–60 тыс. ₫ (~100–200 ₽)","sum":"Круглосуточная рыбная лапша в Thanh Khê: простой зал, быстрый сервис и бульон с характером. Хороший вариант после позднего приезда.","ord":["bún chả cá","bún chả cá thu","chả cá chiên","bún chả cá tôm"],"img":"img/food/f049.jpg"},{"id":50,"name":"Bún Chả Cá 109","cat":"vietnamese","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"Michelin Bib Gourmand","rat":4.2,"rev":2125,"addr":"109 Nguyễn Chí Thanh, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.074422,"lng":108.220813,"km":1.87,"min":8,"maps":"https://www.google.com/maps/search/?api=1&query=B%C3%BAn%20Ch%E1%BA%A3%20C%C3%A1%20109%2C%20109%20Nguy%E1%BB%85n%20Ch%C3%AD%20Thanh%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"06:00–22:00 ежедневно","bw":"","chk":"30–55 тыс. ₫ (~100–180 ₽)","sum":"Рыбный суп с лапшой в Hải Châu: прозрачный бульон, кусочки рыбы и зелень. Место шумное, зато честное и быстрое.","ord":["bún chả cá","bún chả cá thu","bún chả cá mập","chả cá chiên"],"img":"img/food/f050.jpg"},{"id":51,"name":"Quê Xưa","cat":"vietnamese","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"Michelin Bib Gourmand","rat":4.1,"rev":1937,"addr":"165 Núi Thành, Hòa Cường, Đà Nẵng 550000, Vietnam","lat":16.04688,"lng":108.221219,"km":3.33,"min":13,"maps":"https://www.google.com/maps/search/?api=1&query=Qu%C3%AA%20X%C6%B0a%2C%20165%20N%C3%BAi%20Th%C3%A0nh%2C%20H%C3%B2a%20C%C6%B0%E1%BB%9Dng%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"06:00–22:30 ежедневно","bw":"","chk":"40–80 тыс. ₫ (~130–265 ₽)","sum":"Простой вьетнамский ресторан в Hòa Cường с домашней кухней и местными за столиками. Без декора, зато с нормальными порциями.","ord":["cơm gà","bún chả","canh chua","thịt kho trứng"],"img":"img/food/f051.jpg"},{"id":52,"name":"Bánh Mì Bà Lan","cat":"vietnamese","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"Michelin Selected","rat":4.1,"rev":936,"addr":"62 Trưng Nữ Vương, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.059633,"lng":108.221801,"km":2.23,"min":10,"maps":"https://www.google.com/maps/search/?api=1&query=B%C3%A1nh%20M%C3%AC%20B%C3%A0%20Lan%2C%2062%20Tr%C6%B0ng%20N%E1%BB%AF%20V%C6%B0%C6%A1ng%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"15:00–23:00 ежедневно","bw":"Открывается только с 15:00 (не завтрак)","chk":"20–40 тыс. ₫ (~65–130 ₽)","sum":"Вечерняя bánh mì в Hải Châu: очередь, горячий багет и щедрая начинка. Днём закрыто, сюда идут ближе к ужину.","ord":["bánh mì thịt nướng","bánh mì chả cá","bánh mì trứng","bánh mì pate"],"img":"img/food/f052.jpg"},{"id":53,"name":"Cơm Gà A Hải","cat":"vietnamese","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"","rat":4.0,"rev":2217,"addr":"100 Thái Phiên, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.065355,"lng":108.219854,"km":2.09,"min":9,"maps":"https://www.google.com/maps/search/?api=1&query=C%C6%A1m%20G%C3%A0%20A%20H%E1%BA%A3i%2C%20100%20Th%C3%A1i%20Phi%C3%AAn%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"08:00–23:00 ежедневно","bw":"","chk":"55–100 тыс. ₫ (~180–330 ₽)","sum":"Легендарная локальная точка в центре Hải Châu с хрустящей курицей и ароматным жёлтым рисом. Быстрая подача, стабильный вкус и честные цены без туристической наценки.","ord":["Cơm gà quay (рис с хрустящей курицей)","Cơm gà xé (варёная рваная курица)","бульон с зеленью и маринованным луком"],"img":"img/food/f053.jpg"},{"id":54,"name":"Mì Quảng 1A","cat":"vietnamese","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"Michelin Selected","rat":4.0,"rev":2209,"addr":"5 Hải Phòng, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.072394,"lng":108.219116,"km":2.03,"min":9,"maps":"https://www.google.com/maps/search/?api=1&query=M%C3%AC%20Qu%E1%BA%A3ng%201A%2C%205%20H%E1%BA%A3i%20Ph%C3%B2ng%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"06:00–21:00 ежедневно","bw":"","chk":"40–60 тыс. ₫ (~130–200 ₽)","sum":"Старая столовая в Hải Châu, где делают плотный Mì Quảng с насыщенным бульоном. Просто, быстро и по-данангски.","ord":["mì quảng","mì quảng cá lóc","mì quảng tôm thịt","nem lụi"],"img":"img/food/f054.jpg"},{"id":55,"name":"Mộc Quán Seafood","cat":"seafood","dist":"son_tra","danya":true,"dnote":"морепродуктовая история гайд мишлен","fri":true,"mich":"Michelin Bib Gourmand","rat":4.8,"rev":33501,"addr":"26 Tô Hiến Thành, An Hải, Đà Nẵng 550000, Vietnam","lat":16.064029,"lng":108.241558,"km":0.97,"min":5,"maps":"https://www.google.com/maps/search/?api=1&query=M%E1%BB%99c%20Qu%C3%A1n%20Seafood%2C%2026%20T%C3%B4%20Hi%E1%BA%BFn%20Th%C3%A0nh%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"10:30–22:30 ежедневно","bw":"","chk":"350–650 тыс. ₫ (~1155–2145 ₽)","sum":"Морепродукты на гриле и пар, шумный зал, очереди в сезон. Michelin Bib Gourmand.","ord":["креветки на гриле","краб с чесноком","гребешки","рыба на пару"],"img":"img/food/f055.jpg"},{"id":56,"name":"Ăn Thôi Hải Sản","cat":"seafood","dist":"an_thuong","danya":true,"dnote":"круто офигено","fri":false,"mich":"","rat":4.8,"rev":1637,"addr":"290 Võ Nguyên Giáp, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.051297,"lng":108.248242,"km":2.55,"min":11,"maps":"https://www.google.com/maps/search/?api=1&query=%C4%82n%20Th%C3%B4i%20H%E1%BA%A3i%20S%E1%BA%A3n%2C%20290%20V%C3%B5%20Nguy%C3%AAn%20Gi%C3%A1p%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"10:30–22:30 ежедневно","bw":"","chk":"350–700 тыс. ₫ (~1155–2310 ₽)","sum":"Морской ресторан на Вõ Нгуен Зяп: свежие морепродукты на гриле, шумно и по-данангски просто. Берут компанией, цены выше среднего.","ord":["гребешки на гриле","креветки","краб с чесноком","рыбный хотпот"],"img":"img/food/f056.jpg"},{"id":57,"name":"Hải Sản Bé Ni 2","cat":"seafood","dist":"son_tra","danya":false,"dnote":"","fri":false,"mich":"","rat":4.8,"rev":15061,"addr":"228 Võ Nguyên Giáp, An Hải, Đà Nẵng 550000, Vietnam","lat":16.066802,"lng":108.244995,"km":0.94,"min":5,"maps":"https://www.google.com/maps/search/?api=1&query=H%E1%BA%A3i%20S%E1%BA%A3n%20B%C3%A9%20Ni%202%2C%20228%20V%C3%B5%20Nguy%C3%AAn%20Gi%C3%A1p%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"круглосуточно (до 05:00)","bw":"","chk":"250–550 тыс. ₫ (~825–1815 ₽)","sum":"Популярный морепродуктовый ресторан на набережной Võ Nguyên Giáp с огромным аквариумом и рейтингом 4,8. Работает до раннего утра — выручает после поздних прогулок.","ord":["кальмары на гриле с сате","тигровые креветки в чесночном масле","устрицы с сыром на гриле"],"img":"img/food/f057.jpg"},{"id":58,"name":"Brilliant Seafood","cat":"seafood","dist":"son_tra","danya":false,"dnote":"","fri":false,"mich":"","rat":4.7,"rev":4242,"addr":"178 Hồ Nghinh, An Hải, Đà Nẵng 550000, Vietnam","lat":16.068547,"lng":108.242964,"km":0.65,"min":4,"maps":"https://www.google.com/maps/search/?api=1&query=Brilliant%20Seafood%2C%20178%20H%E1%BB%93%20Nghinh%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"16:00–23:00 ежедневно","bw":"Открывается только с 16:00","chk":"350–750 тыс. ₫ (~1155–2475 ₽)","sum":"Просторный современный ресторан морепродуктов на улице Hồ Nghinh в нескольких минутах от Brio Ventura. Чистый кондиционированный зал и аккуратная подача без рыночного шума.","ord":["лангуст с сырным соусом","сашими из свежей рыбы","крабовый суп и креветки на гриле"],"img":"img/food/f058.jpg"},{"id":59,"name":"Hải Sản Thời Cổ","cat":"seafood","dist":"an_thuong","danya":false,"dnote":"","fri":false,"mich":"","rat":4.7,"rev":3910,"addr":"354/1 Võ Nguyên Giáp, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.043863,"lng":108.247314,"km":3.29,"min":13,"maps":"https://www.google.com/maps/search/?api=1&query=H%E1%BA%A3i%20S%E1%BA%A3n%20Th%E1%BB%9Di%20C%E1%BB%95%2C%20354/1%20V%C3%B5%20Nguy%C3%AAn%20Gi%C3%A1p%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"10:00–23:00 ежедневно","bw":"","chk":"250–500 тыс. ₫ (~825–1650 ₽)","sum":"Любимый местными ресторан морепродуктов у Mỹ Khê с живыми аквариумами и открытыми ценами за килограмм. Быстро готовят даже при полной посадке.","ord":["креветки в соусе из солёного яйца","моллюски в бульоне с лемонграссом","жареный рис с морепродуктами"],"img":"img/food/f059.jpg"},{"id":60,"name":"Mỹ Hạnh Seafood","cat":"seafood","dist":"son_tra","danya":false,"dnote":"","fri":false,"mich":"Michelin Selected","rat":4.5,"rev":4107,"addr":"03-05 Võ Nguyên Giáp, An Hải, Đà Nẵng 550000, Vietnam","lat":16.065403,"lng":108.24617,"km":1.13,"min":6,"maps":"https://www.google.com/maps/search/?api=1&query=M%E1%BB%B9%20H%E1%BA%A1nh%20Seafood%2C%2003-05%20V%C3%B5%20Nguy%C3%AAn%20Gi%C3%A1p%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"08:00–23:00 ежедневно","bw":"","chk":"400–850 тыс. ₫ (~1320–2805 ₽)","sum":"Большой видовой ресторан морепродуктов прямо на первой линии пляжа Mỹ Khê в 5 минутах от Brio Ventura. Отмечен Michelin Selected, удобен для комфортного ужина с видом на океан.","ord":["краб в тамариндовом соусе","гребешки-гриль с зелёным луком","рыба-групер на пару в соевом соусе"],"img":"img/food/f060.jpg"},{"id":61,"name":"Hải Sản Năm Đảnh","cat":"seafood","dist":"son_tra","danya":false,"dnote":"","fri":false,"mich":"Michelin Selected","rat":4.1,"rev":7069,"addr":"139/59/38 Trần Quang Khải, Sơn Trà, Đà Nẵng, Vietnam","lat":16.102297,"lng":108.253399,"km":3.74,"min":15,"maps":"https://www.google.com/maps/search/?api=1&query=H%E1%BA%A3i%20S%E1%BA%A3n%20N%C4%83m%20%C4%90%E1%BA%A3nh%2C%20139/59/38%20Tr%E1%BA%A7n%20Quang%20Kh%E1%BA%A3i%2C%20S%C6%A1n%20Tr%C3%A0%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%2C%20Vietnam","hrs":"10:00–20:30 ежедневно","bw":"Лучше идти днём 11:30–14:00, к вечеру свежий улов разбирают","chk":"200–450 тыс. ₫ (~660–1485 ₽)","sum":"Культовая локальная точка морепродуктов в переулках Sơn Trà из гида Michelin Selected. Цены без пляжной наценки, живая атмосфера и свежайший улов.","ord":["лобстер на пару с чесноком","моллюски ốc в чесночном масле","креветки-гриль на углях"],"img":"img/food/f061.jpg"},{"id":62,"name":"Kababish Halal Restaurant","cat":"asia","dist":"an_thuong","danya":true,"dnote":"угар пойти","fri":false,"mich":"","rat":4.9,"rev":561,"addr":"69/15 Trần Khánh Dư, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.05201,"lng":108.24155,"km":2.26,"min":10,"maps":"https://www.google.com/maps/search/?api=1&query=Kababish%20Halal%20Restaurant%2C%2069/15%20Tr%E1%BA%A7n%20Kh%C3%A1nh%20D%C6%B0%2C%20B%E1%BA%AFc%20M%E1%BB%B9%20Ph%C3%BA%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"с 17:00","bw":"Открывается только с 17:00 (только ужин)","chk":"150–300 тыс. ₫ (~495–990 ₽)","sum":"Пакистанская кухня и халяль: тикка, бирьяни, вечером оживлённо.","ord":["курица тикка","бирьяни","наан","ласси"],"img":"img/food/f062.jpg"},{"id":63,"name":"Nhất Đại Sủi Cảo","cat":"asia","dist":"an_thuong","danya":true,"dnote":"китайские пельмени пойти","fri":false,"mich":"","rat":4.8,"rev":143,"addr":"N23 An Thượng 34, Ngũ Hành Sơn, Đà Nẵng 50000, Vietnam","lat":16.049871,"lng":108.245211,"km":2.58,"min":11,"maps":"https://www.google.com/maps/search/?api=1&query=Nh%E1%BA%A5t%20%C4%90%E1%BA%A1i%20S%E1%BB%A7i%20C%E1%BA%A3o%2C%20N23%20An%20Th%C6%B0%E1%BB%A3ng%2034%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%2050000%2C%20Vietnam","hrs":"10:00–22:00 ежедневно","bw":"","chk":"80–180 тыс. ₫ (~265–595 ₽)","sum":"Китайские пельмени и супы в Ань Тхыонге: лепят при вас, порции большие. Просто, шумно, по-домашнему.","ord":["свиные пельмени","сяо лун бао","лапша с говядиной","острый соус"],"img":"img/food/f063.jpg"},{"id":64,"name":"Maharaja Indian Restaurant","cat":"asia","dist":"an_thuong","danya":true,"dnote":"проходили мимо вроде норм много индусов было","fri":false,"mich":"","rat":4.7,"rev":4513,"addr":"09 An Thượng 2, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.049538,"lng":108.247244,"km":2.69,"min":11,"maps":"https://www.google.com/maps/search/?api=1&query=Maharaja%20Indian%20Restaurant%2C%2009%20An%20Th%C6%B0%E1%BB%A3ng%202%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 23:15","bw":"","chk":"200–400 тыс. ₫ (~660–1320 ₽)","sum":"Индийский ресторан в Ань Тхыонге: острые карри, тандыр, много индийских гостей. Порции большие, вечером оживлённо.","ord":["баттер чикен","бирьяни","наан с чесноком","палак панир"],"img":"img/food/f064.jpg"},{"id":65,"name":"Maruten Sushi-Soba","cat":"asia","dist":"an_thuong","danya":true,"dnote":"суши вкусно было","fri":false,"mich":"","rat":4.7,"rev":1183,"addr":"127 Lê Quang Đạo, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.052304,"lng":108.244935,"km":2.31,"min":10,"maps":"https://www.google.com/maps/search/?api=1&query=Maruten%20Sushi-Soba%2C%20127%20L%C3%AA%20Quang%20%C4%90%E1%BA%A1o%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"11:00–15:00, 16:00–22:00","bw":"Дневной перерыв 15:00–16:00","chk":"300–550 тыс. ₫ (~990–1815 ₽)","sum":"Японское место с суши и собой, днём перерыв. Рыба свежая, порции аккуратные, атмосфера спокойная.","ord":["суши-сет","сашими","соба","темпура"],"img":"img/food/f065.jpg"},{"id":66,"name":"Seoul Express","cat":"asia","dist":"hai_chau","danya":true,"dnote":"","fri":false,"mich":"","rat":4.7,"rev":1071,"addr":"88 - 90 Nguyễn Văn Linh, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.060708,"lng":108.215152,"km":2.76,"min":11,"maps":"https://www.google.com/maps/search/?api=1&query=Seoul%20Express%2C%2088%20-%2090%20Nguy%E1%BB%85n%20V%C4%83n%20Linh%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 22:00","bw":"","chk":"150–300 тыс. ₫ (~495–990 ₽)","sum":"Корейская столовая в центре: быстро, сытно, много местных и корейцев. Меню классическое, без сюрпризов.","ord":["пибимпап","пульгоги","кимчи-чиге","жареная курица"],"img":"img/food/f066.jpg"},{"id":67,"name":"M Kitchen","cat":"asia","dist":"an_thuong","danya":true,"dnote":"жарить место","fri":false,"mich":"","rat":4.7,"rev":837,"addr":"44 Phan Tôn, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.052572,"lng":108.245133,"km":2.29,"min":10,"maps":"https://www.google.com/maps/search/?api=1&query=M%20Kitchen%2C%2044%20Phan%20T%C3%B4n%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"17:00–23:00","bw":"Открывается только с 17:00 (только ужин)","chk":"250–450 тыс. ₫ (~825–1485 ₽)","sum":"Азиатский гриль на ужин: мясо, морепродукты, дым и шум.","ord":["мясо на гриле","морепродукты на гриле","корейские ребра","сет для гриля"],"img":"img/food/f067.jpg"},{"id":68,"name":"Veteran Restaurant","cat":"asia","dist":"son_tra","danya":false,"dnote":"","fri":false,"mich":"","rat":4.9,"rev":3823,"addr":"8 D. Đình Nghệ, An Hải, Đà Nẵng 550000, Vietnam","lat":16.068958,"lng":108.242589,"km":0.59,"min":4,"maps":"https://www.google.com/maps/search/?api=1&query=Veteran%20Restaurant%2C%208%20D.%20%C4%90%C3%ACnh%20Ngh%E1%BB%87%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"17:00–23:00 ежедневно","bw":"Открывается только с 17:00 (только ужин)","chk":"350–650 тыс. ₫ (~1155–2145 ₽)","sum":"Главный корейский BBQ-хит района Sơn Trà рядом с домом с рейтингом 4,9 и почти 4 тысячами отзывов. Мясо жарят прямо за столом официанты, подают десятки свежих панчханов.","ord":["выдержанная свиная грудинка самгёпсаль","говяжьи рёбра кальби","кимчи-чигэ и холодная лапша нэнмён"],"img":"img/food/f068.jpg"},{"id":69,"name":"Ramen Ichibanken","cat":"asia","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"","rat":4.9,"rev":419,"addr":"203 Phan Châu Trinh, Hải Châu, Đà Nẵng 50000, Vietnam","lat":16.061973,"lng":108.219835,"km":2.25,"min":10,"maps":"https://www.google.com/maps/search/?api=1&query=Ramen%20Ichibanken%2C%20203%20Phan%20Ch%C3%A2u%20Trinh%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%2050000%2C%20Vietnam","hrs":"11:00–14:00, 16:00–22:00","bw":"Дневной перерыв 14:00–16:00","chk":"130–220 тыс. ₫ (~430–725 ₽)","sum":"Камерная японская раменная в центре Hải Châu с наваристым бульоном и оценкой 4,9. Порции честные, лапша упругая, лучше приходить к открытию обеда или ужина.","ord":["Tonkotsu Shoyu Ramen","Spicy Tantanmen","жареный рис тяхан и гёдза"],"img":"img/food/f069.jpg"},{"id":70,"name":"Sakura Restaurant","cat":"asia","dist":"an_thuong","danya":false,"dnote":"","fri":false,"mich":"","rat":4.8,"rev":405,"addr":"20 An Thượng 10, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.047917,"lng":108.242999,"km":2.74,"min":11,"maps":"https://www.google.com/maps/search/?api=1&query=Sakura%20Restaurant%2C%2020%20An%20Th%C6%B0%E1%BB%A3ng%2010%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"08:30–22:30 ежедневно","bw":"","chk":"180–300 тыс. ₫ (~595–990 ₽)","sum":"Надёжная японская кухня в An Thượng со свежим бульоном для рамена и высоким рейтингом 4,8. В отличие от большинства раменных центра, работает весь день без дневного перерыва.","ord":["Tonkotsu Ramen","Miso Ramen","жареные гёдза со свининой","японский карри с кацу"],"img":"img/food/f070.jpg"},{"id":71,"name":"Indian Aroma Restaurant (ex-Mumtaz)","cat":"asia","dist":"an_thuong","danya":false,"dnote":"","fri":false,"mich":"Michelin Selected","rat":4.7,"rev":2001,"addr":"69 Hoài Thanh, Ngũ Hành Sơn, Đà Nẵng 55000, Vietnam","lat":16.048521,"lng":108.237108,"km":2.62,"min":11,"maps":"https://www.google.com/maps/search/?api=1&query=Indian%20Aroma%20Restaurant%20%28ex-Mumtaz%29%2C%2069%20Ho%C3%A0i%20Thanh%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%2055000%2C%20Vietnam","hrs":"11:00–23:30 ежедневно","bw":"","chk":"200–400 тыс. ₫ (~660–1320 ₽)","sum":"Первый индийский ресторан Дананга, попавший в гид Michelin Selected (ранее известный как Mumtaz). Работает без дневного перерыва в районе Mỹ An.","ord":["Chicken Tikka Masala","Palak Paneer","баранина бирьяни","сырно-чесночный наан"],"img":"img/food/f071.jpg"},{"id":72,"name":"Izakaya Yen","cat":"asia","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"","rat":4.5,"rev":4100,"addr":"55b Nguyễn Chí Thanh, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.076685,"lng":108.220537,"km":1.95,"min":9,"maps":"https://www.google.com/maps/search/?api=1&query=Izakaya%20Yen%2C%2055b%20Nguy%E1%BB%85n%20Ch%C3%AD%20Thanh%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"11:00–23:00 ежедневно","bw":"","chk":"250–500 тыс. ₫ (~825–1650 ₽)","sum":"Живая японская изакая в центре Hải Châu с широким меню закусок, шашлычков якитори и сашими. Отлично подходит для вечерних посиделок компанией с саке или хайболами.","ord":["сет якитори на углях","сашими из лосося и тунца","окономияки и хрустящая темпура"],"img":"img/food/f072.jpg"},{"id":73,"name":"Family Indian Restaurant","cat":"asia","dist":"son_tra","danya":false,"dnote":"","fri":false,"mich":"","rat":4.5,"rev":2788,"addr":"231 Hồ Nghinh, An Hải, Đà Nẵng 550000, Vietnam","lat":16.066927,"lng":108.243343,"km":0.8,"min":5,"maps":"https://www.google.com/maps/search/?api=1&query=Family%20Indian%20Restaurant%2C%20231%20H%E1%BB%93%20Nghinh%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"11:00–14:30, 17:00–22:30","bw":"Дневной перерыв до 17:00","chk":"180–360 тыс. ₫ (~595–1190 ₽)","sum":"Семейный индийский ресторан на Hồ Nghinh рядом с Brio Ventura с большой базой постоянных гостей. Щедрые порции карри, свежие лепёшки из тандура и честные специи.","ord":["Butter Chicken","Lamb Rogan Josh","чесночный наан из тандура","манго ласси"],"img":"img/food/f073.jpg"},{"id":74,"name":"Thai Market Restaurant","cat":"asia","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"","rat":4.5,"rev":1870,"addr":"04 Trần Quốc Toản, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.066198,"lng":108.224354,"km":1.61,"min":7,"maps":"https://www.google.com/maps/search/?api=1&query=Thai%20Market%20Restaurant%2C%2004%20Tr%E1%BA%A7n%20Qu%E1%BB%91c%20To%E1%BA%A3n%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"10:00–21:30 ежедневно","bw":"","chk":"180–350 тыс. ₫ (~595–1155 ₽)","sum":"Проверенный тайский ресторан в центре города с ярким, но сбалансированным уровнем остроты. Уютный интерьер в дереве, подходит и для быстрого обеда, и для ужина.","ord":["Том Ям с креветками","Пад Тай","салат с зелёной папайей Сом Там","клейкий рис с манго"],"img":"img/food/f074.jpg"},{"id":75,"name":"Hữu Nghị Dimsum","cat":"asia","dist":"an_thuong","danya":false,"dnote":"","fri":false,"mich":"","rat":4.4,"rev":204,"addr":"434 Võ Nguyên Giáp, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.040382,"lng":108.248965,"km":3.71,"min":15,"maps":"https://www.google.com/maps/search/?api=1&query=H%E1%BB%AFu%20Ngh%E1%BB%8B%20Dimsum%2C%20434%20V%C3%B5%20Nguy%C3%AAn%20Gi%C3%A1p%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"07:00–02:00 ежедневно","bw":"","chk":"150–320 тыс. ₫ (~495–1055 ₽)","sum":"Гонконгский ресторан димсамов на Võ Nguyên Giáp, открытый почти круглосуточно — до двух часов ночи. Выручает для позднего китайского ужина или завтрака с паровыми корзинами.","ord":["хакао с креветками","сяолунбао с бульоном","рисовые роллы чунфан и жареная утка"],"img":"img/food/f075.jpg"},{"id":76,"name":"Tokyo BBQ Town","cat":"asia","dist":"son_tra","danya":false,"dnote":"","fri":false,"mich":"","rat":4.3,"rev":2775,"addr":"4 Phạm Văn Đồng, An Hải, Đà Nẵng 550000, Vietnam","lat":16.070593,"lng":108.242914,"km":0.54,"min":4,"maps":"https://www.google.com/maps/search/?api=1&query=Tokyo%20BBQ%20Town%2C%204%20Ph%E1%BA%A1m%20V%C4%83n%20%C4%90%E1%BB%93ng%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 23:00","bw":"","chk":"300–700 тыс. ₫ (~990–2310 ₽)","sum":"Японский BBQ: мясо на гриле, сеты, соусы. Шумно и сытно, лучше компанией.","ord":["сет для гриля","говядина","свинина","саке"],"img":"img/food/f076.jpg"},{"id":77,"name":"Kin Kin Thai Food","cat":"asia","dist":"an_thuong","danya":false,"dnote":"","fri":false,"mich":"","rat":4.3,"rev":1509,"addr":"59 Bà Huyện Thanh Quan, Ngũ Hành Sơn, Đà Nẵng 55000, Vietnam","lat":16.043546,"lng":108.244167,"km":3.24,"min":13,"maps":"https://www.google.com/maps/search/?api=1&query=Kin%20Kin%20Thai%20Food%2C%2059%20B%C3%A0%20Huy%E1%BB%87n%20Thanh%20Quan%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%2055000%2C%20Vietnam","hrs":"16:30–23:30 ежедневно","bw":"Открывается только с 16:30","chk":"150–300 тыс. ₫ (~495–990 ₽)","sum":"Популярный аутентичный тайский ресторан в районе Mỹ An с сотнями восторженных отзывов. Готовят ярко и щедро, особенно хороши острые супы и карри.","ord":["Том Ям Кунг","зелёный карри с курицей","Пад Кра Пао","манго стики райс"],"img":"img/food/f077.jpg"},{"id":78,"name":"S'Story Coffee & Kitchen","cat":"euro_grill","dist":"hai_chau","danya":true,"dnote":"рилс паста","fri":false,"mich":"","rat":4.9,"rev":1345,"addr":"Huỳnh Thúc Kháng/119 Bình Hiên, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.058227,"lng":108.218314,"km":2.62,"min":11,"maps":"https://www.google.com/maps/search/?api=1&query=S%27Story%20Coffee%20%26%20Kitchen%2C%20Hu%E1%BB%B3nh%20Th%C3%BAc%20Kh%C3%A1ng/119%20B%C3%ACnh%20Hi%C3%AAn%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 22:00","bw":"","chk":"150–300 тыс. ₫ (~495–990 ₽)","sum":"Кофейня-кухня: паста, завтраки, спокойный зал.","ord":["паста","завтрак","cà phê sữa đá","круассан"],"img":"img/food/f078.jpg"},{"id":79,"name":"Bikini Bottom Express Warehouse","cat":"euro_grill","dist":"an_thuong","danya":true,"dnote":"бургеры место рилс чел","fri":false,"mich":"","rat":4.8,"rev":3247,"addr":"116-118 Mai Thúc Lân, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.048763,"lng":108.247543,"km":2.78,"min":11,"maps":"https://www.google.com/maps/search/?api=1&query=Bikini%20Bottom%20Express%20Warehouse%2C%20116-118%20Mai%20Th%C3%BAc%20L%C3%A2n%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"08:30–22:45 ежедневно","bw":"","chk":"150–300 тыс. ₫ (~495–990 ₽)","sum":"Американские бургеры и шумная атмосфера, порции большие.","ord":["бургер","картофель фри","милкшейк","крылышки"],"img":"img/food/f079.jpg"},{"id":80,"name":"Ikra Restaurant","cat":"euro_grill","dist":"an_thuong","danya":true,"dnote":"","fri":false,"mich":"","rat":4.7,"rev":1385,"addr":"82/3 Trần Khánh Dư, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.050977,"lng":108.241679,"km":2.38,"min":10,"maps":"https://www.google.com/maps/search/?api=1&query=Ikra%20Restaurant%2C%2082/3%20Tr%E1%BA%A7n%20Kh%C3%A1nh%20D%C6%B0%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"с 17:00","bw":"Открывается только с 17:00 (только ужин)","chk":"250–500 тыс. ₫ (~825–1650 ₽)","sum":"Европейский гриль и ужины: стейки, рыба, вино, сдержанный зал.","ord":["стейк рибай","лосось на гриле","паста","бокал вина"],"img":"img/food/f080.jpg"},{"id":81,"name":"Reden Restaurant","cat":"euro_grill","dist":"hai_chau","danya":true,"dnote":"","fri":false,"mich":"","rat":4.6,"rev":913,"addr":"10 Nguyễn Chí Thanh, Hải Châu, Đà Nẵng 50000, Vietnam","lat":16.078955,"lng":108.219972,"km":2.09,"min":9,"maps":"https://www.google.com/maps/search/?api=1&query=Reden%20Restaurant%2C%2010%20Nguy%E1%BB%85n%20Ch%C3%AD%20Thanh%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%2050000%2C%20Vietnam","hrs":"11:00–14:30, 17:00–22:00","bw":"Дневной перерыв 14:30–17:00","chk":"300–600 тыс. ₫ (~990–1980 ₽)","sum":"Европейский ресторан с грилем в Хай Чау: стейки, ребра, вино. Вечером уютно, днём закрыт на перерыв.","ord":["стейк","свиные ребра","бургер","бокал вина"],"img":"img/food/f081.jpg"},{"id":82,"name":"Tacos Danang","cat":"euro_grill","dist":"an_thuong","danya":true,"dnote":"","fri":false,"mich":"","rat":4.5,"rev":1600,"addr":"72/17 Nguyễn Văn Thoại, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.053827,"lng":108.240482,"km":2.04,"min":9,"maps":"https://www.google.com/maps/search/?api=1&query=Tacos%20Danang%2C%2072/17%20Nguy%E1%BB%85n%20V%C4%83n%20Tho%E1%BA%A1i%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 20:30","bw":"","chk":"150–300 тыс. ₫ (~495–990 ₽)","sum":"Мексиканская кухня в переулке: тако, соусы, шумно и по-дружески.","ord":["тако аль пастор","биррия-тако","гуакамоле","маргарита"],"img":"img/food/f082.jpg"},{"id":83,"name":"Pizza 4P's Indochina","cat":"euro_grill","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"","rat":4.9,"rev":14731,"addr":"74 Bạch Đằng, Street, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.070019,"lng":108.224908,"km":1.43,"min":7,"maps":"https://www.google.com/maps/search/?api=1&query=Pizza%204P%27s%20Indochina%2C%2074%20B%E1%BA%A1ch%20%C4%90%E1%BA%B1ng%2C%20Street%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"11:00–22:00 (Сб–Вс с 10:00)","bw":"Высокий спрос — лучше бронировать заранее на pizza4ps.com","chk":"300–480 тыс. ₫ (~990–1585 ₽)","sum":"Культовая японско-итальянская пиццерия с собственной сыроварней в Далате и видом на реку Хань (рейтинг 4,9 на 14+ тыс. отзывов). Эталонное тесто из дровяной печи и домашняя буррата.","ord":["пицца 4 сыра с мёдом","половинка Burrata Parma Ham + Salmon Miso Cream","спагетти с крабом в томатно-сливочном соусе"],"img":"img/food/f083.jpg"},{"id":84,"name":"El Gaucho Argentinian Steakhouse","cat":"euro_grill","dist":"an_thuong","danya":false,"dnote":"","fri":false,"mich":"","rat":4.8,"rev":194,"addr":"862 Võ Nguyên Giáp, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.026929,"lng":108.255195,"km":5.34,"min":20,"maps":"https://www.google.com/maps/search/?api=1&query=El%20Gaucho%20Argentinian%20Steakhouse%2C%20862%20V%C3%B5%20Nguy%C3%AAn%20Gi%C3%A1p%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 23:00","bw":"","chk":"900–2000 тыс. ₫ (~2970–6600 ₽)","sum":"Аргентинский стейкхаус на пляжной линии: мясо на углях, соусы, вино. Дорого, но предсказуемо.","ord":["аргентинский рибай","асадо","эмпанада","мальбек"],"img":"img/food/f084.jpg"},{"id":85,"name":"L'Italiano Restaurant","cat":"euro_grill","dist":"an_thuong","danya":false,"dnote":"","fri":false,"mich":"","rat":4.7,"rev":2757,"addr":"Lot 40 An Thượng 30, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.05113,"lng":108.245688,"km":2.46,"min":10,"maps":"https://www.google.com/maps/search/?api=1&query=L%27Italiano%20Restaurant%2C%20Lot%2040%20An%20Th%C6%B0%E1%BB%A3ng%2030%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 22:00","bw":"","chk":"250–600 тыс. ₫ (~825–1980 ₽)","sum":"Итальянский ресторан в Ан Тхыонге: паста, пицца, вино. Уютно, много экспатов и семей.","ord":["паста карбонара","пицца Маргарита","тирамису","бокал вина"],"img":"img/food/f085.jpg"},{"id":86,"name":"Esco Beach Bar Lounge & Restaurant","cat":"euro_grill","dist":"son_tra","danya":false,"dnote":"","fri":false,"mich":"","rat":4.6,"rev":7710,"addr":"Lô 12 Võ Nguyên Giáp, An Hải, Đà Nẵng 550000, Vietnam","lat":16.065926,"lng":108.24601,"km":1.08,"min":6,"maps":"https://www.google.com/maps/search/?api=1&query=Esco%20Beach%20Bar%20Lounge%20%26%20Restaurant%2C%20L%C3%B4%2012%20V%C3%B5%20Nguy%C3%AAn%20Gi%C3%A1p%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"08:00–00:00 ежедневно","bw":"","chk":"250–550 тыс. ₫ (~825–1815 ₽)","sum":"Пляжный бар-ресторан на Võ Nguyên Giáp: гриль, морепродукты, коктейли и вид на море. Днём спокойно, вечером громче и людно.","ord":["креветки на гриле","стейк","коктейль","пицца"],"img":"img/food/f086.jpg"},{"id":87,"name":"My Casa","cat":"euro_grill","dist":"son_tra","danya":false,"dnote":"","fri":false,"mich":"","rat":4.6,"rev":2191,"addr":"53 Morrison, An Hải, Đà Nẵng 553422, Vietnam","lat":16.071775,"lng":108.242755,"km":0.5,"min":4,"maps":"https://www.google.com/maps/search/?api=1&query=My%20Casa%2C%2053%20Morrison%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20553422%2C%20Vietnam","hrs":"до 22:00","bw":"","chk":"250–600 тыс. ₫ (~825–1980 ₽)","sum":"Итальянский ресторан в Ан Тхыонге: паста, пицца, домашняя атмосфера. Подходит для семейного ужина.","ord":["паста","пицца","лазанья","тирамису"],"img":"img/food/f087.jpg"},{"id":88,"name":"Olivia's Prime Steakhouse","cat":"euro_grill","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"","rat":4.6,"rev":1947,"addr":"Indochina Mall, 74 Bach Dang, Lot G1-G4, The Ground Floor, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.070167,"lng":108.224223,"km":1.5,"min":7,"maps":"https://www.google.com/maps/search/?api=1&query=Olivia%27s%20Prime%20Steakhouse%2C%20Indochina%20Mall%2C%2074%20Bach%20Dang%2C%20Lot%20G1-G4%2C%20The%20Ground%20Floor%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 23:00","bw":"","chk":"800–1800 тыс. ₫ (~2640–5940 ₽)","sum":"Стейкхаус в Indochina Mall: выдержанные стейки, гриль, винная карта. Формат для ужина без сюрпризов.","ord":["рибай","филе-миньон","трюфельный картофель","красное вино"],"img":"img/food/f088.jpg"},{"id":89,"name":"Fatfish Restaurant & Lounge Bar","cat":"euro_grill","dist":"son_tra","danya":false,"dnote":"","fri":false,"mich":"","rat":4.5,"rev":1186,"addr":"473 Đ. Trần Hưng Đạo, An Hải, Sơn Trà, Đà Nẵng 550000, Vietnam","lat":16.063761,"lng":108.23019,"km":1.25,"min":6,"maps":"https://www.google.com/maps/search/?api=1&query=Fatfish%20Restaurant%20%26%20Lounge%20Bar%2C%20473%20%C4%90.%20Tr%E1%BA%A7n%20H%C6%B0ng%20%C4%90%E1%BA%A1o%2C%20An%20H%E1%BA%A3i%2C%20S%C6%A1n%20Tr%C3%A0%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 23:00","bw":"","chk":"300–700 тыс. ₫ (~990–2310 ₽)","sum":"Ресторан-лаунж на набережной: морепродукты, вьетнамская и европейская кухня, коктейли. Хорошо для ужина у воды.","ord":["креветки на гриле","рыба в банановом листе","морепродукты в соусе","коктейль"],"img":"img/food/f089.jpg"},{"id":90,"name":"Burger Bros","cat":"euro_grill","dist":"an_thuong","danya":false,"dnote":"","fri":false,"mich":"","rat":4.3,"rev":3870,"addr":"30 An Thượng 4, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.048674,"lng":108.246373,"km":2.75,"min":11,"maps":"https://www.google.com/maps/search/?api=1&query=Burger%20Bros%2C%2030%20An%20Th%C6%B0%E1%BB%A3ng%204%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"с 17:00","bw":"Открывается в 17:00","chk":"150–300 тыс. ₫ (~495–990 ₽)","sum":"Бургерная в Ан Тхыонге: сочные бургеры, картошка, крафтовое пиво. Вечером шумно и много народу.","ord":["двойной чизбургер","бургер с беконом","картофель фри","крафтовое пиво"],"img":"img/food/f090.jpg"},{"id":91,"name":"Brilliant Top Bar","cat":"dinner_bars","dist":"hai_chau","danya":false,"dnote":"","fri":true,"mich":"","rat":4.7,"rev":661,"addr":"162 Bạch Đằng, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.066702,"lng":108.224651,"km":1.56,"min":7,"maps":"https://www.google.com/maps/search/?api=1&query=Brilliant%20Top%20Bar%2C%20162%20B%E1%BA%A1ch%20%C4%90%E1%BA%B1ng%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"16:00–23:00 ежедневно","bw":"Открывается только с 16:00","chk":"250–500 тыс. ₫ (~825–1650 ₽)","sum":"Руфтоп-бар на набережной: коктейли, вид на реку и город, закатные места. Вечером музыка и людно.","ord":["коктейль на джине","мохито","бокал вина","закуска к пиву"],"img":"img/food/f091.jpg"},{"id":92,"name":"Horizon Bar","cat":"dinner_bars","dist":"son_tra","danya":false,"dnote":"","fri":true,"mich":"","rat":4.3,"rev":132,"addr":"118 – 120 Võ Nguyên Giáp, street, Ward, Đà Nẵng 550000, Vietnam","lat":16.077798,"lng":108.245056,"km":0.98,"min":5,"maps":"https://www.google.com/maps/search/?api=1&query=Horizon%20Bar%2C%20118%20%E2%80%93%20120%20V%C3%B5%20Nguy%C3%AAn%20Gi%C3%A1p%2C%20street%2C%20Ward%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"10:00–00:00 ежедневно","bw":"","chk":"300–600 тыс. ₫ (~990–1980 ₽)","sum":"Бар с видом на море и закат: коктейли, вино, лёгкая еда. Вечером столики у окна лучше бронировать.","ord":["коктейль с ромом","бокал белого вина","морепродукты на гриле","сырная тарелка"],"img":"img/food/f092.jpg"},{"id":93,"name":"Chibe Café & Dining","cat":"dinner_bars","dist":"son_tra","danya":true,"dnote":"","fri":false,"mich":"","rat":4.8,"rev":104,"addr":"68 Võ Nguyên Giáp, Sơn Trà, Đà Nẵng 550000, Vietnam","lat":16.083837,"lng":108.247711,"km":1.66,"min":8,"maps":"https://www.google.com/maps/search/?api=1&query=Chibe%20Caf%C3%A9%20%26%20Dining%2C%2068%20V%C3%B5%20Nguy%C3%AAn%20Gi%C3%A1p%2C%20S%C6%A1n%20Tr%C3%A0%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 22:00","bw":"","chk":"200–450 тыс. ₫ (~660–1485 ₽)","sum":"Кафе-дайнинг на берегу, ближе к вечеру превращается в бар. Коктейли, лёгкая еда, вид на море.","ord":["коктейль на джине","брускетта","паста","морепродукты на гриле"],"img":"img/food/f093.jpg"},{"id":94,"name":"The Gypsy Rooftop Kitchen & Bar","cat":"dinner_bars","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"","rat":4.9,"rev":2631,"addr":"20 Đống Đa, Street, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.08259,"lng":108.22085,"km":2.19,"min":9,"maps":"https://www.google.com/maps/search/?api=1&query=The%20Gypsy%20Rooftop%20Kitchen%20%26%20Bar%2C%2020%20%C4%90%E1%BB%91ng%20%C4%90a%2C%20Street%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"с 17:00","bw":"Открывается в 17:00","chk":"400–900 тыс. ₫ (~1320–2970 ₽)","sum":"Средиземноморская кухня на руфтопе: тапас, гриль, коктейли. Закат и расслабленный ужин.","ord":["хумус","тапас","гриль-овощи","коктейль"],"img":"img/food/f094.jpg"},{"id":95,"name":"Le Comptoir Danang","cat":"dinner_bars","dist":"an_thuong","danya":false,"dnote":"","fri":false,"mich":"Michelin Selected","rat":4.9,"rev":2542,"addr":"16 Chế Lan Viên, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.042675,"lng":108.24543,"km":3.36,"min":13,"maps":"https://www.google.com/maps/search/?api=1&query=Le%20Comptoir%20Danang%2C%2016%20Ch%E1%BA%BF%20Lan%20Vi%C3%AAn%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"с 17:00","bw":"Открывается в 17:00","chk":"600–1200 тыс. ₫ (~1980–3960 ₽)","sum":"Французский бистро-ресторан: классика, вино, дегустационный подход. Вечерний формат, бронь заранее.","ord":["утиная грудка","луковый суп","тартар","вино"],"img":"img/food/f095.jpg"},{"id":96,"name":"Maia Beach Bar","cat":"dinner_bars","dist":"an_thuong","danya":false,"dnote":"","fri":false,"mich":"","rat":4.7,"rev":5588,"addr":"284 Võ Nguyên Giáp, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.051697,"lng":108.248623,"km":2.53,"min":11,"maps":"https://www.google.com/maps/search/?api=1&query=Maia%20Beach%20Bar%2C%20284%20V%C3%B5%20Nguy%C3%AAn%20Gi%C3%A1p%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 01:00","bw":"","chk":"250–600 тыс. ₫ (~825–1980 ₽)","sum":"Пляжный бар на Võ Nguyên Giáp: коктейли, музыка, лежаки. Днём пляж, ночью вечеринка.","ord":["коктейль","пиво","фруктовый смузи","закуски"],"img":"img/food/f096.jpg"},{"id":97,"name":"Te Bar","cat":"dinner_bars","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"","rat":4.7,"rev":843,"addr":"3rd Floor, 39-41 Nguyễn Thái Học, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.067932,"lng":108.223457,"km":1.63,"min":8,"maps":"https://www.google.com/maps/search/?api=1&query=Te%20Bar%2C%203rd%20Floor%2C%2039-41%20Nguy%E1%BB%85n%20Th%C3%A1i%20H%E1%BB%8Dc%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"с 19:00","bw":"Открывается в 19:00","chk":"300–700 тыс. ₫ (~990–2310 ₽)","sum":"Коктейль-бар на третьем этаже: авторские коктейли, тёмный интерьер, музыка. Вечером мало мест.","ord":["авторский коктейль","негрони","виски сауэр","закуски"],"img":"img/food/f097.jpg"},{"id":98,"name":"On The Radio Bar","cat":"dinner_bars","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"","rat":4.6,"rev":4531,"addr":"76 Thái Phiên, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.065245,"lng":108.221351,"km":1.95,"min":9,"maps":"https://www.google.com/maps/search/?api=1&query=On%20The%20Radio%20Bar%2C%2076%20Th%C3%A1i%20Phi%C3%AAn%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"с 19:30","bw":"Открывается в 19:30","chk":"200–500 тыс. ₫ (~660–1650 ₽)","sum":"Бар с живой музыкой: коктейли, пиво, местные и экспаты. Вечером тесно и громко.","ord":["пиво","коктейль","виски","закуски"],"img":"img/food/f098.jpg"},{"id":99,"name":"East West Brewing Co. Da Nang","cat":"dinner_bars","dist":"son_tra","danya":false,"dnote":"","fri":false,"mich":"","rat":4.6,"rev":3487,"addr":"1A Võ Nguyên Giáp, An Hải, Đà Nẵng 550000, Vietnam","lat":16.067559,"lng":108.245999,"km":0.98,"min":5,"maps":"https://www.google.com/maps/search/?api=1&query=East%20West%20Brewing%20Co.%20Da%20Nang%2C%201A%20V%C3%B5%20Nguy%C3%AAn%20Gi%C3%A1p%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"до 00:00","bw":"","chk":"250–600 тыс. ₫ (~825–1980 ₽)","sum":"Пивоварня у пляжа: крафт на кранах, бургеры и закуски. Шумно, по-американски просто.","ord":["IPA","стаут","бургер","крылышки"],"img":"img/food/f099.jpg"},{"id":100,"name":"Sky36","cat":"dinner_bars","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"","rat":4.4,"rev":3275,"addr":"34-36 Bạch Đằng, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.077186,"lng":108.223835,"km":1.63,"min":8,"maps":"https://www.google.com/maps/search/?api=1&query=Sky36%2C%2034-36%20B%E1%BA%A1ch%20%C4%90%E1%BA%B1ng%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"с 18:00","bw":"Открывается в 18:00","chk":"300–800 тыс. ₫ (~990–2640 ₽)","sum":"Руфтоп-бар на Bạch Đằng: панорама реки и моста, коктейли, музыка. Больше про вид и вечернюю атмосферу.","ord":["джин-тоник","мохито","закуски к пиву","шампанское"],"img":"img/food/f100.jpg"},{"id":101,"name":"Nen Danang","cat":"dinner_bars","dist":"an_thuong","danya":false,"dnote":"","fri":false,"mich":"Michelin Selected","rat":4.4,"rev":453,"addr":"16 đường Mỹ Đa Tây 2, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam","lat":16.034603,"lng":108.239558,"km":4.17,"min":16,"maps":"https://www.google.com/maps/search/?api=1&query=Nen%20Danang%2C%2016%20%C4%91%C6%B0%E1%BB%9Dng%20M%E1%BB%B9%20%C4%90a%20T%C3%A2y%202%2C%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"с 17:30","bw":"Открывается в 17:30","chk":"1200–2500 тыс. ₫ (~3960–8250 ₽)","sum":"Файн-дайнинг с вьетнамскими продуктами и современной подачей. Дегустационное меню, тихо, бронь обязательна.","ord":["дегустационное меню","сет с морепродуктами","винная пара"],"img":"img/food/f101.jpg"},{"id":102,"name":"United Bar","cat":"dinner_bars","dist":"hai_chau","danya":false,"dnote":"","fri":false,"mich":"","rat":4.3,"rev":410,"addr":"02 Nguyễn Chí Thanh, Hải Châu, Đà Nẵng 550000, Vietnam","lat":16.079732,"lng":108.21988,"km":2.13,"min":9,"maps":"https://www.google.com/maps/search/?api=1&query=United%20Bar%2C%2002%20Nguy%E1%BB%85n%20Ch%C3%AD%20Thanh%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vietnam","hrs":"с 18:30","bw":"Открывается в 18:30","chk":"200–500 тыс. ₫ (~660–1650 ₽)","sum":"Небольшой бар в центре: коктейли, пиво, простая атмосфера. Хорошо для короткой остановки.","ord":["джин-тоник","мохито","пиво","закуски"],"img":"img/food/f102.jpg"}];
+      const FOOD_BY_ID = Object.create(null);
+      FOOD_CATALOG.forEach(function (item) { FOOD_BY_ID[item.id] = item; });
+
+      const FOOD_CAT_META = {
+        breakfast: { label: 'Завтраки', color: '#e5a93c' },
+        coffee: { label: 'Кофе', color: '#c7956d' },
+        vietnamese: { label: 'Вьетнамская', color: '#6db88a' },
+        seafood: { label: 'Морепродукты', color: '#5aa7cf' },
+        asia: { label: 'Азия', color: '#d47f6a' },
+        euro_grill: { label: 'Европа и гриль', color: '#a78bfa' },
+        dinner_bars: { label: 'Ужины и бары', color: '#e07aa0' }
+      };
+
+      const FOOD_DIST_LABEL = {
+        an_thuong: 'Ан Тхыонг',
+        hai_chau: 'Хайтяу',
+        son_tra: 'Шонча',
+        other: 'Юг Хайтяу'
+      };
+
+      const foodState = {
+        cat: 'all',
+        dist: 'all',
+        danya: false,
+        michelin: false,
+        q: '',
+        sort: 'danya_rating',
+        limit: 20
+      };
+      let foodMarkerById = {};
+      let foodFilteredCache = FOOD_CATALOG.slice();
+
+      function escHtml(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function fmtNum(n) {
+        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      function fmtKm(km) {
+        if (km == null) return '';
+        return String(km).replace('.', ',') + ' км';
+      }
+
+      function shortMich(m) {
+        if (!m) return '';
+        if (/bib/i.test(m)) return 'Michelin Bib';
+        if (/star|звезд/i.test(m)) return 'Michelin ★';
+        return 'Michelin';
+      }
+
+      function getFilteredFood() {
+        const q = foodState.q.trim().toLowerCase();
+        const res = FOOD_CATALOG.filter(function (p) {
+          if (foodState.cat !== 'all' && p.cat !== foodState.cat) return false;
+          if (foodState.danya && !p.danya) return false;
+          if (foodState.michelin && !p.mich) return false;
+          if (foodState.dist !== 'all') {
+            if (foodState.dist === 'hai_chau') {
+              if (p.dist !== 'hai_chau' && p.dist !== 'other') return false;
+            } else if (p.dist !== foodState.dist) {
+              return false;
+            }
+          }
+          if (q) {
+            const hay = (
+              p.name + ' ' +
+              (FOOD_CAT_META[p.cat] ? FOOD_CAT_META[p.cat].label : '') + ' ' +
+              (FOOD_DIST_LABEL[p.dist] || '') + ' ' +
+              p.addr + ' ' + p.sum + ' ' + (p.ord || []).join(' ') + ' ' + (p.dnote || '')
+            ).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        res.sort(function (a, b) {
+          if (foodState.sort === 'nearest') {
+            const dk = (a.km || 99) - (b.km || 99);
+            if (dk !== 0) return dk;
+            return (b.rat || 0) - (a.rat || 0);
+          }
+          // Default: Danya first, then rating, then reviews
+          if (a.danya !== b.danya) return a.danya ? -1 : 1;
+          const dr = (b.rat || 0) - (a.rat || 0);
+          if (dr !== 0) return dr;
+          return (b.rev || 0) - (a.rev || 0);
+        });
+
+        return res;
+      }
+
+      function renderFoodCard(p) {
+        const catMeta = FOOD_CAT_META[p.cat] || { label: p.cat, color: '#e5a93c' };
+        const distLbl = FOOD_DIST_LABEL[p.dist] || 'Дананг';
+        const leftBadges = [];
+        if (p.fri) leftBadges.push('<span class="media-badge-pill pill-fri">В плане Пт</span>');
+        if (p.mich) leftBadges.push('<span class="media-badge-pill pill-mich">' + escHtml(shortMich(p.mich)) + '</span>');
+
+        const danyaBadge = p.danya ? '<span class="media-badge">Из карты Дани</span>' : '';
+        const leftHtml = leftBadges.length ? '<div class="media-badges-left">' + leftBadges.join('') + '</div>' : '';
+        const bwHtml = p.bw ? '<span class="food-warn-badge">' + escHtml(p.bw) + '</span>' : '';
+        const ordHtml = (p.ord && p.ord.length)
+          ? '<p class="food-order"><strong>Что брать:</strong> ' + escHtml(p.ord.join(', ')) + '</p>'
+          : '';
+        const dnoteHtml = p.dnote
+          ? '<p class="food-danya-note"><strong>Заметка Дани:</strong> ' + escHtml(p.dnote) + '</p>'
+          : '';
+
+        return (
+          '<article class="spot-card" data-food-id="' + p.id + '">' +
+            '<div class="card-media-single">' +
+              '<img src="' + escHtml(p.img) + '" alt="' + escHtml(p.name) + '" loading="lazy" decoding="async" />' +
+              leftHtml +
+              danyaBadge +
+            '</div>' +
+            '<div class="spot-body">' +
+              '<div class="food-meta-top">' +
+                '<span class="food-rating">★ ' + escHtml(p.rat) + ' <span class="food-rating-rev">(' + fmtNum(p.rev) + ')</span></span>' +
+                '<span>' + escHtml(catMeta.label) + '</span>' +
+                '<span>' + escHtml(distLbl) + ' · ' + fmtKm(p.km) + ' · ~' + escHtml(p.min) + ' мин Grab</span>' +
+              '</div>' +
+              '<h3 class="spot-name">' + escHtml(p.name) + '</h3>' +
+              '<div class="food-hours-row">' +
+                '<span>Часы: ' + escHtml(p.hrs) + '</span>' +
+                bwHtml +
+              '</div>' +
+              '<p class="spot-budget">' + escHtml(p.chk) + '</p>' +
+              '<p class="spot-desc">' + escHtml(p.sum) + '</p>' +
+              ordHtml +
+              dnoteHtml +
+              '<div class="spot-actions">' +
+                '<button type="button" class="btn-ghost" data-food-focus="' + p.id + '">На карте</button>' +
+                '<a class="btn-sec" href="' + escHtml(p.maps) + '" target="_blank" rel="noopener">Google Maps</a>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      const HOME_SVG_PIN = '<svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 2.2 2 7.2h1.7V13h3.1V9.5h2.4V13h3.1V7.2H14L8 2.2z"/></svg>';
+      const HOME_SVG_LEG = '<svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M8 2.2 2 7.2h1.7V13h3.1V9.5h2.4V13h3.1V7.2H14L8 2.2z"/></svg>';
+
+      function renderFoodMap(list) {
+        const lbl = document.getElementById('mapContextLabel');
+        const cap = document.getElementById('mapCaption');
+        if (lbl) lbl.textContent = 'Карта каталога еды · ' + list.length + ' из 102 мест';
+        if (cap) {
+          cap.innerHTML =
+            '<div class="map-legend-food">' +
+              '<span class="map-legend-item"><span class="legend-home" style="width:17px;height:17px;margin-right:2px">' + HOME_SVG_LEG + '</span>Дом (Brio)</span>' +
+              '<span class="map-legend-item"><span class="legend-danya">Д</span>Карта Дани (45)</span>' +
+              '<span class="map-legend-item"><span class="legend-research"></span>Ресёрч (57)</span>' +
+            '</div>';
+        }
+        if (!map || !activeLayer) return;
+
+        activeLayer.clearLayers();
+        markerById = {};
+        foodMarkerById = {};
+        const bounds = [[HOME.lat, HOME.lon]];
+
+        const homeMarker = L.marker([HOME.lat, HOME.lon], {
+          zIndexOffset: 1000,
+          icon: L.divIcon({ className: '', html: '<div class="pin-home">' + HOME_SVG_PIN + '</div>', iconSize: [30, 30], iconAnchor: [15, 15] })
+        }).bindPopup(
+          '<div class="popup-tag">Старт</div>' +
+          '<div class="popup-title">' + HOME.name + '</div>' +
+          '<div class="popup-eta">' + HOME.address + '</div>'
+        );
+        homeMarker.addTo(activeLayer);
+
+        list.forEach(function (p) {
+          const catMeta = FOOD_CAT_META[p.cat] || { label: p.cat, color: '#e5a93c' };
+          const sz = p.danya ? 22 : 14;
+          const pinHtml = '<div class="pin-food' + (p.danya ? ' is-danya' : '') + '">' + (p.danya ? 'Д' : '') + '</div>';
+          const m = L.marker([p.lat, p.lng], {
+            zIndexOffset: p.danya ? 100 : 0,
+            icon: L.divIcon({ className: '', html: pinHtml, iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] })
+          }).bindPopup(
+            '<div class="popup-food-head">' +
+              '<img class="popup-photo" src="' + escHtml(p.img) + '" alt="' + escHtml(p.name) + '" />' +
+              '<div class="popup-food-info">' +
+                '<div class="popup-tag">' + escHtml(catMeta.label) + ' · ★ ' + escHtml(p.rat) + (p.danya ? ' · Даня' : '') + '</div>' +
+                '<div class="popup-title">' + escHtml(p.name) + '</div>' +
+                '<div class="popup-eta">' + escHtml(p.chk) + ' · ~' + escHtml(p.min) + ' мин Grab</div>' +
+              '</div>' +
+            '</div>' +
+            '<a class="popup-btn" href="' + escHtml(p.maps) + '" target="_blank" rel="noopener">Открыть в Google Maps</a>',
+            { maxWidth: 265, autoPanPaddingTopLeft: [12, 12], autoPanPaddingBottomRight: [12, 26] }
+          );
+          m.addTo(activeLayer);
+          foodMarkerById[p.id] = m;
+          bounds.push([p.lat, p.lng]);
+        });
+
+        if (bounds.length > 1) {
+          map.fitBounds(bounds, { padding: [30, 30], maxZoom: 15 });
+        } else {
+          map.setView([HOME.lat, HOME.lon], 14);
+        }
+      }
+
+      function renderFoodCatalog(updateMap) {
+        const list = getFilteredFood();
+        foodFilteredCache = list;
+        const container = document.getElementById('foodCards');
+        const countLbl = document.getElementById('foodCountLabel');
+        const moreWrap = document.getElementById('foodMoreWrap');
+        const moreBtn = document.getElementById('foodMoreBtn');
+        const resetBtn = document.getElementById('foodResetBtn');
+
+        const hasFilter = foodState.cat !== 'all' || foodState.dist !== 'all' || foodState.danya || foodState.michelin || foodState.q.trim() !== '';
+        if (resetBtn) resetBtn.style.display = (hasFilter && list.length > 0) ? 'inline-flex' : 'none';
+
+        const shown = list.slice(0, foodState.limit);
+        if (countLbl) {
+          if (list.length === 0) countLbl.textContent = 'Ничего не найдено';
+          else if (shown.length < list.length) countLbl.textContent = 'Показано ' + shown.length + ' из ' + list.length;
+          else countLbl.textContent = 'Показано ' + list.length + (list.length === 102 ? ' из 102' : ' мест');
+        }
+
+        if (container) {
+          if (list.length === 0) {
+            container.innerHTML =
+              '<div class="food-empty">' +
+                '<p>По этим фильтрам мест нет.</p>' +
+                '<button type="button" class="btn-sec" id="foodEmptyReset">Сбросить фильтры</button>' +
+              '</div>';
+          } else {
+            container.innerHTML = shown.map(renderFoodCard).join('');
+          }
+        }
+
+        const left = list.length - shown.length;
+        if (moreWrap && moreBtn) {
+          if (left > 0) {
+            moreWrap.style.display = 'block';
+            moreBtn.textContent = 'Показать ещё ' + Math.min(20, left) + ' (осталось ' + left + ')';
+          } else {
+            moreWrap.style.display = 'none';
+          }
+        }
+
+        if (updateMap && activeTab === 'food') {
+          renderFoodMap(list);
+        }
+      }
+
+      function resetFoodFilters() {
+        foodState.cat = 'all';
+        foodState.dist = 'all';
+        foodState.danya = false;
+        foodState.michelin = false;
+        foodState.q = '';
+        foodState.limit = 20;
+        const inp = document.getElementById('foodSearch');
+        const clr = document.getElementById('foodSearchClear');
+        if (inp) inp.value = '';
+        if (clr) clr.classList.remove('visible');
+        document.querySelectorAll('#foodCatChips .fchip').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.cat === 'all');
+        });
+        document.querySelectorAll('#foodDistChips .fchip').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.dist === 'all');
+        });
+        const td = document.getElementById('toggleDanya');
+        const tm = document.getElementById('toggleMichelin');
+        if (td) { td.classList.remove('active'); td.setAttribute('aria-pressed', 'false'); }
+        if (tm) { tm.classList.remove('active'); tm.setAttribute('aria-pressed', 'false'); }
+        renderFoodCatalog(true);
+      }
+
       function renderMapGroup(groupKey) {
+        if (groupKey === 'food') {
+          renderFoodMap(foodFilteredCache);
+          return;
+        }
+        const cap = document.getElementById('mapCaption');
+        if (cap) {
+          cap.innerHTML =
+            '<span><span class="legend-home">' + HOME_SVG_LEG + '</span>Дом (Brio Ventura)</span>' +
+            '<span><span class="legend-pin"></span>Точки маршрута (суша)</span>';
+        }
         const cfg = ROUTE_GROUPS[groupKey] || ROUTE_GROUPS.fri;
         const lbl = document.getElementById('mapContextLabel');
         if (lbl) lbl.textContent = cfg.label;
@@ -2579,7 +2982,7 @@
 
         const homeMarker = L.marker([HOME.lat, HOME.lon], {
           zIndexOffset: 1000,
-          icon: L.divIcon({ className: '', html: '<div class="pin-home">Д</div>', iconSize: [30, 30], iconAnchor: [15, 15] })
+          icon: L.divIcon({ className: '', html: '<div class="pin-home">' + HOME_SVG_PIN + '</div>', iconSize: [30, 30], iconAnchor: [15, 15] })
         }).bindPopup(
           '<div class="popup-tag">Старт</div>' +
           '<div class="popup-title">' + HOME.name + '</div>' +
@@ -2728,6 +3131,98 @@
         }
       });
 
+      // Wire v5 food catalog controls
+      const foodSearchEl = document.getElementById('foodSearch');
+      const foodClearEl = document.getElementById('foodSearchClear');
+      const foodSortEl = document.getElementById('foodSort');
+      if (foodSearchEl) {
+        foodSearchEl.addEventListener('input', function () {
+          foodState.q = foodSearchEl.value;
+          foodState.limit = 20;
+          if (foodClearEl) foodClearEl.classList.toggle('visible', foodState.q.length > 0);
+          renderFoodCatalog(true);
+        });
+      }
+      if (foodClearEl) {
+        foodClearEl.addEventListener('click', function () {
+          foodState.q = '';
+          foodState.limit = 20;
+          if (foodSearchEl) { foodSearchEl.value = ''; foodSearchEl.focus(); }
+          foodClearEl.classList.remove('visible');
+          renderFoodCatalog(true);
+        });
+      }
+      if (foodSortEl) {
+        foodSortEl.addEventListener('change', function () {
+          foodState.sort = foodSortEl.value;
+          foodState.limit = 20;
+          renderFoodCatalog(false);
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        const catBtn = e.target.closest('#foodCatChips .fchip');
+        if (catBtn) {
+          foodState.cat = catBtn.dataset.cat;
+          foodState.limit = 20;
+          document.querySelectorAll('#foodCatChips .fchip').forEach(function (b) {
+            b.classList.toggle('active', b === catBtn);
+          });
+          renderFoodCatalog(true);
+          return;
+        }
+        const distBtn = e.target.closest('#foodDistChips .fchip');
+        if (distBtn) {
+          foodState.dist = distBtn.dataset.dist;
+          foodState.limit = 20;
+          document.querySelectorAll('#foodDistChips .fchip').forEach(function (b) {
+            b.classList.toggle('active', b === distBtn);
+          });
+          renderFoodCatalog(true);
+          return;
+        }
+        if (e.target.closest('#toggleDanya')) {
+          foodState.danya = !foodState.danya;
+          foodState.limit = 20;
+          const b = document.getElementById('toggleDanya');
+          if (b) { b.classList.toggle('active', foodState.danya); b.setAttribute('aria-pressed', foodState.danya ? 'true' : 'false'); }
+          renderFoodCatalog(true);
+          return;
+        }
+        if (e.target.closest('#toggleMichelin')) {
+          foodState.michelin = !foodState.michelin;
+          foodState.limit = 20;
+          const b = document.getElementById('toggleMichelin');
+          if (b) { b.classList.toggle('active', foodState.michelin); b.setAttribute('aria-pressed', foodState.michelin ? 'true' : 'false'); }
+          renderFoodCatalog(true);
+          return;
+        }
+        if (e.target.closest('#foodMoreBtn')) {
+          foodState.limit += 20;
+          renderFoodCatalog(false);
+          return;
+        }
+        if (e.target.closest('#foodResetBtn') || e.target.closest('#foodEmptyReset')) {
+          resetFoodFilters();
+          return;
+        }
+        const foodFocus = e.target.closest('[data-food-focus]');
+        if (foodFocus) {
+          const fid = Number(foodFocus.dataset.foodFocus);
+          const p = FOOD_BY_ID[fid];
+          if (!p || !map) return;
+          if (!foodMarkerById[fid]) renderFoodMap(foodFilteredCache);
+          const mapEl = document.querySelector('.map-section');
+          if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(function () {
+            map.setView([p.lat, p.lng], 17, { animate: true });
+            if (foodMarkerById[fid]) foodMarkerById[fid].openPopup();
+          }, 260);
+          return;
+        }
+      });
+
+      renderFoodCatalog(false);
       initMap();
     })();
   </script>
