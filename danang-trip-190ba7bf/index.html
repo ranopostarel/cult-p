@@ -4,31 +4,29 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0b0e13" />
-  <title>Дананг, 4–7 декабря — маршрут на байке</title>
+  <meta name="theme-color" content="#0d0d0f" />
+  <title>Дананг, 4–7 декабря — план поездки</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     :root {
-      --bg: #0b0e13;
-      --surface: #121720;
-      --surface-2: #181f2b;
-      --surface-3: #202938;
-      --border: rgba(255, 255, 255, 0.09);
+      --bg: #0d0d0f;
+      --surface: #141416;
+      --surface-2: #1c1c20;
+      --surface-hover: #242429;
+      --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #f1f4f9;
-      --muted: #9aa5b6;
-      --dim: #9aa5b6;
-      --d1: #f59e0b;
-      --d2: #38bdf8;
-      --d3: #fb7185;
-      --d4: #34d399;
-      --warn-bg: rgba(245, 158, 11, 0.12);
-      --warn-border: rgba(245, 158, 11, 0.35);
-      --warn-text: #fcd34d;
-      --ok-bg: rgba(52, 211, 153, 0.14);
-      --ok-border: rgba(52, 211, 153, 0.38);
-      --ok-text: #6ee7b7;
+      --text: #f2f2f5;
+      --text-sec: #b8b8c0;
+      --text-ter: #9e9ea8;
+      --accent: #e5a93c;
+      --accent-soft: rgba(229, 169, 60, 0.10);
+      --accent-border: rgba(229, 169, 60, 0.32);
+      --cta-bg: #f2f2f5;
+      --cta-fg: #0d0d0f;
       --radius: 14px;
+      --radius-sm: 10px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     * {
@@ -52,616 +50,721 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
     }
 
     .container {
-      max-width: 820px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: max(20px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+      padding: max(18px, var(--safe-top)) 16px max(48px, var(--safe-bottom));
     }
 
     /* Header */
     .hero {
-      padding: 8px 0 18px;
+      padding: 2px 0 16px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .hero-eyebrow {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 8px;
+      margin: 0 0 4px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-ter);
     }
 
     .hero h1 {
-      margin: 0 0 10px;
-      font-size: clamp(26px, 6.5vw, 38px);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
+      margin: 0 0 8px;
+      font-size: clamp(24px, 6.4vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.14;
       color: var(--text);
     }
 
     .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      color: var(--muted);
-      font-size: 14px;
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-sec);
+      line-height: 1.45;
     }
 
-    .meta-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .hero-meta strong {
       color: var(--text);
-      font-size: 13px;
       font-weight: 500;
     }
 
-    .hero-home {
-      margin-top: 12px;
-      font-size: 13px;
-      color: var(--muted);
+    /* Callout — quiet left bar, no glowing boxes */
+    .callout {
+      margin: 14px 0 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border-left: 2px solid var(--accent);
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.48;
     }
 
-    .hero-home strong {
+    .callout-title {
+      display: block;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .callout-neutral {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--accent);
+    }
+
+    /* Primary navigation tabs — underline style */
+    .tab-nav {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--border);
+      margin: 0 -16px 16px;
+      padding: 0 16px;
+    }
+
+    .tab-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex-shrink: 0;
+      position: relative;
+      min-height: 44px;
+      padding: 0 12px 2px;
+      border: 0;
+      background: transparent;
+      color: var(--text-ter);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
       color: var(--text);
       font-weight: 600;
     }
 
-    /* Day filter bar */
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 4px;
-      margin-bottom: 12px;
-    }
-
-    .filter-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .filter-btn {
-      flex-shrink: 0;
-      min-height: 40px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .filter-btn.active {
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 0;
+      height: 2px;
+      border-radius: 2px;
       background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      display: inline-block;
+    /* Map block */
+    .map-section {
+      margin-bottom: 20px;
     }
 
-    /* Map card */
-    .map-card {
+    .map-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .map-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-sec);
+    }
+
+    .map-reset-btn {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
       background: var(--surface);
-      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .map-reset-btn:hover {
+      background: var(--surface-2);
+    }
+
+    .map-wrap {
       border-radius: var(--radius);
       overflow: hidden;
-      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
     }
 
     #tripMap {
       width: 100%;
-      height: 360px;
-      background: #0d1118;
-      z-index: 1;
+      height: 300px;
+      background: #121215;
     }
 
-    @media (min-width: 680px) {
-      #tripMap {
-        height: 430px;
-      }
-    }
-
-    .map-legend {
+    .map-caption {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 16px;
-      padding: 11px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
       border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
-      align-items: center;
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
+      font-size: 12.5px;
+      color: var(--text-ter);
     }
 
     .legend-home {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #f1f4f9;
-      color: #0b0e13;
-      font-size: 12px;
-      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-    }
-
-    /* Quick nav to days */
-    .day-nav {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 28px;
-    }
-
-    @media (min-width: 560px) {
-      .day-nav {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .day-nav a {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      text-decoration: none;
-      color: var(--text);
-      min-height: 54px;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .day-nav a:hover,
-    .day-nav a:active {
-      background: var(--surface-2);
-      border-color: var(--border-strong);
-    }
-
-    .day-nav-date {
-      font-size: 13px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      font-size: 11px;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      margin-right: 6px;
+      vertical-align: middle;
     }
 
-    .day-nav-sub {
-      font-size: 12px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .legend-pin {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 6px;
+      vertical-align: middle;
     }
 
-    /* Day sections */
-    .day-section {
-      margin-bottom: 36px;
-      scroll-margin-top: 16px;
+    /* Panels */
+    .panel {
+      display: none;
     }
 
-    .day-header {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding-left: 14px;
-      border-left: 3px solid var(--day-color, var(--d1));
+    .panel.active {
+      display: block;
+    }
+
+    .section-head {
       margin-bottom: 16px;
     }
 
-    .day-label {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--day-color, var(--d1));
+    .section-kicker {
+      margin: 0 0 4px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
     }
 
-    .day-title {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 700;
+    .section-title {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 600;
       letter-spacing: -0.02em;
-      line-height: 1.2;
+      line-height: 1.22;
       color: var(--text);
     }
 
-    .day-summary {
-      margin: 2px 0 0;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    /* Notice banner inside a day */
-    .day-note {
-      padding: 11px 14px;
-      border-radius: 12px;
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      color: var(--warn-text);
-      font-size: 13px;
-      line-height: 1.45;
-      margin-bottom: 14px;
-    }
-
-    /* Photo grid per day */
-    .photo-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    @media (min-width: 560px) {
-      .photo-grid.cols-2 {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .photo-card {
+    .section-lead {
       margin: 0;
+      font-size: 14px;
+      color: var(--text-sec);
+      line-height: 1.5;
+    }
+
+    /* Action checklist before 13:30 */
+    .checklist-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      overflow: hidden;
+      padding: 16px;
+      margin-bottom: 18px;
     }
 
-    .photo-card img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      background: var(--surface-2);
-    }
-
-    .photo-card figcaption {
-      padding: 8px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .photo-place {
-      color: var(--text);
+    .checklist-title {
+      margin: 0 0 10px;
+      font-size: 14.5px;
       font-weight: 600;
+      color: var(--text);
     }
 
-    .photo-credit {
+    .checklist {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checklist li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13.5px;
+      color: var(--text-sec);
+      line-height: 1.45;
+    }
+
+    .checklist-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
       font-size: 12px;
-      color: var(--muted);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
     }
 
-    /* Spot cards */
-    .spots-list {
+    .checklist strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Timeline / Spot cards */
+    .cards-stack {
       display: flex;
       flex-direction: column;
       gap: 12px;
+      margin-bottom: 18px;
     }
 
     .spot-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 16px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-    }
-
-    .spot-card.is-backup {
-      border-style: dashed;
-      border-color: var(--border-strong);
-      background: rgba(18, 23, 32, 0.72);
     }
 
     .spot-top {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-    }
-
-    .spot-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--day-color, var(--d1));
-      color: #0b0e13;
-      font-size: 13px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .spot-head {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .spot-title-row {
-      display: flex;
-      align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .spot-time {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 3px;
     }
 
     .spot-name {
       margin: 0;
       font-size: 16px;
-      font-weight: 650;
+      font-weight: 600;
       letter-spacing: -0.01em;
+      line-height: 1.28;
       color: var(--text);
     }
 
-    .spot-eta {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .spot-badge {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      color: var(--warn-text);
-    }
-
-    .spot-badge.is-confirmed {
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-      color: var(--ok-text);
+    .spot-meta {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-ter);
+      line-height: 1.4;
     }
 
     .spot-desc {
       margin: 0;
       font-size: 14px;
-      color: #c5cedb;
+      color: var(--text-sec);
       line-height: 1.5;
+    }
+
+    .spot-note {
+      margin: 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-ter);
+      line-height: 1.45;
+    }
+
+    .spot-note strong {
+      color: var(--text);
+      font-weight: 500;
     }
 
     .spot-actions {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
-      padding-top: 2px;
+      padding-top: 4px;
     }
 
-    .btn-route {
+    .btn-sec {
+      flex: 1;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-sec:hover {
+      background: var(--surface-hover);
+    }
+
+    .btn-ghost {
       min-height: 44px;
-      padding: 0 16px;
-      border-radius: 10px;
-      background: var(--text);
-      color: var(--bg);
-      font-size: 14px;
-      font-weight: 650;
-      text-decoration: none;
-      border: 1px solid var(--text);
-      flex: 1 1 150px;
-      transition: opacity 0.15s ease;
-    }
-
-    .btn-route:active {
-      opacity: 0.85;
-    }
-
-    .btn-map {
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-sec);
+      font-size: 13.5px;
+      font-weight: 500;
+      white-space: nowrap;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
-      padding: 0 14px;
-      border-radius: 10px;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    /* Photos */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 420px) {
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .photo-card {
+      margin: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      height: 176px;
+      object-fit: cover;
+      background: var(--surface-2);
+    }
+
+    .photo-card figcaption {
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-ter);
+    }
+
+    .photo-place {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Cluster selector (Saturday) */
+    .cluster-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .cluster-btn {
+      min-height: 54px;
+      padding: 8px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sec);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .cluster-btn.active {
+      border-color: var(--text);
       background: var(--surface-2);
       color: var(--text);
-      font-family: inherit;
+    }
+
+    .cluster-btn-title {
       font-size: 13px;
       font-weight: 600;
-      border: 1px solid var(--border-strong);
-      cursor: pointer;
       white-space: nowrap;
     }
 
-    .btn-map:active {
-      background: var(--surface-3);
+    .cluster-btn-price {
+      font-size: 12px;
+      color: var(--text-ter);
+      white-space: nowrap;
     }
 
-    /* Dental block */
-    .info-section {
-      margin-bottom: 32px;
-      scroll-margin-top: 16px;
+    .cluster-btn.active .cluster-btn-price {
+      color: var(--accent);
     }
 
-    .section-title {
-      margin: 0 0 14px;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+    .cluster-panel {
+      display: none;
     }
 
-    .dental-grid {
+    .cluster-panel.active {
+      display: block;
+    }
+
+    /* Summary / budget row */
+    .budget-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0 18px;
     }
 
-    @media (min-width: 600px) {
-      .dental-grid {
-        grid-template-columns: 1fr 1fr;
+    @media (max-width: 420px) {
+      .budget-grid {
+        grid-template-columns: 1fr;
       }
     }
 
-    .dental-card {
+    .budget-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
     }
 
-    .dental-card.before {
-      border-top: 3px solid var(--d4);
+    .budget-label {
+      font-size: 12.5px;
+      color: var(--text-ter);
+      margin-bottom: 4px;
     }
 
-    .dental-card.after {
-      border-top: 3px solid #ef4444;
+    .budget-val {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
     }
 
-    .dental-card h3 {
-      margin: 0 0 10px;
-      font-size: 15px;
-      font-weight: 700;
+    .budget-sub {
+      font-size: 12.5px;
+      color: var(--text-sec);
+      line-height: 1.38;
     }
 
-    .dental-list {
-      margin: 0;
-      padding-left: 18px;
-      color: #c5cedb;
-      font-size: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+    /* Rain reserve block */
+    .divider-head {
+      margin: 22px 0 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
     }
 
-    .dental-list strong {
+    .divider-head h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 600;
       color: var(--text);
     }
 
-    /* Useful footer block */
-    .useful-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+    .divider-head p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-sec);
     }
 
-    @media (min-width: 600px) {
-      .useful-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .useful-card {
+    /* Collapsible details */
+    .spoiler {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .spoiler-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 16px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .spoiler-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .spoiler.open .spoiler-body {
+      display: block;
+    }
+
+    .spoiler.open .spoiler-chev {
+      transform: rotate(180deg);
+    }
+
+    .spoiler-chev {
+      flex-shrink: 0;
+      transition: transform 0.16s ease;
+      color: var(--text-ter);
+    }
+
+    /* Clean data rows instead of ASCII/crowded tables */
+    .kv-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
     }
 
-    .useful-card h3 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
+    .kv-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
-    .useful-card p {
-      margin: 0;
+    .kv-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .kv-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .kv-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .kv-val {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .kv-sub {
       font-size: 13px;
-      color: var(--muted);
+      color: var(--text-sec);
       line-height: 1.45;
     }
 
-    .useful-links {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: auto;
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      padding: 0 13px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .btn-secondary:active {
-      background: var(--surface-3);
-    }
-
-    .footer-note {
+    /* Footer */
+    .page-footer {
       margin-top: 28px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 12.5px;
+      color: var(--text-ter);
       line-height: 1.5;
     }
 
     /* Leaflet dark overrides */
-    .leaflet-container {
-      background: #0d1118;
-      font-family: inherit;
-    }
-
     .leaflet-tile-pane {
-      filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%) saturate(85%);
+      filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%) saturate(35%);
     }
 
     .leaflet-bar {
@@ -670,53 +773,52 @@
     }
 
     .leaflet-bar a {
-      background: #141a24 !important;
-      color: var(--text) !important;
-      border-bottom-color: var(--border) !important;
+      background: #1c1c20 !important;
+      color: #f2f2f5 !important;
+      border-bottom: 1px solid var(--border) !important;
     }
 
     .leaflet-bar a:hover {
-      background: #1f2836 !important;
+      background: #242429 !important;
     }
 
     .leaflet-popup-content-wrapper,
     .leaflet-popup-tip {
-      background: #141a24;
+      background: #1c1c20;
       color: var(--text);
       border: 1px solid var(--border-strong);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
 
     .leaflet-popup-content {
       margin: 12px 14px;
       font-size: 13px;
-      line-height: 1.4;
-      min-width: 185px;
+      line-height: 1.42;
+      min-width: 190px;
     }
 
     .leaflet-container a.leaflet-popup-close-button {
-      color: var(--muted);
+      color: var(--text-ter);
       padding: 6px 8px 0 0;
     }
 
-    .popup-day {
+    .popup-tag {
       font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-weight: 500;
+      color: var(--accent);
       margin-bottom: 3px;
     }
 
     .popup-title {
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 14.5px;
+      font-weight: 600;
       color: var(--text);
       margin-bottom: 4px;
     }
 
     .popup-eta {
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 12.5px;
+      color: var(--text-sec);
       margin-bottom: 10px;
     }
 
@@ -728,10 +830,10 @@
       min-height: 44px;
       padding: 0 12px;
       border-radius: 8px;
-      background: #f1f4f9;
-      color: #0b0e13 !important;
-      font-size: 13px;
-      font-weight: 700;
+      background: var(--cta-bg);
+      color: var(--cta-fg) !important;
+      font-size: 13.5px;
+      font-weight: 600;
       text-decoration: none;
     }
 
@@ -742,10 +844,11 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      color: #0b0e13;
+      background: var(--accent);
+      color: #0d0d0f;
       font-size: 12px;
-      font-weight: 800;
-      border: 2px solid #0b0e13;
+      font-weight: 700;
+      border: 2px solid #0d0d0f;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
     }
 
@@ -756,659 +859,792 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: #f1f4f9;
-      color: #0b0e13;
-      font-size: 13px;
-      font-weight: 800;
-      border: 3px solid #0b0e13;
-      box-shadow: 0 0 0 2px rgba(241, 244, 249, 0.45), 0 4px 12px rgba(0, 0, 0, 0.65);
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 2px solid #0d0d0f;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
     }
 
     .leaflet-control-attribution {
-      background: rgba(11, 14, 19, 0.85) !important;
-      color: var(--muted) !important;
+      background: rgba(13, 13, 15, 0.88) !important;
+      color: var(--text-ter) !important;
       font-size: 12px !important;
     }
 
     .leaflet-control-attribution a {
-      color: var(--muted) !important;
+      color: var(--text-ter) !important;
     }
   </style>
 </head>
 <body>
-  <main class="container">
+  <main class="container" data-ux-screen="danang_trip_v3" data-ux-state="ideal">
     <header class="hero">
-      <p class="hero-eyebrow">Путеводитель на 4 дня</p>
-      <h1>Дананг, 4–7 декабря</h1>
-      <div class="hero-meta">
-        <span class="meta-chip">На байке</span>
-        <span class="meta-chip">Без компьютера</span>
-        <span class="meta-chip">12 точек на карте</span>
-      </div>
-      <div class="hero-home">
-        Старт от дома: <strong>ЖК Brio Ventura</strong>, 30 An Đồn 5, An Hải, Дананг
+      <p class="hero-eyebrow">Путеводитель · 4–7 декабря 2026</p>
+      <h1>Дананг без суеты</h1>
+      <p class="hero-meta">
+        Старт: <strong>ЖК Brio Ventura</strong> (30 An Đồn 5) · Только <strong>Grab</strong> и <strong>авто с водителем</strong>
+      </p>
+      <div class="callout" role="note">
+        <span class="callout-title">За руль байка не садиться</span>
+        Индонезийские права не закрывают Венскую конвенцию 1968 года во Вьетнаме. В городе ездим на GrabCar, за город — машиной с водителем и ожиданием.
       </div>
     </header>
 
-    <section aria-label="Карта маршрута">
-      <div class="filter-bar" id="mapFilters" role="tablist" aria-label="Фильтр точек по дням">
-        <button type="button" class="filter-btn active" data-day="all" aria-selected="true">Все дни</button>
-        <button type="button" class="filter-btn" data-day="1" aria-selected="false"><span class="dot" style="background:var(--d1)"></span>Пт 4 · Сонча</button>
-        <button type="button" class="filter-btn" data-day="2" aria-selected="false"><span class="dot" style="background:var(--d2)"></span>Сб 5 · Хайван</button>
-        <button type="button" class="filter-btn" data-day="3" aria-selected="false"><span class="dot" style="background:var(--d3)"></span>Вс 6 · Хойан</button>
-        <button type="button" class="filter-btn" data-day="4" aria-selected="false"><span class="dot" style="background:var(--d4)"></span>Пн 7 · Горы и зубы</button>
-      </div>
-
-      <div class="map-card">
-        <div id="tripMap" aria-label="Интерактивная карта маршрута по Данангу и Хойану"></div>
-        <div class="map-legend">
-          <span class="legend-item"><span class="legend-home">Д</span>Дом (Brio Ventura)</span>
-          <span class="legend-item"><span class="dot" style="background:var(--d1)"></span>Пт 04.12 (1–4)</span>
-          <span class="legend-item"><span class="dot" style="background:var(--d2)"></span>Сб 05.12 (5–7)</span>
-          <span class="legend-item"><span class="dot" style="background:var(--d3)"></span>Вс 06.12 (8–10)</span>
-          <span class="legend-item"><span class="dot" style="background:var(--d4)"></span>Пн 07.12 (11–12)</span>
-        </div>
-      </div>
-    </section>
-
-    <nav class="day-nav" aria-label="Переход по дням">
-      <a href="#day-1">
-        <span class="day-nav-date"><span class="dot" style="background:var(--d1)"></span>Пт 04.12</span>
-        <span class="day-nav-sub">Сонча и спа</span>
-      </a>
-      <a href="#day-2">
-        <span class="day-nav-date"><span class="dot" style="background:var(--d2)"></span>Сб 05.12</span>
-        <span class="day-nav-sub">Перевал Хайван</span>
-      </a>
-      <a href="#day-3">
-        <span class="day-nav-date"><span class="dot" style="background:var(--d3)"></span>Вс 06.12</span>
-        <span class="day-nav-sub">Хойан и пляж</span>
-      </a>
-      <a href="#day-4">
-        <span class="day-nav-date"><span class="dot" style="background:var(--d4)"></span>Пн 07.12</span>
-        <span class="day-nav-sub">Горы и клиника</span>
-      </a>
+    <nav class="tab-nav" id="dayTabs" role="tablist" aria-label="Разделы поездки">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="fri">Пт 4 · Чил и закат</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sat">Сб 5 · Виды и спа</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sunmon">Вс–Пн · Хойан и клиника</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="legal">Транспорт и правила</button>
     </nav>
 
-    <!-- ДЕНЬ 1 -->
-    <section class="day-section" id="day-1" style="--day-color: var(--d1);">
-      <div class="day-header">
-        <span class="day-label">Пятница, 4 декабря</span>
-        <h2 class="day-title">Полуостров Сонча, спа и закат у моря</h2>
-        <p class="day-summary">Прогулка по серпантину с видами на залив, потом два-три часа в спа и ужин на пляже Мишэ.</p>
+    <section class="map-section" aria-label="Карта маршрута">
+      <div class="map-header">
+        <p class="map-title" id="mapContextLabel">Карта пятницы · 6 точек на Grab</p>
+        <button type="button" class="map-reset-btn" id="mapFitBtn">Показать всё</button>
+      </div>
+      <div class="map-wrap">
+        <div id="tripMap" aria-label="Интерактивная карта точек Дананга"></div>
+        <div class="map-caption">
+          <span><span class="legend-home">Д</span>Дом (Brio Ventura)</span>
+          <span><span class="legend-pin"></span>Точки выбранного дня (координаты на суше)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПЯТНИЦА 04.12 (ПЕРВАЯ СТРАНИЦА) -->
+    <section class="panel active" id="panel-fri" role="tabpanel" aria-label="Пятница, 4 декабря">
+      <div class="section-head">
+        <p class="section-kicker">Пятница, 4 декабря · без Сонча, всё на Grab</p>
+        <h2 class="section-title">Обед, спа с видом на реку и закат в 17:14</h2>
+        <p class="section-lead">Спокойный городской день без серпантинов. В декабре солнце садится в 17:14 на запад-юго-западе — к точке заката выходим к 16:40.</p>
       </div>
 
-      <div class="photo-grid cols-2">
-        <figure class="photo-card">
-          <img src="img/linh_ung.jpg" alt="Главные ворота пагоды Линь Ынг на полуострове Сонча" loading="eager" />
-          <figcaption>
-            <span class="photo-place">Пагода Линь Ынг</span>
-            <span class="photo-credit">CEphoto, Uwe Aranas · CC BY-SA 3.0</span>
-          </figcaption>
-        </figure>
-        <figure class="photo-card">
-          <img src="img/son_tra.jpg" alt="Бухта полуострова Сонча и берег Дананга" loading="eager" />
-          <figcaption>
-            <span class="photo-place">Полуостров Сонча</span>
-            <span class="photo-credit">Christophe95 · CC BY-SA 4.0</span>
-          </figcaption>
-        </figure>
+      <div class="checklist-card">
+        <h3 class="checklist-title">Три дела сегодня до 13:30</h3>
+        <ol class="checklist">
+          <li>
+            <span class="checklist-num">1</span>
+            <span><strong>Написать в ORIENT Dental:</strong> допустимы ли горячие источники и сауна в субботу (за 40–53 ч до удаления зубов). Без ответа врача тепловые пакеты не оплачивать.</span>
+          </li>
+          <li>
+            <span class="checklist-num">2</span>
+            <span><strong>Запросить бронь субботнего спа:</strong> подтверждением считается письменный ответ с итоговой суммой с учётом налогов (+5% и +10%). Для Maia Spa нужна бронь за 24 ч.</span>
+          </li>
+          <li>
+            <span class="checklist-num">3</span>
+            <span><strong>Зафиксировать водителя на субботу:</strong> под один выбранный кластер — часы, километраж, туннель (110 тыс.) и бесплатную отмену при ливне.</span>
+          </li>
+        </ol>
       </div>
 
-      <div class="spots-list">
+      <div class="cards-stack">
         <article class="spot-card">
           <div class="spot-top">
-            <span class="spot-num">1</span>
-            <div class="spot-head">
-              <div class="spot-title-row">
-                <h3 class="spot-name">Пагода Линь Ынг и статуя Богини милосердия</h3>
-                <span class="spot-eta">15 мин от дома</span>
-              </div>
+            <div>
+              <span class="spot-time">13:00–14:10 · Обед · Grab 8–10 мин</span>
+              <h3 class="spot-name">Ăn Thôi или Madame Lân</h3>
             </div>
           </div>
-          <p class="spot-desc">Большой храмовый комплекс на склоне Сонча с 67-метровой белой статуей, смотрящей в море. Отсюда открывается панорама на всю бухту Дананга, а у парковки и дорожек часто гуляют дикие макаки — еду лучше держать в рюкзаке.</p>
+          <p class="spot-meta">114 Bạch Đằng / 04 Bạch Đằng · Michelin Bib Gourmand и Michelin Selected</p>
+          <p class="spot-desc">Центральновьетнамская кухня на западном берегу реки Хан. В Ăn Thôi живая очередь и обед ~200–350 тыс. VND, в Madame Lân просторный двор и блюда по 30–275 тыс. VND (можно без записи). Для спешелти-кофе и бранча — XLIII Coffee (Lot 422 Ngô Thì Sĩ, 8–10 мин Grab).</p>
           <div class="spot-actions">
-            <a class="btn-route" data-route-id="1" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-map" data-focus="1">На карте</button>
+            <a class="btn-sec" data-route-id="an_thoi" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+            <button type="button" class="btn-ghost" data-focus="an_thoi">На карте</button>
           </div>
         </article>
 
         <article class="spot-card">
           <div class="spot-top">
-            <span class="spot-num">2</span>
-            <div class="spot-head">
-              <div class="spot-title-row">
-                <h3 class="spot-name">Серпантин Сонча и вершина Банко</h3>
-                <span class="spot-eta">25 мин от дома</span>
-              </div>
+            <div>
+              <span class="spot-time">14:25–16:05 · Спа с видом · 3 мин от обеда</span>
+              <h3 class="spot-name">InBalance Spa (Novotel, 6-й этаж)</h3>
             </div>
           </div>
-          <p class="spot-desc">Горная дорога сквозь джунгли к смотровым площадкам над океаном. Ехать лучше не спеша: повороты крутые, зато наверху прохладно, тихо и встречаются редкие красноголовые лангуры. На автоматическом скутере на самый верхний крутой участок лучше не лезть — достаточно нижних смотровых.</p>
+          <p class="spot-meta">6F, 36 Bạch Đằng · 09:00–21:00 (последняя запись 19:30)</p>
+          <p class="spot-desc">Прямой вид на реку Хан, открыт внешним гостям. Итоговые цены с налогами: 60 мин ~790 тыс., 90 мин 1,09–1,19 млн, 120 мин 1,89–2,39 млн VND. Закладывай 20 мин на регистрацию, 60 мин массаж и 20 мин спокойного отдыха (сауну — только если врач не против).</p>
+          <p class="spot-note"><strong>Пеший резерв без вида:</strong> Herbal Spa (201 Dương Đình Nghệ, 350 м / 4 мин пешком от дома) — 60 мин 630–680 тыс., 90 мин от 970 тыс. VND. <strong>TIA Wellness</strong> не продаёт дневной вход внешним гостям.</p>
           <div class="spot-actions">
-            <a class="btn-route" data-route-id="2" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-map" data-focus="2">На карте</button>
+            <a class="btn-sec" data-route-id="inbalance" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+            <button type="button" class="btn-ghost" data-focus="inbalance">На карте</button>
           </div>
         </article>
 
         <article class="spot-card">
           <div class="spot-top">
-            <span class="spot-num">3</span>
-            <div class="spot-head">
-              <div class="spot-title-row">
-                <h3 class="spot-name">Спа вечером: Herbal Spa или Moc Huong</h3>
-                <span class="spot-eta">5 мин от дома</span>
-              </div>
+            <div>
+              <span class="spot-time">16:05–16:35 · Прогулка · 1,1 км пешком</span>
+              <h3 class="spot-name">Западная набережная Bạch Đằng</h3>
             </div>
           </div>
-          <p class="spot-desc">Закладывай 2–3 часа на травяную баню, массаж и джакузи — это последняя возможность спокойно попариться до понедельничного удаления зубов. Herbal Spa находится на соседней улице Dương Đình Nghệ, а Moc Huong тоже в пределах пяти минут от дома.</p>
+          <p class="spot-meta">От Моста реки Хан до Моста Дракона · тихий берег</p>
+          <p class="spot-desc">Спокойный променад вдоль реки, защищённый от океанского ветра. От Novotel до Brilliant Top Bar ровно 1,1 км пешком без спешки — выходишь к террасе аккурат к 16:40.</p>
           <div class="spot-actions">
-            <a class="btn-route" data-route-id="3" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-map" data-focus="3">На карте</button>
+            <a class="btn-sec" data-route-id="brilliant" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+            <button type="button" class="btn-ghost" data-focus="brilliant">На карте</button>
           </div>
         </article>
 
         <article class="spot-card">
           <div class="spot-top">
-            <span class="spot-num">4</span>
-            <div class="spot-head">
-              <div class="spot-title-row">
-                <h3 class="spot-name">Пляж Мишэ — закат и ужин у моря</h3>
-                <span class="spot-eta">5 мин от дома</span>
-              </div>
+            <div>
+              <span class="spot-time">16:40–17:45 · Закат в 17:14 · выбрать один бар</span>
+              <h3 class="spot-name">Brilliant Top Bar (17F) или Horizon Bar (36F)</h3>
             </div>
           </div>
-          <p class="spot-desc">Широкая набережная вдоль океана в нескольких минутах от дома. После спа удобно пройтись по песку на закате и сесть ужинать свежими морепродуктами на первой линии.</p>
-          <figure class="photo-card" style="margin-top:4px;">
-            <img src="img/my_khe.jpg" alt="Побережье пляжа Мишэ в Дананге" loading="lazy" />
+          <p class="spot-meta">Brilliant: 162 Bạch Đằng (с 16:00) · Horizon: Four Points 36F, 4 мин от дома (с 10:00)</p>
+          <p class="spot-desc"><strong>Brilliant Top Bar</strong> — на западном берегу реки, открывается за час до заката, коктейли 150–500 тыс.+ VND, лучше просить край террасы. <strong>Horizon Bar 36F</strong> — панорама 360° поверх всей застройки на западные горы и реку, напитки от 75–200 тыс.+ VND (добираться 15–20 мин на GrabCar от Novotel).</p>
+          <p class="spot-note"><strong>Почему не пляж и не SKY36:</strong> пляж Микхе смотрит на восток (солнце уходит за здания), а SKY36 открывается в 17:30 — уже после заката.</p>
+          <div class="spot-actions">
+            <a class="btn-sec" data-route-id="horizon" href="https://www.google.com/maps" target="_blank" rel="noopener">В Horizon Bar</a>
+            <button type="button" class="btn-ghost" data-focus="horizon">На карте</button>
+          </div>
+        </article>
+
+        <article class="spot-card">
+          <div class="spot-top">
+            <div>
+              <span class="spot-time">18:15–20:00 · Ужин · 4 мин от дома</span>
+              <h3 class="spot-name">Mộc Quán Seafood</h3>
+            </div>
+          </div>
+          <p class="spot-meta">26 Tô Hiến Thành, Sơn Trà · Michelin Selected · 10:30–22:30</p>
+          <p class="spot-desc">Живые морепродукты по весу и блюда от 100 тыс. VND, ужин ~500–800 тыс. VND на человека, на вечер лучше забронировать стол. Альтернатива для стейков — Olivia's Prime Steakhouse (Indochina Mall 1F, 500 тыс.–2 млн+ VND).</p>
+          <div class="spot-actions">
+            <a class="btn-sec" data-route-id="moc_quan" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+            <button type="button" class="btn-ghost" data-focus="moc_quan">На карте</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="budget-grid">
+        <div class="budget-box">
+          <div class="budget-label">Базовый бюджет пятницы</div>
+          <div class="budget-val">2,1–2,5 млн VND</div>
+          <div class="budget-sub">На 1 чел (вдвоём 1,9–2,3 млн/чел): Ăn Thôi + InBalance 60 мин + коктейль + Mộc Quán + Grab.</div>
+        </div>
+        <div class="budget-box">
+          <div class="budget-label">Расширенный бюджет</div>
+          <div class="budget-val">4,5–5,5 млн VND</div>
+          <div class="budget-sub">На человека: InBalance 120 мин (2,39 млн) + стейк в Olivia's Prime + коктейли на закате.</div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" data-goto-tab="sat" data-ux-primary="1">Перейти к выбору субботы (3 кластера)</button>
+    </section>
+
+    <!-- СУББОТА 05.12 (3 КЛАСТЕРА + РЕЗЕРВ НА ЛИВЕНЬ) -->
+    <section class="panel" id="panel-sat" role="tabpanel" aria-label="Суббота, 5 декабря">
+      <div class="section-head">
+        <p class="section-kicker">Суббота, 5 декабря · частный водитель с ожиданием</p>
+        <h2 class="section-title">Выбери один из трёх кластеров</h2>
+        <p class="section-lead">За городом обратный Grab не гарантирован — едем машиной с водителем. Утром в 08:00 проверяем погоду: в ливень переключаемся на резерв внизу.</p>
+      </div>
+
+      <div class="callout" role="alert">
+        <span class="callout-title">Важно перед удалением зубов (ORIENT Dental, пн 07.12 13:30)</span>
+        Тепловые процедуры (горячие источники, сауны, прогрев) оплачивать только после ответа клиники. Если ответа нет — выбирать обычный массаж без перегрева.
+      </div>
+
+      <div class="cluster-bar" id="satClusters" role="tablist" aria-label="Кластеры субботы">
+        <button type="button" class="cluster-btn active" role="tab" aria-selected="true" data-cluster="A">
+          <span class="cluster-btn-title">A · Источники</span>
+          <span class="cluster-btn-price">1,5–1,9 млн</span>
+        </button>
+        <button type="button" class="cluster-btn" role="tab" aria-selected="false" data-cluster="B">
+          <span class="cluster-btn-title">B · Хайван</span>
+          <span class="cluster-btn-price">4,7–6,6 млн</span>
+        </button>
+        <button type="button" class="cluster-btn" role="tab" aria-selected="false" data-cluster="C">
+          <span class="cluster-btn-title">C · Сонча</span>
+          <span class="cluster-btn-price">4,4–6,6 млн</span>
+        </button>
+      </div>
+
+      <!-- КЛАСТЕР A -->
+      <div class="cluster-panel active" id="cluster-A">
+        <div class="photo-card" style="margin-bottom:14px;">
+          <img src="img/than_tai.jpg" alt="Парк горячих источников Núi Thần Tài в горах к западу от Дананга" loading="lazy" />
+          <figcaption>
+            <span class="photo-place">Источники Núi Thần Tài</span>
+            <span>Linhvvn · CC BY-SA 4.0</span>
+          </figcaption>
+        </div>
+
+        <article class="spot-card">
+          <div>
+            <span class="spot-time">09:30–17:00 · ~7,5 ч · Облачно или прохладно</span>
+            <h3 class="spot-name">Кластер A: горячие источники Núi Thần Tài</h3>
+          </div>
+          <p class="spot-meta">Phú Túc, Hòa Vang · ~30 км (45–60 мин) · 08:30–17:30</p>
+          <p class="spot-desc">Природные горячие купели, японский онсэн, соляная и парная сауны, грязевые ванны. Авто с ожиданием 6–8 ч: седан 700–900 тыс. или SUV 750 тыс.–1 млн VND. Билет с обедом Tích Lộc ~755 тыс. (или Nạp Khí с грязью ~935 тыс. VND). Покупать билеты только в день визита и строго после допуска стоматолога.</p>
+          <p class="spot-note"><strong>Бюджет:</strong> 1,5–1,9 млн VND на 1 чел · 1,1–1,4 млн VND/чел вдвоём. Отмена при ливне на трассе QL14G.</p>
+          <div class="spot-actions">
+            <a class="btn-sec" data-route-id="than_tai" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+            <button type="button" class="btn-ghost" data-focus="than_tai">На карте</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- КЛАСТЕР B -->
+      <div class="cluster-panel" id="cluster-B">
+        <div class="photo-grid">
+          <figure class="photo-card">
+            <img src="img/hai_van.jpg" alt="Серпантин перевала Хайван над заливом" loading="lazy" />
             <figcaption>
-              <span class="photo-place">Побережье Мишэ</span>
-              <span class="photo-credit">Ray in Manila · CC BY 2.0</span>
+              <span class="photo-place">Перевал Хайван</span>
+              <span>CC BY-SA 4.0</span>
             </figcaption>
           </figure>
+          <figure class="photo-card">
+            <img src="img/lang_co.jpg" alt="Берег лагуны Лап Ан и бухта Лангко" loading="lazy" />
+            <figcaption>
+              <span class="photo-place">Лагуна Лап Ан</span>
+              <span>CC BY 4.0</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <article class="spot-card">
+          <div>
+            <span class="spot-time">09:00–18:30 · 9–10 ч · Только ясная погода без тумана</span>
+            <h3 class="spot-name">Кластер B: Хайван → берег Лап Ан → Laguna Lăng Cô</h3>
+          </div>
+          <p class="spot-meta">Хайван (ворота 70 тыс.) → берег ул. Nguyễn Văn → Banyan Tree / Angsana Spa</p>
+          <p class="spot-desc">Главная видовая дорога региона. Авто на день 9–10 ч: седан 1,65–2,0 млн или SUV 1,9–2,2 млн VND (включая туннель обратно 110 тыс.). В Banyan Tree Spa (10:00–21:00, spa-langco@banyantree.com, +84 234 3695 822) ритуалы 90–120 мин от 3,5 млн++ (~4,04 млн с налогами), сезонные комбо от 2,18 млн++ VND. Альтернатива — Angsana Spa (spa-langco@angsana.com).</p>
+          <p class="spot-note"><strong>Бюджет:</strong> 6,2–6,6 млн VND (с комбо 4,7–5,1 млн) на 1 чел · 5,4–5,6 млн (с комбо 3,9–4,1 млн) на чел вдвоём. Запрос в спа отправлять сегодня.</p>
           <div class="spot-actions">
-            <a class="btn-route" data-route-id="4" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-map" data-focus="4">На карте</button>
+            <a class="btn-sec" data-route-id="laguna" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут до Laguna</a>
+            <button type="button" class="btn-ghost" data-focus="lap_an">Берег Лап Ан</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- КЛАСТЕР C -->
+      <div class="cluster-panel" id="cluster-C">
+        <div class="photo-grid">
+          <figure class="photo-card">
+            <img src="img/son_tra.jpg" alt="Полуостров Сонча и залив Дананга" loading="lazy" />
+            <figcaption>
+              <span class="photo-place">Полуостров Сонча</span>
+              <span>CC BY-SA 4.0</span>
+            </figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="img/linh_ung.jpg" alt="Пагода Линь Ынг на склоне Сонча" loading="lazy" />
+            <figcaption>
+              <span class="photo-place">Пагода Линь Ынг</span>
+              <span>CC BY-SA 3.0</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <article class="spot-card">
+          <div>
+            <span class="spot-time">5–6 ч · Облачно или ясно · отмена гор при ливне</span>
+            <h3 class="spot-name">Кластер C: Сонча и Mi Sol Spa (InterContinental)</h3>
+          </div>
+          <p class="spot-meta">Пагода Линь Ынг → Bãi Bắc, InterContinental (13–15 км, 25–30 мин + 10 мин КПП)</p>
+          <p class="spot-desc">Актуальное название спа в InterContinental — <strong>Mi Sol Spa</strong> (вместо прежнего HARNN). Внешних гостей пускают строго по подтверждённой брони: misolspa@icdanang.com, +84 236 393 8888. Массажи 60–90 мин 2,688–4,388 млн++ (~3,1–5,1 млн с налогами). Авто на полдня 600–800 тыс. VND (обратный Grab из IC не гарантирован).</p>
+          <p class="spot-note"><strong>Бюджет:</strong> 4,4–6,6 млн VND на 1 чел · 4,1–6,2 млн/чел вдвоём. Открытие верхних горных участков уточнить у водителя утром.</p>
+          <div class="spot-actions">
+            <a class="btn-sec" data-route-id="intercon" href="https://www.google.com/maps" target="_blank" rel="noopener">В InterContinental</a>
+            <button type="button" class="btn-ghost" data-focus="intercon">На карте</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- РЕЗЕРВ НА ЛИВЕНЬ -->
+      <div class="divider-head">
+        <h3>Резерв на ливень (если в 08:00 горы закрыты)</h3>
+        <p>При сильном дожде, тумане или предупреждении об оползнях в горы не едем — выбираем один из двух тёплых вариантов.</p>
+      </div>
+
+      <div class="cards-stack">
+        <article class="spot-card">
+          <div>
+            <span class="spot-time">Резерв D1 · 4–5 ч · Любая погода</span>
+            <h3 class="spot-name">Maia Spa (Fusion Resort &amp; Villas)</h3>
+          </div>
+          <p class="spot-meta">Ocean Drive / Trường Sa · ~20–25 мин Grab · крытый подогреваемый бассейн 261 м²</p>
+          <p class="spot-desc">Дневной пакет 2,5 млн VND или массаж 75 мин 1,95 млн VND. Вместе с GrabCar туда-обратно (~400 тыс.) и обедом (~500 тыс.) выходит ~3,4 млн VND (3,2 млн/чел вдвоём). Требует брони за 24 часа — лучше написать сегодня и уточнить бесплатную отмену.</p>
+          <div class="spot-actions">
+            <a class="btn-sec" data-route-id="maia" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+            <button type="button" class="btn-ghost" data-focus="maia">На карте</button>
+          </div>
+        </article>
+
+        <article class="spot-card">
+          <div>
+            <span class="spot-time">Резерв D2 · 2–3 ч · Шторм / ливень</span>
+            <h3 class="spot-name">Городской спа: InBalance (Novotel) или Herbal Spa</h3>
+          </div>
+          <p class="spot-meta">Herbal — 4 мин пешком от дома · InBalance — 8–10 мин Grab</p>
+          <p class="spot-desc">Массаж 60–90 мин без перегрева: 630 тыс.–1,19 млн VND, итоговый бюджет 0,65–1,35 млн VND. Можно записаться в день визита.</p>
+          <div class="spot-actions">
+            <a class="btn-sec" data-route-id="herbal" href="https://www.google.com/maps" target="_blank" rel="noopener">В Herbal Spa</a>
+            <button type="button" class="btn-ghost" data-focus="herbal">На карте</button>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- ДЕНЬ 2 -->
-    <section class="day-section" id="day-2" style="--day-color: var(--d2);">
-      <div class="day-header">
-        <span class="day-label">Суббота, 5 декабря</span>
-        <h2 class="day-title">Перевал Хайван и лагуна Ланго</h2>
-        <p class="day-summary">Главная дорога поездки: час вдоль гор и моря до тихой лагуны, в дождь меняем на горячие источники.</p>
+    <!-- ВОСКРЕСЕНЬЕ И ПОНЕДЕЛЬНИК -->
+    <section class="panel" id="panel-sunmon" role="tabpanel" aria-label="Воскресенье и понедельник">
+      <div class="section-head">
+        <p class="section-kicker">Воскресенье 06.12 и понедельник 07.12</p>
+        <h2 class="section-title">Спокойный Хойан, Мраморные горы и клиника</h2>
+        <p class="section-lead">Воскресенье оставляем лёгким и без перегрева. В понедельник в 13:30 подтверждённый приём в ORIENT Dental.</p>
       </div>
 
-      <div class="day-note">
-        Выезжать лучше утром, пока меньше трафика и облаков на вершине. Если идёт дождь — на серпантин Хайван не ехать: асфальт скользкий и туман закрывает вид, тогда переключаемся на горячие источники Тханьтай.
-      </div>
-
-      <div class="photo-grid cols-2">
+      <div class="photo-grid">
         <figure class="photo-card">
-          <img src="img/hai_van.jpg" alt="Серпантин перевала Хайван с видом на горы" loading="lazy" />
+          <img src="img/an_bang.jpg" alt="Песчаный берег пляжа Анбанг возле Хойана" loading="lazy" />
           <figcaption>
-            <span class="photo-place">Перевал Хайван</span>
-            <span class="photo-credit">Steffen Schmitz · CC BY-SA 4.0</span>
+            <span class="photo-place">Пляж Анбанг</span>
+            <span>CC BY-SA 2.0</span>
           </figcaption>
         </figure>
         <figure class="photo-card">
-          <img src="img/lang_co.jpg" alt="Лодки в лагуне Ланго на фоне гор" loading="lazy" />
+          <img src="img/hoi_an.jpg" alt="Старый город Хойан с фонарями на реке" loading="lazy" />
           <figcaption>
-            <span class="photo-place">Лагуна Ланго</span>
-            <span class="photo-credit">Vyacheslav Argenberg · CC BY 4.0</span>
+            <span class="photo-place">Старый город Хойан</span>
+            <span>CC0</span>
           </figcaption>
         </figure>
       </div>
 
-      <div class="spots-list">
+      <div class="cards-stack">
         <article class="spot-card">
-          <div class="spot-top">
-            <span class="spot-num">5</span>
-            <div class="spot-head">
-              <div class="spot-title-row">
-                <h3 class="spot-name">Перевал Хайван (Hải Vân Quan)</h3>
-                <span class="spot-eta">45 мин от дома</span>
-              </div>
-            </div>
+          <div>
+            <span class="spot-time">Вс 06.12 · GrabCar 280–380 тыс. или авто на день 1,2–1,5 млн</span>
+            <h3 class="spot-name">Чакуэ → пляж Анбанг → Старый город Хойан</h3>
           </div>
-          <p class="spot-desc">21 километр красивого прибрежного серпантина с видами на залив Дананга с одной стороны и бухту Ланго с другой. На верхней точке стоят старые каменные ворота, есть кофейни и смотровые площадки, где удобно сделать паузу.</p>
+          <p class="spot-meta">22–28 км от дома (30–50 мин) · Grab обратно есть, но в 17:00–19:00 наценка +20–50%</p>
+          <p class="spot-desc">Зелёная деревня трав Чакуэ, спокойный обед на пляже Анбанг и вечерняя прогулка по старому Хойану. Возвращаться лучше до поздней ночи, чтобы выспаться перед стоматологией.</p>
           <div class="spot-actions">
-            <a class="btn-route" data-route-id="5" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-map" data-focus="5">На карте</button>
+            <a class="btn-sec" data-route-id="hoi_an" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут в Хойан</a>
+            <button type="button" class="btn-ghost" data-focus="hoi_an">На карте</button>
           </div>
         </article>
 
         <article class="spot-card">
-          <div class="spot-top">
-            <span class="spot-num">6</span>
-            <div class="spot-head">
-              <div class="spot-title-row">
-                <h3 class="spot-name">Лагуна Ланго</h3>
-                <span class="spot-eta">60 мин от дома</span>
-              </div>
-            </div>
+          <div>
+            <span class="spot-time">Пн 07.12 · Утром (по желанию) · Grab 18–25 мин</span>
+            <h3 class="spot-name">Мраморные горы (Thủy Sơn)</h3>
           </div>
-          <p class="spot-desc">Спокойная лагуна у подножия гор сразу за спуском с перевала. Вдоль берега стоят рыбные рестораны на сваях с устрицами и свежим уловом — отличное место для обеда перед возвращением обратно через перевал.</p>
-          <div class="spot-actions">
-            <a class="btn-route" data-route-id="6" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-map" data-focus="6">На карте</button>
-          </div>
-        </article>
-
-        <article class="spot-card is-backup">
-          <div class="spot-top">
-            <span class="spot-num">7</span>
-            <div class="spot-head">
-              <div class="spot-title-row">
-                <h3 class="spot-name">Запасной вариант в дождь: источники Тханьтай</h3>
-                <span class="spot-eta">45 мин от дома</span>
-              </div>
-              <span class="spot-badge">Только до удаления зубов · если дождь на перевале</span>
-            </div>
-          </div>
-          <p class="spot-desc">Большой парк с горячими минеральными бассейнами, японским онсэном и грязевыми ваннами в горах к западу от Дананга. В пасмурную погоду в горячей воде особенно комфортно, а доехать в дождь можно на Grab.</p>
+          <p class="spot-meta">16.004020, 108.262775 · GrabCar 120–170 тыс. VND в одну сторону</p>
+          <p class="spot-desc">Известняковые пещеры и храмы в 10 км от дома. Обратный Grab проще поймать у главной трассы; если хочется без спешки до клиники, можно взять авто туда-обратно с ожиданием 2 ч (500–600 тыс. VND).</p>
           <div class="photo-card" style="margin-top:4px;">
-            <img src="img/than_tai.jpg" alt="Парк горячих источников Нуй Тханьтай" loading="lazy" />
+            <img src="img/marble_cave.jpg" alt="Пещера в Мраморных горах Thủy Sơn" loading="lazy" />
             <figcaption>
-              <span class="photo-place">Источники Тханьтай</span>
-              <span class="photo-credit">Linhvvn · CC BY-SA 4.0</span>
+              <span class="photo-place">Мраморные горы (Thủy Sơn)</span>
+              <span>CC BY-SA 4.0</span>
             </figcaption>
           </div>
           <div class="spot-actions">
-            <a class="btn-route" data-route-id="7" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-map" data-focus="7">На карте</button>
+            <a class="btn-sec" data-route-id="marble" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
+            <button type="button" class="btn-ghost" data-focus="marble">На карте</button>
+          </div>
+        </article>
+
+        <article class="spot-card">
+          <div>
+            <span class="spot-time">Пн 07.12 · 13:30 · Подтверждённый приём</span>
+            <h3 class="spot-name">ORIENT Dental — удаление зубов</h3>
+          </div>
+          <p class="spot-meta">84 Châu Thị Vĩnh Tế · ~10 мин на Grab от дома</p>
+          <p class="spot-desc">Четыре вопроса клинике заранее: 1) допустимы ли источники и сауна в субботу; 2) местная анестезия или седация и ограничения по еде; 3) режим лекарств (антикоагулянты самостоятельно не отменять); 4) ограничения после удаления и план при осложнениях.</p>
+          <div class="spot-actions">
+            <a class="btn-sec" data-route-id="orient" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут в клинику</a>
+            <button type="button" class="btn-ghost" data-focus="orient">На карте</button>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- ДЕНЬ 3 -->
-    <section class="day-section" id="day-3" style="--day-color: var(--d3);">
-      <div class="day-header">
-        <span class="day-label">Воскресенье, 6 декабря</span>
-        <h2 class="day-title">Хойан по прибрежной дороге</h2>
-        <p class="day-summary">40–50 минут вдоль океана: зелёная деревня Чакуэ, пляж Анбанг и вечер в старом городе с фонарями.</p>
+    <!-- ТРАНСПОРТ И ПРАВИЛА -->
+    <section class="panel" id="panel-legal" role="tabpanel" aria-label="Транспорт и правила">
+      <div class="section-head">
+        <p class="section-kicker">Законный транспорт и статус прав · 04.12.2026</p>
+        <h2 class="section-title">Как ездим и почему без байка за рулём</h2>
+        <p class="section-lead">Все поездки — пассажиром на Grab или в частной машине с водителем. Это снимает риски штрафов, задержания байка и отказа по страховке.</p>
       </div>
 
-      <div class="photo-grid cols-2">
-        <figure class="photo-card">
-          <img src="img/an_bang.jpg" alt="Чистый песчаный берег пляжа Анбанг возле Хойана" loading="lazy" />
-          <figcaption>
-            <span class="photo-place">Пляж Анбанг</span>
-            <span class="photo-credit">Mig Gilbert · CC BY-SA 2.0</span>
-          </figcaption>
-        </figure>
-        <figure class="photo-card">
-          <img src="img/hoi_an.jpg" alt="Вечерние фонари и лодки на реке в старом Хойане" loading="lazy" />
-          <figcaption>
-            <span class="photo-place">Старый город Хойан</span>
-            <span class="photo-credit">lumoplank · CC0</span>
-          </figcaption>
-        </figure>
+      <div class="spoiler open" data-spoiler>
+        <button type="button" class="spoiler-btn" aria-expanded="true">
+          <span>Тарифы Grab и частных водителей</span>
+          <svg class="spoiler-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="spoiler-body">
+          <div class="kv-list">
+            <div class="kv-row">
+              <div class="kv-head">
+                <span class="kv-name">GrabCar Rent (по городу)</span>
+                <span class="kv-val">~650 тыс. / 4 ч</span>
+              </div>
+              <div class="kv-sub">4 ч / 60 км ~650 тыс. VND, 8 ч / 100 км ~1,2 млн (4 места) или 1,3 млн (7 мест). Завершение строго в пределах Дананга.</div>
+            </div>
+            <div class="kv-row">
+              <div class="kv-head">
+                <span class="kv-name">Частное авто с водителем</span>
+                <span class="kv-val">600 тыс.–2,0 млн</span>
+              </div>
+              <div class="kv-sub">Сонча 3–4 ч: 600–800 тыс.; Núi Thần Tài 6–8 ч: 700–900 тыс.; Хайван + Laguna 9–10 ч: 1,65–2,0 млн (вкл. туннель 110 тыс.). Операторы: Da Nang Chill Ride, Danang to Hoi An, VM Car, Klook.</div>
+            </div>
+            <div class="kv-row">
+              <div class="kv-head">
+                <span class="kv-name">Easy Rider (пассажиром)</span>
+                <span class="kv-val">1,2–1,35 млн / чел</span>
+              </div>
+              <div class="kv-sub">Лицензированный водитель, шлем, дождевик (8 ч кольцо). До поездки обязательно проверить покрытие пассажира мотоцикла в личном страховом полисе.</div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="spots-list">
-        <article class="spot-card">
-          <div class="spot-top">
-            <span class="spot-num">8</span>
-            <div class="spot-head">
-              <div class="spot-title-row">
-                <h3 class="spot-name">Деревня Чакуэ (огороды и травы)</h3>
-                <span class="spot-eta">35–40 мин от дома</span>
+      <div class="spoiler" data-spoiler>
+        <button type="button" class="spoiler-btn" aria-expanded="false">
+          <span>Статус индонезийских прав и штрафы Decree 168</span>
+          <svg class="spoiler-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="spoiler-body">
+          <div class="kv-list">
+            <div class="kv-row">
+              <div class="kv-head">
+                <span class="kv-name">Почему права не подходят</span>
+                <span class="kv-val">UNTC 04.12.2026</span>
               </div>
+              <div class="kv-sub">Индонезия не ратифицировала Венскую конвенцию 1968 года и не участвует в Женевской 1949 года. В мае 2026 в Кханьхоа полиция задержала байк гражданина РФ с индонезийскими правами и оштрафовала владельца; в Дананге с мая идут усиленные проверки на побережье и Сонча.</div>
+            </div>
+            <div class="kv-row">
+              <div class="kv-head">
+                <span class="kv-name">Байк до 125 см³ без прав</span>
+                <span class="kv-val">2–4 млн VND</span>
+              </div>
+              <div class="kv-sub">Decree 168/2024, ст. 18 п. 5 + временное задержание байка до вынесения постановления.</div>
+            </div>
+            <div class="kv-row">
+              <div class="kv-head">
+                <span class="kv-name">Байк свыше 125 см³ без прав</span>
+                <span class="kv-val">6–8 млн VND</span>
+              </div>
+              <div class="kv-sub">Decree 168/2024, ст. 18 п. 7 + задержание ТС.</div>
+            </div>
+            <div class="kv-row">
+              <div class="kv-head">
+                <span class="kv-name">Передача байка без прав (владелец)</span>
+                <span class="kv-val">8–20 млн VND</span>
+              </div>
+              <div class="kv-sub">8–10 млн VND для физлица и 16–20 млн VND для юрлица (ст. 32 п. 10) плюс расходы за простой и эвакуацию.</div>
             </div>
           </div>
-          <p class="spot-desc">Тихая фермерская деревня на окраине Хойана с ровными грядками базилика, мяты и зелени. Приятно неспешно прокатиться по узким дорожкам среди полей и выпить кофе в саду перед пляжем.</p>
-          <div class="spot-actions">
-            <a class="btn-route" data-route-id="8" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-map" data-focus="8">На карте</button>
-          </div>
-        </article>
+        </div>
+      </div>
 
-        <article class="spot-card">
-          <div class="spot-top">
-            <span class="spot-num">9</span>
-            <div class="spot-head">
-              <div class="spot-title-row">
-                <h3 class="spot-name">Пляж Анбанг</h3>
-                <span class="spot-eta">40 мин от дома</span>
-              </div>
-            </div>
-          </div>
-          <p class="spot-desc">Спокойный пляж в пяти минутах от Чакуэ с хорошими бич-клабами и кафе прямо на песке. Удобно провести здесь середину дня, пообедать и дождаться мягкого вечернего света для старого города.</p>
-          <div class="spot-actions">
-            <a class="btn-route" data-route-id="9" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-map" data-focus="9">На карте</button>
-          </div>
-        </article>
-
-        <article class="spot-card">
-          <div class="spot-top">
-            <span class="spot-num">10</span>
-            <div class="spot-head">
-              <div class="spot-title-row">
-                <h3 class="spot-name">Старый город Хойан с фонарями</h3>
-                <span class="spot-eta">45–50 мин от дома</span>
-              </div>
-            </div>
-          </div>
-          <p class="spot-desc">С закатом на жёлтых улочках и набережной реки Тхубон зажигаются сотни шёлковых фонарей. Байк лучше оставить на платной парковке у границы пешеходной зоны — дальше приятно гулять пешком и зайти на ужин.</p>
-          <div class="spot-actions">
-            <a class="btn-route" data-route-id="10" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-map" data-focus="10">На карте</button>
-          </div>
-        </article>
+      <div class="callout callout-neutral">
+        <span class="callout-title">Что закрепить письменно при заказе авто</span>
+        Итоговый маршрут и остановки, лимит часов и километров, ставку переработки, включён ли туннель Хайван (110 тыс. VND) и бесплатную отмену утром при ливне.
       </div>
     </section>
 
-    <!-- ДЕНЬ 4 -->
-    <section class="day-section" id="day-4" style="--day-color: var(--d4);">
-      <div class="day-header">
-        <span class="day-label">Понедельник, 7 декабря</span>
-        <h2 class="day-title">Утром Мраморные горы, днём стоматология</h2>
-        <p class="day-summary">Короткая прогулка по пещерам и плотный завтрак до 11:00, затем удаление двух зубов мудрости и спокойный вечер дома.</p>
-      </div>
-
-      <div class="photo-grid cols-2">
-        <figure class="photo-card">
-          <img src="img/marble.jpg" alt="Панорама Мраморных гор и Дананга" loading="lazy" />
-          <figcaption>
-            <span class="photo-place">Мраморные горы</span>
-            <span class="photo-credit">Kuroczynski · CC BY-SA 4.0</span>
-          </figcaption>
-        </figure>
-        <figure class="photo-card">
-          <img src="img/marble_cave.jpg" alt="Лучи солнца в пещере Хуен Кхонг в Мраморных горах" loading="lazy" />
-          <figcaption>
-            <span class="photo-place">Пещера Хуен Кхонг</span>
-            <span class="photo-credit">Vyacheslav Argenberg · CC BY 2.0</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="spots-list">
-        <article class="spot-card">
-          <div class="spot-top">
-            <span class="spot-num">11</span>
-            <div class="spot-head">
-              <div class="spot-title-row">
-                <h3 class="spot-name">Мраморные горы (Ngũ Hành Sơn)</h3>
-                <span class="spot-eta">15 мин от дома</span>
-              </div>
-            </div>
-          </div>
-          <p class="spot-desc">Пять известняковых скал с пещерами, буддийскими святилищами и смотровой площадкой. Наверх можно подняться на лифте, чтобы не тратить силы; после прогулки обязательно плотно позавтракать до 11:00 перед клиникой.</p>
-          <div class="spot-actions">
-            <a class="btn-route" data-route-id="11" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-map" data-focus="11">На карте</button>
-          </div>
-        </article>
-
-        <article class="spot-card">
-          <div class="spot-top">
-            <span class="spot-num">12</span>
-            <div class="spot-head">
-              <div class="spot-title-row">
-                <h3 class="spot-name">ORIENT Dental — удаление двух зубов мудрости</h3>
-                <span class="spot-eta">10 мин от дома</span>
-              </div>
-              <span class="spot-badge is-confirmed">Запись на 13:30 (09:30 МСК) — подтверждено клиникой</span>
-            </div>
-          </div>
-          <p class="spot-desc">Адрес: 84 Châu Thị Vĩnh Tế, Дананг. Туда и обратно лучше ехать на Grab, чтобы не садиться за руль байка после анестезии. Вечер проводим дома: холод к щеке, мягкая прохладная еда и отдых.</p>
-          <div class="spot-actions">
-            <a class="btn-route" data-route-id="12" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-map" data-focus="12">На карте</button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- БЛОК ЗУБЫ -->
-    <section class="info-section" id="dental">
-      <h2 class="section-title">Зубы: что можно и нельзя</h2>
-      <div class="dental-grid">
-        <div class="dental-card before">
-          <h3>До удаления (пятница — утро понедельника)</h3>
-          <ul class="dental-list">
-            <li><strong>Баня, массаж, спа и горячие источники</strong> — успеваем только до визита в клинику.</li>
-            <li><strong>В понедельник до 11:00</strong> — плотно позавтракать (на голодный желудок анестезия переносится тяжелее).</li>
-            <li>Заранее купить домой мягкую еду на вечер: йогурт, смузи, крем-суп, пюре, прохладную воду.</li>
-            <li>В клинику ехать на Grab, байк оставить у дома.</li>
-          </ul>
-        </div>
-        <div class="dental-card after">
-          <h3>После удаления (понедельник день и вечер)</h3>
-          <ul class="dental-list">
-            <li><strong>Холод к щеке</strong> через ткань по 15 минут с перерывами — снимает отёк в первые часы.</li>
-            <li><strong>Мягкая и прохладная еда</strong>, пить без трубочки, не полоскать рот активно в первый день.</li>
-            <li><strong>Нельзя:</strong> байк, баню, сауну, массаж, горячие источники, горячую еду и душ, спорт и алкоголь.</li>
-            <li>Спать с чуть приподнятой головой, принять обезболивающее по схеме врача.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ПОГОДА И ПОЛЕЗНОЕ -->
-    <section class="info-section" id="useful">
-      <h2 class="section-title">Погода и полезное</h2>
-      <div class="useful-grid">
-        <div class="useful-card">
-          <h3>Погода в Дананге</h3>
-          <p>Перед выездом на Сонча и перевал Хайван проверь осадки и облачность: в дождь на перевал не едем.</p>
-          <div class="useful-links">
-            <a class="btn-secondary" href="https://www.yr.no/en/forecast/daily-table/2-1583992" target="_blank" rel="noopener">Прогноз Yr.no</a>
-            <a class="btn-secondary" href="https://www.windy.com/16.07/108.22" target="_blank" rel="noopener">Радар Windy</a>
-          </div>
-        </div>
-
-        <div class="useful-card">
-          <h3>Такси Grab</h3>
-          <p>Нужен в понедельник на дорогу в клинику и обратно домой, а также если в субботу пойдёт дождь и поедем на источники Тханьтай.</p>
-          <div class="useful-links">
-            <a class="btn-secondary" href="https://www.grab.com/vn/en/" target="_blank" rel="noopener">Открыть Grab</a>
-          </div>
-        </div>
-
-        <div class="useful-card">
-          <h3>Клиника ORIENT Dental</h3>
-          <p>84 Châu Thị Vĩnh Tế, Bắc Mỹ Phú, Ngũ Hành Sơn, Дананг. Понедельник 07.12 в 13:30 (09:30 МСК) — запись подтверждена.</p>
-          <div class="useful-links">
-            <a class="btn-secondary" data-route-id="12" href="https://www.google.com/maps" target="_blank" rel="noopener">Маршрут</a>
-            <button type="button" class="btn-secondary" data-copy="ORIENT Dental, 84 Chau Thi Vinh Te, Da Nang">Скопировать адрес</button>
-          </div>
-        </div>
-
-        <div class="useful-card">
-          <h3>Дом (Brio Ventura)</h3>
-          <p>30 An Đồn 5, An Hải, Sơn Trà, Дананг. Базовая точка старта для всех маршрутов на странице.</p>
-          <div class="useful-links">
-            <a class="btn-secondary" id="homeMapLink" href="https://www.google.com/maps" target="_blank" rel="noopener">Открыть на карте</a>
-            <button type="button" class="btn-secondary" data-copy="Brio Ventura, 30 An Don 5, An Hai, Da Nang">Скопировать адрес</button>
-          </div>
-        </div>
-      </div>
-
-      <p class="footer-note">
-        Все фотографии на странице — реальные снимки из Wikimedia Commons с указанием авторов и лицензий под кадрами. Карта: OpenStreetMap.
-      </p>
-    </section>
+    <footer class="page-footer">
+      Актуально на 04.12.2026 (местное время Дананг) · Координаты проверены по OpenStreetMap на суше · Тарифы спа и авто подтверждать письменно перед оплатой.
+    </footer>
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     (function () {
       const HOME = {
+        id: 'home',
+        name: 'Дом · ЖК Brio Ventura',
+        address: '30 An Đồn 5, Sơn Trà',
         lat: 16.072065,
-        lon: 108.238124,
-        name: "Дом — ЖК Brio Ventura",
-        addr: "30 An Đồn 5, An Hải, Дананг"
+        lon: 108.238124
       };
 
-      const DAY_COLORS = {
-        1: "#f59e0b",
-        2: "#38bdf8",
-        3: "#fb7185",
-        4: "#34d399"
+      const SPOTS = {
+        an_thoi: {
+          id: 'an_thoi', num: '1', group: 'fri',
+          tag: 'Пт · Обед 13:00', name: 'Ăn Thôi (Michelin Bib Gourmand)',
+          eta: '8–10 мин Grab · 114 Bạch Đằng', lat: 16.068310, lon: 108.224918
+        },
+        madame_lan: {
+          id: 'madame_lan', num: '2', group: 'fri',
+          tag: 'Пт · Обед (альтернатива)', name: 'Madame Lân (Michelin Selected)',
+          eta: '8–10 мин Grab · 04 Bạch Đằng', lat: 16.081355, lon: 108.222967
+        },
+        inbalance: {
+          id: 'inbalance', num: '3', group: 'fri',
+          tag: 'Пт · Спа 14:25', name: 'InBalance Spa (Novotel 6F)',
+          eta: 'Вид на реку Хан · 36 Bạch Đằng', lat: 16.077460, lon: 108.223560
+        },
+        brilliant: {
+          id: 'brilliant', num: '4', group: 'fri',
+          tag: 'Пт · Закат 17:14', name: 'Brilliant Top Bar (17F)',
+          eta: 'Приходить к 16:40 · 162 Bạch Đằng', lat: 16.066673, lon: 108.224712
+        },
+        horizon: {
+          id: 'horizon', num: '5', group: 'fri',
+          tag: 'Пт · Закат 360°', name: 'Horizon Bar (Four Points 36F)',
+          eta: '4 мин от дома · 118–120 Võ Nguyên Giáp', lat: 16.077872, lon: 108.245174
+        },
+        moc_quan: {
+          id: 'moc_quan', num: '6', group: 'fri',
+          tag: 'Пт · Ужин 18:15', name: 'Mộc Quán Seafood',
+          eta: '4 мин от дома · 26 Tô Hiến Thành', lat: 16.063950, lon: 108.241490
+        },
+        herbal: {
+          id: 'herbal', num: 'R', group: 'satD',
+          tag: 'Резерв · 4 мин пешком', name: 'Herbal Spa',
+          eta: '350 м от дома · 201 Dương Đình Nghệ', lat: 16.069110, lon: 108.236490
+        },
+        than_tai: {
+          id: 'than_tai', num: 'A', group: 'satA',
+          tag: 'Сб · Кластер A', name: 'Источники Núi Thần Tài',
+          eta: '45–60 мин авто · только после врача', lat: 15.968126, lon: 108.019630
+        },
+        hai_van: {
+          id: 'hai_van', num: '1', group: 'satB',
+          tag: 'Сб · Кластер B', name: 'Перевал Хайван (Hải Vân Quan)',
+          eta: '50–65 мин авто · только ясно', lat: 16.187747, lon: 108.131290
+        },
+        lap_an: {
+          id: 'lap_an', num: '2', group: 'satB',
+          tag: 'Сб · Кластер B', name: 'Берег лагуны Лап Ан',
+          eta: 'Суша · ул. Nguyễn Văn', lat: 16.236791, lon: 108.078659
+        },
+        laguna: {
+          id: 'laguna', num: '3', group: 'satB',
+          tag: 'Сб · Кластер B', name: 'Laguna Lăng Cô (Banyan Tree / Angsana)',
+          eta: '65–75 мин авто · спа по брони', lat: 16.338052, lon: 107.953753
+        },
+        linh_ung: {
+          id: 'linh_ung', num: '1', group: 'satC',
+          tag: 'Сб · Кластер C', name: 'Пагода Линь Ынг (Сонча)',
+          eta: '15–20 мин авто · нижняя дорога', lat: 16.100157, lon: 108.278411
+        },
+        intercon: {
+          id: 'intercon', num: '2', group: 'satC',
+          tag: 'Сб · Кластер C', name: 'Mi Sol Spa (InterContinental)',
+          eta: '25–30 мин + КПП · бронь заранее', lat: 16.121088, lon: 108.306136
+        },
+        maia: {
+          id: 'maia', num: 'D', group: 'satD',
+          tag: 'Сб · Резерв на ливень', name: 'Maia Spa (Fusion Resort & Villas)',
+          eta: '20–25 мин Grab · крытый бассейн', lat: 15.972420, lon: 108.282290
+        },
+        tra_que: {
+          id: 'tra_que', num: '1', group: 'sunmon',
+          tag: 'Вс · Хойан', name: 'Деревня Чакуэ',
+          eta: '35–40 мин GrabCar', lat: 15.902715, lon: 108.336022
+        },
+        an_bang: {
+          id: 'an_bang', num: '2', group: 'sunmon',
+          tag: 'Вс · Хойан', name: 'Пляж Анбанг',
+          eta: '40 мин GrabCar', lat: 15.914316, lon: 108.339264
+        },
+        hoi_an: {
+          id: 'hoi_an', num: '3', group: 'sunmon',
+          tag: 'Вс · Хойан', name: 'Старый город Хойан',
+          eta: '45–50 мин GrabCar', lat: 15.877154, lon: 108.326003
+        },
+        marble: {
+          id: 'marble', num: '4', group: 'sunmon',
+          tag: 'Пн · Утром', name: 'Мраморные горы (Thủy Sơn)',
+          eta: '18–25 мин Grab · точка на суше', lat: 16.004020, lon: 108.262775
+        },
+        orient: {
+          id: 'orient', num: '5', group: 'sunmon',
+          tag: 'Пн · 13:30 Клиника', name: 'ORIENT Dental',
+          eta: '10 мин Grab · 84 Châu Thị Vĩnh Tế', lat: 16.046755, lon: 108.241564
+        }
       };
 
-      const DAY_LABELS = {
-        1: "Пт 04.12",
-        2: "Сб 05.12",
-        3: "Вс 06.12",
-        4: "Пн 07.12"
+      const ROUTE_GROUPS = {
+        fri: { label: 'Карта пятницы · 6 точек на Grab', ids: ['an_thoi', 'madame_lan', 'inbalance', 'brilliant', 'horizon', 'moc_quan'] },
+        satA: { label: 'Суббота · Кластер A (Núi Thần Tài + резервы)', ids: ['than_tai', 'maia', 'herbal'] },
+        satB: { label: 'Суббота · Кластер B (Хайван → Лап Ан → Laguna)', ids: ['hai_van', 'lap_an', 'laguna'] },
+        satC: { label: 'Суббота · Кластер C (Сонча → Mi Sol Spa IC)', ids: ['linh_ung', 'intercon'] },
+        sunmon: { label: 'Воскресенье и понедельник · Хойан, горы и клиника', ids: ['tra_que', 'an_bang', 'hoi_an', 'marble', 'orient'] },
+        legal: { label: 'Все ключевые точки поездки', ids: ['an_thoi', 'inbalance', 'brilliant', 'than_tai', 'hai_van', 'lap_an', 'laguna', 'intercon', 'maia', 'hoi_an', 'marble', 'orient'] }
       };
 
-      const SPOTS = [
-        { id: 1, day: 1, name: "Пагода Линь Ынг (Сонча)", eta: "15 мин от дома", lat: 16.100157, lon: 108.278411 },
-        { id: 2, day: 1, name: "Серпантин Сонча и вершина Банко", eta: "25 мин от дома", lat: 16.118929, lon: 108.272004 },
-        { id: 3, day: 1, name: "Herbal Spa / Moc Huong", eta: "5 мин от дома", lat: 16.069111, lon: 108.236489 },
-        { id: 4, day: 1, name: "Пляж Мишэ (закат и ужин)", eta: "5 мин от дома", lat: 16.075625, lon: 108.246878 },
-        { id: 5, day: 2, name: "Перевал Хайван (Hải Vân Quan)", eta: "45 мин от дома", lat: 16.187747, lon: 108.131290 },
-        { id: 6, day: 2, name: "Лагуна Ланго (берег и устрицы)", eta: "60 мин от дома", lat: 16.245299, lon: 108.074904 },
-        { id: 7, day: 2, name: "Источники Тханьтай (в дождь)", eta: "45 мин от дома", lat: 15.968126, lon: 108.019630 },
-        { id: 8, day: 3, name: "Деревня Чакуэ (огороды)", eta: "35–40 мин от дома", lat: 15.902715, lon: 108.336022 },
-        { id: 9, day: 3, name: "Пляж Анбанг", eta: "40 мин от дома", lat: 15.914316, lon: 108.339264 },
-        { id: 10, day: 3, name: "Старый город Хойан", eta: "45–50 мин от дома", lat: 15.877154, lon: 108.326003 },
-        { id: 11, day: 4, name: "Мраморные горы", eta: "15 мин от дома", lat: 16.004020, lon: 108.262775 },
-        { id: 12, day: 4, name: "ORIENT Dental (13:30 · подтверждено)", eta: "10 мин от дома · 84 Châu Thị Vĩnh Tế", lat: 16.051250, lon: 108.240170 }
-      ];
-
-      const spotsById = {};
-      SPOTS.forEach(function (s) { spotsById[s.id] = s; });
-
-      function routeUrl(lat, lon) {
-        return "https://www.google.com/maps/dir/?api=1&origin=" +
-          HOME.lat + "," + HOME.lon +
-          "&destination=" + lat + "," + lon +
-          "&travelmode=driving";
+      function buildMapsUrl(spot) {
+        return 'https://www.google.com/maps/dir/?api=1&origin=' +
+          HOME.lat + ',' + HOME.lon +
+          '&destination=' + spot.lat + ',' + spot.lon +
+          '&travelmode=driving';
       }
 
-      // Bind Google Maps directions URLs to all route links from single source of truth
-      document.querySelectorAll("[data-route-id]").forEach(function (el) {
-        const s = spotsById[Number(el.getAttribute("data-route-id"))];
-        if (s) el.setAttribute("href", routeUrl(s.lat, s.lon));
+      document.querySelectorAll('[data-route-id]').forEach(function (link) {
+        const spot = SPOTS[link.dataset.routeId];
+        if (spot) link.href = buildMapsUrl(spot);
       });
-      const homeLink = document.getElementById("homeMapLink");
-      if (homeLink) {
-        homeLink.setAttribute("href", "https://www.google.com/maps/search/?api=1&query=" + HOME.lat + "," + HOME.lon);
+
+      let map = null;
+      let activeLayer = null;
+      let markerById = {};
+      let activeTab = 'fri';
+      let activeCluster = 'A';
+
+      function getCurrentGroupKey() {
+        if (activeTab === 'sat') return 'sat' + activeCluster;
+        return activeTab;
       }
 
-      if (typeof L !== "undefined") {
-        const map = L.map("tripMap", {
-          scrollWheelZoom: false,
-          tap: true,
-          zoomControl: true
-        }).setView([HOME.lat, HOME.lon], 11);
-
-        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          maxZoom: 19,
-          attribution: "&copy; OpenStreetMap contributors"
+      function initMap() {
+        if (typeof L === 'undefined') return;
+        map = L.map('tripMap', { zoomControl: true, scrollWheelZoom: false });
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap',
+          maxZoom: 19
         }).addTo(map);
+        activeLayer = L.layerGroup().addTo(map);
+        renderMapGroup(getCurrentGroupKey());
+      }
 
-        const homeIcon = L.divIcon({
-          className: "",
-          html: '<div class="pin-home" title="Дом">Д</div>',
-          iconSize: [30, 30],
-          iconAnchor: [15, 15],
-          popupAnchor: [0, -16]
-        });
+      function renderMapGroup(groupKey) {
+        const cfg = ROUTE_GROUPS[groupKey] || ROUTE_GROUPS.fri;
+        const lbl = document.getElementById('mapContextLabel');
+        if (lbl) lbl.textContent = cfg.label;
+        if (!map || !activeLayer) return;
 
-        L.marker([HOME.lat, HOME.lon], { icon: homeIcon, zIndexOffset: 1000 })
-          .addTo(map)
-          .bindPopup(
-            '<div class="popup-day" style="color:#f1f4f9">Старт</div>' +
-            '<div class="popup-title">' + HOME.name + '</div>' +
-            '<div class="popup-eta">' + HOME.addr + '</div>'
-          );
+        activeLayer.clearLayers();
+        markerById = {};
+        const bounds = [[HOME.lat, HOME.lon]];
 
-        const markers = {};
-        SPOTS.forEach(function (s) {
-          const color = DAY_COLORS[s.day];
-          const icon = L.divIcon({
-            className: "",
-            html: '<div class="pin-marker" style="background:' + color + '">' + s.id + '</div>',
-            iconSize: [28, 28],
-            iconAnchor: [14, 14],
-            popupAnchor: [0, -14]
-          });
-          const popupHtml =
-            '<div class="popup-day" style="color:' + color + '">' + DAY_LABELS[s.day] + ' · Точка ' + s.id + '</div>' +
+        const homeMarker = L.marker([HOME.lat, HOME.lon], {
+          icon: L.divIcon({ className: '', html: '<div class="pin-home">Д</div>', iconSize: [30, 30], iconAnchor: [15, 15] })
+        }).bindPopup(
+          '<div class="popup-tag">Старт</div>' +
+          '<div class="popup-title">' + HOME.name + '</div>' +
+          '<div class="popup-eta">' + HOME.address + '</div>'
+        );
+        homeMarker.addTo(activeLayer);
+
+        const lineCoords = [[HOME.lat, HOME.lon]];
+        cfg.ids.forEach(function (id) {
+          const s = SPOTS[id];
+          if (!s) return;
+          bounds.push([s.lat, s.lon]);
+          if (groupKey !== 'legal') lineCoords.push([s.lat, s.lon]);
+
+          const m = L.marker([s.lat, s.lon], {
+            icon: L.divIcon({
+              className: '',
+              html: '<div class="pin-marker">' + s.num + '</div>',
+              iconSize: [28, 28],
+              iconAnchor: [14, 14]
+            })
+          }).bindPopup(
+            '<div class="popup-tag">' + s.tag + '</div>' +
             '<div class="popup-title">' + s.name + '</div>' +
             '<div class="popup-eta">' + s.eta + '</div>' +
-            '<a class="popup-btn" href="' + routeUrl(s.lat, s.lon) + '" target="_blank" rel="noopener">Маршрут от дома</a>';
-          const m = L.marker([s.lat, s.lon], { icon: icon }).addTo(map).bindPopup(popupHtml, {
-            maxWidth: 235,
-            autoPanPaddingTopLeft: [50, 12],
-            autoPanPaddingBottomRight: [12, 12]
-          });
-          markers[s.id] = { marker: m, spot: s };
+            '<a class="popup-btn" href="' + buildMapsUrl(s) + '" target="_blank" rel="noopener">Открыть в Google Maps</a>'
+          );
+          m.addTo(activeLayer);
+          markerById[id] = m;
         });
 
-        function fitDay(dayKey) {
-          const pts = [[HOME.lat, HOME.lon]];
-          SPOTS.forEach(function (s) {
-            const entry = markers[s.id];
-            const visible = dayKey === "all" || String(s.day) === String(dayKey);
-            if (visible) {
-              if (!map.hasLayer(entry.marker)) entry.marker.addTo(map);
-              pts.push([s.lat, s.lon]);
-            } else {
-              if (map.hasLayer(entry.marker)) map.removeLayer(entry.marker);
-            }
-          });
-          map.fitBounds(L.latLngBounds(pts), { padding: [32, 32], maxZoom: 14 });
+        if (lineCoords.length > 1) {
+          L.polyline(lineCoords, {
+            color: '#e5a93c',
+            weight: 2,
+            opacity: 0.55,
+            dashArray: '5 6'
+          }).addTo(activeLayer);
         }
 
-        fitDay("all");
-
-        const filterBar = document.getElementById("mapFilters");
-        if (filterBar) {
-          filterBar.addEventListener("click", function (e) {
-            const btn = e.target.closest(".filter-btn");
-            if (!btn) return;
-            filterBar.querySelectorAll(".filter-btn").forEach(function (b) {
-              const active = b === btn;
-              b.classList.toggle("active", active);
-              b.setAttribute("aria-selected", active ? "true" : "false");
-            });
-            fitDay(btn.dataset.day);
-          });
+        if (bounds.length > 1) {
+          map.fitBounds(bounds, { padding: [34, 34], maxZoom: 15 });
+        } else {
+          map.setView([HOME.lat, HOME.lon], 14);
         }
-
-        document.addEventListener("click", function (e) {
-          const btn = e.target.closest("[data-focus]");
-          if (!btn) return;
-          const id = Number(btn.dataset.focus);
-          const entry = markers[id];
-          if (!entry) return;
-          if (!map.hasLayer(entry.marker)) entry.marker.addTo(map);
-          document.getElementById("tripMap").scrollIntoView({ behavior: "smooth", block: "center" });
-          setTimeout(function () {
-            map.setView([entry.spot.lat, entry.spot.lon], 14, { animate: true });
-            entry.marker.openPopup();
-          }, 280);
-        });
       }
 
-      document.addEventListener("click", function (e) {
-        const btn = e.target.closest("[data-copy]");
-        if (!btn) return;
-        const text = btn.getAttribute("data-copy");
-        if (!text) return;
-        const orig = btn.textContent;
-        const done = function () {
-          btn.textContent = "Скопировано";
-          setTimeout(function () { btn.textContent = orig; }, 1600);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(done);
-        } else {
-          done();
+      function switchTab(tabId) {
+        activeTab = tabId;
+        document.querySelectorAll('#dayTabs .tab-btn').forEach(function (b) {
+          const on = b.dataset.tab === tabId;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('.panel').forEach(function (p) {
+          p.classList.toggle('active', p.id === 'panel-' + tabId);
+        });
+        renderMapGroup(getCurrentGroupKey());
+      }
+
+      function switchCluster(clusterId) {
+        activeCluster = clusterId;
+        document.querySelectorAll('#satClusters .cluster-btn').forEach(function (b) {
+          const on = b.dataset.cluster === clusterId;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('.cluster-panel').forEach(function (p) {
+          p.classList.toggle('active', p.id === 'cluster-' + clusterId);
+        });
+        if (activeTab === 'sat') renderMapGroup('sat' + clusterId);
+      }
+
+      document.addEventListener('click', function (e) {
+        const tabBtn = e.target.closest('#dayTabs .tab-btn');
+        if (tabBtn) {
+          switchTab(tabBtn.dataset.tab);
+          return;
+        }
+
+        const gotoBtn = e.target.closest('[data-goto-tab]');
+        if (gotoBtn) {
+          switchTab(gotoBtn.dataset.gotoTab);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        const clBtn = e.target.closest('#satClusters .cluster-btn');
+        if (clBtn) {
+          switchCluster(clBtn.dataset.cluster);
+          return;
+        }
+
+        const focusBtn = e.target.closest('[data-focus]');
+        if (focusBtn) {
+          const id = focusBtn.dataset.focus;
+          const s = SPOTS[id];
+          if (!s || !map) return;
+          if (!markerById[id]) {
+            if (s.group === 'satD') renderMapGroup('satA');
+            else renderMapGroup(s.group);
+          }
+          const mapEl = document.querySelector('.map-section');
+          if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(function () {
+            map.setView([s.lat, s.lon], 15, { animate: true });
+            if (markerById[id]) markerById[id].openPopup();
+          }, 260);
+          return;
+        }
+
+        if (e.target.closest('#mapFitBtn')) {
+          renderMapGroup(getCurrentGroupKey());
+          return;
+        }
+
+        const spBtn = e.target.closest('.spoiler-btn');
+        if (spBtn) {
+          const box = spBtn.closest('[data-spoiler]');
+          if (box) {
+            const isOpen = box.classList.toggle('open');
+            spBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          }
         }
       });
+
+      initMap();
     })();
   </script>
 </body>
