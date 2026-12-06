@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Жильё в Дананге · Все 7 площадок · 14.12.2026 — 14.01.2027</title>
+<script>document.documentElement.classList.add('js-ready');</script>
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #141417;
+    --surface-2: #1a1a1f;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --ink: #f4f3ef;
+    --ink-2: #b8b6af;
+    --ink-3: #9c9a92;
+    --accent: #d4b895;
+    --accent-soft: rgba(212, 184, 149, 0.12);
+    --accent-border: rgba(212, 184, 149, 0.35);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .masthead {
+    padding: 44px 0 26px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .kicker {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .masthead-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .lead {
+    font-size: 15px;
+    color: var(--ink-2);
+    max-width: 660px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-top: 6px;
+  }
+
+  .stat-val {
+    font-size: 18px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .stat-lbl {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+
+  .coverage {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  .coverage strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  html:not(.js-ready) .filter-bar {
+    display: none;
+  }
+
+  .filter-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(13, 13, 15, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .filter-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 0;
+  }
+
+  .filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    background: var(--surface);
+    color: var(--ink-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 15px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--ink);
+  }
+
+  .filter-btn.is-active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+    font-weight: 600;
+  }
+
+  .filter-btn.is-quick.is-active {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+
+  .filter-meta {
+    font-size: 13px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .section-head {
+    padding: 32px 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .section-head h2 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .section-head p {
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+
+  .flagship-section {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--accent-border);
+  }
+
+  .flagship-section .section-head {
+    padding-top: 8px;
+  }
+
+  .flagship-section .section-head h2 {
+    color: var(--accent);
+  }
+
+  .list {
+    padding: 6px 0 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .empty-state {
+    display: none;
+    padding: 36px 24px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--ink-2);
+    margin: 24px 0;
+  }
+
+  .empty-state.is-visible {
+    display: block;
+  }
+
+  .empty-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 20px;
+    margin-top: 14px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  .empty-reset-btn:hover {
+    opacity: 0.9;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+    gap: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: border-color 0.15s ease;
+  }
+
+  .card-fav {
+    border-color: var(--accent-border);
+  }
+
+  .card[hidden] {
+    display: none;
+  }
+
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .hero-btn, .thumb-btn {
+    appearance: none;
+    border: none;
+    padding: 0;
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+
+  .hero-btn {
+    aspect-ratio: 16 / 10;
+  }
+
+  .hero-btn img, .thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+
+  .hero-btn:hover img, .thumb-btn:hover img {
+    transform: scale(1.025);
+  }
+
+  .photo-count {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: rgba(13, 13, 15, 0.84);
+    color: var(--ink);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .thumbs {
+    display: grid;
+    gap: 8px;
+  }
+
+  .thumb-btn {
+    aspect-ratio: 4 / 3;
+  }
+
+  .spec {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 15px;
+    min-width: 0;
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .num {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .badge-fav {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 4px;
+    padding: 2px 8px;
+  }
+
+  .plat-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 2px 8px;
+  }
+
+  .term-pill {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-2);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+  }
+
+  .term-ok {
+    color: var(--ink);
+    border-color: rgba(212, 184, 149, 0.35);
+    background: rgba(212, 184, 149, 0.08);
+  }
+
+  .zone-pill {
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .prop-name {
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .address {
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  .price-block {
+    padding: 13px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .price-main {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    line-height: 1.18;
+  }
+
+  .price-arrow {
+    color: var(--ink-3);
+    font-weight: 400;
+    margin: 0 2px;
+  }
+
+  .price-sub {
+    font-size: 13px;
+    color: var(--ink-2);
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .facts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .fact {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .fact dt {
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+
+  .fact dd {
+    color: var(--ink);
+  }
+
+  .notes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .note-row {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 8px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .note-con {
+    color: var(--ink-2);
+  }
+
+  .note-sign {
+    font-weight: 700;
+    color: var(--accent);
+    text-align: center;
+  }
+
+  .note-con .note-sign {
+    color: var(--ink-3);
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-top: 4px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    text-align: center;
+    padding: 0 12px;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+  }
+
+  .btn-secondary:hover {
+    background: var(--surface-2);
+  }
+
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 0 48px;
+    font-size: 12.5px;
+    color: var(--ink-3);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(8, 8, 10, 0.96);
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 24px;
+  }
+
+  .lightbox.is-open {
+    display: flex;
+  }
+
+  .lb-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .lb-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .lb-sub {
+    font-size: 13px;
+    color: var(--ink-2);
+    margin-top: 2px;
+  }
+
+  .lb-close {
+    appearance: none;
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .lb-stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 16px 0;
+  }
+
+  .lb-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+  }
+
+  .lb-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .lb-arrow {
+    appearance: none;
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .lb-counter {
+    font-size: 13px;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+    min-width: 56px;
+    text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    .card {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 16px;
+    }
+    .zone-pill {
+      margin-left: 0;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .filter-bar {
+      position: static;
+    }
+    .filters {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      width: 100%;
+      padding-bottom: 2px;
+    }
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .wrap {
+      padding: 0 16px;
+    }
+    .masthead {
+      padding: 26px 0 18px;
+    }
+    .stats {
+      gap: 16px;
+    }
+    .filter-inner {
+      padding: 10px 0;
+      gap: 8px;
+    }
+    .filters {
+      gap: 6px;
+    }
+    .filter-btn {
+      padding: 8px 12px;
+      font-size: 12.5px;
+    }
+    .filter-meta {
+      display: none;
+    }
+    .section-head {
+      padding: 22px 0 10px;
+    }
+    .list {
+      padding: 6px 0 24px;
+      gap: 16px;
+    }
+    .prop-name {
+      font-size: 20px;
+    }
+    .price-main {
+      font-size: 21px;
+    }
+    .fact {
+      grid-template-columns: 90px minmax(0, 1fr);
+      font-size: 12.5px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .list {
+      gap: 12px;
+    }
+    .card {
+      margin-left: -16px;
+      margin-right: -16px;
+      border-radius: 0;
+      border-left: 0;
+      border-right: 0;
+      padding: 18px 16px;
+    }
+  }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="kicker">Дананг · 14 декабря 2026 — 14 января 2027 · единый свод по 7 площадкам</div>
+      <div class="masthead-grid">
+        <div>
+          <h1>Жильё на месяц · полный рынок</h1>
+          <p class="lead">26 свежих квартир без дублей со всех рабочих площадок: Booking, Airbnb, Agoda, Facebook Marketplace, FB-группы, 7 Telegram-чатов и Nhatot. Везде указаны и базовая ставка, и честная итоговая сумма с коммуналкой.</p>
+        </div>
+        <div class="stats">
+          <div>
+            <div class="stat-val">8,5–22,8 млн ₫</div>
+            <div class="stat-lbl">~$335–$897 в месяц</div>
+          </div>
+          <div>
+            <div class="stat-val">26 объектов</div>
+            <div class="stat-lbl">23 основных · 3 топ-комфорт</div>
+          </div>
+          <div>
+            <div class="stat-val">101 фото</div>
+            <div class="stat-lbl">Курс: 1 $ ≈ 25 400 ₫</div>
+          </div>
+        </div>
+      </div>
+      <div class="coverage">
+        <strong>Охват каналов:</strong> Booking (8), Telegram (7), Facebook Marketplace и группы (5), Airbnb (3), Nhatot (2), Agoda (1).
+        Каталог dananglandlord.com проверен, но там длинные контракты на 6–12 месяцев; сайты cvr.com.vn, tgrent.ru и dananghome.vn недоступны.
+        Утренний опрос 5 тёплых риэлторов в WhatsApp добавится отдельно с 09:00 по Данангу.
+      </div>
+    </div>
+  </header>
+
+  <nav class="filter-bar" aria-label="Фильтры подборки">
+    <div class="wrap filter-inner">
+      <div class="filter-row">
+        <div class="filters" role="tablist" aria-label="Площадки">
+          <button class="filter-btn is-active" type="button" data-platform="all">Все (26)</button>
+          <button class="filter-btn" type="button" data-platform="booking">Booking (8)</button>
+          <button class="filter-btn" type="button" data-platform="telegram">Telegram (7)</button>
+          <button class="filter-btn" type="button" data-platform="facebook">Facebook (5)</button>
+          <button class="filter-btn" type="button" data-platform="airbnb">Airbnb (3)</button>
+          <button class="filter-btn" type="button" data-platform="nhatot">Nhatot (2)</button>
+          <button class="filter-btn" type="button" data-platform="agoda">Agoda (1)</button>
+        </div>
+        <div class="filter-meta" id="shownCount">Показано 26 из 26</div>
+      </div>
+      <div class="filter-row">
+        <div class="filters" role="group" aria-label="Быстрые фильтры">
+          <button class="filter-btn is-quick" type="button" data-quick="top5">Топ-5 (5)</button>
+          <button class="filter-btn is-quick" type="button" data-quick="under15">До 15 млн итого (8)</button>
+          <button class="filter-btn is-quick" type="button" data-quick="mid1519">15–19 млн (14)</button>
+          <button class="filter-btn is-quick" type="button" data-quick="allin">Всё включено / 0 депозита (11)</button>
+          <button class="filter-btn is-quick" type="button" data-quick="sea">У моря (19)</button>
+          <button class="filter-btn is-quick" type="button" data-quick="quiet">Центр / Тише (7)</button>
+          <button class="filter-btn is-quick" type="button" data-quick="term">1 мес указан (15)</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="empty-state" id="emptyState">
+      <div>По выбранной комбинации фильтров квартир нет. Сбросьте быстрый фильтр или выберите «Все (26)».</div>
+      <button class="empty-reset-btn" type="button" id="resetFiltersBtn">Сбросить фильтры</button>
+    </div>
+
+    <div id="mainBlock">
+      <div class="section-head">
+        <h2>Основной свод · 23 варианта</h2>
+        <p>Сначала Топ-5 фаворитов, затем 12 вариантов у моря и 6 вариантов в центре и тихих кварталах</p>
+      </div>
+      <section class="list" id="mainList">
+        
+    <article class="card card-fav"
+      data-section="main"
+      data-platform="airbnb"
+      data-zone="quiet"
+      data-top5="true"
+      data-under15="true"
+      data-mid1519="false"
+      data-allin="true"
+      data-term="true"
+      data-slug="airbnb-kata-han-river">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="0" data-photo="0" aria-label="Открыть галерею Kata Home Apartment Near Han River">
+          <img src="photos/airbnb-kata-han-river/04.jpg" alt="Kata Home Apartment Near Han River — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="0" data-photo="1" aria-label="Kata Home Apartment Near Han River — фото 2"><img src="photos/airbnb-kata-han-river/02.jpg" alt="Kata Home Apartment Near Han River интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="0" data-photo="2" aria-label="Kata Home Apartment Near Han River — фото 3"><img src="photos/airbnb-kata-han-river/03.jpg" alt="Kata Home Apartment Near Han River интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="0" data-photo="3" aria-label="Kata Home Apartment Near Han River — фото 4"><img src="photos/airbnb-kata-han-river/01.jpg" alt="Kata Home Apartment Near Han River интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">01</span>
+            <span class="badge-fav">Топ-1</span>
+            <span class="plat-pill plat-airbnb">Airbnb</span>
+            <span class="term-pill term-ok">14.12–14.01 · 0 депозита</span>
+            <span class="zone-pill">Центр / река Хан · Hải Châu</span>
+          </div>
+          <h2 class="prop-name">Kata Home Apartment Near Han River</h2>
+          <p class="address">Hải Châu (~10 мин пешком до реки Хан)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">12,14 млн ₫ <span class="price-arrow">→</span> ~13,8 млн ₫ итого</div>
+          <div class="price-sub">~$478 база · ~$543 итого · 0 депозита · свет по счётчику 4 000 ₫/кВт·ч · Суперхозяин 5.0 (11 отз.)</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>1BR · 40 м² · 5.0 (11 отз.)</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Выделенный рабочий стол · своя стиралка · полноценная кухня · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Airbnb (Суперхозяин Kata)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Рейтинг 5.0 (11 отзывов), отдельный рабочий стол, своя стиралка и 40 м² за ~13,8 млн итого без депозита.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>До пляжа Ми Кхе ~10–12 мин на байке; электричество оплачивается отдельно по счётчику.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://maps.google.com/?q=Hai+Chau+Han+River+Da+Nang" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.airbnb.com/rooms/1412290164570807414" target="_blank" rel="noopener noreferrer">На Airbnb</a>
+        </div>
+      </div>
+    </article>
+    <article class="card card-fav"
+      data-section="main"
+      data-platform="telegram"
+      data-zone="sea"
+      data-top5="true"
+      data-under15="false"
+      data-mid1519="false"
+      data-allin="false"
+      data-term="true"
+      data-slug="tg-my-an-ba-huyen">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="1" data-photo="0" aria-label="Открыть галерею Ba Huyền Thanh Quan 1BR">
+          <img src="photos/tg-my-an-ba-huyen/02.jpg" alt="Ba Huyền Thanh Quan 1BR — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="1" data-photo="1" aria-label="Ba Huyền Thanh Quan 1BR — фото 2"><img src="photos/tg-my-an-ba-huyen/03.jpg" alt="Ba Huyền Thanh Quan 1BR интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="1" data-photo="2" aria-label="Ba Huyền Thanh Quan 1BR — фото 3"><img src="photos/tg-my-an-ba-huyen/04.jpg" alt="Ba Huyền Thanh Quan 1BR интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="1" data-photo="3" aria-label="Ba Huyền Thanh Quan 1BR — фото 4"><img src="photos/tg-my-an-ba-huyen/01.jpg" alt="Ba Huyền Thanh Quan 1BR интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">02</span>
+            <span class="badge-fav">Топ-2</span>
+            <span class="plat-pill plat-telegram">Telegram</span>
+            <span class="term-pill term-ok">1 мес указан · с 12.12</span>
+            <span class="zone-pill">У моря · My An / An Thuong</span>
+          </div>
+          <h2 class="prop-name">Ba Huyền Thanh Quan 1BR</h2>
+          <p class="address">Ba Huyền Thanh Quan, Mỹ An (&lt; 500 м до моря)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">18,0 млн ₫ <span class="price-arrow">→</span> ~19,8 млн ₫ итого</div>
+          <div class="price-sub">~$709 база · ~$780 итого · Депозит 1 мес · свет/вода по счётчику · уборка 1 раз/нед</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>1BR · 40 м² · свежий дизайн</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Встроенный рабочий стол · бесплатный Wi-Fi · лифт · парковка</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Minhouse · +84 966 927 027 (WA / TG / Zalo)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Свежий дизайнерский ремонт в светлом дереве, меньше 500 м до пляжа, явно сдаётся на 1 месяц и свободна с 12.12.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Уточнить утром наличие личной стиральной машины (или общей в доме) и ширину стола под 27&quot; монитор.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Ba+Huyen+Thanh+Quan+My+An+Da+Nang" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://t.me/DaNangRentAFlat/178290" target="_blank" rel="noopener noreferrer">В Telegram</a>
+        </div>
+      </div>
+    </article>
+    <article class="card card-fav"
+      data-section="main"
+      data-platform="facebook"
+      data-zone="sea"
+      data-top5="true"
+      data-under15="true"
+      data-mid1519="false"
+      data-allin="false"
+      data-term="false"
+      data-slug="fb-an-thuong-20">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="2" data-photo="0" aria-label="Открыть галерею 1BR · An Thượng 20">
+          <img src="photos/fb-an-thuong-20/02.jpg" alt="1BR · An Thượng 20 — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="2" data-photo="1" aria-label="1BR · An Thượng 20 — фото 2"><img src="photos/fb-an-thuong-20/03.jpg" alt="1BR · An Thượng 20 интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="2" data-photo="2" aria-label="1BR · An Thượng 20 — фото 3"><img src="photos/fb-an-thuong-20/04.jpg" alt="1BR · An Thượng 20 интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="2" data-photo="3" aria-label="1BR · An Thượng 20 — фото 4"><img src="photos/fb-an-thuong-20/01.jpg" alt="1BR · An Thượng 20 интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">03</span>
+            <span class="badge-fav">Топ-3</span>
+            <span class="plat-pill plat-facebook">Facebook</span>
+            <span class="term-pill">1 мес уточнить утром</span>
+            <span class="zone-pill">У моря · An Thuong / An Hai</span>
+          </div>
+          <h2 class="prop-name">1BR · An Thượng 20</h2>
+          <p class="address">An Thượng 20, An Hải / Mỹ An (рядом с пляжем)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">9,0 млн ₫ <span class="price-arrow">→</span> ~10,8 млн ₫ итого</div>
+          <div class="price-sub">~$354 база · ~$425 итого · Депозит уточнить · свет 4 500 ₫/кВт·ч · вода/сервис 100 тыс. ₫</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>1BR · ~40 м² · балкон в пол</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Своя стиралка · бесплатный Wi-Fi · бесплатная уборка раз в неделю · лифт</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Ms. Anh Thu · +84 379 238 125 (WA / Zalo)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Светлая свежая 1BR прямо в An Thượng за 9 млн ₫ по базе со своей стиральной машиной и бесплатной уборкой.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Уточнить утром, сдают ли на 1 месяц по ставке 9 млн (иногда на месяц +1–2 млн) и свободна ли на 14.12–14.01.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=An+Thuong+20+Da+Nang" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.facebook.com/marketplace/item/1481615777401094/" target="_blank" rel="noopener noreferrer">В Facebook</a>
+        </div>
+      </div>
+    </article>
+    <article class="card card-fav"
+      data-section="main"
+      data-platform="nhatot"
+      data-zone="sea"
+      data-top5="true"
+      data-under15="false"
+      data-mid1519="true"
+      data-allin="false"
+      data-term="false"
+      data-slug="nhatot-an-hai-dong-14m">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="3" data-photo="0" aria-label="Открыть галерею Spacious 2BR · 56 An Hải Đông 1">
+          <img src="photos/nhatot-an-hai-dong-14m/03.jpg" alt="Spacious 2BR · 56 An Hải Đông 1 — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="3" data-photo="1" aria-label="Spacious 2BR · 56 An Hải Đông 1 — фото 2"><img src="photos/nhatot-an-hai-dong-14m/01.jpg" alt="Spacious 2BR · 56 An Hải Đông 1 интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="3" data-photo="2" aria-label="Spacious 2BR · 56 An Hải Đông 1 — фото 3"><img src="photos/nhatot-an-hai-dong-14m/04.jpg" alt="Spacious 2BR · 56 An Hải Đông 1 интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="3" data-photo="3" aria-label="Spacious 2BR · 56 An Hải Đông 1 — фото 4"><img src="photos/nhatot-an-hai-dong-14m/02.jpg" alt="Spacious 2BR · 56 An Hải Đông 1 интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">04</span>
+            <span class="badge-fav">Топ-4</span>
+            <span class="plat-pill plat-nhatot">Nhatot</span>
+            <span class="term-pill">1 мес уточнить утром</span>
+            <span class="zone-pill">У моря · An Hải Đông (8 мин Ми Кхе)</span>
+          </div>
+          <h2 class="prop-name">Spacious 2BR · 56 An Hải Đông 1</h2>
+          <p class="address">56 An Hải Đông 1, Sơn Trà (рядом с Nguyễn Văn Thoại)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">14,5 млн ₫ <span class="price-arrow">→</span> ~16,5 млн ₫ итого</div>
+          <div class="price-sub">~$571 база · ~$650 итого · Гибкая оплата · свет/вода и депозит уточнить утром</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>2BR · 70 м² · большой балкон</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Огромный деревянный стол на 6 человек под 27&quot; · окна с двух сторон · лифт</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Tâm Nguyên на Nhatot (ID 136237727)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Просторная светлая квартира 70 м² с большим деревянным столом в 8 минутах пешком от пляжа Ми Кхе.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Уточнить утром согласие на 1 месяц, наличие стиральной машины и тариф на электричество.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://maps.google.com/?q=16.064138,108.23627" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.nhatot.com/136237727.htm" target="_blank" rel="noopener noreferrer">На Nhatot</a>
+        </div>
+      </div>
+    </article>
+    <article class="card card-fav"
+      data-section="main"
+      data-platform="booking"
+      data-zone="sea"
+      data-top5="true"
+      data-under15="false"
+      data-mid1519="true"
+      data-allin="true"
+      data-term="true"
+      data-slug="salamander">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="4" data-photo="0" aria-label="Открыть галерею Salamander Apartment Hotel">
+          <img src="photos/salamander/04.jpg" alt="Salamander Apartment Hotel — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="4" data-photo="1" aria-label="Salamander Apartment Hotel — фото 2"><img src="photos/salamander/02.jpg" alt="Salamander Apartment Hotel интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="4" data-photo="2" aria-label="Salamander Apartment Hotel — фото 3"><img src="photos/salamander/03.jpg" alt="Salamander Apartment Hotel интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="4" data-photo="3" aria-label="Salamander Apartment Hotel — фото 4"><img src="photos/salamander/01.jpg" alt="Salamander Apartment Hotel интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">05</span>
+            <span class="badge-fav">Топ-5</span>
+            <span class="plat-pill plat-booking">Booking</span>
+            <span class="term-pill term-ok">1 мес · всё включено</span>
+            <span class="zone-pill">У моря · An Hải (700 м Ми Кхе)</span>
+          </div>
+          <h2 class="prop-name">Salamander Apartment Hotel</h2>
+          <p class="address">Lê Thước, An Hải (700 м до пляжа Ми Кхе)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">15,96 млн ₫ всё включено</div>
+          <div class="price-sub">~$628 · 0 депозита · частичный возврат · оплата до заезда · 8.7 (292 отз.)</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>1BR · 37 м² · 8.7 (292 отз.)</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Угловые окна и много света · рабочий стол · кухня · прачечная · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Booking.com (онлайн-бронь)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Лучшая цена «всё включено» за 37 м² в 700 м от пляжа, 292 живых отзыва, светлая комната и вид на море сверху.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Классическая вьетнамская мебель без минимализма, отмена не полная, до An Thượng 7–8 минут на байке.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=16.0770415200793,108.243650891679" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.booking.com/hotel/vn/salamander-and-apartment.en-gb.html?checkin=2026-12-14&amp;checkout=2027-01-14&amp;group_adults=1&amp;no_rooms=1&amp;selected_currency=VND" target="_blank" rel="noopener noreferrer">На Booking</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="telegram"
+      data-zone="sea"
+      data-top5="false"
+      data-under15="true"
+      data-mid1519="false"
+      data-allin="false"
+      data-term="true"
+      data-slug="tg-an-trung-dong-14dec">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="5" data-photo="0" aria-label="Открыть галерею Studio · An Trung Đông 7">
+          <img src="photos/tg-an-trung-dong-14dec/02.jpg" alt="Studio · An Trung Đông 7 — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="5" data-photo="1" aria-label="Studio · An Trung Đông 7 — фото 2"><img src="photos/tg-an-trung-dong-14dec/04.jpg" alt="Studio · An Trung Đông 7 интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="5" data-photo="2" aria-label="Studio · An Trung Đông 7 — фото 3"><img src="photos/tg-an-trung-dong-14dec/03.jpg" alt="Studio · An Trung Đông 7 интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="5" data-photo="3" aria-label="Studio · An Trung Đông 7 — фото 4"><img src="photos/tg-an-trung-dong-14dec/01.jpg" alt="Studio · An Trung Đông 7 интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">06</span>
+            
+            <span class="plat-pill plat-telegram">Telegram</span>
+            <span class="term-pill term-ok">свободна ровно 14.12</span>
+            <span class="zone-pill">У моря / река · Sơn Trà / An Hải</span>
+          </div>
+          <h2 class="prop-name">Studio · An Trung Đông 7</h2>
+          <p class="address">An Trung Đông 7, Sơn Trà (5–7 мин до моря)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">8,5 млн ₫ <span class="price-arrow">→</span> ~10,3 млн ₫ итого</div>
+          <div class="price-sub">~$335 база · ~$406 итого · Свободна ровно 14.12 · срок 1 мес и коммуналку уточнить утром</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>Студия · ~35 м² · балкон</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Своя стиралка на балконе · кухня · кондиционер · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Tuyet · +84 335 153 032 (WA / Zalo / TG @tuyet_apartment)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Точное попадание по дате заезда (14.12), самая низкая цена 8,5 млн ₫ и своя стиралка на балконе.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Компактнее 1BR; проверить стол под 27&quot; монитор и подтвердить аренду на 1 месяц.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://maps.app.goo.gl/JLKzbnbZ7xEQg3Xu5" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://t.me/apartmentforrentdanang/50223" target="_blank" rel="noopener noreferrer">В Telegram</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="facebook"
+      data-zone="sea"
+      data-top5="false"
+      data-under15="true"
+      data-mid1519="false"
+      data-allin="false"
+      data-term="false"
+      data-slug="fb-an-thuong-36">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="6" data-photo="0" aria-label="Открыть галерею 1BR · An Thượng 36 (6 этаж R602)">
+          <img src="photos/fb-an-thuong-36/04.jpg" alt="1BR · An Thượng 36 (6 этаж R602) — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="6" data-photo="1" aria-label="1BR · An Thượng 36 (6 этаж R602) — фото 2"><img src="photos/fb-an-thuong-36/01.jpg" alt="1BR · An Thượng 36 (6 этаж R602) интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="6" data-photo="2" aria-label="1BR · An Thượng 36 (6 этаж R602) — фото 3"><img src="photos/fb-an-thuong-36/03.jpg" alt="1BR · An Thượng 36 (6 этаж R602) интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="6" data-photo="3" aria-label="1BR · An Thượng 36 (6 этаж R602) — фото 4"><img src="photos/fb-an-thuong-36/02.jpg" alt="1BR · An Thượng 36 (6 этаж R602) интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">07</span>
+            
+            <span class="plat-pill plat-facebook">Facebook</span>
+            <span class="term-pill">1 мес уточнить утром</span>
+            <span class="zone-pill">У моря · An Thuong (300 м пляж)</span>
+          </div>
+          <h2 class="prop-name">1BR · An Thượng 36 (6 этаж R602)</h2>
+          <p class="address">An Thượng 36, 6 этаж R602 (300 м до пляжа Ми Ан)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">9,0 млн ₫ <span class="price-arrow">→</span> ~10,8 млн ₫ итого</div>
+          <div class="price-sub">~$354 база · ~$425 итого · Доступна сейчас · депозит и тариф света/воды уточнить утром</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>1BR · ~42 м² · панорамные окна</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Рабочий стол · стиралка · Wi-Fi · лифт · вход по отпечатку</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Đặng Thành · +84 762 592 715 (WA / TG @VT_apartment)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Огромные угловые панорамные окна в пол, высокий 6 этаж, 300 м до пляжа за 9 млн ₫ по базе.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Проверить шум от стройки напротив (видна в синей сетке из окна) и шум самой улицы; уточнить согласие на 1 месяц.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=An+Thuong+36+Da+Nang" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.facebook.com/marketplace/item/2208242039735746/" target="_blank" rel="noopener noreferrer">В Facebook</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="telegram"
+      data-zone="sea"
+      data-top5="false"
+      data-under15="true"
+      data-mid1519="false"
+      data-allin="false"
+      data-term="false"
+      data-slug="tg-extra-chau-thi-vinh-te">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="7" data-photo="0" aria-label="Открыть галерею Bright 1BR · Châu Thị Vĩnh Tế (R101/201)">
+          <img src="photos/tg-extra-chau-thi-vinh-te/02.jpg" alt="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="7" data-photo="1" aria-label="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) — фото 2"><img src="photos/tg-extra-chau-thi-vinh-te/03.jpg" alt="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="7" data-photo="2" aria-label="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) — фото 3"><img src="photos/tg-extra-chau-thi-vinh-te/01.jpg" alt="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="7" data-photo="3" aria-label="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) — фото 4"><img src="photos/tg-extra-chau-thi-vinh-te/04.jpg" alt="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">08</span>
+            
+            <span class="plat-pill plat-telegram">Telegram</span>
+            <span class="term-pill">1 мес уточнить утром</span>
+            <span class="zone-pill">У моря · Mỹ An (Châu Thị Vĩnh Tế)</span>
+          </div>
+          <h2 class="prop-name">Bright 1BR · Châu Thị Vĩnh Tế (R101/201)</h2>
+          <p class="address">Châu Thị Vĩnh Tế, Mỹ An (рядом с пляжем Ми Кхе)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">10–11 млн ₫ <span class="price-arrow">→</span> ~12,0–13,3 млн ₫ итого</div>
+          <div class="price-sub">~$394–$433 база · Депозит 1 мес · свет/вода отдельно · уточнить утром</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>1BR · светлая гостиная · панорамные окна</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Большой стол на 4 стула · кухня-гостиная · кондиционер · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Đặng Thành · +84 762 592 715 (TG @VT_apartment)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Огромные окна и много дневного света, полноценный стол, удобная локация на Châu Thị Vĩnh Tế за 10–11 млн ₫.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Номера на 1–2 этажах — проверить тишину улицы; уточнить согласие на 1 месяц и стиральную машину.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://maps.google.com/?q=Chau+Thi+Vinh+Te+Da+Nang" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://t.me/VT_apartment/45238" target="_blank" rel="noopener noreferrer">В Telegram</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="nhatot"
+      data-zone="sea"
+      data-top5="false"
+      data-under15="true"
+      data-mid1519="false"
+      data-allin="false"
+      data-term="false"
+      data-slug="nhatot-an-hai-bac-13m">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="8" data-photo="0" aria-label="Открыть галерею 2BR High Floor · Ho Nghinh Park">
+          <img src="photos/nhatot-an-hai-bac-13m/03.jpg" alt="2BR High Floor · Ho Nghinh Park — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="8" data-photo="1" aria-label="2BR High Floor · Ho Nghinh Park — фото 2"><img src="photos/nhatot-an-hai-bac-13m/01.jpg" alt="2BR High Floor · Ho Nghinh Park интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="8" data-photo="2" aria-label="2BR High Floor · Ho Nghinh Park — фото 3"><img src="photos/nhatot-an-hai-bac-13m/04.jpg" alt="2BR High Floor · Ho Nghinh Park интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="8" data-photo="3" aria-label="2BR High Floor · Ho Nghinh Park — фото 4"><img src="photos/nhatot-an-hai-bac-13m/02.jpg" alt="2BR High Floor · Ho Nghinh Park интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">09</span>
+            
+            <span class="plat-pill plat-nhatot">Nhatot</span>
+            <span class="term-pill">1 мес уточнить утром</span>
+            <span class="zone-pill">У моря · An Hải Bắc (у парка)</span>
+          </div>
+          <h2 class="prop-name">2BR High Floor · Ho Nghinh Park</h2>
+          <p class="address">Đường Dương Trí Trạch, An Hải Bắc, Sơn Trà</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">13,0 млн ₫ <span class="price-arrow">→</span> ~14,7 млн ₫ итого</div>
+          <div class="price-sub">~$512 база · ~$579 итого · Депозит 1 мес · низкий тариф света 3 700 ₫/кВт·ч · вода 150 тыс. ₫</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>2BR · 50 м² · высокий этаж</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Стол у панорамного окна · 2 санузла · лифт · подземный паркинг</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Агент на Nhatot (ID 136185352)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>50 м² на высоком тихом этаже у моря и парка, низкий тариф света (3 700 ₫), светлый минималистичный ремонт.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Уточнить утром согласие на 1 месяц и стиральную машину; во второй спальне двухъярусная кровать.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://maps.google.com/?q=16.074488,108.24023" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.nhatot.com/136185352.htm" target="_blank" rel="noopener noreferrer">На Nhatot</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="facebook"
+      data-zone="sea"
+      data-top5="false"
+      data-under15="true"
+      data-mid1519="false"
+      data-allin="false"
+      data-term="false"
+      data-slug="fb-1br-13m">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="9" data-photo="0" aria-label="Открыть галерею Modern 1BR с бассейном · Châu Thị Vĩnh Tế">
+          <img src="photos/fb-1br-13m/04.jpg" alt="Modern 1BR с бассейном · Châu Thị Vĩnh Tế — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="9" data-photo="1" aria-label="Modern 1BR с бассейном · Châu Thị Vĩnh Tế — фото 2"><img src="photos/fb-1br-13m/01.jpg" alt="Modern 1BR с бассейном · Châu Thị Vĩnh Tế интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="9" data-photo="2" aria-label="Modern 1BR с бассейном · Châu Thị Vĩnh Tế — фото 3"><img src="photos/fb-1br-13m/02.jpg" alt="Modern 1BR с бассейном · Châu Thị Vĩnh Tế интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="9" data-photo="3" aria-label="Modern 1BR с бассейном · Châu Thị Vĩnh Tế — фото 4"><img src="photos/fb-1br-13m/03.jpg" alt="Modern 1BR с бассейном · Châu Thị Vĩnh Tế интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">10</span>
+            
+            <span class="plat-pill plat-facebook">Facebook</span>
+            <span class="term-pill">1 мес уточнить утром</span>
+            <span class="zone-pill">У моря · My An (Châu Thị Vĩnh Tế)</span>
+          </div>
+          <h2 class="prop-name">Modern 1BR с бассейном · Châu Thị Vĩnh Tế</h2>
+          <p class="address">Châu Thị Vĩnh Tế, Mỹ An, Ngũ Hành Sơn</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">13,0 млн ₫ <span class="price-arrow">→</span> ~14,8 млн ₫ итого</div>
+          <div class="price-sub">~$512 база · ~$583 итого · Доступна сейчас · депозит и тариф света/воды уточнить утром</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>1BR · ~40 м² · бассейн в доме</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Своя стиралка и сушилка · деревянный стол · кухня · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Агент FB · +84 905 759 953 (WA / TG / Zalo)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>13 млн ₫ по базе за 1BR в My An сразу с бассейном в здании, личной стиральной и сушильной машинами.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>На месте проверить ширину стола под 27&quot; монитор и тишину окон; уточнить согласие на 1 месяц.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Chau+Thi+Vinh+Te+Da+Nang" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.facebook.com/marketplace/item/28817322467946815/" target="_blank" rel="noopener noreferrer">В Facebook</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="facebook"
+      data-zone="sea"
+      data-top5="false"
+      data-under15="false"
+      data-mid1519="true"
+      data-allin="false"
+      data-term="false"
+      data-slug="fb-my-an-luxury">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="10" data-photo="0" aria-label="Открыть галерею Luxury 1BR · Châu Thị Vĩnh Tế">
+          <img src="photos/fb-my-an-luxury/03.jpg" alt="Luxury 1BR · Châu Thị Vĩnh Tế — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="10" data-photo="1" aria-label="Luxury 1BR · Châu Thị Vĩnh Tế — фото 2"><img src="photos/fb-my-an-luxury/01.jpg" alt="Luxury 1BR · Châu Thị Vĩnh Tế интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="10" data-photo="2" aria-label="Luxury 1BR · Châu Thị Vĩnh Tế — фото 3"><img src="photos/fb-my-an-luxury/04.jpg" alt="Luxury 1BR · Châu Thị Vĩnh Tế интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="10" data-photo="3" aria-label="Luxury 1BR · Châu Thị Vĩnh Tế — фото 4"><img src="photos/fb-my-an-luxury/02.jpg" alt="Luxury 1BR · Châu Thị Vĩnh Tế интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">11</span>
+            
+            <span class="plat-pill plat-facebook">Facebook</span>
+            <span class="term-pill">1 мес уточнить утром</span>
+            <span class="zone-pill">У моря · My An / An Thuong</span>
+          </div>
+          <h2 class="prop-name">Luxury 1BR · Châu Thị Vĩnh Tế</h2>
+          <p class="address">Châu Thị Vĩnh Tế, Mỹ An (тихая часть улицы)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">15,0 млн ₫ <span class="price-arrow">→</span> ~17,0 млн ₫ итого</div>
+          <div class="price-sub">~$591 база · ~$669 итого · Доступна с декабря · депозит 1 мес · тариф света уточнить</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>1BR · ~45 м² · зелёный балкон</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Большой длинный стол под 27&quot; · своя стиралка и сушилка на балконе · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Duc Anh · +84 919 931 209 (TG / Zalo / WA)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Полноценный рабочий стол под ноутбук и 27&quot; монитор, личная стиралка и сушилка на зелёном балконе, удобная локация в My An.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Уточнить утром согласие на контракт 1 месяц по ставке 15 млн (в заголовке FB стояла промо-цена) и тариф света.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Chau+Thi+Vinh+Te+My+An+Da+Nang" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.facebook.com/marketplace/item/1122049427298878/" target="_blank" rel="noopener noreferrer">В Facebook</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="airbnb"
+      data-zone="sea"
+      data-top5="false"
+      data-under15="false"
+      data-mid1519="true"
+      data-allin="true"
+      data-term="true"
+      data-slug="airbnb-ami-mountain-sea">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="11" data-photo="0" aria-label="Открыть галерею Ami Mountain Sea Da Nang 3">
+          <img src="photos/airbnb-ami-mountain-sea/02.jpg" alt="Ami Mountain Sea Da Nang 3 — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="11" data-photo="1" aria-label="Ami Mountain Sea Da Nang 3 — фото 2"><img src="photos/airbnb-ami-mountain-sea/03.jpg" alt="Ami Mountain Sea Da Nang 3 интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="11" data-photo="2" aria-label="Ami Mountain Sea Da Nang 3 — фото 3"><img src="photos/airbnb-ami-mountain-sea/04.jpg" alt="Ami Mountain Sea Da Nang 3 интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="11" data-photo="3" aria-label="Ami Mountain Sea Da Nang 3 — фото 4"><img src="photos/airbnb-ami-mountain-sea/01.jpg" alt="Ami Mountain Sea Da Nang 3 интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">12</span>
+            
+            <span class="plat-pill plat-airbnb">Airbnb</span>
+            <span class="term-pill term-ok">14.12–14.01 · всё включено</span>
+            <span class="zone-pill">У моря · Sơn Trà (тихий переулок)</span>
+          </div>
+          <h2 class="prop-name">Ami Mountain Sea Da Nang 3</h2>
+          <p class="address">Sơn Trà (~10 мин пешком до пляжа Phạm Văn Đồng)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">15,88 млн ₫ всё включено</div>
+          <div class="price-sub">~$625 · 0 депозита · без доплат за свет · Суперхозяин 5.0 (9 отз.)</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>1BR · 35 м² · 5.0 (9 отз.)</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Большой балкон с видом на море и горы · тренажёры на крыше · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Airbnb (Суперхозяин Phước)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Максимальная тишина у подножия полуострова, панорамный вид на море и зелёные горы, честная цена «всё включено» без депозита.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Кухня общая на 1 этаже (не внутри комнаты); проверить ширину стола под 27&quot; монитор и прачечную.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://maps.google.com/?q=Son+Tra+Pham+Van+Dong+Da+Nang" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.airbnb.com/rooms/1659888623634136407" target="_blank" rel="noopener noreferrer">На Airbnb</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="telegram"
+      data-zone="sea"
+      data-top5="false"
+      data-under15="false"
+      data-mid1519="true"
+      data-allin="false"
+      data-term="false"
+      data-slug="tg-extra-an-thuong-3">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="12" data-photo="0" aria-label="Открыть галерею Cozy 1BR · Dang Nguyen (An Thượng 3)">
+          <img src="photos/tg-extra-an-thuong-3/03.jpg" alt="Cozy 1BR · Dang Nguyen (An Thượng 3) — главный кадр" loading="eager">
+          <span class="photo-count">3 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="12" data-photo="1" aria-label="Cozy 1BR · Dang Nguyen (An Thượng 3) — фото 2"><img src="photos/tg-extra-an-thuong-3/02.jpg" alt="Cozy 1BR · Dang Nguyen (An Thượng 3) интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="12" data-photo="2" aria-label="Cozy 1BR · Dang Nguyen (An Thượng 3) — фото 3"><img src="photos/tg-extra-an-thuong-3/01.jpg" alt="Cozy 1BR · Dang Nguyen (An Thượng 3) интерьер 3" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">13</span>
+            
+            <span class="plat-pill plat-telegram">Telegram</span>
+            <span class="term-pill">спеццена 1-й мес · уточнить</span>
+            <span class="zone-pill">У моря · An Thượng 3</span>
+          </div>
+          <h2 class="prop-name">Cozy 1BR · Dang Nguyen (An Thượng 3)</h2>
+          <p class="address">An Thượng 3, Mỹ An (сердце района у моря)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">16,0 млн ₫ <span class="price-arrow">→</span> ~18,0 млн ₫ итого</div>
+          <div class="price-sub">~$630 база (акция 1-й мес) · Депозит 1 мес · уборка 1 раз/нед включена · свет/вода отдельно</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>1BR · свежий дизайн · ванна</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Личная стиральная машина · общая сушилка · белая кухня · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Ms. Vy · WA +84 96 612 7757 · TG @thaovy_apartmntdnc</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Свежий светлый интерьер прямо на An Thượng 3, спеццена 16 млн на первый месяц, своя стиралка и еженедельная уборка.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Уточнить утром, действует ли акция 16 млн при аренде ровно на 1 месяц и есть ли полноценный рабочий стол.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://maps.google.com/?q=An+Thuong+3+Da+Nang" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://t.me/arenda_danang/10350" target="_blank" rel="noopener noreferrer">В Telegram</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="booking"
+      data-zone="sea"
+      data-top5="false"
+      data-under15="false"
+      data-mid1519="true"
+      data-allin="true"
+      data-term="true"
+      data-slug="han-riverfront">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="13" data-photo="0" aria-label="Открыть галерею Han Riverfront Euro Villa Apt">
+          <img src="photos/han-riverfront/01.jpg" alt="Han Riverfront Euro Villa Apt — главный кадр" loading="eager">
+          <span class="photo-count">3 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="13" data-photo="1" aria-label="Han Riverfront Euro Villa Apt — фото 2"><img src="photos/han-riverfront/02.jpg" alt="Han Riverfront Euro Villa Apt интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="13" data-photo="2" aria-label="Han Riverfront Euro Villa Apt — фото 3"><img src="photos/han-riverfront/03.jpg" alt="Han Riverfront Euro Villa Apt интерьер 3" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">14</span>
+            
+            <span class="plat-pill plat-booking">Booking</span>
+            <span class="term-pill term-ok">1 мес · отмена до 13.12</span>
+            <span class="zone-pill">У моря / река · An Hải</span>
+          </div>
+          <h2 class="prop-name">Han Riverfront Euro Villa Apt</h2>
+          <p class="address">Hoa Hồng 1, An Hải (у Monarchy, 2,3 км до Ми Кхе)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">16,28 млн ₫ всё включено</div>
+          <div class="price-sub">~$641 · 0 депозита · бесплатная отмена до 13.12 · оплата на месте</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>1BR · 40 м² · новый объект</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Отдельная спальня · кухня · терраса · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Booking.com (онлайн-бронь)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>40 м² с отдельной спальней за 16,3 млн «всё включено», тихий квартал у Euro Village и набережной, бесплатная отмена до 13.12.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Простой локальный интерьер и пока нет отзывов на площадке — лучше посмотреть вживую перед заездом.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=16.0562161,108.2321641" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.booking.com/hotel/vn/da-nang-apt-direct-euro-villa-amp-han-riverfront-view-opposite-monarchy-next-to.en-gb.html?checkin=2026-12-14&amp;checkout=2027-01-14&amp;group_adults=1&amp;no_rooms=1&amp;selected_currency=VND" target="_blank" rel="noopener noreferrer">На Booking</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="airbnb"
+      data-zone="sea"
+      data-top5="false"
+      data-under15="false"
+      data-mid1519="true"
+      data-allin="false"
+      data-term="true"
+      data-slug="airbnb-golden-bay-inf">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="14" data-photo="0" aria-label="Открыть галерею Golden Bay High-Floor Studio">
+          <img src="photos/airbnb-golden-bay-inf/03.jpg" alt="Golden Bay High-Floor Studio — главный кадр" loading="eager">
+          <span class="photo-count">3 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="14" data-photo="1" aria-label="Golden Bay High-Floor Studio — фото 2"><img src="photos/airbnb-golden-bay-inf/02.jpg" alt="Golden Bay High-Floor Studio интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="14" data-photo="2" aria-label="Golden Bay High-Floor Studio — фото 3"><img src="photos/airbnb-golden-bay-inf/01.jpg" alt="Golden Bay High-Floor Studio интерьер 3" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">15</span>
+            
+            <span class="plat-pill plat-airbnb">Airbnb</span>
+            <span class="term-pill term-ok">14.12–14.01 · депозит 3 млн</span>
+            <span class="zone-pill">У моря · Sơn Trà (Golden Bay)</span>
+          </div>
+          <h2 class="prop-name">Golden Bay High-Floor Studio</h2>
+          <p class="address">ЖК Golden Bay, Sơn Trà (высокий этаж, вид на залив)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">16,38 млн ₫ <span class="price-arrow">→</span> ~18,5 млн ₫ итого</div>
+          <div class="price-sub">~$645 база · ~$728 итого · Депозит 3 млн ₫ · свет 3 500 ₫/кВт·ч + вода/упр. · 5.0 (2 отз.)</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>Студия · высокий этаж · 5.0 (2 отз.)</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Своя стиралка в номере · инфинити-бассейн на крыше · мини-кухня · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Airbnb (Суперхозяин Maize)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Высокий тихий этаж, своя стиралка, бесплатный инфинити-бассейн на крыше, низкий тариф света (3 500 ₫) и скромный депозит 3 млн.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Севернее An Thượng (~10 мин на байке до Ми Кхе); коммуналка оплачивается отдельно сверх цены Airbnb.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://maps.google.com/?q=Golden+Bay+Da+Nang" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.airbnb.com/rooms/1723305790861582360" target="_blank" rel="noopener noreferrer">На Airbnb</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="booking"
+      data-zone="sea"
+      data-top5="false"
+      data-under15="false"
+      data-mid1519="true"
+      data-allin="true"
+      data-term="true"
+      data-slug="nami-hsuites">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="15" data-photo="0" aria-label="Открыть галерею Nami by Hsuites">
+          <img src="photos/nami-hsuites/01.jpg" alt="Nami by Hsuites — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="15" data-photo="1" aria-label="Nami by Hsuites — фото 2"><img src="photos/nami-hsuites/02.jpg" alt="Nami by Hsuites интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="15" data-photo="2" aria-label="Nami by Hsuites — фото 3"><img src="photos/nami-hsuites/03.jpg" alt="Nami by Hsuites интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="15" data-photo="3" aria-label="Nami by Hsuites — фото 4"><img src="photos/nami-hsuites/04.jpg" alt="Nami by Hsuites интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">16</span>
+            
+            <span class="plat-pill plat-booking">Booking</span>
+            <span class="term-pill term-ok">1 мес · отмена до 13.12</span>
+            <span class="zone-pill">У моря · Bắc Mỹ An (тихий Kiệt)</span>
+          </div>
+          <h2 class="prop-name">Nami by Hsuites</h2>
+          <p class="address">Kiệt 486 Võ Nguyên Giáp, Ngũ Hành Sơn</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">16,83 млн ₫ всё включено</div>
+          <div class="price-sub">~$663 · 0 депозита · бесплатная отмена до 13.12 · оплата на месте · 9.7 (4 отз.)</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>Студия · 28 м² · 9.7 (4 отз.)</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Зонирование · стол · ежедневная уборка · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Booking.com (онлайн-бронь)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Тихий переулок рядом с пляжем, чистый свежий ремонт, ежедневная уборка и бесплатная отмена за 16,8 млн «всё включено».</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Компактные 28 м², стол под 27&quot; монитор выглядит узковатым — нужно примерить на месте.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=16.038575820818,108.249355029962" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.booking.com/hotel/vn/nami-by-hsuites.en-gb.html?checkin=2026-12-14&amp;checkout=2027-01-14&amp;group_adults=1&amp;no_rooms=1&amp;selected_currency=VND" target="_blank" rel="noopener noreferrer">На Booking</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="telegram"
+      data-zone="sea"
+      data-top5="false"
+      data-under15="false"
+      data-mid1519="true"
+      data-allin="false"
+      data-term="true"
+      data-slug="tg-khue-my-cozy">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="16" data-photo="0" aria-label="Открыть галерею Cozy 1BR · Khuê Mỹ Đông 12">
+          <img src="photos/tg-khue-my-cozy/01.jpg" alt="Cozy 1BR · Khuê Mỹ Đông 12 — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="16" data-photo="1" aria-label="Cozy 1BR · Khuê Mỹ Đông 12 — фото 2"><img src="photos/tg-khue-my-cozy/04.jpg" alt="Cozy 1BR · Khuê Mỹ Đông 12 интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="16" data-photo="2" aria-label="Cozy 1BR · Khuê Mỹ Đông 12 — фото 3"><img src="photos/tg-khue-my-cozy/03.jpg" alt="Cozy 1BR · Khuê Mỹ Đông 12 интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="16" data-photo="3" aria-label="Cozy 1BR · Khuê Mỹ Đông 12 — фото 4"><img src="photos/tg-khue-my-cozy/02.jpg" alt="Cozy 1BR · Khuê Mỹ Đông 12 интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">17</span>
+            
+            <span class="plat-pill plat-telegram">Telegram</span>
+            <span class="term-pill term-ok">1 мес указан</span>
+            <span class="zone-pill">У моря · Khuê Mỹ (&lt; 1 км море)</span>
+          </div>
+          <h2 class="prop-name">Cozy 1BR · Khuê Mỹ Đông 12</h2>
+          <p class="address">Khuê Mỹ Đông 12, Ngũ Hành Sơn (рядом пляж Бак Ми Ан)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">17,0 млн ₫ <span class="price-arrow">→</span> ~18,8 млн ₫ итого</div>
+          <div class="price-sub">~$669 база · ~$740 итого · Мин. срок 1 мес · депозит 1 мес · бесплатный Wi-Fi и уборка 1 раз/нед</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>1BR · 45 м² · балкон в спальне</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Просторная гостиная с диваном и столом · лифт · парковка · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Агент TG · +84 384 575 439 (WA / TG / Zalo)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Явно сдаётся на 1 месяц, тихий район Khuê Mỹ рядом с пляжем Бак Ми Ан, светлая и просторная (45 м²).</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Уточнить утром наличие личной стиральной машины и тариф на электричество.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Khue+My+Dong+12+Da+Nang" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://t.me/DaNangRentAFlat/178371" target="_blank" rel="noopener noreferrer">В Telegram</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="agoda"
+      data-zone="sea"
+      data-top5="false"
+      data-under15="false"
+      data-mid1519="true"
+      data-allin="true"
+      data-term="true"
+      data-slug="agoda-seashine-my-khe">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="17" data-photo="0" aria-label="Открыть галерею Seashine Apartment">
+          <img src="photos/agoda-seashine-my-khe/04.jpg" alt="Seashine Apartment — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="17" data-photo="1" aria-label="Seashine Apartment — фото 2"><img src="photos/agoda-seashine-my-khe/02.jpg" alt="Seashine Apartment интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="17" data-photo="2" aria-label="Seashine Apartment — фото 3"><img src="photos/agoda-seashine-my-khe/03.jpg" alt="Seashine Apartment интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="17" data-photo="3" aria-label="Seashine Apartment — фото 4"><img src="photos/agoda-seashine-my-khe/01.jpg" alt="Seashine Apartment интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">18</span>
+            
+            <span class="plat-pill plat-agoda">Agoda</span>
+            <span class="term-pill term-ok">14.12–14.01 · всё включено</span>
+            <span class="zone-pill">У моря · Phước Mỹ (550 м Ми Кхе)</span>
+          </div>
+          <h2 class="prop-name">Seashine Apartment</h2>
+          <p class="address">95/9 Trần Duy Chiến, Phước Mỹ (550 м до Ми Кхе)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">19,11 млн ₫ всё включено</div>
+          <div class="price-sub">~$752 · 0 депозита · свет, вода и налоги включены · 8.6 (86 отз.)</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>1BR · 38 м² · 8.6 (86 отз.)</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Своя стиралка в кухне · большой стол · терраса на крыше · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Agoda (онлайн-бронь)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>550 м до Ми Кхе, 86 живых отзывов, 38 м², своя стиралка и большой стол, честная цена «всё включено» без депозита.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>На верхней границе бюджета (19,1 млн); при визите на месте можно спросить прямой помесячный тариф дешевле.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://maps.google.com/?q=95+Tran+Duy+Chien+Da+Nang" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.agoda.com/en-gb/seashine-apartment/hotel/da-nang-vn.html" target="_blank" rel="noopener noreferrer">На Agoda</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="telegram"
+      data-zone="quiet"
+      data-top5="false"
+      data-under15="true"
+      data-mid1519="false"
+      data-allin="false"
+      data-term="false"
+      data-slug="tg-tran-vien-1br">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="18" data-photo="0" aria-label="Открыть галерею Quiet 1BR · Trần Viễn">
+          <img src="photos/tg-tran-vien-1br/04.jpg" alt="Quiet 1BR · Trần Viễn — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="18" data-photo="1" aria-label="Quiet 1BR · Trần Viễn — фото 2"><img src="photos/tg-tran-vien-1br/03.jpg" alt="Quiet 1BR · Trần Viễn интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="18" data-photo="2" aria-label="Quiet 1BR · Trần Viễn — фото 3"><img src="photos/tg-tran-vien-1br/01.jpg" alt="Quiet 1BR · Trần Viễn интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="18" data-photo="3" aria-label="Quiet 1BR · Trần Viễn — фото 4"><img src="photos/tg-tran-vien-1br/02.jpg" alt="Quiet 1BR · Trần Viễn интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">19</span>
+            
+            <span class="plat-pill plat-telegram">Telegram</span>
+            <span class="term-pill">1 мес уточнить утром</span>
+            <span class="zone-pill">Центр / Тише · жилой квартал Trần Viễn</span>
+          </div>
+          <h2 class="prop-name">Quiet 1BR · Trần Viễn</h2>
+          <p class="address">Trần Viễn street, Đà Nẵng (точный пин в посте)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">9,0 млн ₫ <span class="price-arrow">→</span> ~10,8 млн ₫ итого</div>
+          <div class="price-sub">~$354 база · ~$425 итого · Доступна сейчас · срок 1 мес, свет/воду и депозит уточнить утром</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>1BR · ~40 м² · отдельная спальня</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Деревянный рабочий/обеденный стол · полноценная кухня · кондиционер · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Tuyet · +84 335 153 032 (WA / Zalo / TG @tuyet_apartment)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Очень чистый светлый интерьер, спокойная жилая улица, полноценная 1BR за 9 млн ₫ и точный пин на карте.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Уточнить утром наличие стиральной машины и согласие хозяина на контракт 1 месяц.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://maps.app.goo.gl/qoGgHpv2qA11mrDV8" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://t.me/apartmentforrentdanang/50217" target="_blank" rel="noopener noreferrer">В Telegram</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="telegram"
+      data-zone="quiet"
+      data-top5="false"
+      data-under15="false"
+      data-mid1519="true"
+      data-allin="false"
+      data-term="false"
+      data-slug="tg-hai-chau-14m">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="19" data-photo="0" aria-label="Открыть галерею Modern 1BR · Nguyễn Suy (Unit 401)">
+          <img src="photos/tg-hai-chau-14m/03.jpg" alt="Modern 1BR · Nguyễn Suy (Unit 401) — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="19" data-photo="1" aria-label="Modern 1BR · Nguyễn Suy (Unit 401) — фото 2"><img src="photos/tg-hai-chau-14m/02.jpg" alt="Modern 1BR · Nguyễn Suy (Unit 401) интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="19" data-photo="2" aria-label="Modern 1BR · Nguyễn Suy (Unit 401) — фото 3"><img src="photos/tg-hai-chau-14m/04.jpg" alt="Modern 1BR · Nguyễn Suy (Unit 401) интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="19" data-photo="3" aria-label="Modern 1BR · Nguyễn Suy (Unit 401) — фото 4"><img src="photos/tg-hai-chau-14m/01.jpg" alt="Modern 1BR · Nguyễn Suy (Unit 401) интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">20</span>
+            
+            <span class="plat-pill plat-telegram">Telegram</span>
+            <span class="term-pill">1 мес уточнить утром</span>
+            <span class="zone-pill">Центр / Тише · Hải Châu (река Хан)</span>
+          </div>
+          <h2 class="prop-name">Modern 1BR · Nguyễn Suy (Unit 401)</h2>
+          <p class="address">Nguyễn Suy, Hải Châu, 4 этаж Unit 401</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">14,0 млн ₫ <span class="price-arrow">→</span> ~16,0 млн ₫ итого</div>
+          <div class="price-sub">~$551 база · ~$630 итого · Свет 4 000 ₫/кВт·ч · вода 100 тыс. ₫ · сервис 300 тыс. ₫ (уборка 1 раз/2 нед)</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>1BR · ~40 м² · 4 этаж</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Рабочий стол прямо у большого окна · стиралка + сушилка в колонне · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Elite / Duck · +84 325 043 590 · +84 382 883 110 (TG @DuckAgentDaNang)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Качественный свежий ремонт, рабочий стол у окна, своя стиралка с сушилкой и тихий район Hải Châu.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>В посте указана схема на 6 мес — уточнить согласие на 1 месяц; до пляжа ~10–12 мин на байке.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Nguyen+Suy+Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://t.me/danang_arenda/503998" target="_blank" rel="noopener noreferrer">В Telegram</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="facebook"
+      data-zone="quiet"
+      data-top5="false"
+      data-under15="false"
+      data-mid1519="true"
+      data-allin="false"
+      data-term="false"
+      data-slug="fb-group-hai-chau-2br">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="20" data-photo="0" aria-label="Открыть галерею Spacious 2BR City View &amp; Washer">
+          <img src="photos/fb-group-hai-chau-2br/04.jpg" alt="Spacious 2BR City View &amp; Washer — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="20" data-photo="1" aria-label="Spacious 2BR City View &amp; Washer — фото 2"><img src="photos/fb-group-hai-chau-2br/02.jpg" alt="Spacious 2BR City View &amp; Washer интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="20" data-photo="2" aria-label="Spacious 2BR City View &amp; Washer — фото 3"><img src="photos/fb-group-hai-chau-2br/01.jpg" alt="Spacious 2BR City View &amp; Washer интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="20" data-photo="3" aria-label="Spacious 2BR City View &amp; Washer — фото 4"><img src="photos/fb-group-hai-chau-2br/03.jpg" alt="Spacious 2BR City View &amp; Washer интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">21</span>
+            
+            <span class="plat-pill plat-facebook">FB-группа</span>
+            <span class="term-pill">1 мес уточнить утром</span>
+            <span class="zone-pill">Центр / Тише · Hải Châu</span>
+          </div>
+          <h2 class="prop-name">Spacious 2BR City View &amp; Washer</h2>
+          <p class="address">Quận Hải Châu (центр, западный берег реки Хан)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">15,0 млн ₫ <span class="price-arrow">→</span> ~17,0 млн ₫ итого</div>
+          <div class="price-sub">~$591 база · ~$669 итого · Свежий пост 06.12 · депозит и свет/воду уточнить утром</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>2BR · высокий этаж · открытый вид</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Личная стиральная машина в кухне · окна в пол · светлая гостиная · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Sơn Phan (FB Messenger, группа Apartment &amp; House For Rent)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Свежий чистый интерьер, высокий этаж с открытым видом на город, своя стиралка, прямо в центре Hải Châu.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>До пляжа ~10–12 мин на байке; уточнить утром согласие на 1 месяц и наличие полноценного рабочего стола.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://maps.google.com/?q=Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.facebook.com/groups/apartmentandhouseforrentindanang/posts/29622207144079730/" target="_blank" rel="noopener noreferrer">В FB-группе</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="booking"
+      data-zone="quiet"
+      data-top5="false"
+      data-under15="false"
+      data-mid1519="true"
+      data-allin="true"
+      data-term="true"
+      data-slug="central-star">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="21" data-photo="0" aria-label="Открыть галерею Central Star Premium Apartments">
+          <img src="photos/central-star/01.jpg" alt="Central Star Premium Apartments — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="21" data-photo="1" aria-label="Central Star Premium Apartments — фото 2"><img src="photos/central-star/02.jpg" alt="Central Star Premium Apartments интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="21" data-photo="2" aria-label="Central Star Premium Apartments — фото 3"><img src="photos/central-star/03.jpg" alt="Central Star Premium Apartments интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="21" data-photo="3" aria-label="Central Star Premium Apartments — фото 4"><img src="photos/central-star/04.jpg" alt="Central Star Premium Apartments интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">22</span>
+            
+            <span class="plat-pill plat-booking">Booking</span>
+            <span class="term-pill term-ok">1 мес · всё включено</span>
+            <span class="zone-pill">Центр / Тише · Thanh Khê</span>
+          </div>
+          <h2 class="prop-name">Central Star Premium Apartments</h2>
+          <p class="address">15 Đào Duy Anh, Thanh Khê (1,4 км до моста Дракона)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">17,36 млн ₫ всё включено</div>
+          <div class="price-sub">~$683 · 0 депозита · оплата на месте · штраф 50% при отмене</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>1BR · 38 м² · новый объект</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Стол · звукоизоляция · зелёная терраса · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Booking.com (онлайн-бронь)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>38 м² за 17,4 млн «всё включено» в центре: светлый свежий ремонт, звукоизоляция, зелёная терраса и отдельная спальня.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>До моря около 15 минут на байке, отзывов пока нет, при отмене удерживается 50%.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=16.0589656,108.2107042" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.booking.com/hotel/vn/central-star-premium-apartments.en-gb.html?checkin=2026-12-14&amp;checkout=2027-01-14&amp;group_adults=1&amp;no_rooms=1&amp;selected_currency=VND" target="_blank" rel="noopener noreferrer">На Booking</a>
+        </div>
+      </div>
+    </article>
+    <article class="card"
+      data-section="main"
+      data-platform="booking"
+      data-zone="quiet"
+      data-top5="false"
+      data-under15="false"
+      data-mid1519="true"
+      data-allin="true"
+      data-term="true"
+      data-slug="tan-phuong-nam">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="22" data-photo="0" aria-label="Открыть галерею Tan Phuong Nam Hotel &amp; Apartment">
+          <img src="photos/tan-phuong-nam/02.jpg" alt="Tan Phuong Nam Hotel &amp; Apartment — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="22" data-photo="1" aria-label="Tan Phuong Nam Hotel &amp; Apartment — фото 2"><img src="photos/tan-phuong-nam/04.jpg" alt="Tan Phuong Nam Hotel &amp; Apartment интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="22" data-photo="2" aria-label="Tan Phuong Nam Hotel &amp; Apartment — фото 3"><img src="photos/tan-phuong-nam/01.jpg" alt="Tan Phuong Nam Hotel &amp; Apartment интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="22" data-photo="3" aria-label="Tan Phuong Nam Hotel &amp; Apartment — фото 4"><img src="photos/tan-phuong-nam/03.jpg" alt="Tan Phuong Nam Hotel &amp; Apartment интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">23</span>
+            
+            <span class="plat-pill plat-booking">Booking</span>
+            <span class="term-pill term-ok">1 мес · свободная отмена</span>
+            <span class="zone-pill">Центр / Тише · Hải Châu (река Хан)</span>
+          </div>
+          <h2 class="prop-name">Tan Phuong Nam Hotel &amp; Apartment</h2>
+          <p class="address">468 Đường 2 Tháng 9, Hòa Cường</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">18,70 млн ₫ всё включено</div>
+          <div class="price-sub">~$736 · 0 депозита · бесплатная отмена в любое время · оплата на месте · 8.5 (321 отз.)</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>Студия · 32 м² · 8.5 (321 отз.)</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Стол · звукоизоляция · бассейн на крыше с видом на реку · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Booking.com (онлайн-бронь)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Адекватная цена 18,7 млн «всё включено», бассейн на крыше с видом на реку, 321 отзыв и бесплатная отмена в любое время.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Дом на крупном проспекте 2 Tháng 9 (просить окна во двор), до пляжа около 10 минут на байке.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=16.035249,108.223764" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.booking.com/hotel/vn/tan-phuong-nam-amp-apartment.en-gb.html?checkin=2026-12-14&amp;checkout=2027-01-14&amp;group_adults=1&amp;no_rooms=1&amp;selected_currency=VND" target="_blank" rel="noopener noreferrer">На Booking</a>
+        </div>
+      </div>
+    </article>
+      </section>
+    </div>
+
+    <div class="flagship-section" id="flagshipBlock">
+      <div class="section-head">
+        <h2>Топ-комфорт · всё включено 21–23 млн ₫</h2>
+        <p>Три флагмана Booking без депозита, без доплат за свет и с бесплатной отменой — для честного сравнения с локальным рынком</p>
+      </div>
+      <section class="list" id="flagshipList">
+        
+    <article class="card card-fav"
+      data-section="flagship"
+      data-platform="booking"
+      data-zone="sea"
+      data-top5="false"
+      data-under15="false"
+      data-mid1519="false"
+      data-allin="true"
+      data-term="true"
+      data-slug="lamier-boutique">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="23" data-photo="0" aria-label="Открыть галерею Lamier Boutique (1BR Делюкс)">
+          <img src="photos/lamier-boutique/01.jpg" alt="Lamier Boutique (1BR Делюкс) — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="23" data-photo="1" aria-label="Lamier Boutique (1BR Делюкс) — фото 2"><img src="photos/lamier-boutique/03.jpg" alt="Lamier Boutique (1BR Делюкс) интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="23" data-photo="2" aria-label="Lamier Boutique (1BR Делюкс) — фото 3"><img src="photos/lamier-boutique/04.jpg" alt="Lamier Boutique (1BR Делюкс) интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="23" data-photo="3" aria-label="Lamier Boutique (1BR Делюкс) — фото 4"><img src="photos/lamier-boutique/02.jpg" alt="Lamier Boutique (1BR Делюкс) интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">F1</span>
+            <span class="badge-fav">Топ-комфорт</span>
+            <span class="plat-pill plat-booking">Booking</span>
+            <span class="term-pill term-ok">1 мес · отмена до 13.12</span>
+            <span class="zone-pill">У моря · Bắc Mỹ An (у An Thượng)</span>
+          </div>
+          <h2 class="prop-name">Lamier Boutique (1BR Делюкс)</h2>
+          <p class="address">116 Hồ Xuân Hương, Ngũ Hành Sơn</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">22,79 млн ₫ всё включено</div>
+          <div class="price-sub">~$897 · 0 депозита · бесплатная отмена до 13.12 · оплата на месте · 8.0 (1 отз.)</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>1BR Делюкс · 45 м² · 8.0 (1 отз.)</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Большой деревянный стол под 27&quot; · своя стиралка · панорамное окно · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Booking.com (онлайн-бронь)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Самый просторный вариант у моря «всё включено» (45 м²): отдельная спальня, личная стиралка, большой стол и бесплатная отмена до 13.12.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Свежий объект с 1 отзывом — лучше глянуть вживую до 13.12; днём трафик, просить верхний этаж.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=16.0398318,108.2471133" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.booking.com/hotel/vn/lamier-boutique.en-gb.html?checkin=2026-12-14&amp;checkout=2027-01-14&amp;group_adults=1&amp;no_rooms=1&amp;selected_currency=VND" target="_blank" rel="noopener noreferrer">На Booking</a>
+        </div>
+      </div>
+    </article>
+    <article class="card card-fav"
+      data-section="flagship"
+      data-platform="booking"
+      data-zone="sea"
+      data-top5="false"
+      data-under15="false"
+      data-mid1519="false"
+      data-allin="true"
+      data-term="true"
+      data-slug="dong-hai">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="24" data-photo="0" aria-label="Открыть галерею Đông Hải Apartment (Студия King)">
+          <img src="photos/dong-hai/01.jpg" alt="Đông Hải Apartment (Студия King) — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="24" data-photo="1" aria-label="Đông Hải Apartment (Студия King) — фото 2"><img src="photos/dong-hai/02.jpg" alt="Đông Hải Apartment (Студия King) интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="24" data-photo="2" aria-label="Đông Hải Apartment (Студия King) — фото 3"><img src="photos/dong-hai/03.jpg" alt="Đông Hải Apartment (Студия King) интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="24" data-photo="3" aria-label="Đông Hải Apartment (Студия King) — фото 4"><img src="photos/dong-hai/04.jpg" alt="Đông Hải Apartment (Студия King) интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">F2</span>
+            <span class="badge-fav">Топ-комфорт</span>
+            <span class="plat-pill plat-booking">Booking</span>
+            <span class="term-pill term-ok">1 мес · свободная отмена</span>
+            <span class="zone-pill">У моря · An Thượng 40</span>
+          </div>
+          <h2 class="prop-name">Đông Hải Apartment (Студия King)</h2>
+          <p class="address">An Thượng 40, Ngũ Hành Sơn (&lt; 1 км до Ми Кхе)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">22,34 млн ₫ всё включено</div>
+          <div class="price-sub">~$880 · 0 депозита · бесплатная отмена в любое время · оплата на месте · 8.7 (3 отз.)</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>Студия King · 35 м² · 8.7 (3 отз.)</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Рабочий стол · звукоизоляция · прачечная · Wi-Fi</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Booking.com (онлайн-бронь)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Центр An Thượng, свежий светлый ремонт, звукоизоляция, бесплатная отмена и пляж Ми Кхе в пешей доступности.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>Площадь 35 м² и пока 3 отзыва; район оживлённый, стоит просить верхний этаж с окнами во двор.</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=16.0487965,108.2416113" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.booking.com/hotel/vn/dong-hai-apartment-ngu-hanh-son1.en-gb.html?checkin=2026-12-14&amp;checkout=2027-01-14&amp;group_adults=1&amp;no_rooms=1&amp;selected_currency=VND" target="_blank" rel="noopener noreferrer">На Booking</a>
+        </div>
+      </div>
+    </article>
+    <article class="card card-fav"
+      data-section="flagship"
+      data-platform="booking"
+      data-zone="quiet"
+      data-top5="false"
+      data-under15="false"
+      data-mid1519="false"
+      data-allin="true"
+      data-term="true"
+      data-slug="lam-apartment">
+      <div class="gallery">
+        <button class="hero-btn" type="button" data-prop="25" data-photo="0" aria-label="Открыть галерею LAM Apartment &amp; Hotel">
+          <img src="photos/lam-apartment/02.jpg" alt="LAM Apartment &amp; Hotel — главный кадр" loading="eager">
+          <span class="photo-count">4 фото</span>
+        </button>
+        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button class="thumb-btn" type="button" data-prop="25" data-photo="1" aria-label="LAM Apartment &amp; Hotel — фото 2"><img src="photos/lam-apartment/01.jpg" alt="LAM Apartment &amp; Hotel интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="25" data-photo="2" aria-label="LAM Apartment &amp; Hotel — фото 3"><img src="photos/lam-apartment/04.jpg" alt="LAM Apartment &amp; Hotel интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="25" data-photo="3" aria-label="LAM Apartment &amp; Hotel — фото 4"><img src="photos/lam-apartment/03.jpg" alt="LAM Apartment &amp; Hotel интерьер 4" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="spec-top">
+          <div class="meta-row">
+            <span class="num">F3</span>
+            <span class="badge-fav">Топ-комфорт</span>
+            <span class="plat-pill plat-booking">Booking</span>
+            <span class="term-pill term-ok">1 мес · отмена до 09.12</span>
+            <span class="zone-pill">Центр / Тише · Cẩm Lệ</span>
+          </div>
+          <h2 class="prop-name">LAM Apartment &amp; Hotel</h2>
+          <p class="address">Tổ dân phố 5, Cẩm Lệ (~2,8 км от центра)</p>
+        </div>
+
+        <div class="price-block">
+          <div class="price-main">21,68 млн ₫ всё включено</div>
+          <div class="price-sub">~$853 · 0 депозита · бесплатная отмена до 09.12 · 9.0 (625 отз.)</div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>Студия · 26 м² · 9.0 (625 отз.)</dd>
+          </div>
+          <div class="fact">
+            <dt>Работа и быт</dt>
+            <dd>Подтверждённый Wi-Fi 85 Мбит/с · стол · бассейн на крыше и зал</dd>
+          </div>
+          <div class="fact">
+            <dt>Контакт</dt>
+            <dd>Booking.com (онлайн-бронь)</dd>
+          </div>
+        </dl>
+
+        <div class="notes">
+          <p class="note-row"><span class="note-sign">+</span><span>Реальная тишина, подтверждённый Wi-Fi 85 Мбит/с (надёжно под воркшоп 16.12), бассейн, зал и 625 отзывов.</span></p>
+          <p class="note-row note-con"><span class="note-sign">&minus;</span><span>15 минут на байке до пляжа Ми Кхе; базовая студия компактная — 26 м².</span></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=16.0237193,108.2109352" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-primary" href="https://www.booking.com/hotel/vn/mtr-apartment-amp.en-gb.html?checkin=2026-12-14&amp;checkout=2027-01-14&amp;group_adults=1&amp;no_rooms=1&amp;selected_currency=VND" target="_blank" rel="noopener noreferrer">На Booking</a>
+        </div>
+      </div>
+    </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap footer">
+    <div>Собрано 06–07.12.2026 со всех 7 площадок Дананга. Режим чтения: ночью агентам не писали, брони не оформляли.</div>
+    <div>Клик по любому фото открывает просмотр на весь экран.</div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+    <div class="lb-top">
+      <div>
+        <div class="lb-title" id="lbTitle"></div>
+        <div class="lb-sub" id="lbSub"></div>
+      </div>
+      <button class="lb-close" type="button" id="lbClose">Закрыть</button>
+    </div>
+    <div class="lb-stage">
+      <img class="lb-img" id="lbImg" src="" alt="">
+    </div>
+    <div class="lb-nav">
+      <button class="lb-arrow" type="button" id="lbPrev">Назад</button>
+      <span class="lb-counter" id="lbCounter">1 / 4</span>
+      <button class="lb-arrow" type="button" id="lbNext">Вперёд</button>
+    </div>
+  </div>
+
+<script>
+  const GALLERIES = [{"name": "Kata Home Apartment Near Han River", "zone": "Airbnb · Центр / река Хан · Hải Châu", "price": "12,14 млн ₫ / ~13,8 млн ₫ итого", "photos": ["photos/airbnb-kata-han-river/04.jpg", "photos/airbnb-kata-han-river/02.jpg", "photos/airbnb-kata-han-river/03.jpg", "photos/airbnb-kata-han-river/01.jpg"]}, {"name": "Ba Huyền Thanh Quan 1BR", "zone": "Telegram · У моря · My An / An Thuong", "price": "18,0 млн ₫ / ~19,8 млн ₫ итого", "photos": ["photos/tg-my-an-ba-huyen/02.jpg", "photos/tg-my-an-ba-huyen/03.jpg", "photos/tg-my-an-ba-huyen/04.jpg", "photos/tg-my-an-ba-huyen/01.jpg"]}, {"name": "1BR · An Thượng 20", "zone": "Facebook · У моря · An Thuong / An Hai", "price": "9,0 млн ₫ / ~10,8 млн ₫ итого", "photos": ["photos/fb-an-thuong-20/02.jpg", "photos/fb-an-thuong-20/03.jpg", "photos/fb-an-thuong-20/04.jpg", "photos/fb-an-thuong-20/01.jpg"]}, {"name": "Spacious 2BR · 56 An Hải Đông 1", "zone": "Nhatot · У моря · An Hải Đông (8 мин Ми Кхе)", "price": "14,5 млн ₫ / ~16,5 млн ₫ итого", "photos": ["photos/nhatot-an-hai-dong-14m/03.jpg", "photos/nhatot-an-hai-dong-14m/01.jpg", "photos/nhatot-an-hai-dong-14m/04.jpg", "photos/nhatot-an-hai-dong-14m/02.jpg"]}, {"name": "Salamander Apartment Hotel", "zone": "Booking · У моря · An Hải (700 м Ми Кхе)", "price": "15,96 млн ₫ всё включено", "photos": ["photos/salamander/04.jpg", "photos/salamander/02.jpg", "photos/salamander/03.jpg", "photos/salamander/01.jpg"]}, {"name": "Studio · An Trung Đông 7", "zone": "Telegram · У моря / река · Sơn Trà / An Hải", "price": "8,5 млн ₫ / ~10,3 млн ₫ итого", "photos": ["photos/tg-an-trung-dong-14dec/02.jpg", "photos/tg-an-trung-dong-14dec/04.jpg", "photos/tg-an-trung-dong-14dec/03.jpg", "photos/tg-an-trung-dong-14dec/01.jpg"]}, {"name": "1BR · An Thượng 36 (6 этаж R602)", "zone": "Facebook · У моря · An Thuong (300 м пляж)", "price": "9,0 млн ₫ / ~10,8 млн ₫ итого", "photos": ["photos/fb-an-thuong-36/04.jpg", "photos/fb-an-thuong-36/01.jpg", "photos/fb-an-thuong-36/03.jpg", "photos/fb-an-thuong-36/02.jpg"]}, {"name": "Bright 1BR · Châu Thị Vĩnh Tế (R101/201)", "zone": "Telegram · У моря · Mỹ An (Châu Thị Vĩnh Tế)", "price": "10–11 млн ₫ / ~12,0–13,3 млн ₫ итого", "photos": ["photos/tg-extra-chau-thi-vinh-te/02.jpg", "photos/tg-extra-chau-thi-vinh-te/03.jpg", "photos/tg-extra-chau-thi-vinh-te/01.jpg", "photos/tg-extra-chau-thi-vinh-te/04.jpg"]}, {"name": "2BR High Floor · Ho Nghinh Park", "zone": "Nhatot · У моря · An Hải Bắc (у парка)", "price": "13,0 млн ₫ / ~14,7 млн ₫ итого", "photos": ["photos/nhatot-an-hai-bac-13m/03.jpg", "photos/nhatot-an-hai-bac-13m/01.jpg", "photos/nhatot-an-hai-bac-13m/04.jpg", "photos/nhatot-an-hai-bac-13m/02.jpg"]}, {"name": "Modern 1BR с бассейном · Châu Thị Vĩnh Tế", "zone": "Facebook · У моря · My An (Châu Thị Vĩnh Tế)", "price": "13,0 млн ₫ / ~14,8 млн ₫ итого", "photos": ["photos/fb-1br-13m/04.jpg", "photos/fb-1br-13m/01.jpg", "photos/fb-1br-13m/02.jpg", "photos/fb-1br-13m/03.jpg"]}, {"name": "Luxury 1BR · Châu Thị Vĩnh Tế", "zone": "Facebook · У моря · My An / An Thuong", "price": "15,0 млн ₫ / ~17,0 млн ₫ итого", "photos": ["photos/fb-my-an-luxury/03.jpg", "photos/fb-my-an-luxury/01.jpg", "photos/fb-my-an-luxury/04.jpg", "photos/fb-my-an-luxury/02.jpg"]}, {"name": "Ami Mountain Sea Da Nang 3", "zone": "Airbnb · У моря · Sơn Trà (тихий переулок)", "price": "15,88 млн ₫ всё включено", "photos": ["photos/airbnb-ami-mountain-sea/02.jpg", "photos/airbnb-ami-mountain-sea/03.jpg", "photos/airbnb-ami-mountain-sea/04.jpg", "photos/airbnb-ami-mountain-sea/01.jpg"]}, {"name": "Cozy 1BR · Dang Nguyen (An Thượng 3)", "zone": "Telegram · У моря · An Thượng 3", "price": "16,0 млн ₫ / ~18,0 млн ₫ итого", "photos": ["photos/tg-extra-an-thuong-3/03.jpg", "photos/tg-extra-an-thuong-3/02.jpg", "photos/tg-extra-an-thuong-3/01.jpg"]}, {"name": "Han Riverfront Euro Villa Apt", "zone": "Booking · У моря / река · An Hải", "price": "16,28 млн ₫ всё включено", "photos": ["photos/han-riverfront/01.jpg", "photos/han-riverfront/02.jpg", "photos/han-riverfront/03.jpg"]}, {"name": "Golden Bay High-Floor Studio", "zone": "Airbnb · У моря · Sơn Trà (Golden Bay)", "price": "16,38 млн ₫ / ~18,5 млн ₫ итого", "photos": ["photos/airbnb-golden-bay-inf/03.jpg", "photos/airbnb-golden-bay-inf/02.jpg", "photos/airbnb-golden-bay-inf/01.jpg"]}, {"name": "Nami by Hsuites", "zone": "Booking · У моря · Bắc Mỹ An (тихий Kiệt)", "price": "16,83 млн ₫ всё включено", "photos": ["photos/nami-hsuites/01.jpg", "photos/nami-hsuites/02.jpg", "photos/nami-hsuites/03.jpg", "photos/nami-hsuites/04.jpg"]}, {"name": "Cozy 1BR · Khuê Mỹ Đông 12", "zone": "Telegram · У моря · Khuê Mỹ (< 1 км море)", "price": "17,0 млн ₫ / ~18,8 млн ₫ итого", "photos": ["photos/tg-khue-my-cozy/01.jpg", "photos/tg-khue-my-cozy/04.jpg", "photos/tg-khue-my-cozy/03.jpg", "photos/tg-khue-my-cozy/02.jpg"]}, {"name": "Seashine Apartment", "zone": "Agoda · У моря · Phước Mỹ (550 м Ми Кхе)", "price": "19,11 млн ₫ всё включено", "photos": ["photos/agoda-seashine-my-khe/04.jpg", "photos/agoda-seashine-my-khe/02.jpg", "photos/agoda-seashine-my-khe/03.jpg", "photos/agoda-seashine-my-khe/01.jpg"]}, {"name": "Quiet 1BR · Trần Viễn", "zone": "Telegram · Центр / Тише · жилой квартал Trần Viễn", "price": "9,0 млн ₫ / ~10,8 млн ₫ итого", "photos": ["photos/tg-tran-vien-1br/04.jpg", "photos/tg-tran-vien-1br/03.jpg", "photos/tg-tran-vien-1br/01.jpg", "photos/tg-tran-vien-1br/02.jpg"]}, {"name": "Modern 1BR · Nguyễn Suy (Unit 401)", "zone": "Telegram · Центр / Тише · Hải Châu (река Хан)", "price": "14,0 млн ₫ / ~16,0 млн ₫ итого", "photos": ["photos/tg-hai-chau-14m/03.jpg", "photos/tg-hai-chau-14m/02.jpg", "photos/tg-hai-chau-14m/04.jpg", "photos/tg-hai-chau-14m/01.jpg"]}, {"name": "Spacious 2BR City View & Washer", "zone": "FB-группа · Центр / Тише · Hải Châu", "price": "15,0 млн ₫ / ~17,0 млн ₫ итого", "photos": ["photos/fb-group-hai-chau-2br/04.jpg", "photos/fb-group-hai-chau-2br/02.jpg", "photos/fb-group-hai-chau-2br/01.jpg", "photos/fb-group-hai-chau-2br/03.jpg"]}, {"name": "Central Star Premium Apartments", "zone": "Booking · Центр / Тише · Thanh Khê", "price": "17,36 млн ₫ всё включено", "photos": ["photos/central-star/01.jpg", "photos/central-star/02.jpg", "photos/central-star/03.jpg", "photos/central-star/04.jpg"]}, {"name": "Tan Phuong Nam Hotel & Apartment", "zone": "Booking · Центр / Тише · Hải Châu (река Хан)", "price": "18,70 млн ₫ всё включено", "photos": ["photos/tan-phuong-nam/02.jpg", "photos/tan-phuong-nam/04.jpg", "photos/tan-phuong-nam/01.jpg", "photos/tan-phuong-nam/03.jpg"]}, {"name": "Lamier Boutique (1BR Делюкс)", "zone": "Booking · У моря · Bắc Mỹ An (у An Thượng)", "price": "22,79 млн ₫ всё включено", "photos": ["photos/lamier-boutique/01.jpg", "photos/lamier-boutique/03.jpg", "photos/lamier-boutique/04.jpg", "photos/lamier-boutique/02.jpg"]}, {"name": "Đông Hải Apartment (Студия King)", "zone": "Booking · У моря · An Thượng 40", "price": "22,34 млн ₫ всё включено", "photos": ["photos/dong-hai/01.jpg", "photos/dong-hai/02.jpg", "photos/dong-hai/03.jpg", "photos/dong-hai/04.jpg"]}, {"name": "LAM Apartment & Hotel", "zone": "Booking · Центр / Тише · Cẩm Lệ", "price": "21,68 млн ₫ всё включено", "photos": ["photos/lam-apartment/02.jpg", "photos/lam-apartment/01.jpg", "photos/lam-apartment/04.jpg", "photos/lam-apartment/03.jpg"]}];
+
+  const platBtns = document.querySelectorAll('[data-platform]');
+  const quickBtns = document.querySelectorAll('[data-quick]');
+  const cards = document.querySelectorAll('.card');
+  const shownCount = document.getElementById('shownCount');
+  const mainBlock = document.getElementById('mainBlock');
+  const flagshipBlock = document.getElementById('flagshipBlock');
+  const emptyState = document.getElementById('emptyState');
+
+  let activePlat = 'all';
+  let activeQuick = null;
+
+  function applyFilters() {
+    let visibleTotal = 0;
+    let visibleMain = 0;
+    let visibleFlag = 0;
+
+    cards.forEach((card) => {
+      let show = activePlat === 'all' || card.dataset.platform === activePlat;
+      if (show && activeQuick) {
+        if (activeQuick === 'top5') show = card.dataset.top5 === 'true';
+        else if (activeQuick === 'under15') show = card.dataset.under15 === 'true';
+        else if (activeQuick === 'mid1519') show = card.dataset.mid1519 === 'true';
+        else if (activeQuick === 'allin') show = card.dataset.allin === 'true';
+        else if (activeQuick === 'sea') show = card.dataset.zone === 'sea';
+        else if (activeQuick === 'quiet') show = card.dataset.zone === 'quiet';
+        else if (activeQuick === 'term') show = card.dataset.term === 'true';
+      }
+      card.hidden = !show;
+      if (show) {
+        visibleTotal += 1;
+        if (card.dataset.section === 'flagship') visibleFlag += 1;
+        else visibleMain += 1;
+      }
+    });
+
+    mainBlock.hidden = visibleMain === 0;
+    flagshipBlock.hidden = visibleFlag === 0;
+    emptyState.classList.toggle('is-visible', visibleTotal === 0);
+    shownCount.textContent = 'Показано ' + visibleTotal + ' из ' + cards.length;
+  }
+
+  platBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activePlat = btn.dataset.platform;
+      platBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      applyFilters();
+    });
+  });
+
+  quickBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const q = btn.dataset.quick;
+      activeQuick = (activeQuick === q) ? null : q;
+      quickBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.quick === activeQuick));
+      applyFilters();
+    });
+  });
+
+  const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener('click', () => {
+      activePlat = 'all';
+      activeQuick = null;
+      platBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.platform === 'all'));
+      quickBtns.forEach((b) => b.classList.remove('is-active'));
+      applyFilters();
+    });
+  }
+
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbSub = document.getElementById('lbSub');
+  const lbCounter = document.getElementById('lbCounter');
+  let curProp = 0;
+  let curPhoto = 0;
+
+  function renderLightbox() {
+    const g = GALLERIES[curProp];
+    lbImg.src = g.photos[curPhoto];
+    lbImg.alt = g.name + ' — фото ' + (curPhoto + 1);
+    lbTitle.textContent = g.name;
+    lbSub.textContent = g.zone + ' · ' + g.price;
+    lbCounter.textContent = (curPhoto + 1) + ' / ' + g.photos.length;
+  }
+
+  function openLightbox(pIdx, photoIdx) {
+    curProp = pIdx;
+    curPhoto = photoIdx;
+    renderLightbox();
+    lb.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lb.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-prop][data-photo]').forEach((el) => {
+    el.addEventListener('click', () => {
+      openLightbox(Number(el.dataset.prop), Number(el.dataset.photo));
+    });
+  });
+
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbPrev').addEventListener('click', () => {
+    const len = GALLERIES[curProp].photos.length;
+    curPhoto = (curPhoto - 1 + len) % len;
+    renderLightbox();
+  });
+  document.getElementById('lbNext').addEventListener('click', () => {
+    const len = GALLERIES[curProp].photos.length;
+    curPhoto = (curPhoto + 1) % len;
+    renderLightbox();
+  });
+  lb.addEventListener('click', (e) => {
+    if (e.target === lb || e.target.classList.contains('lb-stage')) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
+    if (e.key === 'ArrowRight') document.getElementById('lbNext').click();
+  });
+</script>
+</body>
+</html>
