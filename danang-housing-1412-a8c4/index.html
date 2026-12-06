@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Жильё в Дананге · Все 7 площадок · 14.12.2026 — 14.01.2027</title>
 <script>document.documentElement.classList.add('js-ready');</script>
 <style>
@@ -30,7 +30,6 @@
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    scroll-behavior: smooth;
   }
 
   body {
@@ -104,8 +103,7 @@
   }
 
   .coverage {
-    margin-top: 20px;
-    padding: 14px 16px;
+    margin-top: 16px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
@@ -114,20 +112,66 @@
     line-height: 1.5;
   }
 
+  .coverage summary {
+    min-height: 44px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--ink);
+    list-style: none;
+  }
+
+  .coverage summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .coverage summary::after {
+    content: "+";
+    color: var(--ink-3);
+    font-size: 16px;
+    font-weight: 500;
+    flex: 0 0 auto;
+  }
+
+  .coverage[open] summary::after {
+    content: "−";
+  }
+
+  .coverage-body {
+    padding: 10px 14px 12px;
+    border-top: 1px solid var(--border);
+  }
+
   .coverage strong {
     color: var(--ink);
     font-weight: 600;
   }
 
-  html:not(.js-ready) .filter-bar {
+  html:not(.js-ready) .filter-bar,
+  html:not(.js-ready) .filter-sheet,
+  html:not(.js-ready) .jump-bar,
+  html:not(.js-ready) .card-tools,
+  html:not(.js-ready) .car-arrow,
+  html:not(.js-ready) .carousel-dots,
+  html:not(.js-ready) .photo-count,
+  html:not(.js-ready) .return-btn,
+  html:not(.js-ready) .toast {
     display: none;
+  }
+
+  html:not(.js-ready) .carousel-slide {
+    cursor: default;
   }
 
   .filter-bar {
     position: sticky;
     top: 0;
-    z-index: 20;
-    background: rgba(13, 13, 15, 0.94);
+    z-index: 30;
+    background: rgba(13, 13, 15, 0.96);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
@@ -135,23 +179,35 @@
 
   .filter-inner {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 14px 0;
-  }
-
-  .filter-row {
-    display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
+    gap: 10px;
+    padding: 6px 0;
   }
 
   .filters {
     display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    min-width: 0;
+    flex: 1 1 auto;
+    padding-right: 16px;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 20px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 20px), transparent 100%);
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn-more {
+    flex: 0 0 auto;
+    border-color: var(--border-strong);
+    color: var(--ink);
   }
 
   .filter-btn {
@@ -160,17 +216,18 @@
     align-items: center;
     justify-content: center;
     min-height: 44px;
+    height: 44px;
     background: var(--surface);
     color: var(--ink-2);
     border: 1px solid var(--border);
     border-radius: 999px;
-    padding: 8px 15px;
+    padding: 0 14px;
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
-    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
     font-family: inherit;
     white-space: nowrap;
+    flex: 0 0 auto;
   }
 
   .filter-btn:hover {
@@ -191,11 +248,240 @@
     border-color: var(--accent);
   }
 
+  .filter-btn.has-extra {
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+
   .filter-meta {
     font-size: 13px;
     color: var(--ink-3);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    flex: 0 0 auto;
+  }
+
+  .results-head {
+    padding: 20px 0 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .results-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .results-head h2 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .results-head p {
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+
+  .return-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .return-btn[hidden] {
+    display: none;
+  }
+
+  .jump-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 0 4px;
+  }
+
+  .jump-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .jump-bar:empty {
+    display: none;
+  }
+
+  .jump-chip {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 11px;
+    background: var(--surface);
+    color: var(--ink-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .jump-chip:hover {
+    border-color: var(--accent-border);
+    color: var(--ink);
+  }
+
+  .jump-chip.is-current {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .filter-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(8, 8, 10, 0.78);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .filter-sheet.is-open {
+    display: flex;
+  }
+
+  .sheet-panel {
+    width: 100%;
+    max-width: 640px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px 16px 0 0;
+    padding: 18px 18px calc(24px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .sheet-head h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .sheet-close {
+    appearance: none;
+    min-height: 44px;
+    padding: 0 14px;
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .sheet-group-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-3);
+    margin-bottom: 8px;
+  }
+
+  .sheet-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sheet-footer {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 10px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+
+  .sheet-btn {
+    appearance: none;
+    min-height: 46px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .sheet-btn-sec {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+  }
+
+  .sheet-btn-pri {
+    background: var(--ink);
+    color: var(--bg);
+    border: 1px solid var(--ink);
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    top: calc(60px + env(safe-area-inset-top));
+    bottom: auto;
+    transform: translateX(-50%);
+    z-index: 80;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .toast.is-visible {
+    opacity: 1;
   }
 
   .section-head {
@@ -296,62 +582,186 @@
   }
 
   .gallery {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
     min-width: 0;
   }
 
-  .hero-btn, .thumb-btn {
-    appearance: none;
-    border: none;
-    padding: 0;
-    background: var(--surface-2);
+  .carousel {
+    position: relative;
     border-radius: var(--radius-sm);
     overflow: hidden;
-    cursor: pointer;
-    position: relative;
-    display: block;
-    width: 100%;
+    background: var(--surface-2);
   }
 
-  .hero-btn {
+  .carousel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
     aspect-ratio: 16 / 10;
   }
 
-  .hero-btn img, .thumb-btn img {
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel-slide {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: var(--surface-2);
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    cursor: pointer;
+    display: block;
+    position: relative;
+  }
+
+  .carousel-slide img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.25s ease;
   }
 
-  .hero-btn:hover img, .thumb-btn:hover img {
-    transform: scale(1.025);
+  .car-arrow {
+    appearance: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(13, 13, 15, 0.74);
+    color: var(--ink);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
   }
+
+  .car-prev { left: 10px; }
+  .car-next { right: 10px; }
 
   .photo-count {
     position: absolute;
-    right: 12px;
-    bottom: 12px;
+    right: 10px;
+    bottom: 10px;
     background: rgba(13, 13, 15, 0.84);
     color: var(--ink);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 999px;
-    padding: 4px 10px;
+    padding: 3px 9px;
     font-size: 12px;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
+    pointer-events: none;
   }
 
-  .thumbs {
-    display: grid;
+  .carousel-dots {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: rgba(13, 13, 15, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+  }
+
+  .car-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.38);
+  }
+
+  .car-dot.is-active {
+    background: var(--ink);
+    width: 14px;
+  }
+
+  .card.is-flash {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent-border);
+  }
+
+  .card-top-bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
     gap: 8px;
+    margin-bottom: 6px;
   }
 
-  .thumb-btn {
-    aspect-ratio: 4 / 3;
+  .card-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+
+  .tool-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 10px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tool-btn.share-btn {
+    padding: 0;
+  }
+
+  .tool-btn.fav-btn {
+    font-size: 18px;
+    padding: 0;
+  }
+
+  .tool-btn.fav-btn.is-faved {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+
+  .pos-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pos-pill[hidden] {
+    display: none;
+  }
+
+  .zone-line {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    margin-bottom: 6px;
   }
 
   .spec {
@@ -558,7 +968,7 @@
 
   .footer {
     border-top: 1px solid var(--border);
-    padding: 24px 0 48px;
+    padding: 24px 0 calc(88px + env(safe-area-inset-bottom));
     font-size: 12.5px;
     color: var(--ink-3);
     display: flex;
@@ -575,7 +985,7 @@
     display: none;
     flex-direction: column;
     justify-content: space-between;
-    padding: 20px 24px;
+    padding: calc(20px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
   }
 
   .lightbox.is-open {
@@ -673,18 +1083,14 @@
   }
 
   @media (max-width: 768px) {
-    .filter-bar {
-      position: static;
+    .filter-inner {
+      padding: 3px 0;
+      gap: 6px;
     }
-    .filters {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      width: 100%;
-      padding-bottom: 2px;
+    .filter-meta {
+      display: none;
     }
-    .filters::-webkit-scrollbar {
+    .car-arrow {
       display: none;
     }
   }
@@ -693,48 +1099,82 @@
     .wrap {
       padding: 0 16px;
     }
+    .filter-inner {
+      padding: 3px 16px;
+    }
     .masthead {
-      padding: 26px 0 18px;
+      padding: 12px 0 10px;
+    }
+    .kicker {
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+    .masthead-grid {
+      gap: 10px;
+    }
+    h1 {
+      font-size: 25px;
+      margin-bottom: 5px;
+    }
+    .lead {
+      font-size: 13.5px;
+      line-height: 1.42;
     }
     .stats {
-      gap: 16px;
+      gap: 14px;
+      padding-top: 0;
     }
-    .filter-inner {
-      padding: 10px 0;
-      gap: 8px;
+    .stat-val {
+      font-size: 15px;
+    }
+    .stat-lbl {
+      font-size: 12px;
+    }
+    .coverage {
+      margin-top: 10px;
     }
     .filters {
       gap: 6px;
     }
     .filter-btn {
-      padding: 8px 12px;
+      padding: 0 12px;
       font-size: 12.5px;
     }
-    .filter-meta {
-      display: none;
+    .results-head {
+      padding: 8px 0 6px;
+      gap: 6px;
     }
-    .section-head {
-      padding: 22px 0 10px;
+    .wrap.footer {
+      padding: 20px 16px calc(88px + env(safe-area-inset-bottom));
+    }
+    .results-head h2 {
+      font-size: 18px;
+    }
+    .results-head p {
+      font-size: 12.5px;
     }
     .list {
       padding: 6px 0 24px;
-      gap: 16px;
+      gap: 14px;
     }
     .prop-name {
-      font-size: 20px;
+      font-size: 19px;
     }
     .price-main {
-      font-size: 21px;
+      font-size: 20px;
     }
     .fact {
       grid-template-columns: 90px minmax(0, 1fr);
       font-size: 12.5px;
     }
+    .lightbox {
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+    }
   }
 
   @media (max-width: 480px) {
     .list {
-      gap: 12px;
+      gap: 10px;
     }
     .card {
       margin-left: -16px;
@@ -742,7 +1182,8 @@
       border-radius: 0;
       border-left: 0;
       border-right: 0;
-      padding: 18px 16px;
+      padding: 14px 16px 16px;
+      gap: 14px;
     }
   }
 </style>
@@ -771,18 +1212,40 @@
           </div>
         </div>
       </div>
-      <div class="coverage">
-        <strong>Охват каналов:</strong> Booking (8), Telegram (7), Facebook Marketplace и группы (5), Airbnb (3), Nhatot (2), Agoda (1).
-        Каталог dananglandlord.com проверен, но там длинные контракты на 6–12 месяцев; сайты cvr.com.vn, tgrent.ru и dananghome.vn недоступны.
-        Утренний опрос 5 тёплых риэлторов в WhatsApp добавится отдельно с 09:00 по Данангу.
-      </div>
+      <details class="coverage">
+        <summary>Охват 7 площадок и статус источников</summary>
+        <div class="coverage-body">
+          <strong>Охват каналов:</strong> Booking (8), Telegram (7), Facebook Marketplace и группы (5), Airbnb (3), Nhatot (2), Agoda (1).
+          Каталог dananglandlord.com проверен, но там длинные контракты на 6–12 месяцев; сайты cvr.com.vn, tgrent.ru и dananghome.vn недоступны.
+          Утренний опрос 5 тёплых риэлторов в WhatsApp добавится отдельно с 09:00 по Данангу.
+        </div>
+      </details>
     </div>
   </header>
 
-  <nav class="filter-bar" aria-label="Фильтры подборки">
+  <nav class="filter-bar" id="filterBar" aria-label="Фильтры подборки">
     <div class="wrap filter-inner">
-      <div class="filter-row">
-        <div class="filters" role="tablist" aria-label="Площадки">
+      <div class="filters" role="group" aria-label="Основные фильтры">
+        <button class="filter-btn is-active" type="button" data-quick="all" id="allFilterBtn">Все (26)</button>
+        <button class="filter-btn is-quick" type="button" data-quick="top5">Топ-5 (5)</button>
+        <button class="filter-btn is-quick" type="button" data-quick="fav" id="favFilterBtn">&#9733; Избранное (0)</button>
+        <button class="filter-btn is-quick" type="button" data-quick="under15">До 15 млн (8)</button>
+        <button class="filter-btn is-quick" type="button" data-quick="allin">0 депозита (11)</button>
+      </div>
+      <button class="filter-btn filter-btn-more" type="button" id="moreFiltersBtn" aria-expanded="false" aria-controls="filterSheet">Площадки</button>
+      <div class="filter-meta" id="shownCount">26 из 26</div>
+    </div>
+  </nav>
+
+  <div class="filter-sheet" id="filterSheet" role="dialog" aria-modal="true" aria-label="Площадки и дополнительные фильтры">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <h3>Площадки и районы</h3>
+        <button class="sheet-close" type="button" id="sheetCloseBtn">Закрыть</button>
+      </div>
+      <div>
+        <div class="sheet-group-title">Площадка</div>
+        <div class="sheet-chips" role="group" aria-label="Фильтр по площадкам">
           <button class="filter-btn is-active" type="button" data-platform="all">Все (26)</button>
           <button class="filter-btn" type="button" data-platform="booking">Booking (8)</button>
           <button class="filter-btn" type="button" data-platform="telegram">Telegram (7)</button>
@@ -791,36 +1254,46 @@
           <button class="filter-btn" type="button" data-platform="nhatot">Nhatot (2)</button>
           <button class="filter-btn" type="button" data-platform="agoda">Agoda (1)</button>
         </div>
-        <div class="filter-meta" id="shownCount">Показано 26 из 26</div>
       </div>
-      <div class="filter-row">
-        <div class="filters" role="group" aria-label="Быстрые фильтры">
-          <button class="filter-btn is-quick" type="button" data-quick="top5">Топ-5 (5)</button>
-          <button class="filter-btn is-quick" type="button" data-quick="under15">До 15 млн итого (8)</button>
+      <div>
+        <div class="sheet-group-title">Дополнительно</div>
+        <div class="sheet-chips" role="group" aria-label="Дополнительные фильтры">
           <button class="filter-btn is-quick" type="button" data-quick="mid1519">15–19 млн (14)</button>
-          <button class="filter-btn is-quick" type="button" data-quick="allin">Всё включено / 0 депозита (11)</button>
           <button class="filter-btn is-quick" type="button" data-quick="sea">У моря (19)</button>
           <button class="filter-btn is-quick" type="button" data-quick="quiet">Центр / Тише (7)</button>
           <button class="filter-btn is-quick" type="button" data-quick="term">1 мес указан (15)</button>
         </div>
       </div>
+      <div class="sheet-footer">
+        <button class="sheet-btn sheet-btn-sec" type="button" id="sheetResetBtn">Сбросить</button>
+        <button class="sheet-btn sheet-btn-pri" type="button" id="sheetApplyBtn">Показать (26)</button>
+      </div>
     </div>
-  </nav>
+  </div>
 
-  <main class="wrap">
+  <main class="wrap" id="resultsTop">
+    <div class="results-head" id="resultsHead">
+      <div class="results-head-row">
+        <h2 id="resultsTitle">Все варианты · 26 квартир</h2>
+        <button class="return-btn" type="button" id="returnBtn" hidden></button>
+      </div>
+      <p id="resultsSub">Сначала Топ-5 фаворитов, затем варианты у моря, в центре и 3 флагмана «всё включено»</p>
+      <div class="jump-bar" id="jumpBar" aria-label="Быстрый переход по квартирам"></div>
+    </div>
+
     <div class="empty-state" id="emptyState">
-      <div>По выбранной комбинации фильтров квартир нет. Сбросьте быстрый фильтр или выберите «Все (26)».</div>
+      <div id="emptyStateText">По выбранной комбинации фильтров квартир нет. Сбросьте фильтры или выберите «Все (26)».</div>
       <button class="empty-reset-btn" type="button" id="resetFiltersBtn">Сбросить фильтры</button>
     </div>
 
     <div id="mainBlock">
-      <div class="section-head">
-        <h2>Основной свод · 23 варианта</h2>
-        <p>Сначала Топ-5 фаворитов, затем 12 вариантов у моря и 6 вариантов в центре и тихих кварталах</p>
-      </div>
       <section class="list" id="mainList">
         
     <article class="card card-fav"
+      id="apt-01"
+      data-idx="0"
+      data-num="01"
+      data-short="Kata Home"
       data-section="main"
       data-platform="airbnb"
       data-zone="quiet"
@@ -831,24 +1304,33 @@
       data-term="true"
       data-slug="airbnb-kata-han-river">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="0" data-photo="0" aria-label="Открыть галерею Kata Home Apartment Near Han River">
-          <img src="photos/airbnb-kata-han-river/04.jpg" alt="Kata Home Apartment Near Han River — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="0" data-photo="1" aria-label="Kata Home Apartment Near Han River — фото 2"><img src="photos/airbnb-kata-han-river/02.jpg" alt="Kata Home Apartment Near Han River интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="0" data-photo="2" aria-label="Kata Home Apartment Near Han River — фото 3"><img src="photos/airbnb-kata-han-river/03.jpg" alt="Kata Home Apartment Near Han River интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="0" data-photo="3" aria-label="Kata Home Apartment Near Han River — фото 4"><img src="photos/airbnb-kata-han-river/01.jpg" alt="Kata Home Apartment Near Han River интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="0">
+          <div class="carousel-track" data-prop="0" tabindex="0" aria-label="Фотографии Kata Home Apartment Near Han River">
+            <button class="carousel-slide" type="button" data-prop="0" data-photo="0" aria-label="Kata Home Apartment Near Han River — фото 1 из 4"><img src="photos/airbnb-kata-han-river/04.jpg" alt="Kata Home Apartment Near Han River — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="0" data-photo="1" aria-label="Kata Home Apartment Near Han River — фото 2 из 4"><img src="photos/airbnb-kata-han-river/02.jpg" alt="Kata Home Apartment Near Han River — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="0" data-photo="2" aria-label="Kata Home Apartment Near Han River — фото 3 из 4"><img src="photos/airbnb-kata-han-river/03.jpg" alt="Kata Home Apartment Near Han River — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="0" data-photo="3" aria-label="Kata Home Apartment Near Han River — фото 4 из 4"><img src="photos/airbnb-kata-han-river/01.jpg" alt="Kata Home Apartment Near Han River — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="0">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">01</span>
-            <span class="badge-fav">Топ-1</span>
-            <span class="plat-pill plat-airbnb">Airbnb</span>
-            <span class="term-pill term-ok">14.12–14.01 · 0 депозита</span>
-            <span class="zone-pill">Центр / река Хан · Hải Châu</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#01</span>
+              <span class="badge-fav">Топ-1</span>
+              <span class="plat-pill plat-airbnb">Airbnb</span>
+              <span class="term-pill term-ok">14.12–14.01 · 0 депозита</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="01" data-share-id="apt-01" title="Скопировать ссылку на #01" aria-label="Скопировать ссылку на #01"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="airbnb-kata-han-river" data-fav-num="01" aria-pressed="false" aria-label="В избранное: #01">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">Центр / река Хан · Hải Châu</div>
           <h2 class="prop-name">Kata Home Apartment Near Han River</h2>
           <p class="address">Hải Châu (~10 мин пешком до реки Хан)</p>
         </div>
@@ -885,6 +1367,10 @@
       </div>
     </article>
     <article class="card card-fav"
+      id="apt-02"
+      data-idx="1"
+      data-num="02"
+      data-short="Ba Huyền Thanh"
       data-section="main"
       data-platform="telegram"
       data-zone="sea"
@@ -895,24 +1381,33 @@
       data-term="true"
       data-slug="tg-my-an-ba-huyen">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="1" data-photo="0" aria-label="Открыть галерею Ba Huyền Thanh Quan 1BR">
-          <img src="photos/tg-my-an-ba-huyen/02.jpg" alt="Ba Huyền Thanh Quan 1BR — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="1" data-photo="1" aria-label="Ba Huyền Thanh Quan 1BR — фото 2"><img src="photos/tg-my-an-ba-huyen/03.jpg" alt="Ba Huyền Thanh Quan 1BR интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="1" data-photo="2" aria-label="Ba Huyền Thanh Quan 1BR — фото 3"><img src="photos/tg-my-an-ba-huyen/04.jpg" alt="Ba Huyền Thanh Quan 1BR интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="1" data-photo="3" aria-label="Ba Huyền Thanh Quan 1BR — фото 4"><img src="photos/tg-my-an-ba-huyen/01.jpg" alt="Ba Huyền Thanh Quan 1BR интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="1">
+          <div class="carousel-track" data-prop="1" tabindex="0" aria-label="Фотографии Ba Huyền Thanh Quan 1BR">
+            <button class="carousel-slide" type="button" data-prop="1" data-photo="0" aria-label="Ba Huyền Thanh Quan 1BR — фото 1 из 4"><img src="photos/tg-my-an-ba-huyen/02.jpg" alt="Ba Huyền Thanh Quan 1BR — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="1" data-photo="1" aria-label="Ba Huyền Thanh Quan 1BR — фото 2 из 4"><img src="photos/tg-my-an-ba-huyen/03.jpg" alt="Ba Huyền Thanh Quan 1BR — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="1" data-photo="2" aria-label="Ba Huyền Thanh Quan 1BR — фото 3 из 4"><img src="photos/tg-my-an-ba-huyen/04.jpg" alt="Ba Huyền Thanh Quan 1BR — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="1" data-photo="3" aria-label="Ba Huyền Thanh Quan 1BR — фото 4 из 4"><img src="photos/tg-my-an-ba-huyen/01.jpg" alt="Ba Huyền Thanh Quan 1BR — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="1">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">02</span>
-            <span class="badge-fav">Топ-2</span>
-            <span class="plat-pill plat-telegram">Telegram</span>
-            <span class="term-pill term-ok">1 мес указан · с 12.12</span>
-            <span class="zone-pill">У моря · My An / An Thuong</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#02</span>
+              <span class="badge-fav">Топ-2</span>
+              <span class="plat-pill plat-telegram">Telegram</span>
+              <span class="term-pill term-ok">1 мес указан · с 12.12</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="02" data-share-id="apt-02" title="Скопировать ссылку на #02" aria-label="Скопировать ссылку на #02"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="tg-my-an-ba-huyen" data-fav-num="02" aria-pressed="false" aria-label="В избранное: #02">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря · My An / An Thuong</div>
           <h2 class="prop-name">Ba Huyền Thanh Quan 1BR</h2>
           <p class="address">Ba Huyền Thanh Quan, Mỹ An (&lt; 500 м до моря)</p>
         </div>
@@ -949,6 +1444,10 @@
       </div>
     </article>
     <article class="card card-fav"
+      id="apt-03"
+      data-idx="2"
+      data-num="03"
+      data-short="An Thượng 20"
       data-section="main"
       data-platform="facebook"
       data-zone="sea"
@@ -959,24 +1458,33 @@
       data-term="false"
       data-slug="fb-an-thuong-20">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="2" data-photo="0" aria-label="Открыть галерею 1BR · An Thượng 20">
-          <img src="photos/fb-an-thuong-20/02.jpg" alt="1BR · An Thượng 20 — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="2" data-photo="1" aria-label="1BR · An Thượng 20 — фото 2"><img src="photos/fb-an-thuong-20/03.jpg" alt="1BR · An Thượng 20 интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="2" data-photo="2" aria-label="1BR · An Thượng 20 — фото 3"><img src="photos/fb-an-thuong-20/04.jpg" alt="1BR · An Thượng 20 интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="2" data-photo="3" aria-label="1BR · An Thượng 20 — фото 4"><img src="photos/fb-an-thuong-20/01.jpg" alt="1BR · An Thượng 20 интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="2">
+          <div class="carousel-track" data-prop="2" tabindex="0" aria-label="Фотографии 1BR · An Thượng 20">
+            <button class="carousel-slide" type="button" data-prop="2" data-photo="0" aria-label="1BR · An Thượng 20 — фото 1 из 4"><img src="photos/fb-an-thuong-20/02.jpg" alt="1BR · An Thượng 20 — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="2" data-photo="1" aria-label="1BR · An Thượng 20 — фото 2 из 4"><img src="photos/fb-an-thuong-20/03.jpg" alt="1BR · An Thượng 20 — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="2" data-photo="2" aria-label="1BR · An Thượng 20 — фото 3 из 4"><img src="photos/fb-an-thuong-20/04.jpg" alt="1BR · An Thượng 20 — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="2" data-photo="3" aria-label="1BR · An Thượng 20 — фото 4 из 4"><img src="photos/fb-an-thuong-20/01.jpg" alt="1BR · An Thượng 20 — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="2">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">03</span>
-            <span class="badge-fav">Топ-3</span>
-            <span class="plat-pill plat-facebook">Facebook</span>
-            <span class="term-pill">1 мес уточнить утром</span>
-            <span class="zone-pill">У моря · An Thuong / An Hai</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#03</span>
+              <span class="badge-fav">Топ-3</span>
+              <span class="plat-pill plat-facebook">Facebook</span>
+              <span class="term-pill">1 мес уточнить утром</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="03" data-share-id="apt-03" title="Скопировать ссылку на #03" aria-label="Скопировать ссылку на #03"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="fb-an-thuong-20" data-fav-num="03" aria-pressed="false" aria-label="В избранное: #03">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря · An Thuong / An Hai</div>
           <h2 class="prop-name">1BR · An Thượng 20</h2>
           <p class="address">An Thượng 20, An Hải / Mỹ An (рядом с пляжем)</p>
         </div>
@@ -1013,6 +1521,10 @@
       </div>
     </article>
     <article class="card card-fav"
+      id="apt-04"
+      data-idx="3"
+      data-num="04"
+      data-short="56 An Hải Đông"
       data-section="main"
       data-platform="nhatot"
       data-zone="sea"
@@ -1023,24 +1535,33 @@
       data-term="false"
       data-slug="nhatot-an-hai-dong-14m">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="3" data-photo="0" aria-label="Открыть галерею Spacious 2BR · 56 An Hải Đông 1">
-          <img src="photos/nhatot-an-hai-dong-14m/03.jpg" alt="Spacious 2BR · 56 An Hải Đông 1 — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="3" data-photo="1" aria-label="Spacious 2BR · 56 An Hải Đông 1 — фото 2"><img src="photos/nhatot-an-hai-dong-14m/01.jpg" alt="Spacious 2BR · 56 An Hải Đông 1 интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="3" data-photo="2" aria-label="Spacious 2BR · 56 An Hải Đông 1 — фото 3"><img src="photos/nhatot-an-hai-dong-14m/04.jpg" alt="Spacious 2BR · 56 An Hải Đông 1 интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="3" data-photo="3" aria-label="Spacious 2BR · 56 An Hải Đông 1 — фото 4"><img src="photos/nhatot-an-hai-dong-14m/02.jpg" alt="Spacious 2BR · 56 An Hải Đông 1 интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="3">
+          <div class="carousel-track" data-prop="3" tabindex="0" aria-label="Фотографии Spacious 2BR · 56 An Hải Đông 1">
+            <button class="carousel-slide" type="button" data-prop="3" data-photo="0" aria-label="Spacious 2BR · 56 An Hải Đông 1 — фото 1 из 4"><img src="photos/nhatot-an-hai-dong-14m/03.jpg" alt="Spacious 2BR · 56 An Hải Đông 1 — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="3" data-photo="1" aria-label="Spacious 2BR · 56 An Hải Đông 1 — фото 2 из 4"><img src="photos/nhatot-an-hai-dong-14m/01.jpg" alt="Spacious 2BR · 56 An Hải Đông 1 — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="3" data-photo="2" aria-label="Spacious 2BR · 56 An Hải Đông 1 — фото 3 из 4"><img src="photos/nhatot-an-hai-dong-14m/04.jpg" alt="Spacious 2BR · 56 An Hải Đông 1 — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="3" data-photo="3" aria-label="Spacious 2BR · 56 An Hải Đông 1 — фото 4 из 4"><img src="photos/nhatot-an-hai-dong-14m/02.jpg" alt="Spacious 2BR · 56 An Hải Đông 1 — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="3">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">04</span>
-            <span class="badge-fav">Топ-4</span>
-            <span class="plat-pill plat-nhatot">Nhatot</span>
-            <span class="term-pill">1 мес уточнить утром</span>
-            <span class="zone-pill">У моря · An Hải Đông (8 мин Ми Кхе)</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#04</span>
+              <span class="badge-fav">Топ-4</span>
+              <span class="plat-pill plat-nhatot">Nhatot</span>
+              <span class="term-pill">1 мес уточнить утром</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="04" data-share-id="apt-04" title="Скопировать ссылку на #04" aria-label="Скопировать ссылку на #04"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="nhatot-an-hai-dong-14m" data-fav-num="04" aria-pressed="false" aria-label="В избранное: #04">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря · An Hải Đông (8 мин Ми Кхе)</div>
           <h2 class="prop-name">Spacious 2BR · 56 An Hải Đông 1</h2>
           <p class="address">56 An Hải Đông 1, Sơn Trà (рядом с Nguyễn Văn Thoại)</p>
         </div>
@@ -1077,6 +1598,10 @@
       </div>
     </article>
     <article class="card card-fav"
+      id="apt-05"
+      data-idx="4"
+      data-num="05"
+      data-short="Salamander"
       data-section="main"
       data-platform="booking"
       data-zone="sea"
@@ -1087,24 +1612,33 @@
       data-term="true"
       data-slug="salamander">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="4" data-photo="0" aria-label="Открыть галерею Salamander Apartment Hotel">
-          <img src="photos/salamander/04.jpg" alt="Salamander Apartment Hotel — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="4" data-photo="1" aria-label="Salamander Apartment Hotel — фото 2"><img src="photos/salamander/02.jpg" alt="Salamander Apartment Hotel интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="4" data-photo="2" aria-label="Salamander Apartment Hotel — фото 3"><img src="photos/salamander/03.jpg" alt="Salamander Apartment Hotel интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="4" data-photo="3" aria-label="Salamander Apartment Hotel — фото 4"><img src="photos/salamander/01.jpg" alt="Salamander Apartment Hotel интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="4">
+          <div class="carousel-track" data-prop="4" tabindex="0" aria-label="Фотографии Salamander Apartment Hotel">
+            <button class="carousel-slide" type="button" data-prop="4" data-photo="0" aria-label="Salamander Apartment Hotel — фото 1 из 4"><img src="photos/salamander/04.jpg" alt="Salamander Apartment Hotel — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="4" data-photo="1" aria-label="Salamander Apartment Hotel — фото 2 из 4"><img src="photos/salamander/02.jpg" alt="Salamander Apartment Hotel — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="4" data-photo="2" aria-label="Salamander Apartment Hotel — фото 3 из 4"><img src="photos/salamander/03.jpg" alt="Salamander Apartment Hotel — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="4" data-photo="3" aria-label="Salamander Apartment Hotel — фото 4 из 4"><img src="photos/salamander/01.jpg" alt="Salamander Apartment Hotel — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="4">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">05</span>
-            <span class="badge-fav">Топ-5</span>
-            <span class="plat-pill plat-booking">Booking</span>
-            <span class="term-pill term-ok">1 мес · всё включено</span>
-            <span class="zone-pill">У моря · An Hải (700 м Ми Кхе)</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#05</span>
+              <span class="badge-fav">Топ-5</span>
+              <span class="plat-pill plat-booking">Booking</span>
+              <span class="term-pill term-ok">1 мес · всё включено</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="05" data-share-id="apt-05" title="Скопировать ссылку на #05" aria-label="Скопировать ссылку на #05"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="salamander" data-fav-num="05" aria-pressed="false" aria-label="В избранное: #05">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря · An Hải (700 м Ми Кхе)</div>
           <h2 class="prop-name">Salamander Apartment Hotel</h2>
           <p class="address">Lê Thước, An Hải (700 м до пляжа Ми Кхе)</p>
         </div>
@@ -1141,6 +1675,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-06"
+      data-idx="5"
+      data-num="06"
+      data-short="An Trung Đông 7"
       data-section="main"
       data-platform="telegram"
       data-zone="sea"
@@ -1151,24 +1689,33 @@
       data-term="true"
       data-slug="tg-an-trung-dong-14dec">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="5" data-photo="0" aria-label="Открыть галерею Studio · An Trung Đông 7">
-          <img src="photos/tg-an-trung-dong-14dec/02.jpg" alt="Studio · An Trung Đông 7 — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="5" data-photo="1" aria-label="Studio · An Trung Đông 7 — фото 2"><img src="photos/tg-an-trung-dong-14dec/04.jpg" alt="Studio · An Trung Đông 7 интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="5" data-photo="2" aria-label="Studio · An Trung Đông 7 — фото 3"><img src="photos/tg-an-trung-dong-14dec/03.jpg" alt="Studio · An Trung Đông 7 интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="5" data-photo="3" aria-label="Studio · An Trung Đông 7 — фото 4"><img src="photos/tg-an-trung-dong-14dec/01.jpg" alt="Studio · An Trung Đông 7 интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="5">
+          <div class="carousel-track" data-prop="5" tabindex="0" aria-label="Фотографии Studio · An Trung Đông 7">
+            <button class="carousel-slide" type="button" data-prop="5" data-photo="0" aria-label="Studio · An Trung Đông 7 — фото 1 из 4"><img src="photos/tg-an-trung-dong-14dec/02.jpg" alt="Studio · An Trung Đông 7 — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="5" data-photo="1" aria-label="Studio · An Trung Đông 7 — фото 2 из 4"><img src="photos/tg-an-trung-dong-14dec/04.jpg" alt="Studio · An Trung Đông 7 — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="5" data-photo="2" aria-label="Studio · An Trung Đông 7 — фото 3 из 4"><img src="photos/tg-an-trung-dong-14dec/03.jpg" alt="Studio · An Trung Đông 7 — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="5" data-photo="3" aria-label="Studio · An Trung Đông 7 — фото 4 из 4"><img src="photos/tg-an-trung-dong-14dec/01.jpg" alt="Studio · An Trung Đông 7 — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="5">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">06</span>
-            
-            <span class="plat-pill plat-telegram">Telegram</span>
-            <span class="term-pill term-ok">свободна ровно 14.12</span>
-            <span class="zone-pill">У моря / река · Sơn Trà / An Hải</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#06</span>
+              
+              <span class="plat-pill plat-telegram">Telegram</span>
+              <span class="term-pill term-ok">свободна ровно 14.12</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="06" data-share-id="apt-06" title="Скопировать ссылку на #06" aria-label="Скопировать ссылку на #06"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="tg-an-trung-dong-14dec" data-fav-num="06" aria-pressed="false" aria-label="В избранное: #06">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря / река · Sơn Trà / An Hải</div>
           <h2 class="prop-name">Studio · An Trung Đông 7</h2>
           <p class="address">An Trung Đông 7, Sơn Trà (5–7 мин до моря)</p>
         </div>
@@ -1205,6 +1752,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-07"
+      data-idx="6"
+      data-num="07"
+      data-short="An Thượng 36"
       data-section="main"
       data-platform="facebook"
       data-zone="sea"
@@ -1215,24 +1766,33 @@
       data-term="false"
       data-slug="fb-an-thuong-36">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="6" data-photo="0" aria-label="Открыть галерею 1BR · An Thượng 36 (6 этаж R602)">
-          <img src="photos/fb-an-thuong-36/04.jpg" alt="1BR · An Thượng 36 (6 этаж R602) — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="6" data-photo="1" aria-label="1BR · An Thượng 36 (6 этаж R602) — фото 2"><img src="photos/fb-an-thuong-36/01.jpg" alt="1BR · An Thượng 36 (6 этаж R602) интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="6" data-photo="2" aria-label="1BR · An Thượng 36 (6 этаж R602) — фото 3"><img src="photos/fb-an-thuong-36/03.jpg" alt="1BR · An Thượng 36 (6 этаж R602) интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="6" data-photo="3" aria-label="1BR · An Thượng 36 (6 этаж R602) — фото 4"><img src="photos/fb-an-thuong-36/02.jpg" alt="1BR · An Thượng 36 (6 этаж R602) интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="6">
+          <div class="carousel-track" data-prop="6" tabindex="0" aria-label="Фотографии 1BR · An Thượng 36 (6 этаж R602)">
+            <button class="carousel-slide" type="button" data-prop="6" data-photo="0" aria-label="1BR · An Thượng 36 (6 этаж R602) — фото 1 из 4"><img src="photos/fb-an-thuong-36/04.jpg" alt="1BR · An Thượng 36 (6 этаж R602) — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="6" data-photo="1" aria-label="1BR · An Thượng 36 (6 этаж R602) — фото 2 из 4"><img src="photos/fb-an-thuong-36/01.jpg" alt="1BR · An Thượng 36 (6 этаж R602) — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="6" data-photo="2" aria-label="1BR · An Thượng 36 (6 этаж R602) — фото 3 из 4"><img src="photos/fb-an-thuong-36/03.jpg" alt="1BR · An Thượng 36 (6 этаж R602) — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="6" data-photo="3" aria-label="1BR · An Thượng 36 (6 этаж R602) — фото 4 из 4"><img src="photos/fb-an-thuong-36/02.jpg" alt="1BR · An Thượng 36 (6 этаж R602) — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="6">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">07</span>
-            
-            <span class="plat-pill plat-facebook">Facebook</span>
-            <span class="term-pill">1 мес уточнить утром</span>
-            <span class="zone-pill">У моря · An Thuong (300 м пляж)</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#07</span>
+              
+              <span class="plat-pill plat-facebook">Facebook</span>
+              <span class="term-pill">1 мес уточнить утром</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="07" data-share-id="apt-07" title="Скопировать ссылку на #07" aria-label="Скопировать ссылку на #07"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="fb-an-thuong-36" data-fav-num="07" aria-pressed="false" aria-label="В избранное: #07">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря · An Thuong (300 м пляж)</div>
           <h2 class="prop-name">1BR · An Thượng 36 (6 этаж R602)</h2>
           <p class="address">An Thượng 36, 6 этаж R602 (300 м до пляжа Ми Ан)</p>
         </div>
@@ -1269,6 +1829,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-08"
+      data-idx="7"
+      data-num="08"
+      data-short="Châu Thị Vĩnh"
       data-section="main"
       data-platform="telegram"
       data-zone="sea"
@@ -1279,24 +1843,33 @@
       data-term="false"
       data-slug="tg-extra-chau-thi-vinh-te">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="7" data-photo="0" aria-label="Открыть галерею Bright 1BR · Châu Thị Vĩnh Tế (R101/201)">
-          <img src="photos/tg-extra-chau-thi-vinh-te/02.jpg" alt="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="7" data-photo="1" aria-label="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) — фото 2"><img src="photos/tg-extra-chau-thi-vinh-te/03.jpg" alt="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="7" data-photo="2" aria-label="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) — фото 3"><img src="photos/tg-extra-chau-thi-vinh-te/01.jpg" alt="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="7" data-photo="3" aria-label="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) — фото 4"><img src="photos/tg-extra-chau-thi-vinh-te/04.jpg" alt="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="7">
+          <div class="carousel-track" data-prop="7" tabindex="0" aria-label="Фотографии Bright 1BR · Châu Thị Vĩnh Tế (R101/201)">
+            <button class="carousel-slide" type="button" data-prop="7" data-photo="0" aria-label="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) — фото 1 из 4"><img src="photos/tg-extra-chau-thi-vinh-te/02.jpg" alt="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="7" data-photo="1" aria-label="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) — фото 2 из 4"><img src="photos/tg-extra-chau-thi-vinh-te/03.jpg" alt="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="7" data-photo="2" aria-label="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) — фото 3 из 4"><img src="photos/tg-extra-chau-thi-vinh-te/01.jpg" alt="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="7" data-photo="3" aria-label="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) — фото 4 из 4"><img src="photos/tg-extra-chau-thi-vinh-te/04.jpg" alt="Bright 1BR · Châu Thị Vĩnh Tế (R101/201) — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="7">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">08</span>
-            
-            <span class="plat-pill plat-telegram">Telegram</span>
-            <span class="term-pill">1 мес уточнить утром</span>
-            <span class="zone-pill">У моря · Mỹ An (Châu Thị Vĩnh Tế)</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#08</span>
+              
+              <span class="plat-pill plat-telegram">Telegram</span>
+              <span class="term-pill">1 мес уточнить утром</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="08" data-share-id="apt-08" title="Скопировать ссылку на #08" aria-label="Скопировать ссылку на #08"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="tg-extra-chau-thi-vinh-te" data-fav-num="08" aria-pressed="false" aria-label="В избранное: #08">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря · Mỹ An (Châu Thị Vĩnh Tế)</div>
           <h2 class="prop-name">Bright 1BR · Châu Thị Vĩnh Tế (R101/201)</h2>
           <p class="address">Châu Thị Vĩnh Tế, Mỹ An (рядом с пляжем Ми Кхе)</p>
         </div>
@@ -1333,6 +1906,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-09"
+      data-idx="8"
+      data-num="09"
+      data-short="2BR High Floor"
       data-section="main"
       data-platform="nhatot"
       data-zone="sea"
@@ -1343,24 +1920,33 @@
       data-term="false"
       data-slug="nhatot-an-hai-bac-13m">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="8" data-photo="0" aria-label="Открыть галерею 2BR High Floor · Ho Nghinh Park">
-          <img src="photos/nhatot-an-hai-bac-13m/03.jpg" alt="2BR High Floor · Ho Nghinh Park — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="8" data-photo="1" aria-label="2BR High Floor · Ho Nghinh Park — фото 2"><img src="photos/nhatot-an-hai-bac-13m/01.jpg" alt="2BR High Floor · Ho Nghinh Park интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="8" data-photo="2" aria-label="2BR High Floor · Ho Nghinh Park — фото 3"><img src="photos/nhatot-an-hai-bac-13m/04.jpg" alt="2BR High Floor · Ho Nghinh Park интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="8" data-photo="3" aria-label="2BR High Floor · Ho Nghinh Park — фото 4"><img src="photos/nhatot-an-hai-bac-13m/02.jpg" alt="2BR High Floor · Ho Nghinh Park интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="8">
+          <div class="carousel-track" data-prop="8" tabindex="0" aria-label="Фотографии 2BR High Floor · Ho Nghinh Park">
+            <button class="carousel-slide" type="button" data-prop="8" data-photo="0" aria-label="2BR High Floor · Ho Nghinh Park — фото 1 из 4"><img src="photos/nhatot-an-hai-bac-13m/03.jpg" alt="2BR High Floor · Ho Nghinh Park — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="8" data-photo="1" aria-label="2BR High Floor · Ho Nghinh Park — фото 2 из 4"><img src="photos/nhatot-an-hai-bac-13m/01.jpg" alt="2BR High Floor · Ho Nghinh Park — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="8" data-photo="2" aria-label="2BR High Floor · Ho Nghinh Park — фото 3 из 4"><img src="photos/nhatot-an-hai-bac-13m/04.jpg" alt="2BR High Floor · Ho Nghinh Park — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="8" data-photo="3" aria-label="2BR High Floor · Ho Nghinh Park — фото 4 из 4"><img src="photos/nhatot-an-hai-bac-13m/02.jpg" alt="2BR High Floor · Ho Nghinh Park — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="8">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">09</span>
-            
-            <span class="plat-pill plat-nhatot">Nhatot</span>
-            <span class="term-pill">1 мес уточнить утром</span>
-            <span class="zone-pill">У моря · An Hải Bắc (у парка)</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#09</span>
+              
+              <span class="plat-pill plat-nhatot">Nhatot</span>
+              <span class="term-pill">1 мес уточнить утром</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="09" data-share-id="apt-09" title="Скопировать ссылку на #09" aria-label="Скопировать ссылку на #09"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="nhatot-an-hai-bac-13m" data-fav-num="09" aria-pressed="false" aria-label="В избранное: #09">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря · An Hải Bắc (у парка)</div>
           <h2 class="prop-name">2BR High Floor · Ho Nghinh Park</h2>
           <p class="address">Đường Dương Trí Trạch, An Hải Bắc, Sơn Trà</p>
         </div>
@@ -1397,6 +1983,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-10"
+      data-idx="9"
+      data-num="10"
+      data-short="Modern 1BR с"
       data-section="main"
       data-platform="facebook"
       data-zone="sea"
@@ -1407,24 +1997,33 @@
       data-term="false"
       data-slug="fb-1br-13m">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="9" data-photo="0" aria-label="Открыть галерею Modern 1BR с бассейном · Châu Thị Vĩnh Tế">
-          <img src="photos/fb-1br-13m/04.jpg" alt="Modern 1BR с бассейном · Châu Thị Vĩnh Tế — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="9" data-photo="1" aria-label="Modern 1BR с бассейном · Châu Thị Vĩnh Tế — фото 2"><img src="photos/fb-1br-13m/01.jpg" alt="Modern 1BR с бассейном · Châu Thị Vĩnh Tế интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="9" data-photo="2" aria-label="Modern 1BR с бассейном · Châu Thị Vĩnh Tế — фото 3"><img src="photos/fb-1br-13m/02.jpg" alt="Modern 1BR с бассейном · Châu Thị Vĩnh Tế интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="9" data-photo="3" aria-label="Modern 1BR с бассейном · Châu Thị Vĩnh Tế — фото 4"><img src="photos/fb-1br-13m/03.jpg" alt="Modern 1BR с бассейном · Châu Thị Vĩnh Tế интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="9">
+          <div class="carousel-track" data-prop="9" tabindex="0" aria-label="Фотографии Modern 1BR с бассейном · Châu Thị Vĩnh Tế">
+            <button class="carousel-slide" type="button" data-prop="9" data-photo="0" aria-label="Modern 1BR с бассейном · Châu Thị Vĩnh Tế — фото 1 из 4"><img src="photos/fb-1br-13m/04.jpg" alt="Modern 1BR с бассейном · Châu Thị Vĩnh Tế — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="9" data-photo="1" aria-label="Modern 1BR с бассейном · Châu Thị Vĩnh Tế — фото 2 из 4"><img src="photos/fb-1br-13m/01.jpg" alt="Modern 1BR с бассейном · Châu Thị Vĩnh Tế — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="9" data-photo="2" aria-label="Modern 1BR с бассейном · Châu Thị Vĩnh Tế — фото 3 из 4"><img src="photos/fb-1br-13m/02.jpg" alt="Modern 1BR с бассейном · Châu Thị Vĩnh Tế — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="9" data-photo="3" aria-label="Modern 1BR с бассейном · Châu Thị Vĩnh Tế — фото 4 из 4"><img src="photos/fb-1br-13m/03.jpg" alt="Modern 1BR с бассейном · Châu Thị Vĩnh Tế — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="9">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">10</span>
-            
-            <span class="plat-pill plat-facebook">Facebook</span>
-            <span class="term-pill">1 мес уточнить утром</span>
-            <span class="zone-pill">У моря · My An (Châu Thị Vĩnh Tế)</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#10</span>
+              
+              <span class="plat-pill plat-facebook">Facebook</span>
+              <span class="term-pill">1 мес уточнить утром</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="10" data-share-id="apt-10" title="Скопировать ссылку на #10" aria-label="Скопировать ссылку на #10"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="fb-1br-13m" data-fav-num="10" aria-pressed="false" aria-label="В избранное: #10">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря · My An (Châu Thị Vĩnh Tế)</div>
           <h2 class="prop-name">Modern 1BR с бассейном · Châu Thị Vĩnh Tế</h2>
           <p class="address">Châu Thị Vĩnh Tế, Mỹ An, Ngũ Hành Sơn</p>
         </div>
@@ -1461,6 +2060,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-11"
+      data-idx="10"
+      data-num="11"
+      data-short="Châu Thị Vĩnh"
       data-section="main"
       data-platform="facebook"
       data-zone="sea"
@@ -1471,24 +2074,33 @@
       data-term="false"
       data-slug="fb-my-an-luxury">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="10" data-photo="0" aria-label="Открыть галерею Luxury 1BR · Châu Thị Vĩnh Tế">
-          <img src="photos/fb-my-an-luxury/03.jpg" alt="Luxury 1BR · Châu Thị Vĩnh Tế — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="10" data-photo="1" aria-label="Luxury 1BR · Châu Thị Vĩnh Tế — фото 2"><img src="photos/fb-my-an-luxury/01.jpg" alt="Luxury 1BR · Châu Thị Vĩnh Tế интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="10" data-photo="2" aria-label="Luxury 1BR · Châu Thị Vĩnh Tế — фото 3"><img src="photos/fb-my-an-luxury/04.jpg" alt="Luxury 1BR · Châu Thị Vĩnh Tế интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="10" data-photo="3" aria-label="Luxury 1BR · Châu Thị Vĩnh Tế — фото 4"><img src="photos/fb-my-an-luxury/02.jpg" alt="Luxury 1BR · Châu Thị Vĩnh Tế интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="10">
+          <div class="carousel-track" data-prop="10" tabindex="0" aria-label="Фотографии Luxury 1BR · Châu Thị Vĩnh Tế">
+            <button class="carousel-slide" type="button" data-prop="10" data-photo="0" aria-label="Luxury 1BR · Châu Thị Vĩnh Tế — фото 1 из 4"><img src="photos/fb-my-an-luxury/03.jpg" alt="Luxury 1BR · Châu Thị Vĩnh Tế — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="10" data-photo="1" aria-label="Luxury 1BR · Châu Thị Vĩnh Tế — фото 2 из 4"><img src="photos/fb-my-an-luxury/01.jpg" alt="Luxury 1BR · Châu Thị Vĩnh Tế — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="10" data-photo="2" aria-label="Luxury 1BR · Châu Thị Vĩnh Tế — фото 3 из 4"><img src="photos/fb-my-an-luxury/04.jpg" alt="Luxury 1BR · Châu Thị Vĩnh Tế — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="10" data-photo="3" aria-label="Luxury 1BR · Châu Thị Vĩnh Tế — фото 4 из 4"><img src="photos/fb-my-an-luxury/02.jpg" alt="Luxury 1BR · Châu Thị Vĩnh Tế — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="10">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">11</span>
-            
-            <span class="plat-pill plat-facebook">Facebook</span>
-            <span class="term-pill">1 мес уточнить утром</span>
-            <span class="zone-pill">У моря · My An / An Thuong</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#11</span>
+              
+              <span class="plat-pill plat-facebook">Facebook</span>
+              <span class="term-pill">1 мес уточнить утром</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="11" data-share-id="apt-11" title="Скопировать ссылку на #11" aria-label="Скопировать ссылку на #11"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="fb-my-an-luxury" data-fav-num="11" aria-pressed="false" aria-label="В избранное: #11">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря · My An / An Thuong</div>
           <h2 class="prop-name">Luxury 1BR · Châu Thị Vĩnh Tế</h2>
           <p class="address">Châu Thị Vĩnh Tế, Mỹ An (тихая часть улицы)</p>
         </div>
@@ -1525,6 +2137,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-12"
+      data-idx="11"
+      data-num="12"
+      data-short="Ami Mountain"
       data-section="main"
       data-platform="airbnb"
       data-zone="sea"
@@ -1535,24 +2151,33 @@
       data-term="true"
       data-slug="airbnb-ami-mountain-sea">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="11" data-photo="0" aria-label="Открыть галерею Ami Mountain Sea Da Nang 3">
-          <img src="photos/airbnb-ami-mountain-sea/02.jpg" alt="Ami Mountain Sea Da Nang 3 — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="11" data-photo="1" aria-label="Ami Mountain Sea Da Nang 3 — фото 2"><img src="photos/airbnb-ami-mountain-sea/03.jpg" alt="Ami Mountain Sea Da Nang 3 интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="11" data-photo="2" aria-label="Ami Mountain Sea Da Nang 3 — фото 3"><img src="photos/airbnb-ami-mountain-sea/04.jpg" alt="Ami Mountain Sea Da Nang 3 интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="11" data-photo="3" aria-label="Ami Mountain Sea Da Nang 3 — фото 4"><img src="photos/airbnb-ami-mountain-sea/01.jpg" alt="Ami Mountain Sea Da Nang 3 интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="11">
+          <div class="carousel-track" data-prop="11" tabindex="0" aria-label="Фотографии Ami Mountain Sea Da Nang 3">
+            <button class="carousel-slide" type="button" data-prop="11" data-photo="0" aria-label="Ami Mountain Sea Da Nang 3 — фото 1 из 4"><img src="photos/airbnb-ami-mountain-sea/02.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="11" data-photo="1" aria-label="Ami Mountain Sea Da Nang 3 — фото 2 из 4"><img src="photos/airbnb-ami-mountain-sea/03.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="11" data-photo="2" aria-label="Ami Mountain Sea Da Nang 3 — фото 3 из 4"><img src="photos/airbnb-ami-mountain-sea/04.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="11" data-photo="3" aria-label="Ami Mountain Sea Da Nang 3 — фото 4 из 4"><img src="photos/airbnb-ami-mountain-sea/01.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="11">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">12</span>
-            
-            <span class="plat-pill plat-airbnb">Airbnb</span>
-            <span class="term-pill term-ok">14.12–14.01 · всё включено</span>
-            <span class="zone-pill">У моря · Sơn Trà (тихий переулок)</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#12</span>
+              
+              <span class="plat-pill plat-airbnb">Airbnb</span>
+              <span class="term-pill term-ok">14.12–14.01 · всё включено</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="12" data-share-id="apt-12" title="Скопировать ссылку на #12" aria-label="Скопировать ссылку на #12"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="airbnb-ami-mountain-sea" data-fav-num="12" aria-pressed="false" aria-label="В избранное: #12">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря · Sơn Trà (тихий переулок)</div>
           <h2 class="prop-name">Ami Mountain Sea Da Nang 3</h2>
           <p class="address">Sơn Trà (~10 мин пешком до пляжа Phạm Văn Đồng)</p>
         </div>
@@ -1589,6 +2214,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-13"
+      data-idx="12"
+      data-num="13"
+      data-short="Dang Nguyen"
       data-section="main"
       data-platform="telegram"
       data-zone="sea"
@@ -1599,24 +2228,33 @@
       data-term="false"
       data-slug="tg-extra-an-thuong-3">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="12" data-photo="0" aria-label="Открыть галерею Cozy 1BR · Dang Nguyen (An Thượng 3)">
-          <img src="photos/tg-extra-an-thuong-3/03.jpg" alt="Cozy 1BR · Dang Nguyen (An Thượng 3) — главный кадр" loading="eager">
-          <span class="photo-count">3 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="12" data-photo="1" aria-label="Cozy 1BR · Dang Nguyen (An Thượng 3) — фото 2"><img src="photos/tg-extra-an-thuong-3/02.jpg" alt="Cozy 1BR · Dang Nguyen (An Thượng 3) интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="12" data-photo="2" aria-label="Cozy 1BR · Dang Nguyen (An Thượng 3) — фото 3"><img src="photos/tg-extra-an-thuong-3/01.jpg" alt="Cozy 1BR · Dang Nguyen (An Thượng 3) интерьер 3" loading="lazy"></button>
+        <div class="carousel" data-prop="12">
+          <div class="carousel-track" data-prop="12" tabindex="0" aria-label="Фотографии Cozy 1BR · Dang Nguyen (An Thượng 3)">
+            <button class="carousel-slide" type="button" data-prop="12" data-photo="0" aria-label="Cozy 1BR · Dang Nguyen (An Thượng 3) — фото 1 из 3"><img src="photos/tg-extra-an-thuong-3/03.jpg" alt="Cozy 1BR · Dang Nguyen (An Thượng 3) — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="12" data-photo="1" aria-label="Cozy 1BR · Dang Nguyen (An Thượng 3) — фото 2 из 3"><img src="photos/tg-extra-an-thuong-3/02.jpg" alt="Cozy 1BR · Dang Nguyen (An Thượng 3) — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="12" data-photo="2" aria-label="Cozy 1BR · Dang Nguyen (An Thượng 3) — фото 3 из 3"><img src="photos/tg-extra-an-thuong-3/01.jpg" alt="Cozy 1BR · Dang Nguyen (An Thượng 3) — фото 3" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="12">1 / 3</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">13</span>
-            
-            <span class="plat-pill plat-telegram">Telegram</span>
-            <span class="term-pill">спеццена 1-й мес · уточнить</span>
-            <span class="zone-pill">У моря · An Thượng 3</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#13</span>
+              
+              <span class="plat-pill plat-telegram">Telegram</span>
+              <span class="term-pill">спеццена 1-й мес · уточнить</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="13" data-share-id="apt-13" title="Скопировать ссылку на #13" aria-label="Скопировать ссылку на #13"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="tg-extra-an-thuong-3" data-fav-num="13" aria-pressed="false" aria-label="В избранное: #13">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря · An Thượng 3</div>
           <h2 class="prop-name">Cozy 1BR · Dang Nguyen (An Thượng 3)</h2>
           <p class="address">An Thượng 3, Mỹ An (сердце района у моря)</p>
         </div>
@@ -1653,6 +2291,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-14"
+      data-idx="13"
+      data-num="14"
+      data-short="Han Riverfront"
       data-section="main"
       data-platform="booking"
       data-zone="sea"
@@ -1663,24 +2305,33 @@
       data-term="true"
       data-slug="han-riverfront">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="13" data-photo="0" aria-label="Открыть галерею Han Riverfront Euro Villa Apt">
-          <img src="photos/han-riverfront/01.jpg" alt="Han Riverfront Euro Villa Apt — главный кадр" loading="eager">
-          <span class="photo-count">3 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="13" data-photo="1" aria-label="Han Riverfront Euro Villa Apt — фото 2"><img src="photos/han-riverfront/02.jpg" alt="Han Riverfront Euro Villa Apt интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="13" data-photo="2" aria-label="Han Riverfront Euro Villa Apt — фото 3"><img src="photos/han-riverfront/03.jpg" alt="Han Riverfront Euro Villa Apt интерьер 3" loading="lazy"></button>
+        <div class="carousel" data-prop="13">
+          <div class="carousel-track" data-prop="13" tabindex="0" aria-label="Фотографии Han Riverfront Euro Villa Apt">
+            <button class="carousel-slide" type="button" data-prop="13" data-photo="0" aria-label="Han Riverfront Euro Villa Apt — фото 1 из 3"><img src="photos/han-riverfront/01.jpg" alt="Han Riverfront Euro Villa Apt — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="13" data-photo="1" aria-label="Han Riverfront Euro Villa Apt — фото 2 из 3"><img src="photos/han-riverfront/02.jpg" alt="Han Riverfront Euro Villa Apt — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="13" data-photo="2" aria-label="Han Riverfront Euro Villa Apt — фото 3 из 3"><img src="photos/han-riverfront/03.jpg" alt="Han Riverfront Euro Villa Apt — фото 3" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="13">1 / 3</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">14</span>
-            
-            <span class="plat-pill plat-booking">Booking</span>
-            <span class="term-pill term-ok">1 мес · отмена до 13.12</span>
-            <span class="zone-pill">У моря / река · An Hải</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#14</span>
+              
+              <span class="plat-pill plat-booking">Booking</span>
+              <span class="term-pill term-ok">1 мес · отмена до 13.12</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="14" data-share-id="apt-14" title="Скопировать ссылку на #14" aria-label="Скопировать ссылку на #14"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="han-riverfront" data-fav-num="14" aria-pressed="false" aria-label="В избранное: #14">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря / река · An Hải</div>
           <h2 class="prop-name">Han Riverfront Euro Villa Apt</h2>
           <p class="address">Hoa Hồng 1, An Hải (у Monarchy, 2,3 км до Ми Кхе)</p>
         </div>
@@ -1717,6 +2368,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-15"
+      data-idx="14"
+      data-num="15"
+      data-short="Golden Bay"
       data-section="main"
       data-platform="airbnb"
       data-zone="sea"
@@ -1727,24 +2382,33 @@
       data-term="true"
       data-slug="airbnb-golden-bay-inf">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="14" data-photo="0" aria-label="Открыть галерею Golden Bay High-Floor Studio">
-          <img src="photos/airbnb-golden-bay-inf/03.jpg" alt="Golden Bay High-Floor Studio — главный кадр" loading="eager">
-          <span class="photo-count">3 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="14" data-photo="1" aria-label="Golden Bay High-Floor Studio — фото 2"><img src="photos/airbnb-golden-bay-inf/02.jpg" alt="Golden Bay High-Floor Studio интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="14" data-photo="2" aria-label="Golden Bay High-Floor Studio — фото 3"><img src="photos/airbnb-golden-bay-inf/01.jpg" alt="Golden Bay High-Floor Studio интерьер 3" loading="lazy"></button>
+        <div class="carousel" data-prop="14">
+          <div class="carousel-track" data-prop="14" tabindex="0" aria-label="Фотографии Golden Bay High-Floor Studio">
+            <button class="carousel-slide" type="button" data-prop="14" data-photo="0" aria-label="Golden Bay High-Floor Studio — фото 1 из 3"><img src="photos/airbnb-golden-bay-inf/03.jpg" alt="Golden Bay High-Floor Studio — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="14" data-photo="1" aria-label="Golden Bay High-Floor Studio — фото 2 из 3"><img src="photos/airbnb-golden-bay-inf/02.jpg" alt="Golden Bay High-Floor Studio — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="14" data-photo="2" aria-label="Golden Bay High-Floor Studio — фото 3 из 3"><img src="photos/airbnb-golden-bay-inf/01.jpg" alt="Golden Bay High-Floor Studio — фото 3" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="14">1 / 3</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">15</span>
-            
-            <span class="plat-pill plat-airbnb">Airbnb</span>
-            <span class="term-pill term-ok">14.12–14.01 · депозит 3 млн</span>
-            <span class="zone-pill">У моря · Sơn Trà (Golden Bay)</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#15</span>
+              
+              <span class="plat-pill plat-airbnb">Airbnb</span>
+              <span class="term-pill term-ok">14.12–14.01 · депозит 3 млн</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="15" data-share-id="apt-15" title="Скопировать ссылку на #15" aria-label="Скопировать ссылку на #15"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="airbnb-golden-bay-inf" data-fav-num="15" aria-pressed="false" aria-label="В избранное: #15">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря · Sơn Trà (Golden Bay)</div>
           <h2 class="prop-name">Golden Bay High-Floor Studio</h2>
           <p class="address">ЖК Golden Bay, Sơn Trà (высокий этаж, вид на залив)</p>
         </div>
@@ -1781,6 +2445,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-16"
+      data-idx="15"
+      data-num="16"
+      data-short="Nami by Hsuites"
       data-section="main"
       data-platform="booking"
       data-zone="sea"
@@ -1791,24 +2459,33 @@
       data-term="true"
       data-slug="nami-hsuites">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="15" data-photo="0" aria-label="Открыть галерею Nami by Hsuites">
-          <img src="photos/nami-hsuites/01.jpg" alt="Nami by Hsuites — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="15" data-photo="1" aria-label="Nami by Hsuites — фото 2"><img src="photos/nami-hsuites/02.jpg" alt="Nami by Hsuites интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="15" data-photo="2" aria-label="Nami by Hsuites — фото 3"><img src="photos/nami-hsuites/03.jpg" alt="Nami by Hsuites интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="15" data-photo="3" aria-label="Nami by Hsuites — фото 4"><img src="photos/nami-hsuites/04.jpg" alt="Nami by Hsuites интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="15">
+          <div class="carousel-track" data-prop="15" tabindex="0" aria-label="Фотографии Nami by Hsuites">
+            <button class="carousel-slide" type="button" data-prop="15" data-photo="0" aria-label="Nami by Hsuites — фото 1 из 4"><img src="photos/nami-hsuites/01.jpg" alt="Nami by Hsuites — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="15" data-photo="1" aria-label="Nami by Hsuites — фото 2 из 4"><img src="photos/nami-hsuites/02.jpg" alt="Nami by Hsuites — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="15" data-photo="2" aria-label="Nami by Hsuites — фото 3 из 4"><img src="photos/nami-hsuites/03.jpg" alt="Nami by Hsuites — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="15" data-photo="3" aria-label="Nami by Hsuites — фото 4 из 4"><img src="photos/nami-hsuites/04.jpg" alt="Nami by Hsuites — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="15">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">16</span>
-            
-            <span class="plat-pill plat-booking">Booking</span>
-            <span class="term-pill term-ok">1 мес · отмена до 13.12</span>
-            <span class="zone-pill">У моря · Bắc Mỹ An (тихий Kiệt)</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#16</span>
+              
+              <span class="plat-pill plat-booking">Booking</span>
+              <span class="term-pill term-ok">1 мес · отмена до 13.12</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="16" data-share-id="apt-16" title="Скопировать ссылку на #16" aria-label="Скопировать ссылку на #16"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="nami-hsuites" data-fav-num="16" aria-pressed="false" aria-label="В избранное: #16">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря · Bắc Mỹ An (тихий Kiệt)</div>
           <h2 class="prop-name">Nami by Hsuites</h2>
           <p class="address">Kiệt 486 Võ Nguyên Giáp, Ngũ Hành Sơn</p>
         </div>
@@ -1845,6 +2522,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-17"
+      data-idx="16"
+      data-num="17"
+      data-short="Khuê Mỹ Đông 12"
       data-section="main"
       data-platform="telegram"
       data-zone="sea"
@@ -1855,24 +2536,33 @@
       data-term="true"
       data-slug="tg-khue-my-cozy">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="16" data-photo="0" aria-label="Открыть галерею Cozy 1BR · Khuê Mỹ Đông 12">
-          <img src="photos/tg-khue-my-cozy/01.jpg" alt="Cozy 1BR · Khuê Mỹ Đông 12 — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="16" data-photo="1" aria-label="Cozy 1BR · Khuê Mỹ Đông 12 — фото 2"><img src="photos/tg-khue-my-cozy/04.jpg" alt="Cozy 1BR · Khuê Mỹ Đông 12 интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="16" data-photo="2" aria-label="Cozy 1BR · Khuê Mỹ Đông 12 — фото 3"><img src="photos/tg-khue-my-cozy/03.jpg" alt="Cozy 1BR · Khuê Mỹ Đông 12 интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="16" data-photo="3" aria-label="Cozy 1BR · Khuê Mỹ Đông 12 — фото 4"><img src="photos/tg-khue-my-cozy/02.jpg" alt="Cozy 1BR · Khuê Mỹ Đông 12 интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="16">
+          <div class="carousel-track" data-prop="16" tabindex="0" aria-label="Фотографии Cozy 1BR · Khuê Mỹ Đông 12">
+            <button class="carousel-slide" type="button" data-prop="16" data-photo="0" aria-label="Cozy 1BR · Khuê Mỹ Đông 12 — фото 1 из 4"><img src="photos/tg-khue-my-cozy/01.jpg" alt="Cozy 1BR · Khuê Mỹ Đông 12 — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="16" data-photo="1" aria-label="Cozy 1BR · Khuê Mỹ Đông 12 — фото 2 из 4"><img src="photos/tg-khue-my-cozy/04.jpg" alt="Cozy 1BR · Khuê Mỹ Đông 12 — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="16" data-photo="2" aria-label="Cozy 1BR · Khuê Mỹ Đông 12 — фото 3 из 4"><img src="photos/tg-khue-my-cozy/03.jpg" alt="Cozy 1BR · Khuê Mỹ Đông 12 — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="16" data-photo="3" aria-label="Cozy 1BR · Khuê Mỹ Đông 12 — фото 4 из 4"><img src="photos/tg-khue-my-cozy/02.jpg" alt="Cozy 1BR · Khuê Mỹ Đông 12 — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="16">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">17</span>
-            
-            <span class="plat-pill plat-telegram">Telegram</span>
-            <span class="term-pill term-ok">1 мес указан</span>
-            <span class="zone-pill">У моря · Khuê Mỹ (&lt; 1 км море)</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#17</span>
+              
+              <span class="plat-pill plat-telegram">Telegram</span>
+              <span class="term-pill term-ok">1 мес указан</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="17" data-share-id="apt-17" title="Скопировать ссылку на #17" aria-label="Скопировать ссылку на #17"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="tg-khue-my-cozy" data-fav-num="17" aria-pressed="false" aria-label="В избранное: #17">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря · Khuê Mỹ (&lt; 1 км море)</div>
           <h2 class="prop-name">Cozy 1BR · Khuê Mỹ Đông 12</h2>
           <p class="address">Khuê Mỹ Đông 12, Ngũ Hành Sơn (рядом пляж Бак Ми Ан)</p>
         </div>
@@ -1909,6 +2599,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-18"
+      data-idx="17"
+      data-num="18"
+      data-short="Seashine"
       data-section="main"
       data-platform="agoda"
       data-zone="sea"
@@ -1919,24 +2613,33 @@
       data-term="true"
       data-slug="agoda-seashine-my-khe">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="17" data-photo="0" aria-label="Открыть галерею Seashine Apartment">
-          <img src="photos/agoda-seashine-my-khe/04.jpg" alt="Seashine Apartment — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="17" data-photo="1" aria-label="Seashine Apartment — фото 2"><img src="photos/agoda-seashine-my-khe/02.jpg" alt="Seashine Apartment интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="17" data-photo="2" aria-label="Seashine Apartment — фото 3"><img src="photos/agoda-seashine-my-khe/03.jpg" alt="Seashine Apartment интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="17" data-photo="3" aria-label="Seashine Apartment — фото 4"><img src="photos/agoda-seashine-my-khe/01.jpg" alt="Seashine Apartment интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="17">
+          <div class="carousel-track" data-prop="17" tabindex="0" aria-label="Фотографии Seashine Apartment">
+            <button class="carousel-slide" type="button" data-prop="17" data-photo="0" aria-label="Seashine Apartment — фото 1 из 4"><img src="photos/agoda-seashine-my-khe/04.jpg" alt="Seashine Apartment — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="17" data-photo="1" aria-label="Seashine Apartment — фото 2 из 4"><img src="photos/agoda-seashine-my-khe/02.jpg" alt="Seashine Apartment — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="17" data-photo="2" aria-label="Seashine Apartment — фото 3 из 4"><img src="photos/agoda-seashine-my-khe/03.jpg" alt="Seashine Apartment — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="17" data-photo="3" aria-label="Seashine Apartment — фото 4 из 4"><img src="photos/agoda-seashine-my-khe/01.jpg" alt="Seashine Apartment — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="17">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">18</span>
-            
-            <span class="plat-pill plat-agoda">Agoda</span>
-            <span class="term-pill term-ok">14.12–14.01 · всё включено</span>
-            <span class="zone-pill">У моря · Phước Mỹ (550 м Ми Кхе)</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#18</span>
+              
+              <span class="plat-pill plat-agoda">Agoda</span>
+              <span class="term-pill term-ok">14.12–14.01 · всё включено</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="18" data-share-id="apt-18" title="Скопировать ссылку на #18" aria-label="Скопировать ссылку на #18"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="agoda-seashine-my-khe" data-fav-num="18" aria-pressed="false" aria-label="В избранное: #18">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря · Phước Mỹ (550 м Ми Кхе)</div>
           <h2 class="prop-name">Seashine Apartment</h2>
           <p class="address">95/9 Trần Duy Chiến, Phước Mỹ (550 м до Ми Кхе)</p>
         </div>
@@ -1973,6 +2676,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-19"
+      data-idx="18"
+      data-num="19"
+      data-short="Trần Viễn"
       data-section="main"
       data-platform="telegram"
       data-zone="quiet"
@@ -1983,24 +2690,33 @@
       data-term="false"
       data-slug="tg-tran-vien-1br">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="18" data-photo="0" aria-label="Открыть галерею Quiet 1BR · Trần Viễn">
-          <img src="photos/tg-tran-vien-1br/04.jpg" alt="Quiet 1BR · Trần Viễn — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="18" data-photo="1" aria-label="Quiet 1BR · Trần Viễn — фото 2"><img src="photos/tg-tran-vien-1br/03.jpg" alt="Quiet 1BR · Trần Viễn интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="18" data-photo="2" aria-label="Quiet 1BR · Trần Viễn — фото 3"><img src="photos/tg-tran-vien-1br/01.jpg" alt="Quiet 1BR · Trần Viễn интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="18" data-photo="3" aria-label="Quiet 1BR · Trần Viễn — фото 4"><img src="photos/tg-tran-vien-1br/02.jpg" alt="Quiet 1BR · Trần Viễn интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="18">
+          <div class="carousel-track" data-prop="18" tabindex="0" aria-label="Фотографии Quiet 1BR · Trần Viễn">
+            <button class="carousel-slide" type="button" data-prop="18" data-photo="0" aria-label="Quiet 1BR · Trần Viễn — фото 1 из 4"><img src="photos/tg-tran-vien-1br/04.jpg" alt="Quiet 1BR · Trần Viễn — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="18" data-photo="1" aria-label="Quiet 1BR · Trần Viễn — фото 2 из 4"><img src="photos/tg-tran-vien-1br/03.jpg" alt="Quiet 1BR · Trần Viễn — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="18" data-photo="2" aria-label="Quiet 1BR · Trần Viễn — фото 3 из 4"><img src="photos/tg-tran-vien-1br/01.jpg" alt="Quiet 1BR · Trần Viễn — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="18" data-photo="3" aria-label="Quiet 1BR · Trần Viễn — фото 4 из 4"><img src="photos/tg-tran-vien-1br/02.jpg" alt="Quiet 1BR · Trần Viễn — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="18">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">19</span>
-            
-            <span class="plat-pill plat-telegram">Telegram</span>
-            <span class="term-pill">1 мес уточнить утром</span>
-            <span class="zone-pill">Центр / Тише · жилой квартал Trần Viễn</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#19</span>
+              
+              <span class="plat-pill plat-telegram">Telegram</span>
+              <span class="term-pill">1 мес уточнить утром</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="19" data-share-id="apt-19" title="Скопировать ссылку на #19" aria-label="Скопировать ссылку на #19"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="tg-tran-vien-1br" data-fav-num="19" aria-pressed="false" aria-label="В избранное: #19">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">Центр / Тише · жилой квартал Trần Viễn</div>
           <h2 class="prop-name">Quiet 1BR · Trần Viễn</h2>
           <p class="address">Trần Viễn street, Đà Nẵng (точный пин в посте)</p>
         </div>
@@ -2037,6 +2753,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-20"
+      data-idx="19"
+      data-num="20"
+      data-short="Nguyễn Suy"
       data-section="main"
       data-platform="telegram"
       data-zone="quiet"
@@ -2047,24 +2767,33 @@
       data-term="false"
       data-slug="tg-hai-chau-14m">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="19" data-photo="0" aria-label="Открыть галерею Modern 1BR · Nguyễn Suy (Unit 401)">
-          <img src="photos/tg-hai-chau-14m/03.jpg" alt="Modern 1BR · Nguyễn Suy (Unit 401) — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="19" data-photo="1" aria-label="Modern 1BR · Nguyễn Suy (Unit 401) — фото 2"><img src="photos/tg-hai-chau-14m/02.jpg" alt="Modern 1BR · Nguyễn Suy (Unit 401) интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="19" data-photo="2" aria-label="Modern 1BR · Nguyễn Suy (Unit 401) — фото 3"><img src="photos/tg-hai-chau-14m/04.jpg" alt="Modern 1BR · Nguyễn Suy (Unit 401) интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="19" data-photo="3" aria-label="Modern 1BR · Nguyễn Suy (Unit 401) — фото 4"><img src="photos/tg-hai-chau-14m/01.jpg" alt="Modern 1BR · Nguyễn Suy (Unit 401) интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="19">
+          <div class="carousel-track" data-prop="19" tabindex="0" aria-label="Фотографии Modern 1BR · Nguyễn Suy (Unit 401)">
+            <button class="carousel-slide" type="button" data-prop="19" data-photo="0" aria-label="Modern 1BR · Nguyễn Suy (Unit 401) — фото 1 из 4"><img src="photos/tg-hai-chau-14m/03.jpg" alt="Modern 1BR · Nguyễn Suy (Unit 401) — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="19" data-photo="1" aria-label="Modern 1BR · Nguyễn Suy (Unit 401) — фото 2 из 4"><img src="photos/tg-hai-chau-14m/02.jpg" alt="Modern 1BR · Nguyễn Suy (Unit 401) — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="19" data-photo="2" aria-label="Modern 1BR · Nguyễn Suy (Unit 401) — фото 3 из 4"><img src="photos/tg-hai-chau-14m/04.jpg" alt="Modern 1BR · Nguyễn Suy (Unit 401) — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="19" data-photo="3" aria-label="Modern 1BR · Nguyễn Suy (Unit 401) — фото 4 из 4"><img src="photos/tg-hai-chau-14m/01.jpg" alt="Modern 1BR · Nguyễn Suy (Unit 401) — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="19">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">20</span>
-            
-            <span class="plat-pill plat-telegram">Telegram</span>
-            <span class="term-pill">1 мес уточнить утром</span>
-            <span class="zone-pill">Центр / Тише · Hải Châu (река Хан)</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#20</span>
+              
+              <span class="plat-pill plat-telegram">Telegram</span>
+              <span class="term-pill">1 мес уточнить утром</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="20" data-share-id="apt-20" title="Скопировать ссылку на #20" aria-label="Скопировать ссылку на #20"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="tg-hai-chau-14m" data-fav-num="20" aria-pressed="false" aria-label="В избранное: #20">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">Центр / Тише · Hải Châu (река Хан)</div>
           <h2 class="prop-name">Modern 1BR · Nguyễn Suy (Unit 401)</h2>
           <p class="address">Nguyễn Suy, Hải Châu, 4 этаж Unit 401</p>
         </div>
@@ -2101,6 +2830,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-21"
+      data-idx="20"
+      data-num="21"
+      data-short="Spacious 2BR"
       data-section="main"
       data-platform="facebook"
       data-zone="quiet"
@@ -2111,24 +2844,33 @@
       data-term="false"
       data-slug="fb-group-hai-chau-2br">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="20" data-photo="0" aria-label="Открыть галерею Spacious 2BR City View &amp; Washer">
-          <img src="photos/fb-group-hai-chau-2br/04.jpg" alt="Spacious 2BR City View &amp; Washer — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="20" data-photo="1" aria-label="Spacious 2BR City View &amp; Washer — фото 2"><img src="photos/fb-group-hai-chau-2br/02.jpg" alt="Spacious 2BR City View &amp; Washer интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="20" data-photo="2" aria-label="Spacious 2BR City View &amp; Washer — фото 3"><img src="photos/fb-group-hai-chau-2br/01.jpg" alt="Spacious 2BR City View &amp; Washer интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="20" data-photo="3" aria-label="Spacious 2BR City View &amp; Washer — фото 4"><img src="photos/fb-group-hai-chau-2br/03.jpg" alt="Spacious 2BR City View &amp; Washer интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="20">
+          <div class="carousel-track" data-prop="20" tabindex="0" aria-label="Фотографии Spacious 2BR City View &amp; Washer">
+            <button class="carousel-slide" type="button" data-prop="20" data-photo="0" aria-label="Spacious 2BR City View &amp; Washer — фото 1 из 4"><img src="photos/fb-group-hai-chau-2br/04.jpg" alt="Spacious 2BR City View &amp; Washer — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="20" data-photo="1" aria-label="Spacious 2BR City View &amp; Washer — фото 2 из 4"><img src="photos/fb-group-hai-chau-2br/02.jpg" alt="Spacious 2BR City View &amp; Washer — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="20" data-photo="2" aria-label="Spacious 2BR City View &amp; Washer — фото 3 из 4"><img src="photos/fb-group-hai-chau-2br/01.jpg" alt="Spacious 2BR City View &amp; Washer — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="20" data-photo="3" aria-label="Spacious 2BR City View &amp; Washer — фото 4 из 4"><img src="photos/fb-group-hai-chau-2br/03.jpg" alt="Spacious 2BR City View &amp; Washer — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="20">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">21</span>
-            
-            <span class="plat-pill plat-facebook">FB-группа</span>
-            <span class="term-pill">1 мес уточнить утром</span>
-            <span class="zone-pill">Центр / Тише · Hải Châu</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#21</span>
+              
+              <span class="plat-pill plat-facebook">FB-группа</span>
+              <span class="term-pill">1 мес уточнить утром</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="21" data-share-id="apt-21" title="Скопировать ссылку на #21" aria-label="Скопировать ссылку на #21"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="fb-group-hai-chau-2br" data-fav-num="21" aria-pressed="false" aria-label="В избранное: #21">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">Центр / Тише · Hải Châu</div>
           <h2 class="prop-name">Spacious 2BR City View &amp; Washer</h2>
           <p class="address">Quận Hải Châu (центр, западный берег реки Хан)</p>
         </div>
@@ -2165,6 +2907,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-22"
+      data-idx="21"
+      data-num="22"
+      data-short="Central Star"
       data-section="main"
       data-platform="booking"
       data-zone="quiet"
@@ -2175,24 +2921,33 @@
       data-term="true"
       data-slug="central-star">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="21" data-photo="0" aria-label="Открыть галерею Central Star Premium Apartments">
-          <img src="photos/central-star/01.jpg" alt="Central Star Premium Apartments — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="21" data-photo="1" aria-label="Central Star Premium Apartments — фото 2"><img src="photos/central-star/02.jpg" alt="Central Star Premium Apartments интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="21" data-photo="2" aria-label="Central Star Premium Apartments — фото 3"><img src="photos/central-star/03.jpg" alt="Central Star Premium Apartments интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="21" data-photo="3" aria-label="Central Star Premium Apartments — фото 4"><img src="photos/central-star/04.jpg" alt="Central Star Premium Apartments интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="21">
+          <div class="carousel-track" data-prop="21" tabindex="0" aria-label="Фотографии Central Star Premium Apartments">
+            <button class="carousel-slide" type="button" data-prop="21" data-photo="0" aria-label="Central Star Premium Apartments — фото 1 из 4"><img src="photos/central-star/01.jpg" alt="Central Star Premium Apartments — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="21" data-photo="1" aria-label="Central Star Premium Apartments — фото 2 из 4"><img src="photos/central-star/02.jpg" alt="Central Star Premium Apartments — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="21" data-photo="2" aria-label="Central Star Premium Apartments — фото 3 из 4"><img src="photos/central-star/03.jpg" alt="Central Star Premium Apartments — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="21" data-photo="3" aria-label="Central Star Premium Apartments — фото 4 из 4"><img src="photos/central-star/04.jpg" alt="Central Star Premium Apartments — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="21">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">22</span>
-            
-            <span class="plat-pill plat-booking">Booking</span>
-            <span class="term-pill term-ok">1 мес · всё включено</span>
-            <span class="zone-pill">Центр / Тише · Thanh Khê</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#22</span>
+              
+              <span class="plat-pill plat-booking">Booking</span>
+              <span class="term-pill term-ok">1 мес · всё включено</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="22" data-share-id="apt-22" title="Скопировать ссылку на #22" aria-label="Скопировать ссылку на #22"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="central-star" data-fav-num="22" aria-pressed="false" aria-label="В избранное: #22">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">Центр / Тише · Thanh Khê</div>
           <h2 class="prop-name">Central Star Premium Apartments</h2>
           <p class="address">15 Đào Duy Anh, Thanh Khê (1,4 км до моста Дракона)</p>
         </div>
@@ -2229,6 +2984,10 @@
       </div>
     </article>
     <article class="card"
+      id="apt-23"
+      data-idx="22"
+      data-num="23"
+      data-short="Tan Phuong Nam"
       data-section="main"
       data-platform="booking"
       data-zone="quiet"
@@ -2239,24 +2998,33 @@
       data-term="true"
       data-slug="tan-phuong-nam">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="22" data-photo="0" aria-label="Открыть галерею Tan Phuong Nam Hotel &amp; Apartment">
-          <img src="photos/tan-phuong-nam/02.jpg" alt="Tan Phuong Nam Hotel &amp; Apartment — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="22" data-photo="1" aria-label="Tan Phuong Nam Hotel &amp; Apartment — фото 2"><img src="photos/tan-phuong-nam/04.jpg" alt="Tan Phuong Nam Hotel &amp; Apartment интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="22" data-photo="2" aria-label="Tan Phuong Nam Hotel &amp; Apartment — фото 3"><img src="photos/tan-phuong-nam/01.jpg" alt="Tan Phuong Nam Hotel &amp; Apartment интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="22" data-photo="3" aria-label="Tan Phuong Nam Hotel &amp; Apartment — фото 4"><img src="photos/tan-phuong-nam/03.jpg" alt="Tan Phuong Nam Hotel &amp; Apartment интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="22">
+          <div class="carousel-track" data-prop="22" tabindex="0" aria-label="Фотографии Tan Phuong Nam Hotel &amp; Apartment">
+            <button class="carousel-slide" type="button" data-prop="22" data-photo="0" aria-label="Tan Phuong Nam Hotel &amp; Apartment — фото 1 из 4"><img src="photos/tan-phuong-nam/02.jpg" alt="Tan Phuong Nam Hotel &amp; Apartment — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="22" data-photo="1" aria-label="Tan Phuong Nam Hotel &amp; Apartment — фото 2 из 4"><img src="photos/tan-phuong-nam/04.jpg" alt="Tan Phuong Nam Hotel &amp; Apartment — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="22" data-photo="2" aria-label="Tan Phuong Nam Hotel &amp; Apartment — фото 3 из 4"><img src="photos/tan-phuong-nam/01.jpg" alt="Tan Phuong Nam Hotel &amp; Apartment — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="22" data-photo="3" aria-label="Tan Phuong Nam Hotel &amp; Apartment — фото 4 из 4"><img src="photos/tan-phuong-nam/03.jpg" alt="Tan Phuong Nam Hotel &amp; Apartment — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="22">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">23</span>
-            
-            <span class="plat-pill plat-booking">Booking</span>
-            <span class="term-pill term-ok">1 мес · свободная отмена</span>
-            <span class="zone-pill">Центр / Тише · Hải Châu (река Хан)</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#23</span>
+              
+              <span class="plat-pill plat-booking">Booking</span>
+              <span class="term-pill term-ok">1 мес · свободная отмена</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="23" data-share-id="apt-23" title="Скопировать ссылку на #23" aria-label="Скопировать ссылку на #23"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="tan-phuong-nam" data-fav-num="23" aria-pressed="false" aria-label="В избранное: #23">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">Центр / Тише · Hải Châu (река Хан)</div>
           <h2 class="prop-name">Tan Phuong Nam Hotel &amp; Apartment</h2>
           <p class="address">468 Đường 2 Tháng 9, Hòa Cường</p>
         </div>
@@ -2296,13 +3064,17 @@
     </div>
 
     <div class="flagship-section" id="flagshipBlock">
-      <div class="section-head">
+      <div class="section-head" id="flagshipHead">
         <h2>Топ-комфорт · всё включено 21–23 млн ₫</h2>
-        <p>Три флагмана Booking без депозита, без доплат за свет и с бесплатной отменой — для честного сравнения с локальным рынком</p>
+        <p>Три флагмана Booking без депозита, без доплат за свет и с бесплатной отменой</p>
       </div>
       <section class="list" id="flagshipList">
         
     <article class="card card-fav"
+      id="apt-f1"
+      data-idx="23"
+      data-num="F1"
+      data-short="Lamier Boutique"
       data-section="flagship"
       data-platform="booking"
       data-zone="sea"
@@ -2313,24 +3085,33 @@
       data-term="true"
       data-slug="lamier-boutique">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="23" data-photo="0" aria-label="Открыть галерею Lamier Boutique (1BR Делюкс)">
-          <img src="photos/lamier-boutique/01.jpg" alt="Lamier Boutique (1BR Делюкс) — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="23" data-photo="1" aria-label="Lamier Boutique (1BR Делюкс) — фото 2"><img src="photos/lamier-boutique/03.jpg" alt="Lamier Boutique (1BR Делюкс) интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="23" data-photo="2" aria-label="Lamier Boutique (1BR Делюкс) — фото 3"><img src="photos/lamier-boutique/04.jpg" alt="Lamier Boutique (1BR Делюкс) интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="23" data-photo="3" aria-label="Lamier Boutique (1BR Делюкс) — фото 4"><img src="photos/lamier-boutique/02.jpg" alt="Lamier Boutique (1BR Делюкс) интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="23">
+          <div class="carousel-track" data-prop="23" tabindex="0" aria-label="Фотографии Lamier Boutique (1BR Делюкс)">
+            <button class="carousel-slide" type="button" data-prop="23" data-photo="0" aria-label="Lamier Boutique (1BR Делюкс) — фото 1 из 4"><img src="photos/lamier-boutique/01.jpg" alt="Lamier Boutique (1BR Делюкс) — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="23" data-photo="1" aria-label="Lamier Boutique (1BR Делюкс) — фото 2 из 4"><img src="photos/lamier-boutique/03.jpg" alt="Lamier Boutique (1BR Делюкс) — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="23" data-photo="2" aria-label="Lamier Boutique (1BR Делюкс) — фото 3 из 4"><img src="photos/lamier-boutique/04.jpg" alt="Lamier Boutique (1BR Делюкс) — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="23" data-photo="3" aria-label="Lamier Boutique (1BR Делюкс) — фото 4 из 4"><img src="photos/lamier-boutique/02.jpg" alt="Lamier Boutique (1BR Делюкс) — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="23">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">F1</span>
-            <span class="badge-fav">Топ-комфорт</span>
-            <span class="plat-pill plat-booking">Booking</span>
-            <span class="term-pill term-ok">1 мес · отмена до 13.12</span>
-            <span class="zone-pill">У моря · Bắc Mỹ An (у An Thượng)</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#F1</span>
+              <span class="badge-fav">Топ-комфорт</span>
+              <span class="plat-pill plat-booking">Booking</span>
+              <span class="term-pill term-ok">1 мес · отмена до 13.12</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="F1" data-share-id="apt-f1" title="Скопировать ссылку на #F1" aria-label="Скопировать ссылку на #F1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="lamier-boutique" data-fav-num="F1" aria-pressed="false" aria-label="В избранное: #F1">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря · Bắc Mỹ An (у An Thượng)</div>
           <h2 class="prop-name">Lamier Boutique (1BR Делюкс)</h2>
           <p class="address">116 Hồ Xuân Hương, Ngũ Hành Sơn</p>
         </div>
@@ -2367,6 +3148,10 @@
       </div>
     </article>
     <article class="card card-fav"
+      id="apt-f2"
+      data-idx="24"
+      data-num="F2"
+      data-short="Đông Hải"
       data-section="flagship"
       data-platform="booking"
       data-zone="sea"
@@ -2377,24 +3162,33 @@
       data-term="true"
       data-slug="dong-hai">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="24" data-photo="0" aria-label="Открыть галерею Đông Hải Apartment (Студия King)">
-          <img src="photos/dong-hai/01.jpg" alt="Đông Hải Apartment (Студия King) — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="24" data-photo="1" aria-label="Đông Hải Apartment (Студия King) — фото 2"><img src="photos/dong-hai/02.jpg" alt="Đông Hải Apartment (Студия King) интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="24" data-photo="2" aria-label="Đông Hải Apartment (Студия King) — фото 3"><img src="photos/dong-hai/03.jpg" alt="Đông Hải Apartment (Студия King) интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="24" data-photo="3" aria-label="Đông Hải Apartment (Студия King) — фото 4"><img src="photos/dong-hai/04.jpg" alt="Đông Hải Apartment (Студия King) интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="24">
+          <div class="carousel-track" data-prop="24" tabindex="0" aria-label="Фотографии Đông Hải Apartment (Студия King)">
+            <button class="carousel-slide" type="button" data-prop="24" data-photo="0" aria-label="Đông Hải Apartment (Студия King) — фото 1 из 4"><img src="photos/dong-hai/01.jpg" alt="Đông Hải Apartment (Студия King) — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="24" data-photo="1" aria-label="Đông Hải Apartment (Студия King) — фото 2 из 4"><img src="photos/dong-hai/02.jpg" alt="Đông Hải Apartment (Студия King) — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="24" data-photo="2" aria-label="Đông Hải Apartment (Студия King) — фото 3 из 4"><img src="photos/dong-hai/03.jpg" alt="Đông Hải Apartment (Студия King) — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="24" data-photo="3" aria-label="Đông Hải Apartment (Студия King) — фото 4 из 4"><img src="photos/dong-hai/04.jpg" alt="Đông Hải Apartment (Студия King) — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="24">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">F2</span>
-            <span class="badge-fav">Топ-комфорт</span>
-            <span class="plat-pill plat-booking">Booking</span>
-            <span class="term-pill term-ok">1 мес · свободная отмена</span>
-            <span class="zone-pill">У моря · An Thượng 40</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#F2</span>
+              <span class="badge-fav">Топ-комфорт</span>
+              <span class="plat-pill plat-booking">Booking</span>
+              <span class="term-pill term-ok">1 мес · свободная отмена</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="F2" data-share-id="apt-f2" title="Скопировать ссылку на #F2" aria-label="Скопировать ссылку на #F2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="dong-hai" data-fav-num="F2" aria-pressed="false" aria-label="В избранное: #F2">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">У моря · An Thượng 40</div>
           <h2 class="prop-name">Đông Hải Apartment (Студия King)</h2>
           <p class="address">An Thượng 40, Ngũ Hành Sơn (&lt; 1 км до Ми Кхе)</p>
         </div>
@@ -2431,6 +3225,10 @@
       </div>
     </article>
     <article class="card card-fav"
+      id="apt-f3"
+      data-idx="25"
+      data-num="F3"
+      data-short="LAM Apartment &amp;"
       data-section="flagship"
       data-platform="booking"
       data-zone="quiet"
@@ -2441,24 +3239,33 @@
       data-term="true"
       data-slug="lam-apartment">
       <div class="gallery">
-        <button class="hero-btn" type="button" data-prop="25" data-photo="0" aria-label="Открыть галерею LAM Apartment &amp; Hotel">
-          <img src="photos/lam-apartment/02.jpg" alt="LAM Apartment &amp; Hotel — главный кадр" loading="eager">
-          <span class="photo-count">4 фото</span>
-        </button>
-        <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <button class="thumb-btn" type="button" data-prop="25" data-photo="1" aria-label="LAM Apartment &amp; Hotel — фото 2"><img src="photos/lam-apartment/01.jpg" alt="LAM Apartment &amp; Hotel интерьер 2" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="25" data-photo="2" aria-label="LAM Apartment &amp; Hotel — фото 3"><img src="photos/lam-apartment/04.jpg" alt="LAM Apartment &amp; Hotel интерьер 3" loading="lazy"></button><button class="thumb-btn" type="button" data-prop="25" data-photo="3" aria-label="LAM Apartment &amp; Hotel — фото 4"><img src="photos/lam-apartment/03.jpg" alt="LAM Apartment &amp; Hotel интерьер 4" loading="lazy"></button>
+        <div class="carousel" data-prop="25">
+          <div class="carousel-track" data-prop="25" tabindex="0" aria-label="Фотографии LAM Apartment &amp; Hotel">
+            <button class="carousel-slide" type="button" data-prop="25" data-photo="0" aria-label="LAM Apartment &amp; Hotel — фото 1 из 4"><img src="photos/lam-apartment/02.jpg" alt="LAM Apartment &amp; Hotel — фото 1" loading="eager"></button><button class="carousel-slide" type="button" data-prop="25" data-photo="1" aria-label="LAM Apartment &amp; Hotel — фото 2 из 4"><img src="photos/lam-apartment/01.jpg" alt="LAM Apartment &amp; Hotel — фото 2" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="25" data-photo="2" aria-label="LAM Apartment &amp; Hotel — фото 3 из 4"><img src="photos/lam-apartment/04.jpg" alt="LAM Apartment &amp; Hotel — фото 3" loading="lazy"></button><button class="carousel-slide" type="button" data-prop="25" data-photo="3" aria-label="LAM Apartment &amp; Hotel — фото 4 из 4"><img src="photos/lam-apartment/03.jpg" alt="LAM Apartment &amp; Hotel — фото 4" loading="lazy"></button>
+          </div>
+          <button class="car-arrow car-prev" type="button" data-dir="-1" aria-label="Предыдущее фото">&#8249;</button>
+          <button class="car-arrow car-next" type="button" data-dir="1" aria-label="Следующее фото">&#8250;</button>
+          <span class="photo-count" data-counter="25">1 / 4</span>
+          <div class="carousel-dots" aria-hidden="true"><span class="car-dot is-active"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div>
         </div>
       </div>
 
       <div class="spec">
         <div class="spec-top">
-          <div class="meta-row">
-            <span class="num">F3</span>
-            <span class="badge-fav">Топ-комфорт</span>
-            <span class="plat-pill plat-booking">Booking</span>
-            <span class="term-pill term-ok">1 мес · отмена до 09.12</span>
-            <span class="zone-pill">Центр / Тише · Cẩm Lệ</span>
+          <div class="card-top-bar">
+            <div class="meta-row">
+              <span class="pos-pill" hidden></span>
+              <span class="num">#F3</span>
+              <span class="badge-fav">Топ-комфорт</span>
+              <span class="plat-pill plat-booking">Booking</span>
+              <span class="term-pill term-ok">1 мес · отмена до 09.12</span>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn share-btn" type="button" data-share-num="F3" data-share-id="apt-f3" title="Скопировать ссылку на #F3" aria-label="Скопировать ссылку на #F3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              <button class="tool-btn fav-btn" type="button" data-fav-slug="lam-apartment" data-fav-num="F3" aria-pressed="false" aria-label="В избранное: #F3">&#9734;</button>
+            </div>
           </div>
+          <div class="zone-line">Центр / Тише · Cẩm Lệ</div>
           <h2 class="prop-name">LAM Apartment &amp; Hotel</h2>
           <p class="address">Tổ dân phố 5, Cẩm Lệ (~2,8 км от центра)</p>
         </div>
@@ -2500,8 +3307,10 @@
 
   <footer class="wrap footer">
     <div>Собрано 06–07.12.2026 со всех 7 площадок Дананга. Режим чтения: ночью агентам не писали, брони не оформляли.</div>
-    <div>Клик по любому фото открывает просмотр на весь экран.</div>
+    <div>Свайпайте фото в карточке или нажмите на фото, чтобы открыть на весь экран.</div>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
     <div class="lb-top">
@@ -2523,27 +3332,258 @@
 
 <script>
   const GALLERIES = [{"name": "Kata Home Apartment Near Han River", "zone": "Airbnb · Центр / река Хан · Hải Châu", "price": "12,14 млн ₫ / ~13,8 млн ₫ итого", "photos": ["photos/airbnb-kata-han-river/04.jpg", "photos/airbnb-kata-han-river/02.jpg", "photos/airbnb-kata-han-river/03.jpg", "photos/airbnb-kata-han-river/01.jpg"]}, {"name": "Ba Huyền Thanh Quan 1BR", "zone": "Telegram · У моря · My An / An Thuong", "price": "18,0 млн ₫ / ~19,8 млн ₫ итого", "photos": ["photos/tg-my-an-ba-huyen/02.jpg", "photos/tg-my-an-ba-huyen/03.jpg", "photos/tg-my-an-ba-huyen/04.jpg", "photos/tg-my-an-ba-huyen/01.jpg"]}, {"name": "1BR · An Thượng 20", "zone": "Facebook · У моря · An Thuong / An Hai", "price": "9,0 млн ₫ / ~10,8 млн ₫ итого", "photos": ["photos/fb-an-thuong-20/02.jpg", "photos/fb-an-thuong-20/03.jpg", "photos/fb-an-thuong-20/04.jpg", "photos/fb-an-thuong-20/01.jpg"]}, {"name": "Spacious 2BR · 56 An Hải Đông 1", "zone": "Nhatot · У моря · An Hải Đông (8 мин Ми Кхе)", "price": "14,5 млн ₫ / ~16,5 млн ₫ итого", "photos": ["photos/nhatot-an-hai-dong-14m/03.jpg", "photos/nhatot-an-hai-dong-14m/01.jpg", "photos/nhatot-an-hai-dong-14m/04.jpg", "photos/nhatot-an-hai-dong-14m/02.jpg"]}, {"name": "Salamander Apartment Hotel", "zone": "Booking · У моря · An Hải (700 м Ми Кхе)", "price": "15,96 млн ₫ всё включено", "photos": ["photos/salamander/04.jpg", "photos/salamander/02.jpg", "photos/salamander/03.jpg", "photos/salamander/01.jpg"]}, {"name": "Studio · An Trung Đông 7", "zone": "Telegram · У моря / река · Sơn Trà / An Hải", "price": "8,5 млн ₫ / ~10,3 млн ₫ итого", "photos": ["photos/tg-an-trung-dong-14dec/02.jpg", "photos/tg-an-trung-dong-14dec/04.jpg", "photos/tg-an-trung-dong-14dec/03.jpg", "photos/tg-an-trung-dong-14dec/01.jpg"]}, {"name": "1BR · An Thượng 36 (6 этаж R602)", "zone": "Facebook · У моря · An Thuong (300 м пляж)", "price": "9,0 млн ₫ / ~10,8 млн ₫ итого", "photos": ["photos/fb-an-thuong-36/04.jpg", "photos/fb-an-thuong-36/01.jpg", "photos/fb-an-thuong-36/03.jpg", "photos/fb-an-thuong-36/02.jpg"]}, {"name": "Bright 1BR · Châu Thị Vĩnh Tế (R101/201)", "zone": "Telegram · У моря · Mỹ An (Châu Thị Vĩnh Tế)", "price": "10–11 млн ₫ / ~12,0–13,3 млн ₫ итого", "photos": ["photos/tg-extra-chau-thi-vinh-te/02.jpg", "photos/tg-extra-chau-thi-vinh-te/03.jpg", "photos/tg-extra-chau-thi-vinh-te/01.jpg", "photos/tg-extra-chau-thi-vinh-te/04.jpg"]}, {"name": "2BR High Floor · Ho Nghinh Park", "zone": "Nhatot · У моря · An Hải Bắc (у парка)", "price": "13,0 млн ₫ / ~14,7 млн ₫ итого", "photos": ["photos/nhatot-an-hai-bac-13m/03.jpg", "photos/nhatot-an-hai-bac-13m/01.jpg", "photos/nhatot-an-hai-bac-13m/04.jpg", "photos/nhatot-an-hai-bac-13m/02.jpg"]}, {"name": "Modern 1BR с бассейном · Châu Thị Vĩnh Tế", "zone": "Facebook · У моря · My An (Châu Thị Vĩnh Tế)", "price": "13,0 млн ₫ / ~14,8 млн ₫ итого", "photos": ["photos/fb-1br-13m/04.jpg", "photos/fb-1br-13m/01.jpg", "photos/fb-1br-13m/02.jpg", "photos/fb-1br-13m/03.jpg"]}, {"name": "Luxury 1BR · Châu Thị Vĩnh Tế", "zone": "Facebook · У моря · My An / An Thuong", "price": "15,0 млн ₫ / ~17,0 млн ₫ итого", "photos": ["photos/fb-my-an-luxury/03.jpg", "photos/fb-my-an-luxury/01.jpg", "photos/fb-my-an-luxury/04.jpg", "photos/fb-my-an-luxury/02.jpg"]}, {"name": "Ami Mountain Sea Da Nang 3", "zone": "Airbnb · У моря · Sơn Trà (тихий переулок)", "price": "15,88 млн ₫ всё включено", "photos": ["photos/airbnb-ami-mountain-sea/02.jpg", "photos/airbnb-ami-mountain-sea/03.jpg", "photos/airbnb-ami-mountain-sea/04.jpg", "photos/airbnb-ami-mountain-sea/01.jpg"]}, {"name": "Cozy 1BR · Dang Nguyen (An Thượng 3)", "zone": "Telegram · У моря · An Thượng 3", "price": "16,0 млн ₫ / ~18,0 млн ₫ итого", "photos": ["photos/tg-extra-an-thuong-3/03.jpg", "photos/tg-extra-an-thuong-3/02.jpg", "photos/tg-extra-an-thuong-3/01.jpg"]}, {"name": "Han Riverfront Euro Villa Apt", "zone": "Booking · У моря / река · An Hải", "price": "16,28 млн ₫ всё включено", "photos": ["photos/han-riverfront/01.jpg", "photos/han-riverfront/02.jpg", "photos/han-riverfront/03.jpg"]}, {"name": "Golden Bay High-Floor Studio", "zone": "Airbnb · У моря · Sơn Trà (Golden Bay)", "price": "16,38 млн ₫ / ~18,5 млн ₫ итого", "photos": ["photos/airbnb-golden-bay-inf/03.jpg", "photos/airbnb-golden-bay-inf/02.jpg", "photos/airbnb-golden-bay-inf/01.jpg"]}, {"name": "Nami by Hsuites", "zone": "Booking · У моря · Bắc Mỹ An (тихий Kiệt)", "price": "16,83 млн ₫ всё включено", "photos": ["photos/nami-hsuites/01.jpg", "photos/nami-hsuites/02.jpg", "photos/nami-hsuites/03.jpg", "photos/nami-hsuites/04.jpg"]}, {"name": "Cozy 1BR · Khuê Mỹ Đông 12", "zone": "Telegram · У моря · Khuê Mỹ (< 1 км море)", "price": "17,0 млн ₫ / ~18,8 млн ₫ итого", "photos": ["photos/tg-khue-my-cozy/01.jpg", "photos/tg-khue-my-cozy/04.jpg", "photos/tg-khue-my-cozy/03.jpg", "photos/tg-khue-my-cozy/02.jpg"]}, {"name": "Seashine Apartment", "zone": "Agoda · У моря · Phước Mỹ (550 м Ми Кхе)", "price": "19,11 млн ₫ всё включено", "photos": ["photos/agoda-seashine-my-khe/04.jpg", "photos/agoda-seashine-my-khe/02.jpg", "photos/agoda-seashine-my-khe/03.jpg", "photos/agoda-seashine-my-khe/01.jpg"]}, {"name": "Quiet 1BR · Trần Viễn", "zone": "Telegram · Центр / Тише · жилой квартал Trần Viễn", "price": "9,0 млн ₫ / ~10,8 млн ₫ итого", "photos": ["photos/tg-tran-vien-1br/04.jpg", "photos/tg-tran-vien-1br/03.jpg", "photos/tg-tran-vien-1br/01.jpg", "photos/tg-tran-vien-1br/02.jpg"]}, {"name": "Modern 1BR · Nguyễn Suy (Unit 401)", "zone": "Telegram · Центр / Тише · Hải Châu (река Хан)", "price": "14,0 млн ₫ / ~16,0 млн ₫ итого", "photos": ["photos/tg-hai-chau-14m/03.jpg", "photos/tg-hai-chau-14m/02.jpg", "photos/tg-hai-chau-14m/04.jpg", "photos/tg-hai-chau-14m/01.jpg"]}, {"name": "Spacious 2BR City View & Washer", "zone": "FB-группа · Центр / Тише · Hải Châu", "price": "15,0 млн ₫ / ~17,0 млн ₫ итого", "photos": ["photos/fb-group-hai-chau-2br/04.jpg", "photos/fb-group-hai-chau-2br/02.jpg", "photos/fb-group-hai-chau-2br/01.jpg", "photos/fb-group-hai-chau-2br/03.jpg"]}, {"name": "Central Star Premium Apartments", "zone": "Booking · Центр / Тише · Thanh Khê", "price": "17,36 млн ₫ всё включено", "photos": ["photos/central-star/01.jpg", "photos/central-star/02.jpg", "photos/central-star/03.jpg", "photos/central-star/04.jpg"]}, {"name": "Tan Phuong Nam Hotel & Apartment", "zone": "Booking · Центр / Тише · Hải Châu (река Хан)", "price": "18,70 млн ₫ всё включено", "photos": ["photos/tan-phuong-nam/02.jpg", "photos/tan-phuong-nam/04.jpg", "photos/tan-phuong-nam/01.jpg", "photos/tan-phuong-nam/03.jpg"]}, {"name": "Lamier Boutique (1BR Делюкс)", "zone": "Booking · У моря · Bắc Mỹ An (у An Thượng)", "price": "22,79 млн ₫ всё включено", "photos": ["photos/lamier-boutique/01.jpg", "photos/lamier-boutique/03.jpg", "photos/lamier-boutique/04.jpg", "photos/lamier-boutique/02.jpg"]}, {"name": "Đông Hải Apartment (Студия King)", "zone": "Booking · У моря · An Thượng 40", "price": "22,34 млн ₫ всё включено", "photos": ["photos/dong-hai/01.jpg", "photos/dong-hai/02.jpg", "photos/dong-hai/03.jpg", "photos/dong-hai/04.jpg"]}, {"name": "LAM Apartment & Hotel", "zone": "Booking · Центр / Тише · Cẩm Lệ", "price": "21,68 млн ₫ всё включено", "photos": ["photos/lam-apartment/02.jpg", "photos/lam-apartment/01.jpg", "photos/lam-apartment/04.jpg", "photos/lam-apartment/03.jpg"]}];
+  const FAV_KEY = 'danang_guide_favs_v1';
+  const LAST_KEY = 'danang_guide_last_v1';
 
-  const platBtns = document.querySelectorAll('[data-platform]');
-  const quickBtns = document.querySelectorAll('[data-quick]');
-  const cards = document.querySelectorAll('.card');
+  const filterBar = document.getElementById('filterBar');
+  const filterSheet = document.getElementById('filterSheet');
+  const moreFiltersBtn = document.getElementById('moreFiltersBtn');
+  const sheetCloseBtn = document.getElementById('sheetCloseBtn');
+  const sheetResetBtn = document.getElementById('sheetResetBtn');
+  const sheetApplyBtn = document.getElementById('sheetApplyBtn');
+  const favFilterBtn = document.getElementById('favFilterBtn');
+  const allFilterBtn = document.getElementById('allFilterBtn');
+  const platBtns = document.querySelectorAll('button[data-platform]');
+  const quickBtns = document.querySelectorAll('button[data-quick]');
+  const cards = [...document.querySelectorAll('.card')];
   const shownCount = document.getElementById('shownCount');
+  const resultsTop = document.getElementById('resultsTop');
+  const resultsTitle = document.getElementById('resultsTitle');
+  const resultsSub = document.getElementById('resultsSub');
+  const jumpBar = document.getElementById('jumpBar');
+  const returnBtn = document.getElementById('returnBtn');
   const mainBlock = document.getElementById('mainBlock');
   const flagshipBlock = document.getElementById('flagshipBlock');
+  const flagshipHead = document.getElementById('flagshipHead');
   const emptyState = document.getElementById('emptyState');
+  const emptyStateText = document.getElementById('emptyStateText');
+  const toastEl = document.getElementById('toast');
+
+  const QUICK_TITLES = {
+    top5: 'Топ-5',
+    fav: 'Избранное',
+    under15: 'До 15 млн итого',
+    allin: 'Всё включено · 0 депозита',
+    mid1519: '15–19 млн',
+    sea: 'У моря',
+    quiet: 'Центр / Тише',
+    term: '1 мес указан',
+  };
+
+  const PLAT_TITLES = {
+    booking: 'Booking',
+    telegram: 'Telegram',
+    facebook: 'Facebook',
+    airbnb: 'Airbnb',
+    nhatot: 'Nhatot',
+    agoda: 'Agoda',
+  };
 
   let activePlat = 'all';
   let activeQuick = null;
+  let sheetDirty = false;
+  let favorites = new Set();
+  let lastViewed = null;
+  let scrollLockDepth = 0;
+  let savedScrollY = 0;
+  let toastTimer = null;
+  let viewTrackTimer = null;
+  let suppressTrackUntil = 0;
+  let lastProgrammaticY = null;
 
-  function applyFilters() {
-    let visibleTotal = 0;
+  function loadStorage() {
+    try {
+      const rawFav = localStorage.getItem(FAV_KEY);
+      if (rawFav) {
+        const arr = JSON.parse(rawFav);
+        if (Array.isArray(arr)) favorites = new Set(arr);
+      }
+    } catch (e) {}
+    try {
+      const rawLast = localStorage.getItem(LAST_KEY);
+      if (rawLast) {
+        const obj = JSON.parse(rawLast);
+        if (obj && obj.slug && obj.num) lastViewed = obj;
+      }
+    } catch (e) {}
+  }
+
+  function saveFavorites() {
+    try {
+      localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));
+    } catch (e) {}
+  }
+
+  function setLastViewed(card) {
+    if (!card) return;
+    lastViewed = {
+      slug: card.dataset.slug,
+      num: card.dataset.num,
+      short: card.dataset.short || ('#' + card.dataset.num),
+      id: card.id,
+    };
+    try {
+      localStorage.setItem(LAST_KEY, JSON.stringify(lastViewed));
+    } catch (e) {}
+    updateReturnBtn();
+  }
+
+  function hideToast() {
+    if (!toastEl) return;
+    clearTimeout(toastTimer);
+    toastEl.classList.remove('is-visible');
+  }
+
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2000);
+  }
+
+  function pluralVariants(n) {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return n + ' вариант';
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return n + ' варианта';
+    return n + ' вариантов';
+  }
+
+  function getStickyHeight() {
+    return filterBar ? Math.round(filterBar.getBoundingClientRect().height) : 0;
+  }
+
+  function lockScroll() {
+    if (scrollLockDepth === 0) {
+      savedScrollY = window.scrollY || window.pageYOffset || 0;
+      document.body.style.position = 'fixed';
+      document.body.style.top = (-savedScrollY) + 'px';
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+    }
+    scrollLockDepth += 1;
+  }
+
+  function unlockScroll(skipRestore) {
+    if (scrollLockDepth <= 0) return;
+    scrollLockDepth -= 1;
+    if (scrollLockDepth === 0) {
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      if (!skipRestore) {
+        window.scrollTo(0, savedScrollY);
+      }
+    }
+  }
+
+  function scrollToResultsTop() {
+    if (!resultsTop) return;
+    const stickyH = getStickyHeight();
+    const rectTop = resultsTop.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+    const targetY = Math.max(0, Math.round(rectTop - stickyH - 4));
+    suppressTrackUntil = Date.now() + 600;
+    lastProgrammaticY = targetY;
+    clearTimeout(viewTrackTimer);
+    window.scrollTo(0, targetY);
+  }
+
+  function scrollToCard(card) {
+    if (!card) return;
+    const stickyH = getStickyHeight();
+    const rectTop = card.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+    const targetY = Math.max(0, Math.round(rectTop - stickyH - 8));
+    suppressTrackUntil = Date.now() + 600;
+    lastProgrammaticY = targetY;
+    clearTimeout(viewTrackTimer);
+    window.scrollTo(0, targetY);
+    card.classList.add('is-flash');
+    setTimeout(() => card.classList.remove('is-flash'), 900);
+    setLastViewed(card);
+  }
+
+  function syncFavButtons() {
+    favFilterBtn.innerHTML = '&#9733; Избранное (' + favorites.size + ')';
+    document.querySelectorAll('.fav-btn').forEach((btn) => {
+      const isFav = favorites.has(btn.dataset.favSlug);
+      btn.classList.toggle('is-faved', isFav);
+      btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+      btn.innerHTML = isFav ? '&#9733;' : '&#9734;';
+    });
+  }
+
+  function updateReturnBtn() {
+    if (!returnBtn) return;
+    if (!lastViewed) {
+      returnBtn.hidden = true;
+      return;
+    }
+    const targetCard = document.getElementById(lastViewed.id);
+    if (!targetCard) {
+      returnBtn.hidden = true;
+      return;
+    }
+    const rect = targetCard.getBoundingClientRect();
+    const inView = !targetCard.hidden && rect.top >= 0 && rect.top < window.innerHeight * 0.8;
+    if (inView) {
+      returnBtn.hidden = true;
+    } else {
+      returnBtn.textContent = '↩ К #' + lastViewed.num;
+      returnBtn.hidden = false;
+    }
+  }
+
+  function syncFilterButtonsUI() {
+    const isAllDefault = (activePlat === 'all' && !activeQuick);
+    allFilterBtn.classList.toggle('is-active', isAllDefault);
+    quickBtns.forEach((b) => {
+      const q = b.dataset.quick;
+      if (q === 'all') return;
+      b.classList.toggle('is-active', activeQuick === q);
+    });
+    platBtns.forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.platform === activePlat);
+    });
+    const sheetExtras = (activePlat !== 'all' ? 1 : 0) + (['mid1519', 'sea', 'quiet', 'term'].includes(activeQuick) ? 1 : 0);
+    moreFiltersBtn.classList.toggle('has-extra', sheetExtras > 0);
+    moreFiltersBtn.textContent = sheetExtras > 0 ? ('Площадки (' + sheetExtras + ')') : 'Площадки';
+  }
+
+  function renderJumpBar(visibleCards, isFiltered) {
+    if (!jumpBar) return;
+    jumpBar.innerHTML = '';
+    if (visibleCards.length <= 1) return;
+    const frag = document.createDocumentFragment();
+    visibleCards.forEach((card, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'jump-chip';
+      if (isFiltered && visibleCards.length <= 12) {
+        btn.textContent = (i + 1) + ' · ' + (card.dataset.short || ('#' + card.dataset.num));
+      } else {
+        btn.textContent = '#' + card.dataset.num;
+      }
+      btn.addEventListener('click', () => scrollToCard(card));
+      frag.appendChild(btn);
+    });
+    jumpBar.appendChild(frag);
+  }
+
+  function applyFilters(shouldScroll) {
     let visibleMain = 0;
     let visibleFlag = 0;
+    const visibleCards = [];
+    const isFiltered = (activePlat !== 'all' || Boolean(activeQuick));
 
     cards.forEach((card) => {
       let show = activePlat === 'all' || card.dataset.platform === activePlat;
       if (show && activeQuick) {
         if (activeQuick === 'top5') show = card.dataset.top5 === 'true';
+        else if (activeQuick === 'fav') show = favorites.has(card.dataset.slug);
         else if (activeQuick === 'under15') show = card.dataset.under15 === 'true';
         else if (activeQuick === 'mid1519') show = card.dataset.mid1519 === 'true';
         else if (activeQuick === 'allin') show = card.dataset.allin === 'true';
@@ -2553,46 +3593,217 @@
       }
       card.hidden = !show;
       if (show) {
-        visibleTotal += 1;
+        visibleCards.push(card);
         if (card.dataset.section === 'flagship') visibleFlag += 1;
         else visibleMain += 1;
       }
     });
 
+    const visibleTotal = visibleCards.length;
+    visibleCards.forEach((card, i) => {
+      const posPill = card.querySelector('.pos-pill');
+      if (!posPill) return;
+      if (isFiltered) {
+        posPill.textContent = (i + 1) + ' из ' + visibleTotal + ' ·';
+        posPill.hidden = false;
+      } else {
+        posPill.hidden = true;
+      }
+    });
+
     mainBlock.hidden = visibleMain === 0;
     flagshipBlock.hidden = visibleFlag === 0;
+    if (flagshipHead) flagshipHead.hidden = isFiltered && visibleMain === 0;
     emptyState.classList.toggle('is-visible', visibleTotal === 0);
-    shownCount.textContent = 'Показано ' + visibleTotal + ' из ' + cards.length;
+
+    if (visibleTotal === 0 && activeQuick === 'fav') {
+      emptyStateText.textContent = 'В избранном пока пусто. Нажмите ☆ на любой понравившейся квартире, чтобы сохранить её здесь.';
+    } else {
+      emptyStateText.textContent = 'По выбранной комбинации фильтров квартир нет. Сбросьте фильтры или выберите «Все (26)».';
+    }
+
+    if (!isFiltered) {
+      resultsTitle.textContent = 'Все квартиры · ' + pluralVariants(visibleTotal);
+      resultsSub.textContent = 'Сначала Топ-5 фаворитов, затем варианты у моря, в центре и 3 флагмана «всё включено»';
+    } else {
+      const labelParts = [];
+      if (activeQuick && QUICK_TITLES[activeQuick]) labelParts.push(QUICK_TITLES[activeQuick]);
+      if (activePlat !== 'all' && PLAT_TITLES[activePlat]) labelParts.push(PLAT_TITLES[activePlat]);
+      resultsTitle.textContent = labelParts.join(' · ') + ' · показано ' + pluralVariants(visibleTotal);
+      resultsSub.textContent = visibleTotal > 1
+        ? 'Свайпайте фото в карточке или нажмите номер ниже для быстрого перехода'
+        : (visibleTotal === 1 ? 'Свайпайте фото прямо в карточке или откройте на весь экран' : 'Попробуйте снять один из фильтров');
+    }
+
+    shownCount.textContent = visibleTotal + ' из ' + cards.length;
+    sheetApplyBtn.textContent = 'Показать (' + visibleTotal + ')';
+    syncFilterButtonsUI();
+    renderJumpBar(visibleCards, isFiltered);
+    updateReturnBtn();
+
+    if (shouldScroll) {
+      scrollToResultsTop();
+    }
   }
+
+  function resetAllFilters(shouldScroll) {
+    activePlat = 'all';
+    activeQuick = null;
+    applyFilters(shouldScroll);
+  }
+
+  function openSheet() {
+    hideToast();
+    sheetDirty = false;
+    filterSheet.classList.add('is-open');
+    moreFiltersBtn.setAttribute('aria-expanded', 'true');
+    lockScroll();
+  }
+
+  function closeSheet(scrollToTopAfter) {
+    if (!filterSheet.classList.contains('is-open')) return;
+    const shouldScrollTop = Boolean(scrollToTopAfter) || sheetDirty;
+    sheetDirty = false;
+    filterSheet.classList.remove('is-open');
+    moreFiltersBtn.setAttribute('aria-expanded', 'false');
+    unlockScroll(shouldScrollTop);
+    if (shouldScrollTop) {
+      scrollToResultsTop();
+    }
+  }
+
+  moreFiltersBtn.addEventListener('click', openSheet);
+  sheetCloseBtn.addEventListener('click', () => closeSheet(false));
+  sheetApplyBtn.addEventListener('click', () => closeSheet(true));
+  sheetResetBtn.addEventListener('click', () => {
+    sheetDirty = true;
+    resetAllFilters(false);
+    closeSheet(true);
+  });
+  filterSheet.addEventListener('click', (e) => {
+    if (e.target === filterSheet) closeSheet(false);
+  });
 
   platBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      activePlat = btn.dataset.platform;
-      platBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-      applyFilters();
+      const nextPlat = btn.dataset.platform;
+      const inSheet = filterSheet.classList.contains('is-open');
+      if (inSheet && nextPlat !== activePlat) sheetDirty = true;
+      activePlat = nextPlat;
+      applyFilters(!inSheet);
     });
   });
 
   quickBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const q = btn.dataset.quick;
-      activeQuick = (activeQuick === q) ? null : q;
-      quickBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.quick === activeQuick));
-      applyFilters();
+      const inSheet = filterSheet.classList.contains('is-open');
+      if (q === 'all') {
+        if (inSheet && (activePlat !== 'all' || activeQuick !== null)) sheetDirty = true;
+        resetAllFilters(!inSheet);
+        return;
+      }
+      const nextQuick = (activeQuick === q) ? null : q;
+      if (inSheet && nextQuick !== activeQuick) sheetDirty = true;
+      activeQuick = nextQuick;
+      applyFilters(!inSheet);
     });
   });
 
   const resetFiltersBtn = document.getElementById('resetFiltersBtn');
   if (resetFiltersBtn) {
-    resetFiltersBtn.addEventListener('click', () => {
-      activePlat = 'all';
-      activeQuick = null;
-      platBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.platform === 'all'));
-      quickBtns.forEach((b) => b.classList.remove('is-active'));
-      applyFilters();
+    resetFiltersBtn.addEventListener('click', () => resetAllFilters(true));
+  }
+
+  if (returnBtn) {
+    returnBtn.addEventListener('click', () => {
+      if (!lastViewed) return;
+      const card = document.getElementById(lastViewed.id);
+      if (!card) return;
+      if (card.hidden) {
+        resetAllFilters(false);
+      }
+      scrollToCard(card);
     });
   }
 
+  document.querySelectorAll('.fav-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const slug = btn.dataset.favSlug;
+      const card = btn.closest('.card');
+      if (favorites.has(slug)) {
+        favorites.delete(slug);
+        showToast('Убрано из избранного');
+      } else {
+        favorites.add(slug);
+        showToast('Добавлено в избранное: #' + btn.dataset.favNum);
+      }
+      saveFavorites();
+      syncFavButtons();
+      setLastViewed(card);
+      if (activeQuick === 'fav') {
+        applyFilters(false);
+      }
+    });
+  });
+
+  document.querySelectorAll('.share-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.shareId;
+      const num = btn.dataset.shareNum;
+      const card = btn.closest('.card');
+      setLastViewed(card);
+      const url = window.location.origin + window.location.pathname + '#' + id;
+      try {
+        history.replaceState(null, '', '#' + id);
+      } catch (e) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast('Ссылка на #' + num + ' скопирована')).catch(() => showToast('Якорь #' + num + ' установлен'));
+      } else {
+        showToast('Якорь #' + num + ' установлен');
+      }
+    });
+  });
+
+  // Native swipe carousels + desktop arrows
+  document.querySelectorAll('.carousel').forEach((car) => {
+    const track = car.querySelector('.carousel-track');
+    const counter = car.querySelector('.photo-count');
+    const dots = [...car.querySelectorAll('.car-dot')];
+    const total = dots.length;
+    const card = car.closest('.card');
+    let scrollTimer = null;
+
+    function syncCarouselUI() {
+      const w = track.clientWidth || 1;
+      const idx = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / w)));
+      if (counter) counter.textContent = (idx + 1) + ' / ' + total;
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+    }
+
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        syncCarouselUI();
+        setLastViewed(card);
+      }, 40);
+    }, { passive: true });
+
+    car.querySelectorAll('.car-arrow').forEach((arrow) => {
+      arrow.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const dir = Number(arrow.dataset.dir);
+        const w = track.clientWidth || 1;
+        const cur = Math.round(track.scrollLeft / w);
+        const next = (cur + dir + total) % total;
+        track.scrollTo({ left: next * w, behavior: 'auto' });
+        syncCarouselUI();
+        setLastViewed(card);
+      });
+    });
+  });
+
+  // Lightbox with iOS-safe scroll lock/restore
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lbImg');
   const lbTitle = document.getElementById('lbTitle');
@@ -2611,21 +3822,46 @@
   }
 
   function openLightbox(pIdx, photoIdx) {
+    hideToast();
     curProp = pIdx;
     curPhoto = photoIdx;
     renderLightbox();
     lb.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
+    lockScroll();
+    const card = document.querySelector('.card[data-idx="' + pIdx + '"]');
+    setLastViewed(card);
   }
 
   function closeLightbox() {
+    if (!lb.classList.contains('is-open')) return;
     lb.classList.remove('is-open');
-    document.body.style.overflow = '';
+    unlockScroll(false);
   }
 
-  document.querySelectorAll('[data-prop][data-photo]').forEach((el) => {
-    el.addEventListener('click', () => {
-      openLightbox(Number(el.dataset.prop), Number(el.dataset.photo));
+  document.querySelectorAll('.carousel-slide').forEach((slide) => {
+    let startX = 0;
+    let startY = 0;
+    let moved = false;
+    slide.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        moved = false;
+      }
+    }, { passive: true });
+    slide.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 1) {
+        if (Math.abs(e.touches[0].clientX - startX) > 10 || Math.abs(e.touches[0].clientY - startY) > 10) {
+          moved = true;
+        }
+      }
+    }, { passive: true });
+    slide.addEventListener('click', () => {
+      if (moved) {
+        moved = false;
+        return;
+      }
+      openLightbox(Number(slide.dataset.prop), Number(slide.dataset.photo));
     });
   });
 
@@ -2644,11 +3880,56 @@
     if (e.target === lb || e.target.classList.contains('lb-stage')) closeLightbox();
   });
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (lb.classList.contains('is-open')) closeLightbox();
+      else if (filterSheet.classList.contains('is-open')) closeSheet(false);
+    }
     if (!lb.classList.contains('is-open')) return;
-    if (e.key === 'Escape') closeLightbox();
     if (e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
     if (e.key === 'ArrowRight') document.getElementById('lbNext').click();
   });
+
+  function trackVisibleCard() {
+    if (scrollLockDepth > 0 || Date.now() < suppressTrackUntil) return;
+    const curY = window.scrollY || window.pageYOffset || 0;
+    if (lastProgrammaticY !== null && Math.abs(curY - lastProgrammaticY) < 120) return;
+    lastProgrammaticY = null;
+    const stickyH = getStickyHeight();
+    const anchorY = stickyH + Math.min(180, window.innerHeight * 0.25);
+    let best = null;
+    let bestDist = Infinity;
+    for (const card of cards) {
+      if (card.hidden) continue;
+      const r = card.getBoundingClientRect();
+      if (r.bottom < stickyH || r.top > window.innerHeight) continue;
+      const dist = Math.abs(r.top - anchorY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = card;
+      }
+    }
+    if (best && (!lastViewed || lastViewed.id !== best.id)) {
+      setLastViewed(best);
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    updateReturnBtn();
+    clearTimeout(viewTrackTimer);
+    viewTrackTimer = setTimeout(trackVisibleCard, 250);
+  }, { passive: true });
+
+  // Init
+  loadStorage();
+  syncFavButtons();
+  applyFilters(false);
+
+  if (window.location.hash && window.location.hash.startsWith('#apt-')) {
+    const hashTarget = document.getElementById(window.location.hash.slice(1));
+    if (hashTarget) {
+      setTimeout(() => scrollToCard(hashTarget), 50);
+    }
+  }
 </script>
 </body>
 </html>
