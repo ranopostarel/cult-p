@@ -1,0 +1,2289 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Самокат · Любо-выгодно — Тритмент Гоши Евдокимова</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF335F'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-size='18' font-family='serif'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<style>
+@font-face {
+  font-family: 'Cormorant';
+  src: url('assets/fonts/Cormorant-Var.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant';
+  src: url('assets/fonts/Cormorant-Italic-Var.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TT Hoves Pro';
+  src: url('assets/fonts/TT_Hoves_Pro_Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TT Hoves Pro';
+  src: url('assets/fonts/TT_Hoves_Pro_Medium.woff2') format('woff2');
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #F7F1E7;
+  --paper-warm: #F2E8D9;
+  --card: #FFFDF9;
+  --ink: #1C1618;
+  --ink-2: #4A3E42;
+  --muted: #76686C;
+  --dark-bg: #151014;
+  --dark-2: #1E171D;
+  --dark-ink: #F7F1E7;
+  --dark-muted: #BEB2B6;
+  --rose: #FF335F;
+  --berry: #9D1D3F;
+  --honey: #D98924;
+  --border-light: rgba(28, 22, 24, 0.11);
+  --border-dark: rgba(247, 241, 231, 0.14);
+  --scale: 1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: #100D10; }
+body {
+  font-family: 'TT Hoves Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+  background: #100D10;
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ── TOP CHROME BAR (SCREEN ONLY) ── */
+.chrome-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 54px;
+  background: rgba(18, 13, 17, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  gap: 16px;
+  color: #F7F1E7;
+}
+.chrome-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.chrome-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--rose);
+  display: inline-block;
+}
+.chrome-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chrome-nav::-webkit-scrollbar { display: none; }
+.nav-link {
+  color: rgba(247, 241, 231, 0.72);
+  text-decoration: none;
+  font-size: 12.5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background 0.18s, color 0.18s;
+}
+.nav-link:hover, .nav-link.active {
+  color: #fff;
+  background: rgba(255, 51, 95, 0.22);
+}
+.chrome-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.slide-counter {
+  font-size: 12.5px;
+  color: rgba(247, 241, 231, 0.65);
+  font-variant-numeric: tabular-nums;
+  margin-right: 4px;
+}
+.chrome-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #F7F1E7;
+  font-family: inherit;
+  font-size: 12.5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.18s;
+}
+.chrome-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.chrome-btn.primary {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: #fff;
+  font-weight: 500;
+}
+.chrome-btn.primary:hover {
+  background: #E22650;
+}
+
+/* ── DECK CANVAS & RESPONSIVE 16:9 SCALING ── */
+.deck-stage {
+  padding: 76px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+.slide-slot {
+  width: calc(1920px * var(--scale));
+  height: calc(1080px * var(--scale));
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  scroll-margin-top: 72px;
+}
+.slide {
+  width: 1920px;
+  height: 1080px;
+  transform: scale(var(--scale));
+  transform-origin: top left;
+  position: relative;
+  overflow: hidden;
+  padding: 52px 76px 60px;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+}
+.slide.theme-warm {
+  background: linear-gradient(135deg, #F8F1E5 0%, #F1E3D2 100%);
+}
+.slide.theme-dark {
+  background: radial-gradient(circle at 82% 16%, #291B24 0%, #151014 62%);
+  color: var(--dark-ink);
+}
+.slide.theme-accent {
+  background: radial-gradient(circle at 18% 82%, #481529 0%, #1A1117 65%);
+  color: var(--dark-ink);
+}
+.slide.full-bleed {
+  padding: 0;
+}
+
+/* Subtle paper grain on light slides */
+.slide.theme-light::before, .slide.theme-warm::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 90% 10%, rgba(255, 51, 95, 0.045), transparent 45%),
+              radial-gradient(circle at 10% 90%, rgba(217, 137, 36, 0.055), transparent 42%);
+  pointer-events: none;
+}
+
+/* ── PRESENTATION MODE ── */
+body.present-mode {
+  overflow: hidden;
+}
+body.present-mode .deck-stage {
+  padding: 0;
+  gap: 0;
+  height: 100vh;
+  justify-content: center;
+  background: #080608;
+}
+body.present-mode .slide-slot {
+  display: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.present-mode .slide-slot.current {
+  display: block;
+}
+body.present-mode .chrome-bar {
+  opacity: 0.14;
+  transition: opacity 0.25s;
+}
+body.present-mode .chrome-bar:hover {
+  opacity: 1;
+}
+
+/* ── SLIDE HEADER ── */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-light);
+  position: relative;
+  z-index: 4;
+  flex-shrink: 0;
+}
+.top.dark-top {
+  color: var(--dark-muted);
+  border-bottom-color: var(--border-dark);
+}
+.full-bleed .top {
+  position: absolute;
+  top: 46px; left: 76px; right: 76px;
+}
+.top-left, .top-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.spark { color: var(--rose); font-size: 15px; }
+.sep { opacity: 0.35; }
+.top-ch { color: var(--ink); font-weight: 500; }
+.dark-top .top-ch { color: var(--dark-ink); }
+.slide-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 51, 95, 0.12);
+  color: var(--berry);
+  font-weight: 600;
+  font-size: 15px;
+}
+.dark-top .slide-num {
+  background: rgba(255, 51, 95, 0.22);
+  color: #FF7B98;
+}
+
+/* ── TYPOGRAPHY ── */
+.eyebrow {
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--berry);
+  font-weight: 500;
+}
+.light-eyebrow { color: #FF7B98; }
+.h-disp {
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: 82px;
+  line-height: 0.96;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-top: 10px;
+}
+.h-disp em, .h-disp-xl em, .divider-title em, .cover-title em, .thanks-title em {
+  font-style: italic;
+  color: var(--berry);
+  font-weight: 400;
+}
+.light-h { color: var(--dark-ink); }
+.light-h em, .divider-title em, .cover-title em, .thanks-title em {
+  color: #FF7B98;
+}
+.h-disp-xl {
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: 112px;
+  line-height: 0.94;
+  font-weight: 500;
+}
+.h-sub {
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: 46px;
+  line-height: 1.04;
+  font-weight: 600;
+  color: var(--ink);
+}
+.lead-p {
+  font-size: 27px;
+  line-height: 1.44;
+  color: var(--ink);
+  font-weight: 400;
+}
+.body-p {
+  font-size: 22.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.light-p { color: rgba(247, 241, 231, 0.9); }
+.micro-lab {
+  font-size: 14.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  font-weight: 500;
+}
+.accent-rose { color: var(--rose); }
+.stitch-rule {
+  width: 112px;
+  height: 0;
+  border-top: 2px dashed rgba(255, 51, 95, 0.55);
+  margin-top: 22px;
+}
+.light-stitch { border-top-color: rgba(255, 123, 152, 0.65); }
+.center-stitch { margin: 26px auto; }
+
+/* Gray italic author notes (Гошин «серый курсив») */
+.whisper-note {
+  font-size: 20px;
+  line-height: 1.5;
+  font-style: italic;
+  padding: 18px 22px;
+  border-left: 2px dashed rgba(255, 51, 95, 0.5);
+  border-radius: 0 12px 12px 0;
+}
+.light-whisper {
+  color: var(--muted);
+  background: rgba(28, 22, 24, 0.035);
+}
+.dark-whisper {
+  color: var(--dark-muted);
+  background: rgba(255, 255, 255, 0.045);
+}
+.whisper-inline {
+  font-size: 19px;
+  line-height: 1.48;
+  font-style: italic;
+  color: var(--muted);
+}
+.whisper-lead {
+  font-size: 25px;
+  line-height: 1.48;
+  font-style: italic;
+  color: rgba(247, 241, 231, 0.8);
+}
+
+.mt-6 { margin-top: 6px; }
+.mt-8 { margin-top: 8px; }
+.mt-10 { margin-top: 10px; }
+.mt-12 { margin-top: 12px; }
+.mt-14 { margin-top: 14px; }
+.mt-16 { margin-top: 16px; }
+.mt-18 { margin-top: 18px; }
+.mt-20 { margin-top: 20px; }
+.mt-22 { margin-top: 22px; }
+.mt-24 { margin-top: 24px; }
+.mt-26 { margin-top: 26px; }
+.mt-28 { margin-top: 28px; }
+.justify-center { display: flex; flex-direction: column; justify-content: center; }
+
+/* ── ORNAMENT STRIP (subtle Samokat folklore border) ── */
+.ornament-strip {
+  position: absolute;
+  left: 0; right: 0;
+  height: 22px;
+  background-repeat: repeat-x;
+  background-size: auto 22px;
+  opacity: 0.45;
+  z-index: 4;
+  mix-blend-mode: screen;
+}
+.top-strip { top: 0; }
+.bot-strip { bottom: 0; }
+
+/* ── COVER ── */
+.cover-bg {
+  position: absolute;
+  top: 0; left: 0; width: 1920px; height: 1080px;
+  overflow: hidden;
+  z-index: 1;
+}
+.cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.08) contrast(1.04);
+}
+.cover-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(18, 11, 16, 0.93) 0%, rgba(22, 13, 19, 0.78) 52%, rgba(22, 13, 19, 0.42) 100%);
+}
+.cover-wrap {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  padding: 64px 86px 68px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cover-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 241, 231, 0.25);
+  background: rgba(20, 14, 18, 0.45);
+  color: #F7F1E7;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cover-cult {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: rgba(247, 241, 231, 0.85);
+}
+.cover-kicker {
+  font-size: 26px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rose);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.cover-title {
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: 172px;
+  line-height: 0.88;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: #FFF9F2;
+}
+.cover-sub {
+  margin-top: 24px;
+  max-width: 740px;
+  font-size: 26px;
+  line-height: 1.45;
+  color: rgba(247, 241, 231, 0.82);
+}
+.cover-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 24px;
+  border-top: 1px solid rgba(247, 241, 231, 0.2);
+}
+.cover-author {
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: 46px;
+  font-weight: 500;
+  color: #FFF9F2;
+  margin-top: 4px;
+}
+.cover-chapters {
+  display: flex;
+  gap: 28px;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(247, 241, 231, 0.72);
+}
+
+/* ── MEDIA CARDS ── */
+.photo-card {
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  background: #ECE4D8;
+  box-shadow: 0 14px 36px rgba(28, 22, 24, 0.12);
+}
+.photo-card.dark-card {
+  background: #231B21;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.photo-card figcaption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 26px 18px 14px;
+  background: linear-gradient(0deg, rgba(16, 11, 14, 0.84) 0%, rgba(16, 11, 14, 0) 100%);
+  color: #FFF9F2;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+.zoomable { cursor: zoom-in; }
+
+/* ── SLIDE 02: MOOD ── */
+.grid-editorial {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 64px;
+  padding-top: 34px;
+  min-height: 0;
+}
+.mood-collage {
+  position: relative;
+  height: 100%;
+}
+.mood-collage .main-photo {
+  position: absolute;
+  top: 0; left: 0;
+  width: 78%;
+  height: 76%;
+}
+.mood-collage .accent-photo {
+  position: absolute;
+  right: 0; bottom: 0;
+  width: 44%;
+  height: 54%;
+  border: 7px solid var(--paper);
+  box-shadow: 0 20px 50px rgba(28, 22, 24, 0.22);
+}
+
+/* ── SLIDE 03: FAIRYTALE ── */
+.grid-fairytale {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 54px;
+  padding-top: 28px;
+  min-height: 0;
+}
+.ft-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.brand-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 10px 28px rgba(28, 22, 24, 0.07);
+  height: 332px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand-card img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.ft-right {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 22px;
+  min-height: 0;
+}
+
+/* ── SLIDE 04–05: CAMERA ── */
+.grid-cam {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 58px;
+  padding-top: 30px;
+  min-height: 0;
+}
+.cam-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 22px;
+  min-height: 0;
+}
+.sub-callout {
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.grid-cam-2 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 26px;
+  min-height: 0;
+  gap: 28px;
+}
+.cam2-top {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 48px;
+  align-items: end;
+}
+.cam2-triptych {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 0.72fr 1.13fr;
+  gap: 22px;
+  min-height: 0;
+}
+
+/* ── SLIDE 06: COLOR / LIGHT ── */
+.grid-color {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 54px;
+  padding-top: 26px;
+  min-height: 0;
+}
+.color-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sw {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  font-size: 16px;
+  color: #F7F1E7;
+}
+.sw-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+.color-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 18px;
+  min-height: 0;
+}
+
+/* ── SECTION DIVIDERS (SLIDES 07 & 16) ── */
+.divider-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 58px;
+  align-items: center;
+  padding-top: 24px;
+}
+.divider-title {
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: 108px;
+  line-height: 0.92;
+  font-weight: 500;
+  color: #FFF9F2;
+  margin-top: 12px;
+}
+.route-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.route-pill {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 19px;
+  color: rgba(247, 241, 231, 0.84);
+}
+.route-pill strong {
+  color: #FF7B98;
+  font-weight: 600;
+  min-width: 112px;
+  text-transform: uppercase;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+.sketch-hero {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.48);
+  aspect-ratio: 16/9;
+  background: #1B181A;
+}
+.sketch-hero img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+
+/* ── STORYBOARD LAYOUTS ── */
+.sb-layout-two-top {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 24px;
+  gap: 24px;
+  min-height: 0;
+}
+.opt-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.opt-pill {
+  display: inline-flex;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--rose);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.opt-desc {
+  font-size: 18px;
+  color: var(--muted);
+  font-style: italic;
+}
+.sb-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  height: 515px;
+  flex-shrink: 0;
+}
+.sb-pair-compact {
+  height: 440px;
+}
+.sketch-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #E7E1D8;
+  border: 1px solid rgba(28, 22, 24, 0.12);
+  box-shadow: 0 12px 30px rgba(28, 22, 24, 0.08);
+}
+.sketch-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.frame-badge {
+  position: absolute;
+  top: 14px; left: 14px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(20, 15, 18, 0.8);
+  color: #FFF9F2;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+.sb-copy-row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 84px 1.25fr 0.85fr;
+  gap: 34px;
+  align-items: start;
+  padding-top: 4px;
+}
+.sb-copy-row.two-col-even {
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 44px;
+}
+.sb-copy-row.three-col-clean {
+  grid-template-columns: 0.78fr 1.24fr 0.86fr;
+  gap: 34px;
+}
+.sb-copy-row.three-col-clean .body-p {
+  font-size: 21px;
+  line-height: 1.46;
+}
+.shot-num {
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: 74px;
+  line-height: 0.85;
+  color: var(--berry);
+  font-weight: 500;
+}
+.shot-num-lg {
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: 86px;
+  line-height: 0.85;
+  color: var(--berry);
+  font-weight: 500;
+}
+.shot-num-wide {
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: 78px;
+  line-height: 0.9;
+  color: var(--berry);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.inline-num {
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: 48px;
+  line-height: 0.9;
+  color: var(--berry);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+.shot-pair-col {
+  display: flex;
+  flex-direction: column;
+}
+.vo-box {
+  background: var(--card);
+  border: 1px solid rgba(255, 51, 95, 0.25);
+  border-left: 4px solid var(--rose);
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 8px 24px rgba(28, 22, 24, 0.05);
+}
+.vo-tag {
+  font-size: 13.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rose);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.vo-line {
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: 32px;
+  line-height: 1.22;
+  font-weight: 600;
+  color: var(--ink);
+}
+.beat-note {
+  font-size: 20px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+/* Wide 1-frame storyboard split (Slides 09, 19, 20) */
+.sb-split-wide {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.28fr 0.72fr;
+  gap: 50px;
+  align-items: center;
+  padding-top: 26px;
+  min-height: 0;
+}
+.sketch-big {
+  width: 100%;
+  aspect-ratio: 16/9;
+  max-height: 760px;
+}
+.sb-side-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Dialog card */
+.dialog-card {
+  background: var(--card);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  box-shadow: 0 8px 24px rgba(28, 22, 24, 0.05);
+}
+.dl-line {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  font-size: 19.5px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.dl-who {
+  font-size: 13.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--berry);
+  font-weight: 600;
+  padding-top: 4px;
+}
+.mini-dialog {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--card);
+  border-left: 3px solid var(--rose);
+  font-size: 19.5px;
+  line-height: 1.42;
+  color: var(--ink);
+}
+.mini-dialog span {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+/* Story 2 triptych (Slide 18) */
+.sb-triptych-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 32px;
+  gap: 36px;
+}
+.sb-triptych {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 22px;
+  height: 530px;
+}
+.sb-triptych-copy {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 44px;
+  align-items: center;
+  padding: 28px 34px;
+  background: var(--card);
+  border-radius: 18px;
+  border: 1px solid var(--border-light);
+}
+
+/* Proposal slide (Slide 12) */
+.proposal-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 60px;
+  align-items: center;
+  padding-top: 24px;
+}
+.sketch-prop {
+  aspect-ratio: 16/9;
+}
+.sketch-prop figcaption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 24px 18px 14px;
+  background: linear-gradient(0deg, rgba(20, 14, 17, 0.82), transparent);
+  color: #FFF9F2;
+  font-size: 17px;
+}
+
+/* Heroes full-bleed (Slide 21) */
+.heroes-bg-img {
+  object-position: center 22%;
+}
+.heroes-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(16, 11, 14, 0.92) 0%, rgba(16, 11, 14, 0.68) 54%, rgba(16, 11, 14, 0.18) 100%);
+}
+.heroes-overlay {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  padding: 150px 86px 86px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Casting split (Slide 22) */
+.casting-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 42px;
+  padding-top: 26px;
+  min-height: 0;
+}
+.cast-divider {
+  background: repeating-linear-gradient(180deg, rgba(255, 51, 95, 0.4) 0 6px, transparent 6px 12px);
+}
+.cast-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.cast-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.cast-board-3 {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  min-height: 0;
+}
+.cast-board-2 {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  min-height: 0;
+}
+
+/* Sound slide (Slide 23) */
+.sound-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 30px;
+  gap: 36px;
+}
+.sound-top {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 54px;
+  align-items: start;
+}
+.sound-viz {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 34px;
+  align-items: center;
+  padding: 28px 34px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.sound-cue-card {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1F191E;
+  border: 1px solid rgba(255, 51, 95, 0.35);
+}
+.sound-cue-card img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+}
+.cue-caption {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: #F7F1E7;
+}
+.cue-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--rose);
+  flex-shrink: 0;
+}
+.wave-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Product slide (Slide 24) */
+.prod-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 54px;
+  padding-top: 28px;
+  min-height: 0;
+}
+.prod-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.prod-mosaic {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-rows: 1.15fr 0.85fr;
+  gap: 18px;
+  min-height: 0;
+}
+
+/* Thanks slide (Slide 25) */
+.thanks-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px;
+}
+.thanks-title {
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: 180px;
+  line-height: 0.9;
+  font-weight: 500;
+  color: #FFF9F2;
+  margin-top: 18px;
+}
+.thanks-name {
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: 52px;
+  color: #F7F1E7;
+  font-weight: 500;
+}
+.thanks-brand {
+  margin-top: 18px;
+  font-size: 20px;
+  letter-spacing: 0.28em;
+  color: rgba(247, 241, 231, 0.56);
+}
+
+/* ── LIGHTBOX ── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 7, 10, 0.93);
+  backdrop-filter: blur(8px);
+  z-index: 300;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px;
+  gap: 16px;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 90vw;
+  max-height: 82vh;
+  border-radius: 12px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+}
+.lightbox-cap {
+  color: rgba(247, 241, 231, 0.85);
+  font-size: 16px;
+  text-align: center;
+  max-width: 780px;
+}
+.lightbox-close {
+  position: fixed;
+  top: 20px; right: 26px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* ── PRINT / PDF 16:9 ── */
+@page {
+  size: 1920px 1080px;
+  margin: 0;
+}
+@media print {
+  html, body {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .chrome-bar, .lightbox { display: none !important; }
+  .deck-stage {
+    display: block !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+  .slide-slot {
+    display: block !important;
+    width: 1920px !important;
+    height: 1080px !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .slide-slot:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .slide {
+    transform: none !important;
+    width: 1920px !important;
+    height: 1080px !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav class="chrome-bar" aria-label="Навигация по тритменту">
+  <div class="chrome-brand">
+    <span class="chrome-dot"></span>
+    <strong>Самокат · Любо-выгодно</strong>
+    <span style="opacity:.45">·</span>
+    <span style="opacity:.75">Гоша Евдокимов</span>
+  </div>
+  <div class="chrome-nav"><a href="#cover" class="nav-link" data-target="cover">Обложка</a><a href="#mood" class="nav-link" data-target="mood">Подход</a><a href="#camera-1" class="nav-link" data-target="camera-1">Камера и цвет</a><a href="#story1-intro" class="nav-link" data-target="story1-intro">Домовёнок</a><a href="#s1-clean-12" class="nav-link" data-target="s1-clean-12">Опция</a><a href="#story2-intro" class="nav-link" data-target="story2-intro">Двое из ларца</a><a href="#heroes" class="nav-link" data-target="heroes">Герои</a><a href="#sound" class="nav-link" data-target="sound">Звук</a></div>
+  <div class="chrome-actions">
+    <span class="slide-counter" id="counter">01 / 25</span>
+    <button class="chrome-btn" id="btnPrev" title="Предыдущий слайд">←</button>
+    <button class="chrome-btn" id="btnNext" title="Следующий слайд">→</button>
+    <button class="chrome-btn" id="btnPresent">Презентация</button>
+    <a class="chrome-btn primary" href="Samokat_LyuboVygodno_Gosha_Evdokimov.pdf" download>PDF 16:9</a>
+  </div>
+</nav>
+
+<main class="deck-stage" id="deck">
+  <div class="slide-slot" data-index="1" id="cover"><section class="slide theme-dark full-bleed" data-num="01">
+      <div class="cover-bg">
+        <img src="assets/img/apt_sofa.jpg" alt="" class="cover-img">
+        <div class="cover-scrim"></div>
+      </div>
+      <div class="ornament-strip top-strip" style="background-image:url('assets/img/ornament_pink.jpg')"></div>
+      <div class="cover-wrap">
+        <div class="cover-meta">
+          <span class="pill-tag">Гендерные праздники · Режиссёрский тритмент</span>
+          <span class="cover-cult">CULT</span>
+        </div>
+        <div class="cover-center">
+          <div class="cover-kicker">Самокат</div>
+          <h1 class="cover-title">Любо-<em>выгодно</em></h1>
+          <div class="stitch-rule light-stitch"></div>
+          <p class="cover-sub">Две тёплые домашние истории о сюрпризах, в которых сказка прячется в обычной квартире.</p>
+        </div>
+        <div class="cover-foot">
+          <div>
+            <div class="micro-lab">Режиссёр</div>
+            <div class="cover-author">Гоша Евдокимов</div>
+          </div>
+          <div class="cover-chapters">
+            <span>01 Подход</span>
+            <span>02 Домовёнок</span>
+            <span>03 Двое из ларца</span>
+            <span>04 Герои и мир</span>
+          </div>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="2" id="mood"><section class="slide theme-light " data-num="02">
+      
+        <header class="top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">Настроение и тональность</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">02</span>
+          </div>
+        </header>
+      <div class="grid-editorial">
+        <div class="col-text justify-center">
+          <div class="eyebrow">01 · Тональность</div>
+          <h2 class="h-disp">Настроение<br>и <em>тональность</em></h2>
+          <div class="stitch-rule"></div>
+          <p class="lead-p">Жили-были двое. Задумал он устроить ей сюрприз, да вот беда, она на удалёнке. Кто хоть раз пытался тайком пронести что-нибудь на собственную кухню, знает, как громко в эту секунду шуршит самый обыкновенный пакет с продуктами.</p>
+          <p class="body-p mt-24">Всем понятна эта ситуация. Когда мы уже знаем о сюрпризе, но не выдаём себя, боясь испортить момент. Обе истории хочется рассказать с улыбкой, позволяя зрителям узнать себя в этой сказке.</p>
+        </div>
+        <div class="col-media mood-collage">
+          <figure class="photo-card main-photo zoomable" data-cap="Тёплая живая интонация — узнаваемая домашняя близость">
+            <img src="assets/img/mood_dinner.jpg" alt="Пара за столом">
+          </figure>
+          <figure class="photo-card accent-photo zoomable" data-cap="Домашний вечер без глянца — тёплый живой свет">
+            <img src="assets/img/mood_evening.jpg" alt="Уютный вечер дома">
+          </figure>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="3" id="fairytale"><section class="slide theme-light " data-num="03">
+      
+        <header class="top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">Форма сказок</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">03</span>
+          </div>
+        </header>
+      <div class="grid-fairytale">
+        <div class="ft-left">
+          <div class="eyebrow">02 · Жанр без лубка</div>
+          <h2 class="h-disp">Форма <em>сказок</em></h2>
+          <p class="body-p mt-18">Сказка и русский фольклор присутствуют в полутонах, на уровне брендинга и лёгких намёков. Расписные рубахи и деревянная изба здесь излишни. При этом само повествование остаётся в рамках жанра.</p>
+          <p class="body-p mt-14">Через определённый набор кадров и мизансцену мы раскрываем те самые, всем знакомые образы. Вот из-под копны кудрей выглядывает чуть запачканная моська с большими глазами. Ну чем не домовёнок? За каждым из этих чуть сказочных образов хочется увидеть настоящих героев, узнать себя.</p>
+          <div class="brand-card mt-22 zoomable" data-cap="Айдентика РК Самоката — фольклор работает на уровне брендинга и полутонов">
+            <img src="assets/img/gosha_14.jpg" alt="Визуал айдентики РК Самоката">
+          </div>
+        </div>
+        <div class="ft-right">
+          <figure class="photo-card ft-img-top zoomable" data-cap="Обычная бытовая сцена — девушка лишь косвенно напоминает домовёнка">
+            <img src="assets/img/spot1_brief.jpg" alt="Бытовая сцена дома">
+            <figcaption>Бытовая реальность без перегиба</figcaption>
+          </figure>
+          <figure class="photo-card ft-img-bot zoomable" data-cap="Финальный стол с ягодами и выпечкой — лёгкое ощущение скатерти-самобранки">
+            <img src="assets/img/food_pie.jpg" alt="Домашний стол с ягодным пирогом">
+            <figcaption>Сказка в полутонах — на накрытом столе</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="4" id="camera-1"><section class="slide theme-dark " data-num="04">
+      
+        <header class="top dark-top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">Камера · История 1</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">04</span>
+          </div>
+        </header>
+      <div class="grid-cam">
+        <div class="col-text justify-center">
+          <div class="eyebrow light-eyebrow">03 · Язык камеры</div>
+          <h2 class="h-disp light-h">Камера:<br><em>спокойная</em> и любопытная</h2>
+          <p class="lead-p light-p mt-20">По характеру камера здесь спокойная, чуть любопытная. Движение подсказывает сама сцена, и камера мягко ведёт зрителя по истории вплоть до появления продукта. Возможно небольшое дыхание по кадру, ручная камера может хорошо подчеркнуть достоверность происходящего.</p>
+          <div class="stitch-rule light-stitch mt-26"></div>
+          <div class="sub-callout mt-22">
+            <div class="micro-lab accent-rose">Внутрикадровый монтаж</div>
+            <p class="body-p light-p mt-10">Внутрикадровый монтаж позволит плавно переводить внимание. Сначала поймаем взгляд девушки, а затем чуть довернём камеру, чтобы увидеть источник звука.</p>
+          </div>
+        </div>
+        <div class="cam-stack">
+          <figure class="photo-card dark-card cam-frame zoomable" data-cap="Любопытный крупный план и взгляд героини — живая интонация кадра">
+            <img src="assets/img/film_amelie.jpg" alt="Референс крупного плана">
+            <figcaption>01 · Крупный план взгляда — камера замечает реакцию</figcaption>
+          </figure>
+          <figure class="photo-card dark-card cam-frame zoomable" data-cap="Глубина мизансцены: перевод внимания с девушки к источнику звука позади">
+            <img src="assets/img/spot1_brief.jpg" alt="Перевод внимания в глубину кадра">
+            <figcaption>02 · Перевод внимания в глубину — кто нашумел позади</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="5" id="camera-2"><section class="slide theme-dark " data-num="05">
+      
+        <header class="top dark-top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">Камера · История 2</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">05</span>
+          </div>
+        </header>
+      <div class="grid-cam-2">
+        <div class="cam2-top">
+          <div>
+            <div class="eyebrow light-eyebrow">03 · Язык камеры · Продолжение</div>
+            <h2 class="h-disp light-h">Камера <em>заодно</em> с героями</h2>
+          </div>
+          <div class="cam2-copy">
+            <p class="lead-p light-p">Во второй истории камера является продолжением героев.</p>
+            <p class="body-p light-p mt-12">На звонок в дверь камера замирает вместе с парой, будто тоже прислушивается. Когда они разом встают, она поднимается вместе с ними. Хочется так точно поймать их движения и паузы, чтобы в какой-то момент стало ясно, что камера с ними заодно.</p>
+          </div>
+        </div>
+        <div class="cam2-triptych">
+          <figure class="photo-card dark-card zoomable" data-cap="Синхронная геометрия пары — камера подхватывает их общий ритм">
+            <img src="assets/img/sync_top1.jpg" alt="Синхронная пара на диване">
+            <figcaption>Общий ритм и синхронность</figcaption>
+          </figure>
+          <figure class="photo-card dark-card zoomable" data-cap="Камера держит геометрию пауз и точных движений">
+            <img src="assets/img/sync_top2.jpg" alt="Композиция сверху">
+            <figcaption>Точность пауз и подъёма</figcaption>
+          </figure>
+          <figure class="photo-card dark-card zoomable" data-cap="Симметрия и сказочная собранность мизансцены">
+            <img src="assets/img/film_budapest.jpg" alt="Симметрия и цвет кадра">
+            <figcaption>Собранная геометрия кадра</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="6" id="color"><section class="slide theme-dark " data-num="06">
+      
+        <header class="top dark-top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">Цвет / свет</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">06</span>
+          </div>
+        </header>
+      <div class="grid-color">
+        <div class="color-left">
+          <div class="eyebrow light-eyebrow">04 · Визуальная палитра</div>
+          <h2 class="h-disp light-h">Цвет <em>/ свет</em></h2>
+          <p class="body-p light-p mt-18">Изображение должно работать на историю. Из сказочного изображения мне хочется взять не солнечные лучи и пылинки, а смелость и открытые цвета. У нас обычная квартира, но ей не обязательно быть бежевой. Пусть в кадре будет несколько плотных цветов. Сам свет я бы оставил домашним, мягким, по-своему живописным. Так крупный план девушки может на секунду показаться кадром из сказки.</p>
+          <div class="swatches mt-22">
+            <div class="sw"><span class="sw-dot" style="background:#B51E43"></span><span>Брусника</span></div>
+            <div class="sw"><span class="sw-dot" style="background:#D98924"></span><span>Янтарный мёд</span></div>
+            <div class="sw"><span class="sw-dot" style="background:#C26E38"></span><span>Корочка калиток</span></div>
+            <div class="sw"><span class="sw-dot" style="background:#214D3D"></span><span>Плотный интерьер</span></div>
+          </div>
+          <blockquote class="whisper-note dark-whisper mt-22">
+            За столом ту же палитру подхватит уже еда. Брусника, янтарный мёд, тёплая корочка калиток. Если в комнате цвет появлялся отдельными пятнами, то здесь они впервые собираются вместе. Свет остаётся тем же, домашним. Просто ещё секунду назад это был обычный кухонный стол, а теперь на нём будто сама собой развернулась скатерть-самобранка.
+          </blockquote>
+        </div>
+        <div class="color-grid">
+          <figure class="photo-card dark-card zoomable" data-cap="Обычная квартира с плотными открытыми цветами вместо скучного бежевого">
+            <img src="assets/img/apt_kitchen.jpg" alt="Цветная живая кухня">
+          </figure>
+          <figure class="photo-card dark-card zoomable" data-cap="Живописный мягкий домашний свет в сказочном ключе">
+            <img src="assets/img/film_paddington.jpg" alt="Живописный свет и плотный цвет">
+          </figure>
+          <figure class="photo-card dark-card zoomable" data-cap="Плотное цветовое пятно в бытовых деталях">
+            <img src="assets/img/apt_still.jpg" alt="Натюрморт с красной кружкой">
+          </figure>
+          <figure class="photo-card dark-card zoomable" data-cap="Янтарный мёд и брусника — цвета собираются на столе">
+            <img src="assets/img/food_honey.jpg" alt="Янтарный мёд">
+          </figure>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="7" id="story1-intro"><section class="slide theme-accent " data-num="07">
+      
+        <header class="top dark-top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">История #1 · Домовёнок</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">07</span>
+          </div>
+        </header>
+      <div class="divider-layout">
+        <div class="divider-left">
+          <div class="eyebrow light-eyebrow">Ролик 01 · 15 сек</div>
+          <h2 class="divider-title">История #1<br><em>Домовёнок</em></h2>
+          <div class="stitch-rule light-stitch mt-22"></div>
+          <p class="whisper-lead mt-24">По ходу написания истории у меня появилось несколько мыслей, в том числе о том, как оправдать чуть испачканное лицо девушки, так что ниже я расписал первую историю в двух версиях.</p>
+          <div class="route-pills mt-28">
+            <div class="route-pill"><strong>Версия 1</strong><span>На удалёнке · с ответным сюрпризом</span></div>
+            <div class="route-pill"><strong>Версия 2</strong><span>Опция с уборкой · мокрый пол и комод</span></div>
+          </div>
+        </div>
+        <div class="divider-right">
+          <figure class="sketch-hero zoomable" data-cap="История #1 · Домовёнок — открывающий кадр">
+            <img src="assets/img/gosha_13.jpg" alt="Домовёнок раскадровка">
+          </figure>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="8" id="s1-shot1"><section class="slide theme-light " data-num="08">
+      
+        <header class="top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">История #1 / Домовёнок</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">08</span>
+          </div>
+        </header>
+      <div class="sb-layout-two-top">
+        <div class="sb-pair">
+          <figure class="sketch-frame zoomable" data-cap="Домовёнок · Кадр 1а — ноутбук подсвечивает лицо и копну кудрей">
+            <img src="assets/img/gosha_13.jpg" alt="Кадр 1а">
+            <span class="frame-badge">01A</span>
+          </figure>
+          <figure class="sketch-frame zoomable" data-cap="Домовёнок · Кадр 1б — голова не двигается, только глаза поднимаются на звук">
+            <img src="assets/img/gosha_12.jpg" alt="Кадр 1б">
+            <span class="frame-badge">01B</span>
+          </figure>
+        </div>
+        <div class="sb-copy-row">
+          <div class="shot-num">01</div>
+          <div class="shot-main">
+            <p class="body-p">На крупном плане большие глаза и копна пышных волос. В первую секунду кажется, что перед нами домовёнок. Ноутбук подсвечивает её лицо. Девушка не отрывает от него взгляда. Слышим лишь клацанье кнопок, пока за спиной не шуршит пакет. Голова не двигается, только глаза тут же поднимаются.</p>
+          </div>
+          <div class="shot-vo">
+            <div class="vo-box">
+              <div class="vo-tag">ГЗК</div>
+              <div class="vo-line">«Когда твой домовой на удалёнке…»</div>
+            </div>
+            <p class="beat-note mt-12">На этом звуке диктор обрывается. Услышала.</p>
+          </div>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="9" id="s1-shot2"><section class="slide theme-light " data-num="09">
+      
+        <header class="top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">История #1 / Домовёнок</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">09</span>
+          </div>
+        </header>
+      <div class="sb-split-wide">
+        <figure class="sketch-frame sketch-big zoomable" data-cap="Домовёнок · Кадр 2 — парень замер на полушаге с пакетами Самоката">
+          <img src="assets/img/gosha_10.jpg" alt="Кадр 2">
+          <span class="frame-badge">02</span>
+        </figure>
+        <div class="sb-side-copy">
+          <div class="shot-num-lg">02</div>
+          <p class="body-p mt-16">Камера открывает кадр со стороны, и за её плечом наконец видно, кто нашумел. Парень крадётся на кухню с пакетами Самоката. Один зацепился за дверь, и теперь он замер на полушаге.</p>
+          <p class="body-p mt-14">Она еле заметно улыбается и переводит взгляд снова на ноутбук. Будто ничего не слышала. А диктор договаривает фразу.</p>
+          <div class="vo-box mt-24">
+            <div class="vo-tag">ГЗК</div>
+            <div class="vo-line">«…устроить сюрприз сложно».</div>
+          </div>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="10" id="s1-shot3"><section class="slide theme-light " data-num="10">
+      
+        <header class="top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">История #1 / Домовёнок</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">10</span>
+          </div>
+        </header>
+      <div class="sb-layout-two-top">
+        <div class="sb-pair">
+          <figure class="sketch-frame zoomable" data-cap="Домовёнок · Кадр 3а — парень с вафельным полотенцем встречает у стола">
+            <img src="assets/img/gosha_18.jpg" alt="Кадр 3а">
+            <span class="frame-badge">03A</span>
+          </figure>
+          <figure class="sketch-frame zoomable" data-cap="Домовёнок · Кадр 3б — ответный сюрприз с пирожным и пакетом Самоката">
+            <img src="assets/img/gosha_05.jpg" alt="Кадр 3б">
+            <span class="frame-badge">03B</span>
+          </figure>
+        </div>
+        <div class="sb-copy-row">
+          <div class="shot-num">03</div>
+          <div class="shot-main">
+            <p class="body-p">Смотрим со стороны накрытого кухонного стола. У парня на сгибе руки кухонное вафельное полотенце, но вид как у самого настоящего официанта, встречающего гостей. Широким жестом он приглашает девушку к столу.</p>
+            <p class="body-p mt-12">Она ещё по дороге приподнимает брови, словно репетирует удивление. Но тут видит весь накрытый стол и уже совершенно искренне выдаёт. В этот момент девушка ставит на стол пирожное и с шуршанием убирает пакет Самоката в карман. Понимаем, что это уже сюрприз для него.</p>
+          </div>
+          <div class="shot-vo">
+            <div class="dialog-card">
+              <div class="dl-line"><span class="dl-who">Он</span><span>«Алтайский мёд, чай с таёжными травами!»</span></div>
+              <div class="dl-line"><span class="dl-who">Она</span><span>«Сколько всего!»</span></div>
+              <div class="dl-line"><span class="dl-who">Он</span><span>«За всего ничего!»</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="11" id="s1-shot4"><section class="slide theme-light " data-num="11">
+      
+        <header class="top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">История #1 / Домовёнок · Пэкшот</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">11</span>
+          </div>
+        </header>
+      <div class="sb-layout-two-top">
+        <div class="sb-pair">
+          <figure class="sketch-frame zoomable" data-cap="Пэкшот · Вариант А — чисто продуктовый крупный план угощений">
+            <img src="assets/img/gosha_02.jpg" alt="Пэкшот А">
+            <span class="frame-badge">04A · Продукт</span>
+          </figure>
+          <figure class="sketch-frame zoomable" data-cap="Пэкшот · Вариант Б — продукт и герои за накрытым столом">
+            <img src="assets/img/gosha_08.jpg" alt="Пэкшот Б">
+            <span class="frame-badge">04B · С героями</span>
+          </figure>
+        </div>
+        <div class="sb-copy-row">
+          <div class="shot-num">04</div>
+          <div class="shot-main">
+            <div class="micro-lab accent-rose">Пэкшот</div>
+            <p class="body-p mt-8">На столе уже всё готово. Теперь даём рассмотреть угощение поближе, показываем товары и цены. На экране появляется лайн «Любо-выгодно», а диктор добавляет.</p>
+            <p class="whisper-inline mt-14">*Это может быть как чисто продуктовый шот, так и сцена с героями, которые продолжают наслаждаться приятным вечером.</p>
+          </div>
+          <div class="shot-vo">
+            <div class="vo-box">
+              <div class="vo-tag">ГЗК</div>
+              <div class="vo-line">«Потому что в Самокате — любо-выгодно с доставкой от 15 минут».</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="12" id="s1-proposal"><section class="slide theme-warm " data-num="12">
+      
+        <header class="top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">История #1 · Режиссёрское предложение</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">12</span>
+          </div>
+        </header>
+      <div class="proposal-grid">
+        <div class="proposal-text">
+          <div class="eyebrow">Режиссёрская идея</div>
+          <h2 class="h-disp">Предложение<br><em>по истории</em></h2>
+          <div class="stitch-rule mt-18"></div>
+          <p class="lead-p mt-22">Мне кажется, в этой истории есть место для маленького ответного сюрприза. Девушка ведь краем глаза заметила, что парень что-то задумал. Пока он накрывает на стол, она вполне могла заказать их любимое пирожное. Чтобы к чаю уж точно было что-нибудь вкусное.</p>
+          <p class="body-p mt-18">Это можно трактовать по-разному. Захотела порадовать его в ответ или проследила и взяла на себя инициативу заказать то, что он сам забывает или порой жадничает купить. Для меня в этом и есть обаяние сцены.</p>
+        </div>
+        <div class="proposal-visual">
+          <figure class="sketch-frame sketch-prop zoomable" data-cap="Ответный сюрприз — девушка ставит на стол пирожное и прячет пакет Самоката">
+            <img src="assets/img/gosha_05.jpg" alt="Ответный сюрприз">
+            <figcaption>Деталь, которая делает сцену живой и двусторонней</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="13" id="s1-clean-12"><section class="slide theme-light " data-num="13">
+      
+        <header class="top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">История #1 / Домовёнок (опция с уборкой)</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">13</span>
+          </div>
+        </header>
+      <div class="sb-layout-two-top">
+        <div class="opt-ribbon">
+          <span class="opt-pill">Опция с уборкой</span>
+          <span class="opt-desc">Альтернативный заход, который естественно оправдывает пятнышко на щеке</span>
+        </div>
+        <div class="sb-pair sb-pair-compact">
+          <figure class="sketch-frame zoomable" data-cap="Опция с уборкой · Кадр 1 — кудрявый домовёнок с пятнышком на щеке">
+            <img src="assets/img/gosha_01.jpg" alt="Уборка кадр 1">
+            <span class="frame-badge">01</span>
+          </figure>
+          <figure class="sketch-frame zoomable" data-cap="Опция с уборкой · Кадр 2 — комод, швабра и блестящий мокрый пол">
+            <img src="assets/img/gosha_04.jpg" alt="Уборка кадр 2">
+            <span class="frame-badge">02</span>
+          </figure>
+        </div>
+        <div class="sb-copy-row three-col-clean">
+          <div class="shot-pair-col">
+            <span class="inline-num">01</span>
+            <p class="body-p">На самом краю комода примостился кто-то кудрявый: колени подтянуты к подбородку, щека перепачкана. Ну точно домовёнок забрался повыше.</p>
+          </div>
+          <div class="shot-pair-col">
+            <span class="inline-num">02</span>
+            <p class="body-p">Со стороны всё становится понятно. У стены стоит швабра, пол всё ещё блестит после уборки. Вот девушка и забралась повыше с ногами. Пока пол сохнет, она спокойно листает ленту в телефоне. Где-то сбоку шуршит пакет. Палец замирает на экране. Девушка с любопытством поворачивает голову на звук.</p>
+          </div>
+          <div class="shot-vo">
+            <div class="vo-box">
+              <div class="vo-tag">ГЗК</div>
+              <div class="vo-line">«Когда твой домовой на удалёнке… …устроить сюрприз сложно».</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="14" id="s1-clean-34"><section class="slide theme-light " data-num="14">
+      
+        <header class="top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">История #1 / Домовёнок (опция с уборкой)</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">14</span>
+          </div>
+        </header>
+      <div class="sb-layout-two-top">
+        <div class="sb-pair">
+          <figure class="sketch-frame zoomable" data-cap="Опция с уборкой · Кадр 3 — занёс ногу над мокрым полом, она показывает сухое пятнышко">
+            <img src="assets/img/gosha_07.jpg" alt="Уборка кадр 3">
+            <span class="frame-badge">03</span>
+          </figure>
+          <figure class="sketch-frame zoomable" data-cap="Опция с уборкой · Кадр 4 — кухня, коленки до ушей и тёплый жест">
+            <img src="assets/img/gosha_09.jpg" alt="Уборка кадр 4">
+            <span class="frame-badge">04</span>
+          </figure>
+        </div>
+        <div class="sb-copy-row two-col-even">
+          <div class="shot-block">
+            <div class="inline-num">03</div>
+            <p class="body-p mt-6">Видим парня с пакетами Самоката. Он уже занёс ногу над мокрым полом и выбирает, куда ступить. Девушка молча показывает на сухое пятнышко. Он благодарно кивает и только тут соображает, что вообще-то крался.</p>
+          </div>
+          <div class="shot-block">
+            <div class="inline-num">04</div>
+            <p class="body-p mt-6">Кухня. Парень выкладывает на стол продукты, попутно проговаривая вслух, словно проверяя, что точно ничего не забыл: «Алтайский мёд, чай с таёжными травами…» Тут замечает, что девушка уже в дверном проёме и подвигает к ней баночку алтайского мёда. Она с удовольствием усаживается на стул. Всё в той же милой позе: коленки до ушей.</p>
+            <div class="mini-dialog mt-10">
+              <strong>«Сколько всего!»</strong> — <strong>«За всего ничего!»</strong>
+              <span>Она тянется к угощению, а он замечает пятнышко у неё на щеке и легонько стирает его большим пальцем.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="15" id="s1-clean-5"><section class="slide theme-light " data-num="15">
+      
+        <header class="top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">История #1 / Домовёнок (опция с уборкой) · Пэкшот</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">15</span>
+          </div>
+        </header>
+      <div class="sb-layout-two-top">
+        <div class="sb-pair">
+          <figure class="sketch-frame zoomable" data-cap="Пэкшот · Продуктовый акцент у щедро накрытого стола">
+            <img src="assets/img/gosha_02.jpg" alt="Пэкшот 5А">
+            <span class="frame-badge">05A · Продукт</span>
+          </figure>
+          <figure class="sketch-frame zoomable" data-cap="Пэкшот · С героями за столом">
+            <img src="assets/img/gosha_08.jpg" alt="Пэкшот 5Б">
+            <span class="frame-badge">05B · С героями</span>
+          </figure>
+        </div>
+        <div class="sb-copy-row">
+          <div class="shot-num">05</div>
+          <div class="shot-main">
+            <div class="micro-lab accent-rose">Пэкшот</div>
+            <p class="body-p mt-8">Остаёмся у щедро накрытого стола и переходим к аппетитному крупному плану товаров. Лайн «Любо-выгодно». На фоне звучит оффер про доставку.</p>
+            <p class="whisper-inline mt-14">*Это может быть как чисто продуктовый шот, так и сцена с героями, которые продолжают наслаждаться приятным вечером.</p>
+          </div>
+          <div class="shot-vo">
+            <div class="vo-box">
+              <div class="vo-tag">ГЗК</div>
+              <div class="vo-line">«Потому что в Самокате — любо-выгодно с доставкой от 15 минут».</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="16" id="story2-intro"><section class="slide theme-dark " data-num="16">
+      
+        <header class="top dark-top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">История #2 · Двое из ларца</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">16</span>
+          </div>
+        </header>
+      <div class="divider-layout">
+        <div class="divider-left">
+          <div class="eyebrow light-eyebrow">Ролик 02 · 15 сек</div>
+          <h2 class="divider-title">История #2<br><em>Двое из ларца</em></h2>
+          <div class="stitch-rule light-stitch mt-22"></div>
+          <p class="whisper-lead mt-24">Здесь монтаж идёт чуть быстрее. Движение начинается в одном кадре, а заканчивается уже в другом. Так мы подхватываем общий ритм героев, их идентичность, и ведём это на протяжении всей истории.</p>
+          <div class="route-pills mt-28">
+            <div class="route-pill"><strong>Ритм</strong><span>Синхронность без слов — от клика до порога</span></div>
+            <div class="route-pill"><strong>Финал</strong><span>Опция пэкшота с детской рукой</span></div>
+          </div>
+        </div>
+        <div class="divider-right">
+          <figure class="sketch-hero zoomable" data-cap="История #2 · Двое из ларца — симметричный старт на диване">
+            <img src="assets/img/gosha_17.jpg" alt="Двое из ларца раскадровка">
+          </figure>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="17" id="s2-shot1"><section class="slide theme-light " data-num="17">
+      
+        <header class="top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">История #2 / Двое из ларца</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">17</span>
+          </div>
+        </header>
+      <div class="sb-layout-two-top">
+        <div class="sb-pair">
+          <figure class="sketch-frame zoomable" data-cap="Двое из ларца · Кадр 1а — муж и жена по краям дивана в одном ритме">
+            <img src="assets/img/gosha_17.jpg" alt="История 2 кадр 1а">
+            <span class="frame-badge">01A</span>
+          </figure>
+          <figure class="sketch-frame zoomable" data-cap="Двое из ларца · Кадр 1б — два сигнала оплаты совпадают в один «пик»">
+            <img src="assets/img/gosha_15.jpg" alt="История 2 кадр 1б">
+            <span class="frame-badge">01B</span>
+          </figure>
+        </div>
+        <div class="sb-copy-row">
+          <div class="shot-num">01</div>
+          <div class="shot-main">
+            <p class="body-p">Гостиная. Муж и жена сидят по краям дивана. Оба в домашней одежде близких оттенков розового. Каждый уткнулся в свой телефон. Почти в одном ритме они листают, что-то клацают и наконец разом нажимают на экран. Два сигнала оплаты совпадают так точно, что мы слышим один короткий «пик». Оба на секунду поднимают глаза, прислушиваются: вроде бы и с другого конца дивана что-то пикнуло? Но каждый уже снова смотрит на свой экран. Никто так и не заметил, до чего слаженно у них всё вышло.</p>
+          </div>
+          <div class="shot-vo">
+            <div class="vo-box">
+              <div class="vo-tag">ГЗК</div>
+              <div class="vo-line">«Когда вы так давно вместе, что уже как двое из ларца, устроить сказку дома сложно…»</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="18" id="s2-shot234"><section class="slide theme-light " data-num="18">
+      
+        <header class="top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">История #2 / Двое из ларца</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">18</span>
+          </div>
+        </header>
+      <div class="sb-triptych-layout">
+        <div class="sb-triptych">
+          <figure class="sketch-frame zoomable" data-cap="Кадр 2 — синхронное вставание по звонку в дверь">
+            <img src="assets/img/gosha_03.jpg" alt="Кадр 2">
+            <span class="frame-badge">02 · Вставание</span>
+          </figure>
+          <figure class="sketch-frame zoomable" data-cap="Кадр 3 — шаг в ногу в сторону двери">
+            <img src="assets/img/gosha_16.jpg" alt="Кадр 3">
+            <span class="frame-badge">03 · Шаг</span>
+          </figure>
+          <figure class="sketch-frame zoomable" data-cap="Кадр 4 — плечом к плечу на пороге перед курьером с двумя пакетами">
+            <img src="assets/img/gosha_19.jpg" alt="Кадр 4">
+            <span class="frame-badge">04 · Порог</span>
+          </figure>
+        </div>
+        <div class="sb-triptych-copy">
+          <div class="shot-num-wide">2—3—4</div>
+          <p class="lead-p">Звонок в дверь. Не отвлекаясь от телефонов, оба снова срабатывают точно по команде. Синхронное вставание. Шаг в сторону двери. И вот они уже на пороге, плечом к плечу поднимают взгляд от телефонов и смотрят на курьера с пакетами в руках.</p>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="19" id="s2-shot5"><section class="slide theme-light " data-num="19">
+      
+        <header class="top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">История #2 / Двое из ларца</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">19</span>
+          </div>
+        </header>
+      <div class="sb-split-wide">
+        <figure class="sketch-frame sketch-big zoomable" data-cap="Двое из ларца · Кадр 5 — одинаковые брусничные калитки из двух пакетов">
+          <img src="assets/img/gosha_06.jpg" alt="История 2 кадр 5">
+          <span class="frame-badge">05</span>
+        </figure>
+        <div class="sb-side-copy">
+          <div class="shot-num-lg">05</div>
+          <p class="body-p mt-12">Гостиная-кухня. С разложенными пакетами. Герои обмениваются взглядами, словно пытаясь понять, что заказал каждый. Муж первым заглядывает в пакет и с гордостью достаёт угощение для жены.</p>
+          <div class="dialog-card mt-16">
+            <div class="dl-line"><span class="dl-who">Муж</span><span>«Калитка…»</span></div>
+            <div class="dl-line"><span class="dl-who">Жена</span><span>«…брусничная». В её руке уже точно такая же. Теперь она лезет в пакет чуть быстрее, словно уж со вторым угощением у неё есть шанс.</span></div>
+            <div class="dl-line"><span class="dl-who">Жена</span><span>«Чак-чак…»</span></div>
+            <div class="dl-line"><span class="dl-who">Муж</span><span>«…медовый». Приподнимает свой. На этот раз улыбнулись оба.</span></div>
+            <div class="dl-line"><span class="dl-who">Жена</span><span>«Сколько всего…»</span></div>
+            <div class="dl-line"><span class="dl-who">Муж</span><span>«За всего ничего!»</span></div>
+          </div>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="20" id="s2-shot6"><section class="slide theme-light " data-num="20">
+      
+        <header class="top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">История #2 / Двое из ларца · Пэкшот</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">20</span>
+          </div>
+        </header>
+      <div class="sb-split-wide">
+        <figure class="sketch-frame sketch-big zoomable" data-cap="Двое из ларца · Кадр 6 — пэкшот с парными товарами и героями">
+          <img src="assets/img/gosha_11.jpg" alt="История 2 пэкшот">
+          <span class="frame-badge">06 · Пэкшот</span>
+        </figure>
+        <div class="sb-side-copy">
+          <div class="shot-num-lg">06</div>
+          <div class="micro-lab accent-rose mt-6">Пэкшот</div>
+          <p class="body-p mt-10">Крупно показываем фокусные товары, разложенные на столе парами, и цены. Лайн «Любо-выгодно».</p>
+          <div class="vo-box mt-18">
+            <div class="vo-tag">ГЗК</div>
+            <div class="vo-line">«Потому что в Самокате — любо-выгодно с доставкой от 15 минут».</div>
+          </div>
+          <blockquote class="whisper-note light-whisper mt-20">
+            *Для пэкшота я бы предложил опциональный вариант с героями и ребёнком. На столе две одинаковые брусничные калитки, муж и жена по привычке тянутся к одной. Он уже уступает ей, но тут в кадр ныряет детская рука и уносит калитку. Пара с улыбкой провожает её взглядом. Мол, долго думали.
+          </blockquote>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="21" id="heroes"><section class="slide theme-dark full-bleed" data-num="21">
+      <div class="cover-bg">
+        <img src="assets/img/mood_dinner.jpg" alt="" class="cover-img heroes-bg-img">
+        <div class="heroes-scrim"></div>
+      </div>
+      
+        <header class="top dark-top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">Герои · Близость пары</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">21</span>
+          </div>
+        </header>
+      <div class="heroes-overlay">
+        <div class="eyebrow light-eyebrow">05 · Кастинг и работа с парой</div>
+        <h2 class="h-disp-xl light-h">Герои</h2>
+        <div class="stitch-rule light-stitch mt-18"></div>
+        <p class="lead-p light-p mt-24" style="max-width:740px">Всегда интересно наблюдать за парами. Как они дополняют друг друга, заканчивают действия или даже предложения друг за друга. Хочется почувствовать эту близость в обеих историях, поэтому уже на коллбэке будем пробовать ребят в парах.</p>
+      </div>
+    </section></div><div class="slide-slot" data-index="22" id="casting"><section class="slide theme-light " data-num="22">
+      
+        <header class="top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">Герои · Типажи и химия</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">22</span>
+          </div>
+        </header>
+      <div class="casting-grid">
+        <div class="cast-col">
+          <div class="cast-head">
+            <span class="opt-pill">История #1</span>
+            <h3 class="h-sub">«Домовёнок»</h3>
+          </div>
+          <p class="body-p mt-12">Для «Домовёнка» ищем девушку с большими выразительными глазами и густой, чуть лохматой копной волос. Цвет здесь вторичен.</p>
+          <div class="cast-board-3 mt-18">
+            <figure class="photo-card zoomable" data-cap="Большие выразительные глаза и густая копна кудрей">
+              <img src="assets/img/cast_curly1.jpg" alt="Кастинг Домовёнок 1">
+            </figure>
+            <figure class="photo-card zoomable" data-cap="Живая, чуть лохматая фактура волос — цвет вторичен">
+              <img src="assets/img/cast_curly2.jpg" alt="Кастинг Домовёнок 2">
+            </figure>
+            <figure class="photo-card zoomable" data-cap="Естественная домашняя непосредственность и лёгкая смешинка">
+              <img src="assets/img/cast_flour.jpg" alt="Кастинг Домовёнок 3">
+            </figure>
+          </div>
+        </div>
+        <div class="cast-divider"></div>
+        <div class="cast-col">
+          <div class="cast-head">
+            <span class="opt-pill">История #2</span>
+            <h3 class="h-sub">«Двое из ларца»</h3>
+          </div>
+          <p class="body-p mt-12">Для «Двоих из ларца» куда важнее, как партнёры чувствуют друг друга. На коллбэке поищем побольше бытовых ситуаций, в которых они совпадают без слов. Одновременно откладывают телефоны, встают с дивана или тянутся к одной калитке.</p>
+          <p class="whisper-inline mt-12">Если будем работать с непрофессиональными актёрами, заранее проведём полноценную репетицию, чтобы к смене ребята освоились и нашли общий ритм.</p>
+          <div class="cast-board-2 mt-18">
+            <figure class="photo-card zoomable" data-cap="Синхронные жесты и общий ритм пары на диване">
+              <img src="assets/img/spot2_sofa.jpg" alt="Кастинг Двое из ларца 1">
+            </figure>
+            <figure class="photo-card zoomable" data-cap="Живая семейная органика — включая опцию с ребёнком">
+              <img src="assets/img/spot2_door.jpg" alt="Кастинг Двое из ларца 2">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="23" id="sound"><section class="slide theme-dark " data-num="23">
+      
+        <header class="top dark-top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">Музыка / звук</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">23</span>
+          </div>
+        </header>
+      <div class="sound-layout">
+        <div class="sound-top">
+          <div>
+            <div class="eyebrow light-eyebrow">06 · Саунд-дизайн</div>
+            <h2 class="h-disp light-h">Музыка <em>/ звук</em></h2>
+          </div>
+          <div class="sound-copy">
+            <p class="lead-p light-p">По музыке я бы остался в современном звучании: лёгкая электроника с сухим, пружинистым битом. А от фольклора взял бы всего один звук. Например, короткий щипок гуслей (или другого инструмента из сказочной вселенной) или звонкий аккорд в тот момент, когда девушка-домовёнок поднимает глаза.</p>
+            <p class="body-p light-p mt-16">Этот звук легко встроится в мелодию, а главное, обозначит появление бренда и сделает аккуратный линк с вашей фольклорной эстетикой.</p>
+          </div>
+        </div>
+        <div class="sound-viz">
+          <div class="sound-cue-card">
+            <img src="assets/img/gosha_12.jpg" alt="Девушка поднимает глаза" class="zoomable" data-cap="Точка фольклорного акцента — момент, когда девушка-домовёнок поднимает глаза">
+            <div class="cue-caption">
+              <span class="cue-dot"></span>
+              <span>Момент взгляда · короткий щипок гуслей</span>
+            </div>
+          </div>
+          <svg class="wave-svg" viewBox="0 0 1180 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="20" y1="130" x2="1160" y2="130" stroke="rgba(248,243,234,0.16)" stroke-width="1" stroke-dasharray="4 6"/>
+            <!-- Dry springy electronic beat ticks -->
+            <g stroke="rgba(248,243,234,0.42)" stroke-width="3" stroke-linecap="round">
+              <line x1="60" y1="115" x2="60" y2="145"/><line x1="110" y1="100" x2="110" y2="160"/>
+              <line x1="160" y1="120" x2="160" y2="140"/><line x1="210" y1="95" x2="210" y2="165"/>
+              <line x1="260" y1="112" x2="260" y2="148"/><line x1="310" y1="104" x2="310" y2="156"/>
+              <line x1="360" y1="118" x2="360" y2="142"/><line x1="410" y1="96" x2="410" y2="164"/>
+              <line x1="460" y1="110" x2="460" y2="150"/>
+              <line x1="700" y1="108" x2="700" y2="152"/><line x1="750" y1="98" x2="750" y2="162"/>
+              <line x1="800" y1="116" x2="800" y2="144"/><line x1="850" y1="94" x2="850" y2="166"/>
+              <line x1="900" y1="112" x2="900" y2="148"/><line x1="950" y1="102" x2="950" y2="158"/>
+              <line x1="1000" y1="118" x2="1000" y2="142"/><line x1="1050" y1="96" x2="1050" y2="164"/>
+              <line x1="1100" y1="114" x2="1100" y2="146"/>
+            </g>
+            <!-- Single folklore gusli pluck harmonic curve -->
+            <path d="M500 130 C535 130 555 24 585 24 C615 24 630 212 655 130" stroke="#FF335F" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M515 130 C548 130 562 56 588 56 C614 56 626 190 660 130" stroke="#E5A23C" stroke-width="2" stroke-opacity="0.85" stroke-linecap="round"/>
+            <circle cx="585" cy="24" r="7" fill="#FF335F"/>
+            <circle cx="585" cy="24" r="18" stroke="#FF335F" stroke-opacity="0.35" stroke-width="1.5"/>
+            <text x="50" y="210" fill="rgba(248,243,234,0.56)" font-size="13.5" letter-spacing="1.8" font-family="TT Hoves Pro, sans-serif">ЭЛЕКТРОНИКА · СУХОЙ ПРУЖИНИСТЫЙ БИТ</text>
+            <text x="690" y="210" text-anchor="start" fill="#FF6B8A" font-size="13.5" letter-spacing="1.8" font-family="TT Hoves Pro, sans-serif">ОДИН ЩИПОК ГУСЛЕЙ · ЛИНК С БРЕНДОМ</text>
+          </svg>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="24" id="product"><section class="slide theme-light " data-num="24">
+      
+        <header class="top">
+          <div class="top-left">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span>Самокат · Любо-выгодно</span>
+            <span class="sep">/</span>
+            <span class="top-ch">Продукт в кадре</span>
+          </div>
+          <div class="top-right">
+            <span>Гоша Евдокимов</span>
+            <span class="slide-num">24</span>
+          </div>
+        </header>
+      <div class="prod-grid">
+        <div class="prod-left">
+          <div class="eyebrow">07 · Скатерть-самобранка</div>
+          <h2 class="h-disp">Продукт<br><em>в кадре</em></h2>
+          <div class="stitch-rule mt-18"></div>
+          <p class="lead-p mt-20">Праздничный стол станет финальной точкой обеих историй. Не нужно быть в сказке, чтобы собрать такую красоту у себя на кухне.</p>
+          <p class="body-p mt-16">В пэкшоте помимо красиво выложенного продукта хочется найти интересные детальки, найти сказку в обыденности. Например, ягодка уже почти укатилась со стола или на краю стола лежит вафельное полотенце с красной строчкой, которая перекликается с орнаментом.</p>
+          <blockquote class="whisper-note light-whisper mt-22">
+            На кухне оно смотрится вполне обыденно, но в пэкшоте ненавязчиво подхватывает орнамент Самоката. Вот вам и скатерть-самобранка.
+          </blockquote>
+        </div>
+        <div class="prod-mosaic">
+          <figure class="photo-card pm-main zoomable" data-cap="Золотистая корочка, рубиновые ягоды и ягодка у края стола">
+            <img src="assets/img/food_pie.jpg" alt="Ягодный пирог">
+          </figure>
+          <figure class="photo-card zoomable" data-cap="Янтарный мёд — тёплый живой цвет на столе">
+            <img src="assets/img/food_honey.jpg" alt="Мёд">
+          </figure>
+          <figure class="photo-card zoomable" data-cap="Травяной чай в тёплом домашнем свете">
+            <img src="assets/img/food_tea.jpg" alt="Травяной чай">
+          </figure>
+          <figure class="photo-card zoomable" data-cap="Сочные ягоды — природная палитра Самоката">
+            <img src="assets/img/food_berries.jpg" alt="Ягоды">
+          </figure>
+        </div>
+      </div>
+    </section></div><div class="slide-slot" data-index="25" id="thanks"><section class="slide theme-dark full-bleed" data-num="25">
+      <div class="ornament-strip top-strip" style="background-image:url('assets/img/ornament_pink.jpg')"></div>
+      <div class="thanks-wrap">
+        <div class="eyebrow light-eyebrow">Самокат · Любо-выгодно · Гендерные праздники</div>
+        <h2 class="thanks-title"><em>Спасибо</em></h2>
+        <div class="stitch-rule light-stitch center-stitch"></div>
+        <div class="thanks-name">Евдокимов Гоша</div>
+        <div class="thanks-brand">CULT</div>
+      </div>
+      <div class="ornament-strip bot-strip" style="background-image:url('assets/img/ornament_pink.jpg')"></div>
+    </section></div>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button class="lightbox-close" id="lbClose" aria-label="Закрыть">×</button>
+  <img id="lbImg" alt="">
+  <div class="lightbox-cap" id="lbCap"></div>
+</div>
+
+<script>
+(function() {
+  const slots = Array.from(document.querySelectorAll('.slide-slot'));
+  const total = slots.length;
+  const counter = document.getElementById('counter');
+  const btnPresent = document.getElementById('btnPresent');
+  let cur = 0;
+  let present = false;
+
+  function updateScale() {
+    const padX = present ? 0 : 48;
+    const padY = present ? 0 : 0;
+    const availW = Math.max(320, window.innerWidth - padX);
+    let scale = availW / 1920;
+    if (present) {
+      scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    } else {
+      scale = Math.min(scale, 0.78);
+    }
+    document.documentElement.style.setProperty('--scale', scale.toFixed(5));
+  }
+
+  function setCounter(idx) {
+    cur = Math.max(0, Math.min(total - 1, idx));
+    counter.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+    if (present) {
+      slots.forEach((s, i) => s.classList.toggle('current', i === cur));
+    }
+  }
+
+  function goTo(idx) {
+    setCounter(idx);
+    if (!present) {
+      slots[cur].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function togglePresent() {
+    present = !present;
+    document.body.classList.toggle('present-mode', present);
+    btnPresent.textContent = present ? 'Лента' : 'Презентация';
+    updateScale();
+    setCounter(cur);
+  }
+
+  window.addEventListener('resize', updateScale);
+  updateScale();
+
+  document.getElementById('btnPrev').addEventListener('click', () => goTo(cur - 1));
+  document.getElementById('btnNext').addEventListener('click', () => goTo(cur + 1));
+  btnPresent.addEventListener('click', togglePresent);
+
+  document.querySelectorAll('.nav-link').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('data-target');
+      const idx = slots.findIndex(s => s.id === id);
+      if (idx >= 0) {
+        e.preventDefault();
+        goTo(idx);
+      }
+    });
+  });
+
+  window.addEventListener('keydown', e => {
+    if (lb.classList.contains('open')) {
+      if (e.key === 'Escape') closeLb();
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goTo(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(cur - 1); }
+    else if (e.key === 'f' || e.key === 'F') { togglePresent(); }
+    else if (e.key === 'Escape' && present) { togglePresent(); }
+  });
+
+  // Observe visible slide in scroll mode
+  const io = new IntersectionObserver(entries => {
+    if (present) return;
+    entries.forEach(en => {
+      if (en.isIntersecting && en.intersectionRatio >= 0.45) {
+        const idx = Number(en.target.dataset.index) - 1;
+        setCounter(idx);
+      }
+    });
+  }, { threshold: [0.45, 0.65] });
+  slots.forEach(s => io.observe(s));
+
+  // Lightbox
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCap');
+  function closeLb() { lb.classList.remove('open'); }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.querySelectorAll('.zoomable').forEach(el => {
+    el.addEventListener('click', () => {
+      const img = el.tagName === 'IMG' ? el : el.querySelector('img');
+      if (!img) return;
+      lbImg.src = img.src;
+      lbCap.textContent = el.getAttribute('data-cap') || img.alt || '';
+      lb.classList.add('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>
