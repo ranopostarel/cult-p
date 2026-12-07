@@ -50,6 +50,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   padding: 0 28px;
   background: rgba(14, 13, 13, 0.88);
   backdrop-filter: blur(14px);
@@ -60,6 +61,8 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
   font-size: 12.5px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -88,7 +91,7 @@ body {
 .tb-nav a:hover { color: #fff; }
 .tb-nav a.active { color: #fff; border-bottom-color: rgba(243, 241, 236, 0.85); }
 
-.tb-right { display: flex; align-items: center; gap: 10px; }
+.tb-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; white-space: nowrap; }
 .tb-count {
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
@@ -128,6 +131,7 @@ body {
   aspect-ratio: 16 / 9;
   position: relative;
   overflow: hidden;
+  padding: 0;
   box-shadow: 0 24px 72px rgba(0, 0, 0, 0.50);
 }
 
@@ -239,7 +243,7 @@ body {
 }
 
 /* ── 01 COVER (Full-Bleed Cinema Hero) ── */
-#slide-cover { padding: 0; }
+.slide.slide-cover { padding: 0; }
 .full-bg {
   position: absolute;
   inset: 0;
@@ -419,7 +423,7 @@ body {
 }
 
 /* ── 07, 16, 21 FULL-BLEED CINEMA CHAPTER DIVIDERS ── */
-#slide-story-1, #slide-story-2, #slide-heroes { padding: 72px 96px 84px; }
+.slide.slide-chapter { padding: 72px 96px 84px; }
 .chapter-vignette {
   position: absolute;
   inset: 0;
@@ -756,6 +760,18 @@ body.present-mode .slide-shell.cur { display: block; }
 .lb img { max-width: 92vw; max-height: 82vh; object-fit: contain; }
 .lb-cap { margin-top: 16px; color: rgba(243,241,236,0.75); font-size: 14px; text-align: center; max-width: 720px; }
 
+@media (max-width: 900px) {
+  .topbar { padding: 0 16px; }
+  .tb-nav { display: none; }
+  .deck { padding: 68px 0 48px; gap: 16px; }
+  .slide-shell { width: calc(100vw - 24px); }
+}
+@media (max-width: 560px) {
+  .tb-sep, .tb-left span:last-child, .tb-count { display: none; }
+  .tb-right { gap: 8px; }
+  .tb-btn { padding: 0 10px; font-size: 11px; }
+}
+
 /* ── PRINT / 16:9 PDF EXPORT ── */
 @page { size: 1920px 1080px; margin: 0; }
 @media print {
@@ -800,7 +816,7 @@ body.present-mode .slide-shell.cur { display: block; }
 
   <main class="deck">
     <div class="slide-shell" id="slide-cover" data-chapter="Обложка">
-  <section class="slide dark">
+  <section class="slide dark slide-cover">
 
         <div class="full-bg"><img src="assets/img/cover_cinema.jpg" alt="Пара за тёплым домашним столом"></div>
         <div class="cover-vignette"></div>
@@ -944,7 +960,7 @@ body.present-mode .slide-shell.cur { display: block; }
         </div>
   </section>
 </div><div class="slide-shell" id="slide-story-1" data-chapter="История #1">
-  <section class="slide dark">
+  <section class="slide dark slide-chapter">
 
         <div class="full-bg"><img src="assets/img/div_s1.jpg" alt=""></div>
         <div class="chapter-vignette"></div>
@@ -1198,7 +1214,7 @@ body.present-mode .slide-shell.cur { display: block; }
         </div>
   </section>
 </div><div class="slide-shell" id="slide-story-2" data-chapter="История #2">
-  <section class="slide dark">
+  <section class="slide dark slide-chapter">
 
         <div class="full-bg"><img src="assets/img/div_s2.jpg" alt=""></div>
         <div class="chapter-vignette"></div>
@@ -1325,7 +1341,7 @@ body.present-mode .slide-shell.cur { display: block; }
         </div>
   </section>
 </div><div class="slide-shell" id="slide-heroes" data-chapter="Герои и мир">
-  <section class="slide dark">
+  <section class="slide dark slide-chapter">
 
         <div class="full-bg"><img src="assets/img/hero_couple.jpg" alt="Живая пара смеётся за ужином"></div>
         <div class="chapter-vignette"></div>
@@ -1452,7 +1468,7 @@ body.present-mode .slide-shell.cur { display: block; }
   function scaleSlides() {
     shells.forEach(sh => {
       const s = sh.querySelector('.slide');
-      const w = sh.clientWidth;
+      const w = sh.getBoundingClientRect().width;
       if (w > 0) s.style.transform = `scale(${w / 1920})`;
     });
   }
