@@ -1,0 +1,3334 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AVITO × FRIENDS × CULT — Проектный дашборд</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff8ada'/%3E%3Ctext x='7' y='23' font-family='Arial,sans-serif' font-weight='700' font-size='20' fill='%23111111'%3EC%3C/text%3E%3C/svg%3E">
+<style>
+@font-face {
+  font-family: 'TT Hoves Pro';
+  src: url('assets/TT_Hoves_Pro_Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TT Hoves Pro';
+  src: url('assets/TT_Hoves_Pro_Medium.woff2') format('woff2');
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --surface-alt: #efeee8;
+  --dark: #141416;
+  --dark-2: #1f1f24;
+  --dark-line: #2d2d34;
+  --ink: #171719;
+  --muted: #62626b;
+  --line: #e4e3dc;
+  --line-strong: #cccbc2;
+  --pink: #ff8ada;
+  --pink-deep: #98156c;
+  --pink-soft: #fdf0f9;
+  --av-blue: #00AAFF;
+  --av-green: #04E061;
+  --av-purple: #965EEB;
+  --av-red: #FF4053;
+  --green: #146c43;
+  --green-bg: #e8f5ee;
+  --amber: #8f5300;
+  --amber-bg: #fef4e4;
+  --red: #b42318;
+  --red-bg: #feece8;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --sans: 'TT Hoves Pro', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+h1, h2, h3, h4, p { margin: 0; }
+img { display: block; max-width: 100%; }
+
+/* TOPBAR — СВЕТЛЫЙ ФИРМЕННЫЙ СТИЛЬ CULT */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(12px);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  transition: opacity .15s;
+}
+.brand:hover { opacity: .78; }
+.cult-logo { height: 19px; width: auto; }
+.brand-sep { width: 1px; height: 18px; background: var(--line-strong); }
+.avito-dots {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+.avito-dots i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+.proj-title {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.hub-tabs {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 3px;
+}
+.hub-tab {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background .15s, color .15s, box-shadow .15s;
+}
+.hub-tab:hover { color: var(--ink); }
+.hub-tab.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0,0,0,.07);
+}
+.tab-cnt {
+  font: 500 11px/1 var(--mono);
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--muted);
+}
+.hub-tab.active .tab-cnt {
+  background: var(--pink-soft);
+  color: var(--pink-deep);
+}
+
+/* VIEWS & LAYOUT */
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 30px 24px 72px;
+}
+.view { display: none; }
+.view.active { display: block; animation: viewIn .18s ease; }
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* BACK BAR */
+.back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background .15s, border-color .15s;
+}
+.btn-back:hover { background: var(--surface-alt); border-color: var(--dark); }
+
+.page-head {
+  margin-bottom: 24px;
+}
+.page-head h1 {
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+.page-head p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 15.5px;
+  max-width: 680px;
+}
+
+/* HOME HERO — СВЕТЛЫЙ И ЛЁГКИЙ */
+.hub-hero {
+  background: linear-gradient(180deg, #ffffff 0%, #f8f7f3 100%);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px 32px 24px;
+  position: relative;
+  overflow: hidden;
+}
+.hub-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--pink-deep);
+  background: var(--pink-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.hub-hero h1 {
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+.hero-campaign-tag {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.hero-lead {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 720px;
+}
+.hero-meta {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.hero-meta strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.hero-meta .upd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green);
+  background: var(--green-bg);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.hero-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.hero-thumb {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  aspect-ratio: 16/10;
+  cursor: pointer;
+  position: relative;
+}
+.hero-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .2s;
+}
+.hero-thumb:hover img { transform: scale(1.04); }
+.hero-thumb span {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  font-size: 10.5px;
+  font-weight: 500;
+  background: rgba(255,255,255,.92);
+  color: var(--ink);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+/* ПРАВИЛА РАБОТЫ ИЗ ОНБОРДИНГА */
+.rules-box {
+  margin-top: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 22px;
+}
+.rules-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.rules-head h2 {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -.015em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.rules-badge {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--pink-deep);
+  background: var(--pink-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.rules-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg);
+}
+.rule-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--pink-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.rule-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+.rule-desc {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.42;
+}
+
+/* ВИЗУАЛЬНЫЙ ТАЙМЛАЙН */
+.vtl-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.tl-phase {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.tl-rail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tl-node {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  color: var(--muted);
+  font: 600 11px/1 var(--mono);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.tl-bar {
+  height: 2px;
+  flex: 1;
+  background: var(--line);
+  border-radius: 2px;
+}
+.tl-phase:last-child .tl-bar { display: none; }
+.tl-phase.st-done .tl-node {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.tl-phase.st-done .tl-bar { background: var(--green); }
+.tl-phase.st-current .tl-node {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: var(--ink);
+  box-shadow: 0 0 0 4px rgba(255,138,218,.3);
+}
+.tl-phase.st-final .tl-node {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.tl-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 14px;
+  flex: 1;
+}
+.tl-phase.st-current .tl-box {
+  border-color: var(--pink);
+  background: #fffafe;
+  box-shadow: 0 4px 16px rgba(152,21,108,.08);
+}
+.tl-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.tl-date {
+  font: 500 12px/1 var(--mono);
+  color: var(--muted);
+}
+.tl-now-pill {
+  font-size: 10.5px;
+  font-weight: 500;
+  background: var(--pink);
+  color: var(--ink);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.tl-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+.tl-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.ms-tag-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.ms-next {
+  background: #fffafe;
+}
+.ms-now {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--pink);
+  color: var(--ink);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* СПРАВКА О ПРОЕКТЕ ВНИЗУ */
+.brief-foot-card {
+  margin-top: 32px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.brief-foot-card h3 {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.brief-foot-card .bf-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.bf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bf-chip {
+  font-size: 13px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.masters-bar {
+  margin-top: 12px;
+  background: #fafaf7;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.masters-pill {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+/* LANDING SECTIONS */
+.landing-sec {
+  margin-top: 44px;
+  scroll-margin-top: 84px;
+}
+.landing-sec--first {
+  margin-top: 30px;
+}
+.landing-sec .ms-head {
+  margin-bottom: 16px;
+}
+.landing-sec .ms-head h2 {
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+
+/* MATERIALS */
+.mat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.mat-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--mat-accent, var(--dark));
+  border-radius: var(--radius);
+  padding: 22px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mat-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.mat-kicker {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.mat-card h3 {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -.015em;
+  line-height: 1.25;
+}
+.mat-card p {
+  font-size: 14.5px;
+  color: #3f3f48;
+  line-height: 1.5;
+}
+.mat-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btn-card {
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: opacity .15s, background .15s, border-color .15s;
+}
+.btn-card-dark {
+  background: var(--dark);
+  color: #fff;
+}
+.btn-card-dark:hover { opacity: .88; }
+.btn-card-ghost {
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+.btn-card-ghost:hover { background: var(--surface-alt); border-color: var(--dark); }
+
+.folder-bar {
+  margin-top: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.folder-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.folder-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.folder-title { font-size: 15px; font-weight: 500; }
+.folder-sub { font-size: 13.5px; color: var(--muted); }
+
+/* MILESTONES */
+.ms-block {
+  margin-top: 32px;
+  scroll-margin-top: 80px;
+}
+.ms-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.ms-head h2 {
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+.ms-head a {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ms-head a:hover { color: var(--ink); }
+.ms-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.ms-row {
+  display: grid;
+  grid-template-columns: 102px 124px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 14px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.ms-row:last-child { border-bottom: 0; }
+.ms-date {
+  font: 500 13.5px/1.3 var(--mono);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.ms-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--muted);
+}
+.ms-done .ms-tag { background: var(--green-bg); color: var(--green); }
+.ms-show .ms-tag { background: #eef7ff; color: #0066b3; }
+.ms-approve .ms-tag { background: var(--pink-soft); color: var(--pink-deep); }
+.ms-final { background: #fbfbf8; }
+.ms-final .ms-tag { background: var(--dark); color: #fff; }
+.ms-title { font-size: 14.5px; font-weight: 500; line-height: 1.35; }
+.ms-detail { font-size: 13.5px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+
+/* CALLS INDEX VIEW */
+.call-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.call-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  cursor: pointer;
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.call-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--dark);
+  box-shadow: 0 12px 28px rgba(20,20,22,.06);
+}
+.call-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 820px;
+}
+.call-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.call-date-pill {
+  font: 500 12px/1 var(--mono);
+  background: var(--dark);
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+.call-dur-pill {
+  font: 500 12px/1 var(--mono);
+  background: var(--surface-alt);
+  color: var(--muted);
+  padding: 5px 9px;
+  border-radius: 6px;
+}
+.call-card h2 {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+}
+.call-card p {
+  font-size: 14.5px;
+  color: #42424b;
+  line-height: 1.5;
+}
+.call-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.call-tag {
+  font-size: 12.5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition: background .15s, border-color .15s, color .15s;
+}
+.call-tag-link:hover {
+  background: var(--surface-alt);
+  border-color: var(--dark);
+  color: var(--ink);
+}
+.call-card-actions {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 176px;
+}
+.call-open-btn {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: var(--dark);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: opacity .15s;
+}
+.call-open-btn:hover { opacity: .88; }
+.call-dl-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background .15s, border-color .15s;
+}
+.call-dl-btn:hover { background: var(--surface-alt); border-color: var(--dark); }
+.calls-next-note {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  border: 1px dashed var(--line-strong);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* CALL DETAIL SUBBAR & SECTIONS */
+.call-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.call-anchors {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.call-anchors a {
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--muted);
+  transition: background .15s, color .15s;
+}
+.call-anchors a:hover {
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+.call-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn-top {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: opacity .15s, background .15s, border-color .15s;
+}
+.btn-ghost-light {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+.btn-ghost-light:hover { border-color: var(--dark); }
+.btn-pink {
+  background: var(--pink);
+  color: #141416;
+}
+.btn-pink:hover { opacity: .9; }
+
+/* CALL HERO — СВЕТЛЫЙ */
+.hero {
+  background: linear-gradient(180deg, #ffffff 0%, #f8f7f3 100%);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 32px;
+  position: relative;
+  overflow: hidden;
+}
+.hero h1 {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -.025em;
+  max-width: 880px;
+  color: var(--ink);
+}
+.kpi-row {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.kpi {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px 16px;
+}
+.kpi-val {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -.01em;
+}
+.kpi-lbl {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+section {
+  margin-top: 42px;
+  scroll-margin-top: 80px;
+}
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.sec-head h2 {
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+.sec-sub {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* DECISIONS */
+.dec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+.dec-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dec-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dec-num {
+  font: 500 12px/1 var(--mono);
+  color: var(--muted);
+}
+.pill {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.pill-amber { background: var(--amber-bg); color: var(--amber); }
+.pill-pink { background: var(--pink-soft); color: var(--pink-deep); }
+.pill-green { background: var(--green-bg); color: var(--green); }
+.dec-card h3 {
+  font-size: 16.5px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  line-height: 1.3;
+}
+.dec-card p {
+  font-size: 14px;
+  color: #3c3c44;
+  line-height: 1.5;
+}
+.ts-jump {
+  margin-left: auto;
+  font: 500 12px/1 var(--mono);
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  transition: background .15s, color .15s;
+  white-space: nowrap;
+}
+.ts-jump:hover { background: var(--dark); color: #fff; }
+
+/* STORYBOARD */
+.sb-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.sb-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.sb-media {
+  position: relative;
+  background: #f2f1ea;
+  border-bottom: 1px solid var(--line);
+  cursor: zoom-in;
+  overflow: hidden;
+  padding: 10px;
+}
+.sb-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  transition: transform .25s ease;
+}
+.sb-media:hover img { transform: scale(1.02); }
+.zoom-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(20,20,22,.78);
+  color: #fff;
+  font-size: 11.5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  backdrop-filter: blur(4px);
+}
+.sb-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sb-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.frame-tag {
+  font: 500 12px/1 var(--mono);
+  background: var(--dark);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.status-badge {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.st-edit { background: var(--amber-bg); color: var(--amber); }
+.st-ok { background: var(--green-bg); color: var(--green); }
+.st-rule { background: var(--pink-soft); color: var(--pink-deep); }
+.sb-body h3 {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+.sb-body ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: #34343c;
+}
+.sb-body li b { font-weight: 500; color: var(--ink); }
+
+/* WIDGET RULES */
+.w-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.w-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.w-media {
+  position: relative;
+  cursor: zoom-in;
+  border-bottom: 1px solid var(--line);
+  background: #ecebe4;
+}
+.w-media img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform .25s ease;
+}
+.w-media:hover img { transform: scale(1.02); }
+.verdict {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.v-no { background: var(--red); color: #fff; }
+.v-warn { background: #d97706; color: #fff; }
+.v-ok { background: var(--green); color: #fff; }
+.v-ref { background: var(--av-blue); color: #fff; }
+.w-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.w-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.w-body h3 {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.w-body p {
+  font-size: 14px;
+  color: #3c3c44;
+}
+.w-ref-card {
+  margin-top: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.w-ref-media {
+  position: relative;
+  background: #ffffff;
+  border-right: 1px solid var(--line);
+  padding: 44px 24px 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+}
+.w-ref-media img {
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: contain;
+  transition: transform .25s ease;
+}
+.w-ref-media:hover img { transform: scale(1.02); }
+.w-ref-body {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.w-ref-body h3 {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  line-height: 1.3;
+}
+.w-ref-body p {
+  font-size: 14.5px;
+  color: #3c3c44;
+  line-height: 1.55;
+}
+.w-ref-note {
+  margin-top: 4px;
+  padding: 10px 14px;
+  background: var(--amber-bg);
+  color: var(--amber);
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.act-status {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* ACTIONS */
+.act-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.act-col {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.act-col-head {
+  padding: 16px 18px;
+  border-top: 4px solid var(--dark);
+  border-bottom: 1px solid var(--line);
+}
+.act-col-head h3 {
+  font-size: 17px;
+  font-weight: 500;
+}
+.act-who {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.act-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.act-item {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.act-item:last-child { border-bottom: 0; }
+.act-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.act-task {
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.act-note {
+  margin-top: 5px;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.callout-parallel {
+  margin-top: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--pink);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.callout-parallel strong {
+  color: var(--pink-deep);
+  font-weight: 500;
+}
+.callout-parallel p {
+  font-size: 14.5px;
+  color: var(--ink);
+  max-width: 920px;
+}
+.btn-dark-ghost {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.btn-dark-ghost:hover { border-color: var(--dark); }
+
+/* TRANSCRIPT */
+.tr-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.tr-controls {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  background: #fafaf7;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tr-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tr-search {
+  flex: 1;
+  min-width: 240px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: #fff;
+  font: 400 14px/1 var(--sans);
+  outline: none;
+}
+.tr-search:focus { border-color: var(--dark); }
+.tr-org-filter {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.org-btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.org-btn.active { background: var(--dark); border-color: var(--dark); color: #fff; }
+.ch-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ch-pill {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.ch-pill.active {
+  background: var(--pink-soft);
+  border-color: var(--pink);
+  color: var(--pink-deep);
+  font-weight: 500;
+}
+.tr-chapter {
+  padding: 11px 20px;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tr-ch-num {
+  font: 500 12px/1 var(--mono);
+  background: var(--dark);
+  color: #fff;
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+.tr-ch-title { font-size: 14px; font-weight: 500; }
+.tr-ch-time { margin-left: auto; font: 400 12px/1 var(--mono); color: var(--muted); }
+.tr-row {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  transition: background .35s;
+  scroll-margin-top: 88px;
+}
+.tr-row:last-child { border-bottom: 0; }
+.tr-row.flash { background: #fff0fa; }
+.tr-time {
+  font: 500 13px/1.6 var(--mono);
+  color: var(--muted);
+}
+.tr-speaker-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.tr-speaker { font-size: 14.5px; font-weight: 500; }
+.tr-org {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.org-avito { background: #eef7ff; color: #0066b3; }
+.org-friends { background: #fdf0f9; color: #98156c; }
+.org-cult { background: #e8f5ee; color: #146c43; }
+.tr-role { font-size: 12px; color: var(--muted); }
+.tr-text { font-size: 14.5px; color: #242429; line-height: 1.55; }
+.tr-row.hidden, .tr-chapter.hidden { display: none; }
+mark { background: #ffe0f5; color: inherit; padding: 0 2px; border-radius: 3px; }
+.tr-empty {
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--muted);
+  display: none;
+}
+
+/* LIGHTBOX */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(12,12,15,.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 24px;
+  gap: 12px;
+}
+.lb.open { display: flex; }
+.lb img {
+  max-width: 94vw;
+  max-height: 84vh;
+  border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.5);
+}
+.lb-cap {
+  color: #e4e4ec;
+  font-size: 14px;
+  text-align: center;
+  max-width: 780px;
+}
+.lb-close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* FOOTER */
+.footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1020px) {
+  .mat-grid { grid-template-columns: 1fr; }
+  .sb-grid { grid-template-columns: 1fr; }
+  .w-grid { grid-template-columns: 1fr; }
+  .w-ref-card { grid-template-columns: 1fr; }
+  .w-ref-media { border-right: 0; border-bottom: 1px solid var(--line); }
+  .act-grid { grid-template-columns: 1fr; }
+  .call-card { flex-direction: column; align-items: stretch; }
+  .call-card-actions { flex-direction: row; min-width: 0; }
+  .call-open-btn, .call-dl-btn { flex: 1; }
+  .call-anchors { display: none; }
+}
+@media (max-width: 680px) {
+  .topbar-inner {
+    height: auto;
+    padding: 10px 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .brand { justify-content: flex-start; gap: 10px; }
+  .proj-title { font-size: 13px; }
+  .hub-tabs {
+    margin-left: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hub-tab {
+    justify-content: center;
+    padding: 0 6px;
+    font-size: 12.5px;
+    gap: 5px;
+  }
+  .tab-cnt { display: none; }
+  .wrap { padding: 18px 14px 56px; }
+  .hub-hero, .hero { padding: 24px 18px; }
+  .hero-kicker { flex-wrap: wrap; gap: 4px 8px; }
+  .landing-sec { margin-top: 32px; scroll-margin-top: 108px; }
+  .landing-sec--first { margin-top: 22px; }
+  .hub-hero { padding: 20px 18px; }
+  .hub-hero-grid { grid-template-columns: 1fr; gap: 18px; }
+  .rules-grid { grid-template-columns: 1fr; }
+  .vtl-grid { grid-template-columns: 1fr 1fr; }
+  .tl-bar { display: none; }
+  .brief-foot-card { grid-template-columns: 1fr; gap: 12px; }
+  .kpi-row { grid-template-columns: 1fr; }
+  .dec-grid { grid-template-columns: 1fr; }
+  .ms-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 14px 16px;
+  }
+  .tr-row { grid-template-columns: 56px minmax(0, 1fr); gap: 8px; padding: 12px 14px; }
+  .call-card { padding: 20px 18px; }
+  .call-card-actions { flex-direction: column; }
+}
+@media (max-width: 1080px) {
+  .hub-hero-grid { grid-template-columns: 1fr; }
+  .rules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vtl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tl-bar { display: none; }
+}
+@media (max-width: 680px) {
+  .rules-grid { grid-template-columns: 1fr; }
+  .vtl-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" data-top-link title="На главную">
+      <img class="cult-logo" src="assets/cult_logo_extracted.png" alt="CULT">
+      <span class="brand-sep"></span>
+      <span class="avito-dots" aria-hidden="true">
+        <i style="background:var(--av-purple)"></i>
+        <i style="background:var(--av-blue)"></i>
+        <i style="background:var(--av-green)"></i>
+        <i style="background:var(--av-red)"></i>
+      </span>
+      <span class="proj-title">AVITO × FRIENDS × CULT</span>
+    </a>
+    <nav class="hub-tabs" aria-label="Разделы страницы">
+      <a class="hub-tab active" href="#materials" data-tab="materials" data-jump-sec="materials">Материалы <span class="tab-cnt">3</span></a>
+      <a class="hub-tab" href="#calls" data-tab="calls" data-jump-sec="calls">Звонки <span class="tab-cnt">1</span></a>
+      <a class="hub-tab" href="#milestones" data-tab="milestones" data-jump-sec="milestones">Тайминг</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ======================= VIEW 1: ПРОЕКТНЫЙ ДАШБОРД ======================= -->
+  <div class="view active" id="view-landing">
+    <div class="hub-hero" id="top">
+      <div class="hub-hero-grid">
+        <div>
+          <div class="hero-kicker">
+            <span>Проектный дашборд</span>
+            <span>·</span>
+            <span>Авито Товары</span>
+          </div>
+          <h1>Гендерные праздники</h1>
+          <div class="hero-campaign-tag">Кампания «Никого не&nbsp;забыл» · Хватамба</div>
+          <div class="hero-meta">
+            <span>Режиссёр: <strong>Антон Шавкеро</strong></span>
+            <span>Сдача мастеров: <strong>25&nbsp;января 2027</strong></span>
+            <span class="upd-pill">Обновлено: 2&nbsp;декабря 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="rules-box" aria-label="Правила работы по проекту">
+      <div class="rules-head">
+        <h2>Правила работы <span class="rules-badge">Онбординг</span></h2>
+        <span class="rules-sub">Фиксируем договорённости из&nbsp;онбординга клиента · обновляем по&nbsp;ходу проекта</span>
+      </div>
+      <div class="rules-grid">
+        
+      <div class="rule-item">
+        <div class="rule-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></div>
+        <div>
+          <div class="rule-title">Ритм и&nbsp;рабочие дни</div>
+          <div class="rule-desc">Работаем по&nbsp;будням, статусы и&nbsp;апдейты приносим в&nbsp;согласованные слоты.</div>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <div>
+          <div class="rule-title">Единая папка материалов</div>
+          <div class="rule-desc">Все&nbsp;актуальные презентации, сборки и&nbsp;референсы складываем в&nbsp;общую папку проекта на&nbsp;Google Диске.</div>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div>
+          <div class="rule-title">Фиксация созвонов</div>
+          <div class="rule-desc">После каждой встречи публикуем здесь ключевые решения с&nbsp;таймкодами и&nbsp;полную расшифровку.</div>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+        <div>
+          <div class="rule-title">Параллельное производство</div>
+          <div class="rule-desc">3D-авиджеты и&nbsp;графику запускаем параллельно со&nbsp;статикой, чтобы без&nbsp;задержек выходить в&nbsp;анимацию.</div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="landing-sec landing-sec--first" id="materials">
+      <div class="sec-head">
+        <h2>Материалы проекта</h2>
+        <span class="sec-sub">Бриф, тритмент и&nbsp;тайминг открываются в&nbsp;один клик</span>
+      </div>
+
+      <div class="mat-grid">
+        
+      <article class="mat-card" style="--mat-accent:#00AAFF">
+        <div class="mat-top">
+          <div class="mat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></div>
+          <span class="mat-kicker">Friends × Авито · Google Презентация</span>
+        </div>
+        <h3>Бриф</h3>
+        <p>Задача кампании, список deliverables (ролики 20″ и&nbsp;10″, 2&nbsp;пэкшота, 4&nbsp;ресайза и&nbsp;ОЛВ с&nbsp;белой рамкой, 3&nbsp;радиоролика, 2&nbsp;KV) и&nbsp;актуальный скрипт на&nbsp;17-м слайде.</p>
+        <div class="mat-actions">
+          <a class="btn-card btn-card-dark" href="https://docs.google.com/presentation/d/1_Mk47b0jw4Bkn23SrnlujrDoJ5nWUC2pYm84zDwZWSo/edit?usp=sharing" target="_blank" rel="noopener">Открыть бриф ↗</a>
+          <a class="btn-card btn-card-ghost" href="https://drive.google.com/file/d/1FGXYhwfkL1hKHf9ZXl-C5kMrSFnGsXns/view?usp=drive_link" target="_blank" rel="noopener">Видеобрифинг ↗</a>
+        </div>
+      </article>
+      <article class="mat-card" style="--mat-accent:#ff8ada">
+        <div class="mat-top">
+          <div class="mat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/><path d="M12 18v2"/><path d="m10 9 5 2.5-5 2.5V9z"/></svg></div>
+          <span class="mat-kicker">Режиссёрский тритмент · 17&nbsp;слайдов</span>
+        </div>
+        <h3>Тритмент Антона Шавкеро</h3>
+        <p>Визуальный подход к&nbsp;кампании «Никого не&nbsp;забыл»: локации автобуса и&nbsp;площади, раскадровка 20″ и&nbsp;10″, логика Хватамбы и&nbsp;видеотесты генераций.</p>
+        <div class="mat-actions">
+          <a class="btn-card btn-card-dark" href="https://ranopostarel.github.io/cult-p/avito-kk-hvatamba-7d3f1c/" target="_blank" rel="noopener">Открыть тритмент ↗</a>
+          <a class="btn-card btn-card-ghost" href="https://ranopostarel.github.io/cult-p/avito-kk-hvatamba-7d3f1c/Hvatamba_Koshkina_treatment.pdf" target="_blank" rel="noopener">Скачать PDF (3,9&nbsp;МБ) ↓</a>
+        </div>
+      </article>
+      <article class="mat-card" style="--mat-accent:#04E061">
+        <div class="mat-top">
+          <div class="mat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h3"/><path d="M13 14h3"/><path d="M8 18h5"/></svg></div>
+          <span class="mat-kicker">Google Таблица · 27.11&nbsp;— 25.01</span>
+        </div>
+        <h3>Тайминг проекта</h3>
+        <p>Поэтапный график производства с&nbsp;параллельной работой над&nbsp;статикой, 3D-авиджетами и&nbsp;графикой. Сдача мастеров, ресайзов, радио и&nbsp;KV&nbsp;— 25&nbsp;января.</p>
+        <div class="mat-actions">
+          <a class="btn-card btn-card-dark" href="https://docs.google.com/spreadsheets/d/1MbLgGVaJ86ZDD6GrRbgcMuNAHpGxUn0JVsgeSfhGhcI" target="_blank" rel="noopener">Открыть таблицу ↗</a>
+          <button type="button" class="btn-card btn-card-ghost" data-scroll-to="#milestones">Таймлайн ниже ↓</button>
+        </div>
+      </article>
+      </div>
+
+      <div class="folder-bar">
+        <div class="folder-info">
+          <div class="folder-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+          <div>
+            <div class="folder-title">Папка проекта на&nbsp;Google Диске</div>
+            <div class="folder-sub">Сюда складываем презентации, сборки и&nbsp;рабочие материалы на&nbsp;каждом этапе</div>
+          </div>
+        </div>
+        <a class="btn-card btn-card-ghost" href="https://drive.google.com/drive/folders/1BJ5gYVdRQGYGGBpr8cevabH_H2k7CStF?usp=sharing" target="_blank" rel="noopener">Открыть папку ↗</a>
+      </div>
+
+      <div class="masters-bar">
+        <div class="folder-info">
+          <div class="folder-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+          <div>
+            <div class="folder-title">Финальные мастера и&nbsp;разведёнка</div>
+            <div class="folder-sub">Ссылки на&nbsp;эфирные мастера, ресайзы, радио и&nbsp;KV появятся здесь после сдачи 25&nbsp;января</div>
+          </div>
+        </div>
+        <span class="masters-pill">В&nbsp;производстве · до&nbsp;25&nbsp;янв</span>
+      </div>
+    </section>
+
+    <section class="landing-sec" id="calls">
+      <div class="sec-head">
+        <h2>Записи звонков</h2>
+        <span class="sec-sub">Решения с&nbsp;таймкодами, раскадровка, правила и&nbsp;расшифровки</span>
+      </div>
+
+      <div class="call-list">
+        <article class="call-card" style="border-color:#ff8ada;background:#fffbfe">
+          <div class="call-card-main">
+            <div class="call-meta-row">
+              <span class="call-date-pill" style="background:#fff0f9;color:#9d176f">7&nbsp;декабря 2026 · 15:00&nbsp;МСК · Новое</span>
+              <span class="call-dur-pill">48&nbsp;мин 36&nbsp;сек</span>
+            </div>
+            <h2>Pre-PPM AVITO × FRIENDS × CULT — итоги и&nbsp;план недели 08–15.12</h2>
+            <p>
+              Утвердили раскадровку, бордоматик v3 (с&nbsp;«Поздравить»), Девушку 01 (MAIN) и&nbsp;отказ от&nbsp;креативных титров.
+              Зафиксировали приоритет №1 по&nbsp;пропорциям авитжетов для Алины, правки по&nbsp;Водителю 13, Селлеру (Водитель 12), Площади, электробусу и&nbsp;параллельный старт статики с&nbsp;08.12.
+            </p>
+            <div class="call-tags">
+              <span class="call-tag">Приоритет №1: авитжеты</span>
+              <span class="call-tag">Визуальный бриф по цехам</span>
+              <span class="call-tag">План недели 08–15.12</span>
+              <span class="call-tag">Расшифровка (9&nbsp;глав)</span>
+            </div>
+          </div>
+          <div class="call-card-actions">
+            <a class="call-open-btn" href="../avito-preppm-0712/" target="_blank" rel="noopener">Открыть разбор →</a>
+            <a class="call-dl-btn" href="../avito-preppm-0712/transcript_avito_preppm_0712.txt" target="_blank" rel="noopener">Скачать .txt ↓</a>
+          </div>
+        </article>
+
+        <article class="call-card" data-nav="calls/kickoff-3011" tabindex="0" role="link">
+          <div class="call-card-main">
+            <div class="call-meta-row">
+              <span class="call-date-pill">30&nbsp;ноября 2026 · 15:00&nbsp;МСК</span>
+              <span class="call-dur-pill">25&nbsp;мин 21&nbsp;сек</span>
+            </div>
+            <h2>Установочный звонок AVITO × FRIENDS × CULT</h2>
+            <p>
+              Утвердили реалистичную стилистику генераций и&nbsp;механику кнопки «Хватамба».
+              Зафиксировали правки по&nbsp;порядку героев в&nbsp;автобусе, продуктовым правилам авиджетов, хронометражу второй части и&nbsp;параллельному запуску 3D.
+            </p>
+            <div class="call-tags">
+              <button type="button" class="call-tag call-tag-link" data-nav-stop="decisions">7&nbsp;решений</button>
+              <button type="button" class="call-tag call-tag-link" data-nav-stop="storyboard">Раскадровка 01–11</button>
+              <button type="button" class="call-tag call-tag-link" data-nav-stop="widgets">Правила авиджетов + реф папок</button>
+              <button type="button" class="call-tag call-tag-link" data-nav-stop="transcript">Расшифровка (7&nbsp;глав)</button>
+            </div>
+          </div>
+          <div class="call-card-actions">
+            <span class="call-open-btn">Открыть разбор →</span>
+            <a class="call-dl-btn" href="transcript_avito_friends_cult_3011.txt" download data-stop>Скачать .txt ↓</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="calls-next-note">
+        Следующие рабочие встречи (показ 7&nbsp;декабря, показы статики и&nbsp;анимации) будут добавляться в&nbsp;этот раздел.
+      </div>
+    </section>
+
+    <section class="landing-sec" id="milestones">
+      <div class="ms-head">
+        <h2>Таймлайн и&nbsp;ключевые даты</h2>
+        <a href="https://docs.google.com/spreadsheets/d/1MbLgGVaJ86ZDD6GrRbgcMuNAHpGxUn0JVsgeSfhGhcI" target="_blank" rel="noopener">Полный график в&nbsp;Google Таблице ↗</a>
+      </div>
+
+      <div class="vtl-grid" aria-label="Этапы проекта">
+        
+      <div class="tl-phase st-done">
+        <div class="tl-rail">
+          <span class="tl-node">✓</span>
+          <span class="tl-bar"></span>
+        </div>
+        <div class="tl-box">
+          <div class="tl-meta">
+            <span class="tl-date">30&nbsp;ноя</span>
+            
+          </div>
+          <div class="tl-title">Старт и&nbsp;бриф</div>
+          <div class="tl-sub">Установочный звонок</div>
+        </div>
+      </div>
+      <div class="tl-phase st-current">
+        <div class="tl-rail">
+          <span class="tl-node">02</span>
+          <span class="tl-bar"></span>
+        </div>
+        <div class="tl-box">
+          <div class="tl-meta">
+            <span class="tl-date">7–8&nbsp;дек</span>
+            <span class="tl-now-pill">Сейчас здесь</span>
+          </div>
+          <div class="tl-title">Шот-лист и&nbsp;кастинг</div>
+          <div class="tl-sub">Сейчас: готовим показ</div>
+        </div>
+      </div>
+      <div class="tl-phase st-next">
+        <div class="tl-rail">
+          <span class="tl-node">03</span>
+          <span class="tl-bar"></span>
+        </div>
+        <div class="tl-box">
+          <div class="tl-meta">
+            <span class="tl-date">14–18&nbsp;дек</span>
+            
+          </div>
+          <div class="tl-title">Статика и&nbsp;3D</div>
+          <div class="tl-sub">Кадры, пэкшоты и&nbsp;авиджеты</div>
+        </div>
+      </div>
+      <div class="tl-phase st-next">
+        <div class="tl-rail">
+          <span class="tl-node">04</span>
+          <span class="tl-bar"></span>
+        </div>
+        <div class="tl-box">
+          <div class="tl-meta">
+            <span class="tl-date">23–30&nbsp;дек</span>
+            
+          </div>
+          <div class="tl-title">Анимация и&nbsp;монтаж</div>
+          <div class="tl-sub">Сборки 20″/10″ и&nbsp;музыка</div>
+        </div>
+      </div>
+      <div class="tl-phase st-next">
+        <div class="tl-rail">
+          <span class="tl-node">05</span>
+          <span class="tl-bar"></span>
+        </div>
+        <div class="tl-box">
+          <div class="tl-meta">
+            <span class="tl-date">11–20&nbsp;янв</span>
+            
+          </div>
+          <div class="tl-title">ГЗК, пост и&nbsp;KV</div>
+          <div class="tl-sub">Запись, ЦК, звук и&nbsp;ресайзы</div>
+        </div>
+      </div>
+      <div class="tl-phase st-final">
+        <div class="tl-rail">
+          <span class="tl-node">06</span>
+          <span class="tl-bar"></span>
+        </div>
+        <div class="tl-box">
+          <div class="tl-meta">
+            <span class="tl-date">25&nbsp;янв</span>
+            
+          </div>
+          <div class="tl-title">Сдача мастеров</div>
+          <div class="tl-sub">Все&nbsp;форматы и&nbsp;разведёнка</div>
+        </div>
+      </div>
+      </div>
+
+      <div class="ms-list">
+        
+      <div class="ms-row ms-done">
+        <div class="ms-date">30&nbsp;ноя</div>
+        <div class="ms-tag-wrap"><span class="ms-tag">Прошло</span></div>
+        <div class="ms-body">
+          <div class="ms-title">Установочный звонок с&nbsp;Антоном</div>
+          <div class="ms-detail">Синхронизация по&nbsp;тритменту, правилам авиджетов и&nbsp;хрону</div>
+        </div>
+      </div>
+      <div class="ms-row ms-done ms-next">
+        <div class="ms-date">7&nbsp;дек</div>
+        <div class="ms-tag-wrap"><span class="ms-tag">Прошло</span> <span class="ms-now">Ближайший показ</span></div>
+        <div class="ms-body">
+          <div class="ms-title">Pre-PPM · раскадровка, бордоматик v3, герои, локации и&nbsp;авитжеты</div>
+          <div class="ms-detail">Утвердили раскадровку, бордоматик v3 («Поздравить») и&nbsp;Девушку 01 (MAIN); забрали точечные правки к&nbsp;08.12</div>
+        </div>
+      </div>
+      <div class="ms-row ms-approve">
+        <div class="ms-date">8–9&nbsp;дек</div>
+        <div class="ms-tag-wrap"><span class="ms-tag">Апдейт и&nbsp;апрув</span></div>
+        <div class="ms-body">
+          <div class="ms-title">Апдейт сетов (08.12 · 16:00) + параллельный старт статики с&nbsp;Девушкой 01</div>
+          <div class="ms-detail">Приоритет №1&nbsp;— авитжеты для&nbsp;Алины; апрув 09.12&nbsp;до&nbsp;14:00&nbsp;и&nbsp;раскатка на&nbsp;все&nbsp;кадры 02–10&nbsp;и&nbsp;3D</div>
+        </div>
+      </div>
+      <div class="ms-row ms-show">
+        <div class="ms-date">15&nbsp;дек</div>
+        <div class="ms-tag-wrap"><span class="ms-tag">Показ 1 · 16:00</span></div>
+        <div class="ms-body">
+          <div class="ms-title">Статика, первые 3D-объекты, графика и&nbsp;2&nbsp;опции пэкшота</div>
+          <div class="ms-detail">Раскладка шотов по&nbsp;20″ и&nbsp;10″ (с&nbsp;учётом зон под&nbsp;субтитры)</div>
+        </div>
+      </div>
+      <div class="ms-row ms-show">
+        <div class="ms-date">17&nbsp;дек</div>
+        <div class="ms-tag-wrap"><span class="ms-tag">Показ 2 · 15:00</span></div>
+        <div class="ms-body">
+          <div class="ms-title">Статика и&nbsp;пэкшоты после первого раунда правок</div>
+          <div class="ms-detail">Финальная доводка статичных кадров</div>
+        </div>
+      </div>
+      <div class="ms-row ms-approve">
+        <div class="ms-date">18&nbsp;дек</div>
+        <div class="ms-tag-wrap"><span class="ms-tag">Точка невозврата</span></div>
+        <div class="ms-body">
+          <div class="ms-title">Утверждение статичных кадров 20″ и&nbsp;10″</div>
+          <div class="ms-detail">Переход к&nbsp;анимации блоков «Автобус» и&nbsp;«Площадь»</div>
+        </div>
+      </div>
+      <div class="ms-row ms-show">
+        <div class="ms-date">23 / 25&nbsp;дек</div>
+        <div class="ms-tag-wrap"><span class="ms-tag">Показы 1–2</span></div>
+        <div class="ms-body">
+          <div class="ms-title">Черновые сборки 20″ и&nbsp;10″ с&nbsp;анимацией, 3D и&nbsp;графикой</div>
+          <div class="ms-detail">25.12&nbsp;— показ с&nbsp;титрами, черновым ГЗК и&nbsp;черновой музыкой</div>
+        </div>
+      </div>
+      <div class="ms-row ms-approve">
+        <div class="ms-date">30&nbsp;дек</div>
+        <div class="ms-tag-wrap"><span class="ms-tag">Точка невозврата</span></div>
+        <div class="ms-body">
+          <div class="ms-title">Монтаж 20″ и&nbsp;10″, музыкальный трек и&nbsp;2&nbsp;пэкшота</div>
+          <div class="ms-detail">Финиш генераций и&nbsp;3D; передача пэкшотов в&nbsp;работу над&nbsp;KV</div>
+        </div>
+      </div>
+      <div class="ms-row ms-show">
+        <div class="ms-date">11–12&nbsp;янв</div>
+        <div class="ms-tag-wrap"><span class="ms-tag">Запись</span></div>
+        <div class="ms-body">
+          <div class="ms-title">Запись ГЗК 20″ и&nbsp;10″ вместе с&nbsp;3&nbsp;радиороликами</div>
+          <div class="ms-detail">12.01&nbsp;— показ сборки с&nbsp;записанным ГЗК в&nbsp;день записи</div>
+        </div>
+      </div>
+      <div class="ms-row ms-show">
+        <div class="ms-date">14–20&nbsp;янв</div>
+        <div class="ms-tag-wrap"><span class="ms-tag">Пост и&nbsp;ресайзы</span></div>
+        <div class="ms-body">
+          <div class="ms-title">Композ, ЦК, KV, сведение звука и&nbsp;все&nbsp;форматы видео</div>
+          <div class="ms-detail">18.01&nbsp;— утверждение композа, KV и&nbsp;радио; 20.01&nbsp;— утверждение мастеров</div>
+        </div>
+      </div>
+      <div class="ms-row ms-final">
+        <div class="ms-date">25&nbsp;янв</div>
+        <div class="ms-tag-wrap"><span class="ms-tag">Сдача</span></div>
+        <div class="ms-body">
+          <div class="ms-title">Финальная сдача мастеров, ресайзов, радио и&nbsp;KV</div>
+          <div class="ms-detail">20″ и&nbsp;10″ (16:9, 9:16, 4:5, 1:1&nbsp;и&nbsp;ОЛВ с&nbsp;рамкой), 3&nbsp;радио, 2&nbsp;KV по&nbsp;ТТ</div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="brief-foot-card" aria-label="Состав проекта">
+      <div>
+        <h3>Состав сдачи по&nbsp;проекту</h3>
+        <div class="bf-sub">Базовая справка · Авито Товары</div>
+      </div>
+      <div class="bf-chips">
+        <span class="bf-chip">Ролики 20″ и&nbsp;10″</span>
+        <span class="bf-chip">2&nbsp;пэкшота</span>
+        <span class="bf-chip">4&nbsp;ресайза (16:9, 9:16, 4:5, 1:1)</span>
+        <span class="bf-chip">ОЛВ с&nbsp;белой рамкой</span>
+        <span class="bf-chip">3&nbsp;радиоролика</span>
+        <span class="bf-chip">2&nbsp;KV</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================= VIEW 2: РАЗБОР ЗВОНКА 30.11 ======================= -->
+  <div class="view" id="view-call-kickoff-3011">
+    <div class="call-subbar">
+      <a class="btn-back" href="#calls" data-jump-sec="calls">← К материалам и звонкам</a>
+      <nav class="call-anchors" aria-label="Навигация по звонку">
+        <a href="#decisions" data-section="decisions">Главное</a>
+        <a href="#storyboard" data-section="storyboard">Кадры</a>
+        <a href="#widgets" data-section="widgets">Авиджеты</a>
+        <a href="#actions" data-section="actions">План действий</a>
+        <a href="#transcript" data-section="transcript">Расшифровка</a>
+      </nav>
+      <div class="call-actions">
+        <button type="button" class="btn-top btn-ghost-light" id="copySummaryBtn">Копировать итоги</button>
+        <a class="btn-top btn-pink" href="transcript_avito_friends_cult_3011.txt" download>Скачать .txt</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-kicker">
+        <span>Установочный звонок</span>
+        <span>·</span>
+        <span>30 ноября 2026 · 15:00 МСК</span>
+      </div>
+      <h1>Авито Товары · Гендерные праздники</h1>
+      <p class="hero-lead">
+        Команды Авито, Friends и CULT утвердили реалистичную стилистику генераций и механику перехода через кнопку «Хватамба».
+        Разобрали правки по порядку героев в начале ролика, продуктовые правила авиджетов, распределение 20 секунд во второй части и договорились запускать 3D-объекты параллельно со статикой.
+      </p>
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-val">25 мин 21 сек</div>
+          <div class="kpi-lbl">Длительность записи Zoom</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">7 решений</div>
+          <div class="kpi-lbl">Сюжет, гайды авиджетов и хрон</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">8 задач</div>
+          <div class="kpi-lbl">Ближайшие шаги и референсы</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="decisions">
+      <div class="sec-head">
+        <h2>Главные решения созвона</h2>
+        <span class="sec-sub">Нажмите на таймкод, чтобы перейти к точной реплике в расшифровке</span>
+      </div>
+      <div class="dec-grid">
+        
+      <article class="dec-card">
+        <div class="dec-top">
+          <span class="dec-num">01</span>
+          <span class="pill pill-amber">Сюжет</span>
+          <button type="button" class="ts-jump" data-jump="t-0358" title="Перейти в расшифровку">▶ 03:58</button>
+        </div>
+        <h3>Девушка первой, парень вторым</h3>
+        <p>Меняем порядок героев в автобусе под календарь праздников: сначала 23 февраля (женщины выбирают подарки мужчинам), затем 8 марта. Проверить перенос нижнего ракурса с открытой головой на девушку.</p>
+      </article>
+      <article class="dec-card">
+        <div class="dec-top">
+          <span class="dec-num">02</span>
+          <span class="pill pill-amber">Сюжет</span>
+          <button type="button" class="ts-jump" data-jump="t-0432" title="Перейти в расшифровку">▶ 04:32</button>
+        </div>
+        <h3>Интегрировать «23 / 8» в автобус</h3>
+        <p>Добавить в салон ненавязчивую подсказку о праздниках — автобусное табло, экран сзади или постер за окном с числами 23 и 8.</p>
+      </article>
+      <article class="dec-card">
+        <div class="dec-top">
+          <span class="dec-num">03</span>
+          <span class="pill pill-amber">Кастинг и актёрка</span>
+          <button type="button" class="ts-jump" data-jump="t-2129" title="Перейти в расшифровку">▶ 21:29</button>
+        </div>
+        <h3>Убрать удивление у девушки</h3>
+        <p>В первом кадре нужна понятная спокойная задумчивость, без странного или пугающего выражения лица у запотевшего стекла. Образы героев утверждаются отдельно.</p>
+      </article>
+      <article class="dec-card">
+        <div class="dec-top">
+          <span class="dec-num">04</span>
+          <span class="pill pill-pink">Брендинг Авито</span>
+          <button type="button" class="ts-jump" data-jump="t-0646" title="Перейти в расшифровку">▶ 06:46</button>
+        </div>
+        <h3>Авиджеты без градиентов и надутости</h3>
+        <p>Фирменные текстуры и чёткие границы четырёх цветов обязательны. В одном авиджете нельзя мешать разные категории: либо монокатегорийный магазин, либо один товар у частного продавца. Диммер — на грани рамки.</p>
+      </article>
+      <article class="dec-card">
+        <div class="dec-top">
+          <span class="dec-num">05</span>
+          <span class="pill pill-green">Продукт · Ключевое</span>
+          <button type="button" class="ts-jump" data-jump="t-1947" title="Перейти в расшифровку">▶ 19:47</button>
+        </div>
+        <h3>Хрон селлера с диммером не резать</h3>
+        <p>Продавец, который сам кладёт товар и крутит диммер, — главное отличие Авито от Ozon и Wildberries. Фраза ГЗК про «настоящие скидки от частных и профессиональных продавцов» должна попасть точно под его действие.</p>
+      </article>
+      <article class="dec-card">
+        <div class="dec-top">
+          <span class="dec-num">06</span>
+          <span class="pill pill-green">Хронометраж 20″</span>
+          <button type="button" class="ts-jump" data-jump="t-1121" title="Перейти в расшифровку">▶ 11:21</button>
+        </div>
+        <h3>Кадр 09 с рукой и городом — удлинить</h3>
+        <p>Общий план сверху остаётся и получает больше воздуха, чтобы зритель успел разглядеть масштаб праздника. Идея засасывания товаров в кнопку «Хватамба» (кадр 05) полностью принята.</p>
+      </article>
+      <article class="dec-card">
+        <div class="dec-top">
+          <span class="dec-num">07</span>
+          <span class="pill pill-amber">Финал</span>
+          <button type="button" class="ts-jump" data-jump="t-1310" title="Перейти в расшифровку">▶ 13:10</button>
+        </div>
+        <h3>Объединить кадр 10 с пэкшотом 11</h3>
+        <p>Убрать лишний кат и сократить выдачу кофемашины: белая гайдовая плашка Авито выезжает поверх и закрывает героя, переводя фокус на оффер с товарами и ценами.</p>
+      </article>
+      </div>
+    </section>
+
+    <section id="storyboard">
+      <div class="sec-head">
+        <h2>Разбор раскадровки по сценам</h2>
+        <span class="sec-sub">Скриншоты с экрана Антона Шавкеро · клик открывает кадр крупно</span>
+      </div>
+      <div class="sb-grid">
+        
+      <article class="sb-card">
+        <div class="sb-media" data-lightbox="assets/img_sb_01_02.jpg" data-caption="Кадры 01–02 — Автобус: завязка и смена порядка героев">
+          <img src="assets/img_sb_01_02.jpg" alt="Автобус: завязка и смена порядка героев" loading="lazy">
+          <span class="zoom-hint">Увеличить</span>
+        </div>
+        <div class="sb-body">
+          <div class="sb-meta">
+            <span class="frame-tag">Кадры 01–02</span>
+            <span class="status-badge st-edit">Правки в работу</span>
+            <button type="button" class="ts-jump" data-jump="t-0358">▶ 03:58 · 21:29</button>
+          </div>
+          <h3>Автобус: завязка и смена порядка героев</h3>
+          <ul><li><b>Порядок:</b> поменять парня и девушку местами — открываем с девушки (23 февраля), продолжаем парнем (8 марта).</li><li><b>Эмоция:</b> заменить удивлённое выражение лица девушки на спокойную задумчивость; примерить на неё нижний ракурс с открытой головой.</li><li><b>Деталь:</b> вписать в автобус экран, табло или постер за окном с числами 23 и 8.</li></ul>
+        </div>
+      </article>
+      <article class="sb-card">
+        <div class="sb-media" data-lightbox="assets/img_sb_03_04.jpg" data-caption="Кадры 03–04 — Салон в зеркале и макро глаза с диммером">
+          <img src="assets/img_sb_03_04.jpg" alt="Салон в зеркале и макро глаза с диммером" loading="lazy">
+          <span class="zoom-hint">Увеличить</span>
+        </div>
+        <div class="sb-body">
+          <div class="sb-meta">
+            <span class="frame-tag">Кадры 03–04</span>
+            <span class="status-badge st-ok">Без критичных правок</span>
+            <button type="button" class="ts-jump" data-jump="t-0432">▶ 04:42 · 17:32</button>
+          </div>
+          <h3>Салон в зеркале и макро глаза с диммером</h3>
+          <ul><li>Общий салон в зеркале заднего вида — удобная точка, чтобы аккуратно вписать автобусный экран «23 / 8» на заднем плане.</li><li>Длительность перечисления желаний в ГЗК (мама, папа + забавные роли вроде «куратора по бегу») синхронизируют под ритм бордаматика.</li></ul>
+        </div>
+      </article>
+      <article class="sb-card">
+        <div class="sb-media" data-lightbox="assets/img_sb_05_06.jpg" data-caption="Кадры 05–06 — Засасывание подарков в «Хватамбу» и выход на улицу">
+          <img src="assets/img_sb_05_06.jpg" alt="Засасывание подарков в «Хватамбу» и выход на улицу" loading="lazy">
+          <span class="zoom-hint">Увеличить</span>
+        </div>
+        <div class="sb-body">
+          <div class="sb-meta">
+            <span class="frame-tag">Кадры 05–06</span>
+            <span class="status-badge st-ok">Принято</span>
+            <button type="button" class="ts-jump" data-jump="t-1821">▶ 18:21 · 10:45</button>
+          </div>
+          <h3>Засасывание подарков в «Хватамбу» и выход на улицу</h3>
+          <ul><li>Механика, где подарки со всего салона втягиваются в горящую кнопку «Хватамба», полностью утверждена — она чисто закрывает вопрос, куда деваются товары.</li><li>На улице играем масштабами авиджетов: крупные монокатегорийные магазины, средние витрины и одиночные частные продавцы.</li></ul>
+        </div>
+      </article>
+      <article class="sb-card">
+        <div class="sb-media" data-lightbox="assets/img_sb_07_08.jpg" data-caption="Кадры 07–08 — Авиджет крупно и селлер крутит диммер">
+          <img src="assets/img_sb_07_08.jpg" alt="Авиджет крупно и селлер крутит диммер" loading="lazy">
+          <span class="zoom-hint">Увеличить</span>
+        </div>
+        <div class="sb-body">
+          <div class="sb-meta">
+            <span class="frame-tag">Кадры 07–08</span>
+            <span class="status-badge st-rule">Ключевой кадр · не резать</span>
+            <button type="button" class="ts-jump" data-jump="t-1947">▶ 09:33 · 19:47</button>
+          </div>
+          <h3>Авиджет крупно и селлер крутит диммер</h3>
+          <ul><li>Хронометраж селлера неприкосновенен: продавец сам кладёт товар и крутит диммер — ключевое отличие распродаж Авито от Ozon и Wildberries.</li><li>Убрать микс категорий из ячеек авиджета: либо товары одной категории, либо один товар у частного продавца.</li><li>Фраза ГЗК про «настоящие скидки от частных и профессиональных продавцов» должна ложиться точно на это действие.</li></ul>
+        </div>
+      </article>
+      <article class="sb-card">
+        <div class="sb-media" data-lightbox="assets/img_sb_09_10.jpg" data-caption="Кадры 09–10 — Общий план города с рукой и выдача кофемашины">
+          <img src="assets/img_sb_09_10.jpg" alt="Общий план города с рукой и выдача кофемашины" loading="lazy">
+          <span class="zoom-hint">Увеличить</span>
+        </div>
+        <div class="sb-body">
+          <div class="sb-meta">
+            <span class="frame-tag">Кадры 09–10</span>
+            <span class="status-badge st-edit">Перераспределить хрон</span>
+            <button type="button" class="ts-jump" data-jump="t-1310">▶ 11:21 · 13:10</button>
+          </div>
+          <h3>Общий план города с рукой и выдача кофемашины</h3>
+          <ul><li><b>Кадр 09 (рука над городом):</b> не вырезают, а наоборот <b>удлиняют</b> — он даёт масштаб и кинематографичность, сейчас пролетает слишком быстро.</li><li><b>Кадр 10 (парень с кофемашиной):</b> сейчас затянут; нужно упростить ракурс и схлопнуть выдачу товара с выходом на пэкшот, чтобы освободить время для 9-го кадра.</li></ul>
+        </div>
+      </article>
+      <article class="sb-card">
+        <div class="sb-media" data-lightbox="assets/img_sb_11_packshot.jpg" data-caption="Кадр 11 — Пэкшот с гайдовой белой плашкой Авито">
+          <img src="assets/img_sb_11_packshot.jpg" alt="Пэкшот с гайдовой белой плашкой Авито" loading="lazy">
+          <span class="zoom-hint">Увеличить</span>
+        </div>
+        <div class="sb-body">
+          <div class="sb-meta">
+            <span class="frame-tag">Кадр 11</span>
+            <span class="status-badge st-edit">Схлопнуть с кадром 10</span>
+            <button type="button" class="ts-jump" data-jump="t-1452">▶ 14:52 · 16:17</button>
+          </div>
+          <h3>Пэкшот с гайдовой белой плашкой Авито</h3>
+          <ul><li>Белая гайдовая плашка (или белый сплит-скрин) выезжает поверх и полностью закрывает героя, который достал товар — это стандартный приём Авито.</li><li>Главный фокус финала — оффер и конкретные товары с ценами (не кофемашина). Ульяна пришлёт пример пэкшота утром 1 декабря — эфир кампании выходит завтра.</li></ul>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section id="widgets">
+      <div class="sec-head">
+        <h2>Продуктовые правила авиджетов</h2>
+        <span class="sec-sub">Комментарии Алины Рогановой и Ульяны (Авито) по 3D-концептам с экрана</span>
+      </div>
+      <div class="w-grid">
+        
+      <article class="w-card">
+        <div class="w-media" data-lightbox="assets/img_widget_inflated.jpg" data-caption="Надутый корпус и цветовые градиенты">
+          <img src="assets/img_widget_inflated.jpg" alt="Надутый корпус и цветовые градиенты" loading="lazy">
+          <span class="verdict v-no">Нельзя</span>
+        </div>
+        <div class="w-body">
+          <div class="w-top">
+            <h3>Надутый корпус и цветовые градиенты</h3>
+            <button type="button" class="ts-jump" data-jump="t-0805">▶ 08:05 · 10:22</button>
+          </div>
+          <p>Авиджет олицетворяет приложение Авито — его текстуры закреплены в брендбуке. Раздувать форму и делать плавные градиенты между цветами нельзя: каждая из четырёх граней имеет чёткую границу.</p>
+        </div>
+      </article>
+      <article class="w-card">
+        <div class="w-media" data-lightbox="assets/img_widget_4items.jpg" data-caption="Разные категории товаров в одном авиджете">
+          <img src="assets/img_widget_4items.jpg" alt="Разные категории товаров в одном авиджете" loading="lazy">
+          <span class="verdict v-warn">Поправить наполнение</span>
+        </div>
+        <div class="w-body">
+          <div class="w-top">
+            <h3>Разные категории товаров в одном авиджете</h3>
+            <button type="button" class="ts-jump" data-jump="t-0925">▶ 09:33</button>
+          </div>
+          <p>Сумка, кроссовки, наушники и смартфон в одной витрине противоречат логике продукта. Крупный авиджет = монокатегорийный магазин, авиджет частника = один конкретный товар.</p>
+        </div>
+      </article>
+      <article class="w-card">
+        <div class="w-media" data-lightbox="assets/img_widget_dimmer.jpg" data-caption="Позиция диммера и рамка-наличник">
+          <img src="assets/img_widget_dimmer.jpg" alt="Позиция диммера и рамка-наличник" loading="lazy">
+          <span class="verdict v-ok">Уточнить посадку</span>
+        </div>
+        <div class="w-body">
+          <div class="w-top">
+            <h3>Позиция диммера и рамка-наличник</h3>
+            <button type="button" class="ts-jump" data-jump="t-0914">▶ 09:14 · 08:47</button>
+          </div>
+          <p>В прошлых роликах диммер «Хватамба» стоит прямо на грани рамки. На главном авиджете держим классическую форму; на заднем плане в городе допустимы вариации размеров (магазины и частники) с фирменной рамкой спереди.</p>
+        </div>
+      </article>
+      </div>
+      <article class="w-ref-card" id="widget-folders-ref">
+        <div class="w-ref-media" data-lightbox="assets/img_widget_folders_ref.jpg" data-caption="Авиджеты в форме папок — референс допустимого форм-фактора от Авито (прислала Лера 30.11)">
+          <img src="assets/img_widget_folders_ref.jpg" alt="Авиджеты в форме папок — референс от Авито" loading="lazy">
+          <span class="verdict v-ref">Референс от Авито · 30.11</span>
+          <span class="zoom-hint">Увеличить</span>
+        </div>
+        <div class="w-ref-body">
+          <div class="w-top">
+            <h3>Допустимый форм-фактор: авиджеты в форме папок</h3>
+            <button type="button" class="ts-jump" data-jump="t-0729">▶ 07:29</button>
+          </div>
+          <p>После встречи Лера прислала примеры, о которых говорила Алина Роганова. Контур авиджета может слегка меняться под сюжет (как папка у Авито Работы), но четыре фирменных цвета, их чёткие границы и закреплённые текстуры остаются неизменными.</p>
+          <div class="w-ref-note">По второму референсу (пример пэкшота с белой плашкой поверх героя): Ульяна обещала прислать его утром 1 декабря, так как эфир кампании выходит завтра.</div>
+        </div>
+      </article>
+    </section>
+
+    <section id="actions">
+      <div class="sec-head">
+        <h2>План действий и передачи материалов</h2>
+        <span class="sec-sub">Кто что присылает и делает после встречи</span>
+      </div>
+      <div class="act-grid">
+        
+      <div class="act-col">
+        <div class="act-col-head" style="border-top-color:#ff8ada">
+          <h3>Friends</h3>
+          <span class="act-who">Креатив и продюсирование агентства</span>
+        </div>
+        <ul class="act-list">
+          <li class="act-item">
+            <div class="act-head">
+              <span class="act-task">Прислать актуальный текст ГЗК и звуковые генерации</span>
+              <button type="button" class="ts-jump" data-jump="t-0521">▶ 05:21</button>
+            </div>
+            
+            <p class="act-note">Чтобы точно проверить хронометраж 20″ и не подвисать на репликах.</p>
+          </li>
+          <li class="act-item">
+            <div class="act-head">
+              <span class="act-task">Обновить ГЗК под смену порядка героев</span>
+              <button type="button" class="ts-jump" data-jump="t-1732">▶ 17:32</button>
+            </div>
+            
+            <p class="act-note">Женский ГЗК первым, мужской вторым; проверить на черновом бордаматике, какие шутки («учитель испанского», «куратор по бегу») влезают.</p>
+          </li>
+          <li class="act-item">
+            <div class="act-head">
+              <span class="act-task">Передать ведение от Леры к Даше с 9 декабря</span>
+              <button type="button" class="ts-jump" data-jump="t-0125">▶ 01:25</button>
+            </div>
+            
+            <p class="act-note">Лера уходит в отпуск с 09.12 — заранее подключить Дашу ко всем чатам и материалам.</p>
+          </li></ul>
+      </div>
+      <div class="act-col">
+        <div class="act-col-head" style="border-top-color:#00AAFF">
+          <h3>Авито</h3>
+          <span class="act-who">Маркетинг и арт-дирекшн Авито Товаров</span>
+        </div>
+        <ul class="act-list">
+          <li class="act-item">
+            <div class="act-head">
+              <span class="act-task">Прислать примеры допустимых форм-факторов авиджета</span>
+              <button type="button" class="ts-jump" data-jump="t-0729">▶ 07:29</button>
+            </div>
+            <span class="act-status st-ok">Получено 30.11</span>
+            <p class="act-note">Лера прислала референс авиджетов в форме папок после встречи — добавлен в блок «Продуктовые правила авиджетов».</p>
+          </li>
+          <li class="act-item">
+            <div class="act-head">
+              <span class="act-task">Прислать пример пэкшота из последней кампании</span>
+              <button type="button" class="ts-jump" data-jump="t-1617">▶ 16:17</button>
+            </div>
+            <span class="act-status st-edit">Ждём утром 01.12</span>
+            <p class="act-note">Ульяна обещала прислать утром 1 декабря, так как эфир кампании выходит завтра. Ориентир, как белая плашка перекрывает героя.</p>
+          </li></ul>
+      </div>
+      <div class="act-col">
+        <div class="act-col-head" style="border-top-color:#04E061">
+          <h3>CULT &amp; Антон Шавкеро</h3>
+          <span class="act-who">Продакшн и режиссура</span>
+        </div>
+        <ul class="act-list">
+          <li class="act-item">
+            <div class="act-head">
+              <span class="act-task">Пересобрать раскадровку и бордаматик под правки</span>
+              <button type="button" class="ts-jump" data-jump="t-1121">▶ 11:21</button>
+            </div>
+            
+            <p class="act-note">Девушка первой, экран 23/8 в автобусе, спокойная эмоция, удлинённый кадр 09, схлопнутый финал 10+11, нетронутый селлер под ГЗК.</p>
+          </li>
+          <li class="act-item">
+            <div class="act-head">
+              <span class="act-task">Доработать 3D-авиджеты под брендбук Авито</span>
+              <button type="button" class="ts-jump" data-jump="t-0925">▶ 09:25</button>
+            </div>
+            
+            <p class="act-note">Чёткие 4 цвета без градиентов и надутости, монокатегория / 1 товар, диммер на грани.</p>
+          </li>
+          <li class="act-item">
+            <div class="act-head">
+              <span class="act-task">Параллелить статику/кастинг и 3D-объекты</span>
+              <button type="button" class="ts-jump" data-jump="t-2354">▶ 23:54</button>
+            </div>
+            
+            <p class="act-note">Запускать 3D-ассеты сразу, не дожидаясь финала по статике, чтобы к анимации все части были в сборе.</p>
+          </li></ul>
+      </div>
+      </div>
+      <div class="callout-parallel">
+        <p><strong>Главный запрос по процессу (Оля Горохова, 23:54):</strong> в Full AI проектах нельзя доводить статику до конца в отрыве от остального производства. Пока утверждаются герои и кадры, сразу запускаем 3D-объекты в параллель — чтобы к этапу анимации были собраны все составные части.</p>
+        <button type="button" class="btn-dark-ghost" data-jump="t-2354">▶ 23:54 в тексте</button>
+      </div>
+    </section>
+
+    <section id="transcript">
+      <div class="sec-head">
+        <h2>Полная расшифровка созвона</h2>
+        <span class="sec-sub">Вычитана по аудио, разбита по 7 главам и спикерам</span>
+      </div>
+      <div class="tr-box">
+        <div class="tr-controls">
+          <div class="tr-search-row">
+            <input class="tr-search" id="trSearch" type="search" placeholder="Поиск по расшифровке: авиджет, 23, кофемашина, диммер, селлер...">
+            <div class="tr-org-filter">
+              <button type="button" class="org-btn active" data-org="all">Все</button>
+              <button type="button" class="org-btn" data-org="Авито">Авито</button>
+              <button type="button" class="org-btn" data-org="Friends">Friends</button>
+              <button type="button" class="org-btn" data-org="CULT">CULT</button>
+            </div>
+          </div>
+          <div class="ch-pills">
+            <button type="button" class="ch-pill active" data-ch="all">Все главы</button><button type="button" class="ch-pill" data-ch="ch-intro">01 · Знакомство команд и оргвопросы</button><button type="button" class="ch-pill" data-ch="ch-open">02 · Смена порядка героев, даты 23/8 и ГЗК</button><button type="button" class="ch-pill" data-ch="ch-widget">03 · Гайды авиджетов: текстуры, форма, категории и диммер</button><button type="button" class="ch-pill" data-ch="ch-chrono">04 · Хрон второй части: кадр 09 с рукой и финал с пэкшотом</button><button type="button" class="ch-pill" data-ch="ch-gzk">05 · Ритм ГЗК и переход через кнопку «Хватамба»</button><button type="button" class="ch-pill" data-ch="ch-seller">06 · Неприкосновенность селлера, эмоции девушки и образы героев</button><button type="button" class="ch-pill" data-ch="ch-process">07 · Тайминг и работа в параллель</button>
+          </div>
+        </div>
+        <div id="trList">
+          
+          <div class="tr-chapter" data-ch="ch-intro">
+            <span class="tr-ch-num">01</span>
+            <span class="tr-ch-title">Знакомство команд и оргвопросы</span>
+            <span class="tr-ch-time">00:00</span>
+          </div>
+      <div class="tr-row" id="t-0000" data-ch="ch-intro" data-org="Friends">
+        <div class="tr-time">00:00</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Лера Василевская</span>
+            <span class="tr-org org-friends">Friends</span>
+            <span class="tr-role">Продюсер</span>
+          </div>
+          <p class="tr-text">Всех вижу, но пока не вижу Алину — сейчас уточню, где все. Ого, как нас много собралось.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0100" data-ch="ch-intro" data-org="CULT">
+        <div class="tr-time">01:00</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Рома Машарин</span>
+            <span class="tr-org org-cult">CULT</span>
+            <span class="tr-role">Исполнительный продюсер</span>
+          </div>
+          <p class="tr-text">Документики... Ребята, немножко работаете, что ли? В принципе, разворот паспорта с пропиской можно тоже скинуть — тут даже ДНК-тесты сдают.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0125" data-ch="ch-intro" data-org="Friends">
+        <div class="tr-time">01:25</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Лера Василевская</span>
+            <span class="tr-org org-friends">Friends</span>
+            <span class="tr-role">Продюсер</span>
+          </div>
+          <p class="tr-text">Думаю, можем начинать. Позже к нам присоединится Даша: я буду в отпуске с 9 декабря, и она подхватит проект. Но стартовать можем уже сейчас. Быстренько представлю команду со стороны агентства: Андрей Попов — креативный директор, Алёна Аникина — арт-директор, Маша Якушина — копирайтер, Ира Лаврова — Head of Production, Оля Горохова — аккаунт-директор, и я, Лера — продюсер.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0209" data-ch="ch-intro" data-org="Авито">
+        <div class="tr-time">02:09</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Ульяна</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Менеджер по маркетингу и коммуникациям (Товары)</span>
+          </div>
+          <p class="tr-text">От нас быстро — нас всего двое: я, менеджер по маркетингу и коммуникациям в Авито Товарах, и Алина Роганова, наш арт-директор, она супервизирует все товарные креативы.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0225" data-ch="ch-intro" data-org="CULT">
+        <div class="tr-time">02:25</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Рома Машарин</span>
+            <span class="tr-org org-cult">CULT</span>
+            <span class="tr-role">Исполнительный продюсер</span>
+          </div>
+          <p class="tr-text">Представлю сторону продакшна: я Рома, исполнительный продюсер проекта. С нами Денис Леваков — наш CEO и Head of Production, Антон Шавкеро — режиссёр, и Ира — наш Head of Dir Search и мама всех наших режиссёров, она тщательно супервизирует все процессы. Пришли расширенным составом, чтобы всё послушать и корректно забрифоваться.</p>
+        </div>
+      </div>
+          <div class="tr-chapter" data-ch="ch-open">
+            <span class="tr-ch-num">02</span>
+            <span class="tr-ch-title">Смена порядка героев, даты 23/8 и ГЗК</span>
+            <span class="tr-ch-time">02:55</span>
+          </div>
+      <div class="tr-row" id="t-0257" data-ch="ch-open" data-org="Friends">
+        <div class="tr-time">02:57</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Алёна Аникина</span>
+            <span class="tr-org org-friends">Friends</span>
+            <span class="tr-role">Арт-директор</span>
+          </div>
+          <p class="tr-text">Ещё раз спасибо за тритмент и поздравляем с тем, что вы в нашей лодке на этом проекте. Спасибо за сильную проработку и за то, что внесли все правки. Отдельно отметим уровень генерации — хочется сохранить эту реалистичную стилистику. Мы видели много твоих работ, Антон, есть ощущение, что выйдет здорово. Пройдёмся по фактическим и продуктовым вещам, которые важно учесть на следующих этапах.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0358" data-ch="ch-open" data-org="Friends">
+        <div class="tr-time">03:58</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Алёна Аникина</span>
+            <span class="tr-org org-friends">Friends</span>
+            <span class="tr-role">Арт-директор</span>
+          </div>
+          <p class="tr-text">Начнём с начала ролика. Есть предложение поменять местами парня и девушку — начинать с девушки. По календарю сначала идёт 23 февраля, когда женщины выбирают подарки мужчинам, а потом 8 марта, где мужчины дарят в ответ ещё больше. Хронологически логичнее открыть ролик с женского плана и продолжить мужчиной.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0432" data-ch="ch-open" data-org="Friends">
+        <div class="tr-time">04:32</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Алёна Аникина</span>
+            <span class="tr-org org-friends">Friends</span>
+            <span class="tr-role">Арт-директор</span>
+          </div>
+          <p class="tr-text">Ещё одна деталь, которой не было в раскадровке: мы просили аккуратно интегрировать внутрь автобуса постер или экран, где мигают числа 23 и 8 — небольшая подсказка, что речь о праздниках. Когда будем менять героев местами и искать ракурсы, такой экран можно поставить сзади в салоне (как обычное автобусное табло) или показать за окном. Ненавязчиво, но чтобы цифры читались.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0521" data-ch="ch-open" data-org="Friends">
+        <div class="tr-time">05:21</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Алёна Аникина</span>
+            <span class="tr-org org-friends">Friends</span>
+            <span class="tr-role">Арт-директор</span>
+          </div>
+          <p class="tr-text">По ГЗК: в раскадровке сейчас стоит старая версия. Новая отличается не критично, но мы продублируем её текстом и звуковыми генерациями, чтобы точно сверить хронометраж. Времени в ролике немного — лучше сразу понимать, где какие слова, чтобы нигде не подвисать.</p>
+        </div>
+      </div>
+          <div class="tr-chapter" data-ch="ch-widget">
+            <span class="tr-ch-num">03</span>
+            <span class="tr-ch-title">Гайды авиджетов: текстуры, форма, категории и диммер</span>
+            <span class="tr-ch-time">06:00</span>
+          </div>
+      <div class="tr-row" id="t-0600" data-ch="ch-widget" data-org="Friends">
+        <div class="tr-time">06:00</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Алёна Аникина</span>
+            <span class="tr-org org-friends">Friends</span>
+            <span class="tr-role">Арт-директор</span>
+          </div>
+          <p class="tr-text">Ульяна, давай сразу проговорим по авиджетам. Насколько мы можем оставлять необычные формы? Например, на переднем плане дать более продуктовый вид, а на заднем уходить в более нестандартные формы?</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0626" data-ch="ch-widget" data-org="Авито">
+        <div class="tr-time">06:26</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Ульяна</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Маркетинг и коммуникации</span>
+          </div>
+          <p class="tr-text">Тут лучше спросить Алину, но на мой взгляд: если нет острой необходимости сильно видоизменять авиджет, лучше держаться классических узнаваемых форм — особенно на переднем плане и у того авиджета, с которым взаимодействует герой.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0646" data-ch="ch-widget" data-org="Авито">
+        <div class="tr-time">06:46</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Алина Роганова</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Арт-директор (Товары)</span>
+          </div>
+          <p class="tr-text">Согласна. Форм-фактор может меняться, если этого требует сюжет, но закреплённые текстуры и цвета бренда остаются неизменными. Авиджет не может быть надутым или с другим материалом — он олицетворяет приложение Авито. На первом плане и у авиджета, с которым работает герой, точно лучше оставить классический вид.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0724" data-ch="ch-widget" data-org="CULT">
+        <div class="tr-time">07:24</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Антон Шавкеро</span>
+            <span class="tr-org org-cult">CULT</span>
+            <span class="tr-role">Режиссёр</span>
+          </div>
+          <p class="tr-text">Уточни, пожалуйста, что именно ты называешь форм-фактором?</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0729" data-ch="ch-widget" data-org="Авито">
+        <div class="tr-time">07:29</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Алина Роганова</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Арт-директор (Товары)</span>
+          </div>
+          <p class="tr-text">Саму форму корпуса. Например, у Авито Работы авиджет бывает в виде папки — потому что работа ассоциируется с папкой. По такой логике форма может слегка меняться. Могу прислать примеры.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0748" data-ch="ch-widget" data-org="CULT">
+        <div class="tr-time">07:48</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Антон Шавкеро</span>
+            <span class="tr-org org-cult">CULT</span>
+            <span class="tr-role">Режиссёр</span>
+          </div>
+          <p class="tr-text">Будет круто. Сейчас расшарю доску, чтобы точно понять границы. То есть вот так раздувать форму мы не можем — она должна оставаться более прямоугольной?</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0805" data-ch="ch-widget" data-org="Авито">
+        <div class="tr-time">08:05</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Алина Роганова</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Арт-директор (Товары)</span>
+          </div>
+          <p class="tr-text">Да, раздувать нельзя — прежде всего потому, что у авиджета закреплены фирменные текстуры, он символизирует само приложение Авито.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0816" data-ch="ch-widget" data-org="CULT">
+        <div class="tr-time">08:16</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Антон Шавкеро</span>
+            <span class="tr-org org-cult">CULT</span>
+            <span class="tr-role">Режиссёр</span>
+          </div>
+          <p class="tr-text">А если передняя рамка сделана в фирменных текстурах — как наличник — а за ней уже идёт другой объём корпуса? Так допустимо или лучше не трогать?</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0835" data-ch="ch-widget" data-org="Авито">
+        <div class="tr-time">08:35</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Алина Роганова</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Арт-директор (Товары)</span>
+          </div>
+          <p class="tr-text">Не помню, чтобы мы прямо так делали, но в целом в такое можно поиграть.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0847" data-ch="ch-widget" data-org="Авито">
+        <div class="tr-time">08:47</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Ульяна</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Маркетинг и коммуникации</span>
+          </div>
+          <p class="tr-text">У нас ведь бывают не только маленькие виджеты, но и крупные поп-ап магазины — там схема как раз такая: есть объект-магазин, а рамка авиджета закреплена на фасаде. Вопрос только в главном авиджете, где селлер крутит диммер «Хватамба» и сбрасывает цену: можно ли его делать такой объёмной формы.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0914" data-ch="ch-widget" data-org="CULT">
+        <div class="tr-time">09:14</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Антон Шавкеро</span>
+            <span class="tr-org org-cult">CULT</span>
+            <span class="tr-role">Режиссёр</span>
+          </div>
+          <p class="tr-text">Диммер «Хватамба» должен сидеть поверх цветной рамки или может стоять отдельно на боковине, как на этом концепте?</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-0925" data-ch="ch-widget" data-org="Авито">
+        <div class="tr-time">09:25</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Ульяна</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Маркетинг и коммуникации</span>
+          </div>
+          <p class="tr-text">Обычно он стоит прямо на грани рамки — можно свериться со всеми прошлыми роликами, там положение плюс-минус одинаковое. И ещё важный продуктовый момент: не стоит класть в один авиджет разнородные товары одновременно (сумка, кроссовки, наушники, смартфон). Если это магазин — он монокатегорийный. Если это авиджет частного продавца — там логично показывать один товар, чтобы зритель чувствовал разницу.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1003" data-ch="ch-widget" data-org="CULT">
+        <div class="tr-time">10:03</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Антон Шавкеро</span>
+            <span class="tr-org org-cult">CULT</span>
+            <span class="tr-role">Режиссёр</span>
+          </div>
+          <p class="tr-text">Понял, покрутим и поищем. Мы просто искали свежий дизайнерский ход, потому что стандартные авиджеты часто крутят по ТВ — для узнаваемости это плюс, а удивлять ими сложнее. Пробовали градиентные переходы на рамке.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1022" data-ch="ch-widget" data-org="Авито">
+        <div class="tr-time">10:22</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Ульяна</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Маркетинг и коммуникации</span>
+          </div>
+          <p class="tr-text">С градиентом точно нет — грани должны оставаться самостоятельными, перетекание одного цвета в другой некорректно.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1035" data-ch="ch-widget" data-org="Авито">
+        <div class="tr-time">10:35</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Алина Роганова</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Арт-директор (Товары)</span>
+          </div>
+          <p class="tr-text">Да, каждый цвет должен заканчиваться чётко на своей границе.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1045" data-ch="ch-widget" data-org="Friends">
+        <div class="tr-time">10:45</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Алёна Аникина</span>
+            <span class="tr-org org-friends">Friends</span>
+            <span class="tr-role">Арт-директор</span>
+          </div>
+          <p class="tr-text">При этом разнообразие мы не теряем: на одном главном авиджете показываем продуктово верную версию с селлером, диммером «Хватамба» и падающим значком скидки, а в городе вокруг играем масштабами — крупные магазины, магазинчики поменьше и единичные частные продавцы с одним товаром.</p>
+        </div>
+      </div>
+          <div class="tr-chapter" data-ch="ch-chrono">
+            <span class="tr-ch-num">04</span>
+            <span class="tr-ch-title">Хрон второй части: кадр 09 с рукой и финал с пэкшотом</span>
+            <span class="tr-ch-time">11:21</span>
+          </div>
+      <div class="tr-row" id="t-1121" data-ch="ch-chrono" data-org="Friends">
+        <div class="tr-time">11:21</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Алёна Аникина</span>
+            <span class="tr-org org-friends">Friends</span>
+            <span class="tr-role">Арт-директор</span>
+          </div>
+          <p class="tr-text">Хотим отдельно обсудить распределение хрона во второй части. Вся команда согласна, что кадр 09 с рукой сверху классно работает на масштаб и выводит историю на уровень всего города. Хочется дать ему воздух, чтобы в 20 секундах кадры дышали. Есть предложение сделать финал компактнее: например, объединить сцену, где парень забирает кофемашину из авиджета, с переходом на пэкшот — убрать лишний кат и освободить время на селлера и кадр с рукой.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1230" data-ch="ch-chrono" data-org="CULT">
+        <div class="tr-time">12:30</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Антон Шавкеро</span>
+            <span class="tr-org org-cult">CULT</span>
+            <span class="tr-role">Режиссёр</span>
+          </div>
+          <p class="tr-text">Не до конца понял: ты предлагаешь убрать общий план с рукой?</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1237" data-ch="ch-chrono" data-org="Friends">
+        <div class="tr-time">12:37</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Алёна Аникина</span>
+            <span class="tr-org org-friends">Friends</span>
+            <span class="tr-role">Арт-директор</span>
+          </div>
+          <p class="tr-text">Нет, наоборот — сохранить общий план и поработать с финалом. Пусть пэкшот логично вытекает из 10-го кадра: мужчина забирает кофемашину, мы перекрываем кадр плашкой и сразу выходим на пэкшот. Минус один кат — плюс свободное время на селлера и руку.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1310" data-ch="ch-chrono" data-org="Авито">
+        <div class="tr-time">13:10</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Ульяна</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Маркетинг и коммуникации</span>
+          </div>
+          <p class="tr-text">Антон, возможно, сам ракурс в 10-м кадре не самый удачный, чтобы схлопнуть действие с пэкшотом. Если показать, как парень рядом с авиджетом достаёт товар, и сразу перекрыть его белой плашкой, будет быстрее. Сейчас 10-й кадр слишком длинный — нет смысла долго держать, как он вынимает кофемашину. Гораздо важнее удлинить 9-й кадр: он жирный, мощный, привлекает внимание, а сейчас пролетает слишком быстро и не успевает считаться.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1427" data-ch="ch-chrono" data-org="CULT">
+        <div class="tr-time">14:27</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Антон Шавкеро</span>
+            <span class="tr-org org-cult">CULT</span>
+            <span class="tr-role">Режиссёр</span>
+          </div>
+          <p class="tr-text">То есть 9-й увеличиваем, а 10-й делаем короче — объединяем с пэкшотом. Но если мы закрываем героя белой плашкой прямо по лицу, не выглядит ли это так, будто мы его «вырезаем» и он не главный?</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1452" data-ch="ch-chrono" data-org="Авито">
+        <div class="tr-time">14:52</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Ульяна</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Маркетинг и коммуникации</span>
+          </div>
+          <p class="tr-text">У нас очень часто так строится финал: мы целиком прячем героя под плашкой, потому что в финале главный уже не он, а оффер на пэкшоте — конкретные товары и цены.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1513" data-ch="ch-chrono" data-org="CULT">
+        <div class="tr-time">15:13</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Антон Шавкеро</span>
+            <span class="tr-org org-cult">CULT</span>
+            <span class="tr-role">Режиссёр</span>
+          </div>
+          <p class="tr-text">Получается, парень забирает кофемашину, плашка его закрывает, а рядом стоит другая кофемашина?</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1526" data-ch="ch-chrono" data-org="Авито">
+        <div class="tr-time">15:26</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Ульяна</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Маркетинг и коммуникации</span>
+          </div>
+          <p class="tr-text">На пэкшоте будут другие товары, не кофемашина. В 10-м кадре он может забирать кофемашину, а плашка слева — это наш гайдовый брендинг пэкшота и KV. Она всегда выезжает поверх половины кадра (либо плашкой, либо белым сплит-скрином).</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1617" data-ch="ch-chrono" data-org="Авито">
+        <div class="tr-time">16:17</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Алина Роганова</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Арт-директор (Товары)</span>
+          </div>
+          <p class="tr-text">Могу прислать пример из нашей последней кампании — там точно такая же логика: парень достаёт товар, и затем его перекрывает плашка. Сразу станет понятнее.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1639" data-ch="ch-chrono" data-org="CULT">
+        <div class="tr-time">16:39</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Антон Шавкеро</span>
+            <span class="tr-org org-cult">CULT</span>
+            <span class="tr-role">Режиссёр</span>
+          </div>
+          <p class="tr-text">Супер! Я переспрашивал, потому что до меня дошло, будто 9-й кадр вообще хотят вырезать.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1648" data-ch="ch-chrono" data-org="Friends">
+        <div class="tr-time">16:48</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Алёна Аникина</span>
+            <span class="tr-org org-friends">Friends</span>
+            <span class="tr-role">Арт-директор</span>
+          </div>
+          <p class="tr-text">Ни в коем случае — наоборот, 9-й кадр хочется разглядеть подольше, он насыщенный и передаёт масштаб праздника.</p>
+        </div>
+      </div>
+          <div class="tr-chapter" data-ch="ch-gzk">
+            <span class="tr-ch-num">05</span>
+            <span class="tr-ch-title">Ритм ГЗК и переход через кнопку «Хватамба»</span>
+            <span class="tr-ch-time">17:14</span>
+          </div>
+      <div class="tr-row" id="t-1714" data-ch="ch-gzk" data-org="CULT">
+        <div class="tr-time">17:14</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Антон Шавкеро</span>
+            <span class="tr-org org-cult">CULT</span>
+            <span class="tr-role">Режиссёр</span>
+          </div>
+          <p class="tr-text">Когда я накладывал ГЗК на бордаматик, текст для девушки пришлось сокращать — она слишком долго перечисляет подарки. Можем ли мы органично играть с текстом под ритм ролика?</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1732" data-ch="ch-gzk" data-org="Friends">
+        <div class="tr-time">17:32</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Алёна Аникина</span>
+            <span class="tr-org org-friends">Friends</span>
+            <span class="tr-role">Арт-директор</span>
+          </div>
+          <p class="tr-text">Да, но сначала обсудим с креативом — тем более мы меняем героев местами и женский ГЗК пойдёт первым. В начале хотим оставить узнаваемое перечисление (мама, папа и т.д.) и вплести забавные детали вроде «учителя испанского» или «куратора по бегу». Будем проверять прямо на черновом бордаматике, что реально влезает в хрон.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1821" data-ch="ch-gzk" data-org="CULT">
+        <div class="tr-time">18:21</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Антон Шавкеро</span>
+            <span class="tr-org org-cult">CULT</span>
+            <span class="tr-role">Режиссёр</span>
+          </div>
+          <p class="tr-text">Идея из последнего аниматика, где все подарки из автобуса засасываются в горящую кнопку «Хватамба», — она рабочая и принята?</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1839" data-ch="ch-gzk" data-org="Friends">
+        <div class="tr-time">18:39</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Алёна Аникина</span>
+            <span class="tr-org org-friends">Friends</span>
+            <span class="tr-role">Арт-директор</span>
+          </div>
+          <p class="tr-text">Да, полностью принята — твоё решение отлично закрыло вопрос, куда деваются все вылетевшие товары.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-1852" data-ch="ch-gzk" data-org="CULT">
+        <div class="tr-time">18:52</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Антон Шавкеро</span>
+            <span class="tr-org org-cult">CULT</span>
+            <span class="tr-role">Режиссёр</span>
+          </div>
+          <p class="tr-text">Здорово, потому что в ранних тестах были странные лопающиеся пузыри, а кнопка собрала историю в цельную механику. И круто, что сохранили общий план города — скачок масштабов сразу делает ролик кинематографичнее, чем камерная съёмка одного героя со всех углов. В 20 секунд спокойно всё уложим.</p>
+        </div>
+      </div>
+          <div class="tr-chapter" data-ch="ch-seller">
+            <span class="tr-ch-num">06</span>
+            <span class="tr-ch-title">Неприкосновенность селлера, эмоции девушки и образы героев</span>
+            <span class="tr-ch-time">19:47</span>
+          </div>
+      <div class="tr-row" id="t-1947" data-ch="ch-seller" data-org="Авито">
+        <div class="tr-time">19:47</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Ульяна</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Маркетинг и коммуникации</span>
+          </div>
+          <p class="tr-text">Зафиксирую ключевое: мы точно не забираем время у кадров с селлером в пользу общего плана. Момент, где продавец кладёт товар и крутит диммер, должен считываться безупречно — это то, что отличает распродажи Авито от Ozon и Wildberries. Там скидки субсидирует сама площадка, а у нас скидки дают сами люди — частные и профессиональные продавцы, добровольно. И важно, чтобы фраза ГЗК «настоящие скидки от частных и профессиональных продавцов» совпала по времени с действием продавца.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-2129" data-ch="ch-seller" data-org="Авито">
+        <div class="tr-time">21:29</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Ульяна</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Маркетинг и коммуникации</span>
+          </div>
+          <p class="tr-text">И ещё один комментарий по началу: эмоции должны быть понятными. В текущем аниматике у девушки очень странное выражение лица — похоже на удивление, а по сюжету это размышление. Нельзя, чтобы эмоция сбивала или пугала зрителя.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-2204" data-ch="ch-seller" data-org="CULT">
+        <div class="tr-time">22:04</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Антон Шавкеро</span>
+            <span class="tr-org org-cult">CULT</span>
+            <span class="tr-role">Режиссёр</span>
+          </div>
+          <p class="tr-text">Найдём нормальную эмоцию — изначально она просто прижалась к запотевшему стеклу, но для самого первого кадра это действительно странновато.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-2224" data-ch="ch-seller" data-org="Авито">
+        <div class="tr-time">22:24</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Ульяна</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Маркетинг и коммуникации</span>
+          </div>
+          <p class="tr-text">Может, при перестановке героев махнуть и ракурсы: сделать девушке тот же нижний ракурс с открытой головой, который сейчас у парня (к нему все уже привыкли как к первому кадру), а парня дать вторым.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-2240" data-ch="ch-seller" data-org="CULT">
+        <div class="tr-time">22:40</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Антон Шавкеро</span>
+            <span class="tr-org org-cult">CULT</span>
+            <span class="tr-role">Режиссёр</span>
+          </div>
+          <p class="tr-text">Сделаем, и можем поискать чуть более живой, слегка неформальный образ — скажем, с пробитой бровью, что-то симпатичное.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-2255" data-ch="ch-seller" data-org="Авито">
+        <div class="tr-time">22:55</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Ульяна</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Маркетинг и коммуникации</span>
+          </div>
+          <p class="tr-text">Героев мы всё равно будем утверждать отдельно, так что обсудим на кастинге. (С шуткой про пирсинг на пупке, о котором будет знать только команда.)</p>
+        </div>
+      </div>
+          <div class="tr-chapter" data-ch="ch-process">
+            <span class="tr-ch-num">07</span>
+            <span class="tr-ch-title">Тайминг и работа в параллель</span>
+            <span class="tr-ch-time">23:25</span>
+          </div>
+      <div class="tr-row" id="t-2325" data-ch="ch-process" data-org="Авито">
+        <div class="tr-time">23:25</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Ульяна</span>
+            <span class="tr-org org-avito">Авито</span>
+            <span class="tr-role">Маркетинг и коммуникации</span>
+          </div>
+          <p class="tr-text">Всё круто, давайте приступать. Продакшн пришлёт тайминг, на каких этапах возвращаемся?</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-2334" data-ch="ch-process" data-org="Friends">
+        <div class="tr-time">23:34</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Лера Василевская</span>
+            <span class="tr-org org-friends">Friends</span>
+            <span class="tr-role">Продюсер</span>
+          </div>
+          <p class="tr-text">Да, ребята уже прислали тайминг, всё согласовали — сейчас переходим к документам и стартуем.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-2354" data-ch="ch-process" data-org="Friends">
+        <div class="tr-time">23:54</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Оля Горохова</span>
+            <span class="tr-org org-friends">Friends</span>
+            <span class="tr-role">Аккаунт-директор</span>
+          </div>
+          <p class="tr-text">Ещё один важный момент. У всех уже был опыт с Full AI — есть положительный, а есть сложный, где хотелось слёзы вытирать. Очень прошу параллелить все процессы, которые адекватно можно параллелить. Пока утверждаем героев и генерации статики, давайте сразу запускать 3D-объекты, чтобы к старту анимации все составные части уже были готовы и мы не смотрели проект по запчастям и не искали компромиссы, когда кончится время.</p>
+        </div>
+      </div>
+      <div class="tr-row" id="t-2450" data-ch="ch-process" data-org="CULT">
+        <div class="tr-time">24:50</div>
+        <div class="tr-content">
+          <div class="tr-speaker-line">
+            <span class="tr-speaker">Рома Машарин / CULT</span>
+            <span class="tr-org org-cult">CULT</span>
+            <span class="tr-role">Команда продакшна</span>
+          </div>
+          <p class="tr-text">Услышали, спасибо, что подсветили — будем максимально параллелить. У нас у всех за последний год хватает шрамов от таких проектов, так что мы точно в одной лодке и сделаем процесс гладким. Спасибо всем!</p>
+        </div>
+      </div>
+        </div>
+        <div class="tr-empty" id="trEmpty">Ничего не найдено по текущему фильтру.</div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <span>CULT Production · Проектный дашборд AVITO × FRIENDS × CULT</span>
+    <span><a href="#materials" data-jump-sec="materials" style="text-decoration:underline;text-underline-offset:3px">Материалы</a> · <a href="#calls" data-jump-sec="calls" style="text-decoration:underline;text-underline-offset:3px">Звонки</a> · <a href="#milestones" data-jump-sec="milestones" style="text-decoration:underline;text-underline-offset:3px">Тайминг</a></span>
+  </footer>
+</main>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true">
+  <button type="button" class="lb-close" id="lbClose" aria-label="Закрыть">×</button>
+  <img id="lbImg" alt="">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+const FOLLOWUP_TEXT = "Итоги установочного созвона AVITO x FRIENDS x CULT (30.11, 15:00 МСК)\n\nЧто зафиксировали:\n— Девушка первой, парень вторым: Меняем порядок героев в автобусе под календарь праздников: сначала 23 февраля (женщины выбирают подарки мужчинам), затем 8 марта. Проверить перенос нижнего ракурса с открытой головой на девушку.\n— Интегрировать «23 / 8» в автобус: Добавить в салон ненавязчивую подсказку о праздниках — автобусное табло, экран сзади или постер за окном с числами 23 и 8.\n— Убрать удивление у девушки: В первом кадре нужна понятная спокойная задумчивость, без странного или пугающего выражения лица у запотевшего стекла. Образы героев утверждаются отдельно.\n— Авиджеты без градиентов и надутости: Фирменные текстуры и чёткие границы четырёх цветов обязательны. В одном авиджете нельзя мешать разные категории: либо монокатегорийный магазин, либо один товар у частного продавца. Диммер — на грани рамки.\n— Хрон селлера с диммером не резать: Продавец, который сам кладёт товар и крутит диммер, — главное отличие Авито от Ozon и Wildberries. Фраза ГЗК про «настоящие скидки от частных и профессиональных продавцов» должна попасть точно под его действие.\n— Кадр 09 с рукой и городом — удлинить: Общий план сверху остаётся и получает больше воздуха, чтобы зритель успел разглядеть масштаб праздника. Идея засасывания товаров в кнопку «Хватамба» (кадр 05) полностью принята.\n— Объединить кадр 10 с пэкшотом 11: Убрать лишний кат и сократить выдачу кофемашины: белая гайдовая плашка Авито выезжает поверх и закрывает героя, переводя фокус на оффер с товарами и ценами.\n\nБлижайшие шаги:\n— Friends: Прислать актуальный текст ГЗК и звуковые генерации\n— Friends: Обновить ГЗК под смену порядка героев\n— Friends: Передать ведение от Леры к Даше с 9 декабря\n— Авито: Прислать примеры допустимых форм-факторов авиджета [Получено 30.11]\n— Авито: Прислать пример пэкшота из последней кампании [Ждём утром 01.12]\n— CULT & Антон Шавкеро: Пересобрать раскадровку и бордаматик под правки\n— CULT & Антон Шавкеро: Доработать 3D-авиджеты под брендбук Авито\n— CULT & Антон Шавкеро: Параллелить статику/кастинг и 3D-объекты\n\nАпдейт после встречи (30.11, от Леры):\n— Присланы референсы авиджетов в форме папок, о которых говорила Алина на созвоне (добавлены в разбор звонка).\n— Пример пэкшота Ульяна обещала прислать утром 1 декабря, так как эфир кампании выходит завтра.";
+
+const VIEWS = {
+  'landing': document.getElementById('view-landing'),
+  'calls/kickoff-3011': document.getElementById('view-call-kickoff-3011'),
+};
+const LANDING_SECTIONS = ['materials', 'calls', 'milestones'];
+const CALL_SECTIONS = new Set(['decisions', 'storyboard', 'widgets', 'actions', 'transcript', 'widget-folders-ref']);
+const TABS = document.querySelectorAll('.hub-tab');
+
+let activeViewKey = 'landing';
+let suppressSpyUntil = 0;
+
+function setActiveTab(tabKey) {
+  TABS.forEach(t => {
+    t.classList.toggle('active', t.dataset.tab === tabKey);
+  });
+}
+
+function scrollToId(id, smooth) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  suppressSpyUntil = Date.now() + 700;
+  el.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' });
+}
+
+function activateView(route, isInitial) {
+  const isCall = (route === 'calls/kickoff-3011' || CALL_SECTIONS.has(route) || route.startsWith('t-'));
+  const targetView = isCall ? 'calls/kickoff-3011' : 'landing';
+  const switched = activeViewKey !== targetView;
+  activeViewKey = targetView;
+
+  Object.entries(VIEWS).forEach(([k, el]) => {
+    el.classList.toggle('active', k === targetView);
+  });
+
+  if (isCall) {
+    setActiveTab('calls');
+    if (CALL_SECTIONS.has(route) || route.startsWith('t-')) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(route);
+        if (el) {
+          el.scrollIntoView({ behavior: isInitial ? 'instant' : 'smooth', block: route.startsWith('t-') ? 'center' : 'start' });
+          if (route.startsWith('t-')) {
+            el.classList.remove('flash');
+            void el.offsetWidth;
+            el.classList.add('flash');
+            setTimeout(() => el.classList.remove('flash'), 2200);
+          }
+        }
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    return;
+  }
+
+  if (LANDING_SECTIONS.includes(route)) {
+    setActiveTab(route);
+    requestAnimationFrame(() => scrollToId(route, !isInitial && !switched));
+  } else {
+    setActiveTab('materials');
+    window.scrollTo({ top: 0, behavior: (!isInitial && !switched) ? 'smooth' : 'instant' });
+  }
+}
+
+function navigate(route) {
+  const cur = decodeURIComponent(location.hash.replace(/^#/, '').trim());
+  if (cur === route) {
+    activateView(route, false);
+  } else {
+    location.hash = '#' + route;
+  }
+}
+
+function syncFromHash(isInitial) {
+  const raw = decodeURIComponent(location.hash.replace(/^#/, '').trim());
+  activateView(raw || 'top', isInitial);
+}
+window.addEventListener('hashchange', () => syncFromHash(false));
+syncFromHash(true);
+
+// Direct section jump links (topbar, back button, footer)
+document.querySelectorAll('[data-jump-sec]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const sec = a.dataset.jumpSec;
+    if (activeViewKey === 'landing') {
+      setActiveTab(sec);
+      if (location.hash !== '#' + sec) {
+        history.replaceState(null, '', '#' + sec);
+      }
+      scrollToId(sec, true);
+    } else {
+      navigate(sec);
+    }
+  });
+});
+
+// Brand logo -> back to top of landing
+document.querySelectorAll('[data-top-link]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    if (activeViewKey === 'landing') {
+      setActiveTab('materials');
+      if (location.hash) history.replaceState(null, '', '#top');
+      suppressSpyUntil = Date.now() + 700;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      navigate('top');
+    }
+  });
+});
+
+// Scroll-spy on landing
+let spyTicking = false;
+function updateScrollSpy() {
+  spyTicking = false;
+  if (activeViewKey !== 'landing' || Date.now() < suppressSpyUntil) return;
+  const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
+  if (atBottom) {
+    setActiveTab('milestones');
+    return;
+  }
+  const probeY = window.scrollY + 150;
+  let current = 'materials';
+  for (const id of LANDING_SECTIONS) {
+    const el = document.getElementById(id);
+    if (el && el.offsetTop <= probeY) current = id;
+  }
+  setActiveTab(current);
+}
+window.addEventListener('scroll', () => {
+  if (!spyTicking) {
+    spyTicking = true;
+    requestAnimationFrame(updateScrollSpy);
+  }
+}, { passive: true });
+
+// Stop propagation on download/action links inside clickable cards
+document.querySelectorAll('[data-stop]').forEach(el => {
+  el.addEventListener('click', e => e.stopPropagation());
+});
+
+// Clickable cards & nested links
+document.querySelectorAll('[data-nav]').forEach(el => {
+  el.addEventListener('click', () => navigate(el.dataset.nav));
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      navigate(el.dataset.nav);
+    }
+  });
+});
+document.querySelectorAll('[data-nav-stop]').forEach(el => {
+  el.addEventListener('click', e => {
+    e.stopPropagation();
+    navigate(el.dataset.navStop);
+  });
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      e.stopPropagation();
+      navigate(el.dataset.navStop);
+    }
+  });
+});
+
+// In-page scroll buttons (e.g., Ключевые даты)
+document.querySelectorAll('[data-scroll-to]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.scrollTo.replace(/^#/, '');
+    if (LANDING_SECTIONS.includes(id)) setActiveTab(id);
+    scrollToId(id, true);
+  });
+});
+
+// Call sub-anchors without losing view
+document.querySelectorAll('[data-section]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const id = a.dataset.section;
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Copy summary
+const copyBtn = document.getElementById('copySummaryBtn');
+copyBtn.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(FOLLOWUP_TEXT);
+    const orig = copyBtn.textContent;
+    copyBtn.textContent = 'Скопировано';
+    setTimeout(() => copyBtn.textContent = orig, 1800);
+  } catch (e) {
+    alert('Не удалось скопировать в буфер обмена');
+  }
+});
+
+// Lightbox
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCap = document.getElementById('lbCap');
+document.querySelectorAll('[data-lightbox]').forEach(el => {
+  el.addEventListener('click', () => {
+    lbImg.src = el.getAttribute('data-lightbox');
+    lbCap.textContent = el.getAttribute('data-caption') || '';
+    lb.classList.add('open');
+  });
+});
+function closeLb() { lb.classList.remove('open'); }
+document.getElementById('lbClose').addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+// Transcript filters & search
+const searchInput = document.getElementById('trSearch');
+const orgBtns = document.querySelectorAll('.org-btn');
+const chBtns = document.querySelectorAll('.ch-pill');
+const rows = Array.from(document.querySelectorAll('.tr-row'));
+const chHeaders = Array.from(document.querySelectorAll('.tr-chapter'));
+const trEmpty = document.getElementById('trEmpty');
+
+let curOrg = 'all';
+let curCh = 'all';
+const origTexts = new Map(rows.map(r => [r, r.querySelector('.tr-text').textContent]));
+
+function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+function applyFilter() {
+  const q = searchInput.value.trim().toLowerCase();
+  let visibleCount = 0;
+  const visibleChs = new Set();
+
+  rows.forEach(r => {
+    const textEl = r.querySelector('.tr-text');
+    const raw = origTexts.get(r);
+    const sp = r.querySelector('.tr-speaker').textContent.toLowerCase();
+    const okOrg = curOrg === 'all' || r.dataset.org === curOrg;
+    const okCh = curCh === 'all' || r.dataset.ch === curCh;
+    const okQ = !q || raw.toLowerCase().includes(q) || sp.includes(q);
+    if (okOrg && okCh && okQ) {
+      r.classList.remove('hidden');
+      visibleCount++;
+      visibleChs.add(r.dataset.ch);
+      if (q) {
+        const re = new RegExp('(' + escapeRe(q) + ')', 'gi');
+        textEl.innerHTML = raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(re, '<mark>$1</mark>');
+      } else {
+        textEl.textContent = raw;
+      }
+    } else {
+      r.classList.add('hidden');
+      textEl.textContent = raw;
+    }
+  });
+
+  chHeaders.forEach(h => {
+    h.classList.toggle('hidden', !visibleChs.has(h.dataset.ch));
+  });
+  trEmpty.style.display = visibleCount === 0 ? 'block' : 'none';
+}
+
+searchInput.addEventListener('input', applyFilter);
+orgBtns.forEach(b => b.addEventListener('click', () => {
+  orgBtns.forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  curOrg = b.dataset.org;
+  applyFilter();
+}));
+chBtns.forEach(b => b.addEventListener('click', () => {
+  chBtns.forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  curCh = b.dataset.ch;
+  applyFilter();
+}));
+
+// Jump to timestamp in transcript
+document.querySelectorAll('[data-jump]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.getAttribute('data-jump');
+    curOrg = 'all'; curCh = 'all'; searchInput.value = '';
+    orgBtns.forEach(x => x.classList.toggle('active', x.dataset.org === 'all'));
+    chBtns.forEach(x => x.classList.toggle('active', x.dataset.ch === 'all'));
+    applyFilter();
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('flash');
+      void el.offsetWidth;
+      el.classList.add('flash');
+      setTimeout(() => el.classList.remove('flash'), 2200);
+    }
+  });
+});
+</script>
+</body>
+</html>
