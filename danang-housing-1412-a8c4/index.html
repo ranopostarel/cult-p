@@ -570,6 +570,21 @@
     min-height: 44px;
   }
 
+  .results-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+
+  .page-note-slot:empty {
+    display: none;
+  }
+
+  .page-note-slot .jn-page-btn {
+    white-space: nowrap;
+  }
+
   .results-head h2 {
     font-size: 20px;
     font-weight: 600;
@@ -1105,7 +1120,19 @@
     align-items: center;
     gap: 7px;
     flex-wrap: wrap;
-    margin-bottom: 10px;
+    min-height: 44px;
+  }
+
+  .card-term-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .card-term-row:empty {
+    display: none;
   }
 
   .num {
@@ -1136,13 +1163,17 @@
   }
 
   .term-pill {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
     font-size: 12px;
     font-weight: 500;
     color: var(--ink-2);
     background: transparent;
     border: 1px solid var(--border);
     border-radius: 4px;
-    padding: 2px 8px;
+    padding: 3px 8px;
   }
 
   .term-ok {
@@ -1661,7 +1692,10 @@
     <div class="results-head" id="resultsHead">
       <div class="results-head-row">
         <h2 id="resultsTitle">Все доступные · 23 варианта</h2>
-        <button class="return-btn" type="button" id="returnBtn" hidden></button>
+        <div class="results-head-actions">
+          <button class="return-btn" type="button" id="returnBtn" hidden></button>
+          <div class="page-note-slot" data-note-page-slot></div>
+        </div>
       </div>
       <p id="resultsSub">Сначала Топ-5 фаворитов, затем варианты у моря, в центре и 3 флагмана «всё включено»</p>
       <div class="jump-bar" id="jumpBar" aria-label="Быстрый переход по квартирам"></div>
@@ -1703,7 +1737,9 @@
       data-talk-stage="viewing_ready"
       data-talk-group="ready"
       data-talk-order="0"
-      data-slug="airbnb-kata-han-river">
+      data-slug="airbnb-kata-han-river"
+      data-note-card="airbnb-kata-han-river"
+      data-note-title="#01 · Kata Home Apartment Near Han River">
       <div class="gallery">
         <div class="carousel" data-prop="0">
           <div class="carousel-track" data-prop="0" tabindex="0" aria-label="Фотографии Kata Home Apartment Near Han River">
@@ -1725,13 +1761,13 @@
               <span class="num">#01</span>
               <span class="badge-fav">Топ-1</span>
               <span class="plat-pill plat-airbnb">Airbnb</span>
-              <span class="term-pill term-ok">14.12–14.01 · 11 млн напрямую</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="01" data-share-id="apt-01" title="Скопировать ссылку на #01" aria-label="Скопировать ссылку на #01"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="airbnb-kata-han-river" data-fav-num="01" aria-pressed="false" aria-label="В избранное: #01">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-ok">14.12–14.01 · 11 млн напрямую</span></div>
           <div class="zone-line">Центр / река Хан · Hải Châu</div>
           <h2 class="prop-name">Kata Home Apartment Near Han River</h2>
           <p class="address">Переулок 20/1–22 Trần Quý Cáp, Hải Châu (2 этаж, ~10 мин до реки Хан) <span class="map-prec map-prec-exact_building">· Точное здание</span></p>
@@ -1790,7 +1826,9 @@
       data-talk-stage="viewing_ready"
       data-talk-group="ready"
       data-talk-order="1"
-      data-slug="wa-vo-nhu-hung-nm">
+      data-slug="wa-vo-nhu-hung-nm"
+      data-note-card="wa-vo-nhu-hung-nm"
+      data-note-title="#24 · NM Apartment · 22 Võ Như Hưng">
       <div class="gallery">
         <div class="carousel" data-prop="1">
           <div class="carousel-track" data-prop="1" tabindex="0" aria-label="Фотографии NM Apartment · 22 Võ Như Hưng">
@@ -1812,13 +1850,13 @@
               <span class="num">#24</span>
               <span class="badge-fav">Топ-2</span>
               <span class="plat-pill plat-whatsapp">WhatsApp</span>
-              <span class="term-pill term-ok">14.12–14.01 · 1 мес</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="24" data-share-id="apt-24" title="Скопировать ссылку на #24" aria-label="Скопировать ссылку на #24"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="wa-vo-nhu-hung-nm" data-fav-num="24" aria-pressed="false" aria-label="В избранное: #24">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-ok">14.12–14.01 · 1 мес</span></div>
           <div class="zone-line">У моря · Mỹ An / Ngũ Hành Sơn</div>
           <h2 class="prop-name">NM Apartment · 22 Võ Như Hưng</h2>
           <p class="address">22 Võ Như Hưng, Ngũ Hành Sơn (тихая зелёная улица у Mỹ An) <span class="map-prec map-prec-exact_building">· Точное здание</span></p>
@@ -1877,7 +1915,9 @@
       data-talk-stage="negotiating"
       data-talk-group="active"
       data-talk-order="2"
-      data-slug="tg-extra-an-thuong-3">
+      data-slug="tg-extra-an-thuong-3"
+      data-note-card="tg-extra-an-thuong-3"
+      data-note-title="#13 · Cozy 1BR · Dang Nguyen (An Thượng 3)">
       <div class="gallery">
         <div class="carousel" data-prop="2">
           <div class="carousel-track" data-prop="2" tabindex="0" aria-label="Фотографии Cozy 1BR · Dang Nguyen (An Thượng 3)">
@@ -1899,13 +1939,13 @@
               <span class="num">#13</span>
               <span class="badge-fav">Топ-3</span>
               <span class="plat-pill plat-telegram">Telegram</span>
-              <span class="term-pill term-ok">14.12–14.01 · 16 млн</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="13" data-share-id="apt-13" title="Скопировать ссылку на #13" aria-label="Скопировать ссылку на #13"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="tg-extra-an-thuong-3" data-fav-num="13" aria-pressed="false" aria-label="В избранное: #13">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-ok">14.12–14.01 · 16 млн</span></div>
           <div class="zone-line">У моря · An Thượng 3</div>
           <h2 class="prop-name">Cozy 1BR · Dang Nguyen (An Thượng 3)</h2>
           <p class="address">An Thượng 3, Mỹ An (сердце района у моря) <span class="map-prec map-prec-street_pin">· Точка на улице</span></p>
@@ -1964,7 +2004,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="nhatot-an-hai-dong-14m">
+      data-slug="nhatot-an-hai-dong-14m"
+      data-note-card="nhatot-an-hai-dong-14m"
+      data-note-title="#04 · Spacious 2BR · 56 An Hải Đông 1">
       <div class="gallery">
         <div class="carousel" data-prop="4">
           <div class="carousel-track" data-prop="4" tabindex="0" aria-label="Фотографии Spacious 2BR · 56 An Hải Đông 1">
@@ -1986,13 +2028,13 @@
               <span class="num">#04</span>
               <span class="badge-fav">Топ-4</span>
               <span class="plat-pill plat-nhatot">Nhatot</span>
-              <span class="term-pill">1 мес уточнить утром</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="04" data-share-id="apt-04" title="Скопировать ссылку на #04" aria-label="Скопировать ссылку на #04"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="nhatot-an-hai-dong-14m" data-fav-num="04" aria-pressed="false" aria-label="В избранное: #04">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill">1 мес уточнить утром</span></div>
           <div class="zone-line">У моря · An Hải Đông (8 мин Ми Кхе)</div>
           <h2 class="prop-name">Spacious 2BR · 56 An Hải Đông 1</h2>
           <p class="address">56 An Hải Đông 1, Sơn Trà (рядом с Nguyễn Văn Thoại) <span class="map-prec map-prec-exact_building">· Точное здание</span></p>
@@ -2051,7 +2093,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="salamander">
+      data-slug="salamander"
+      data-note-card="salamander"
+      data-note-title="#05 · Salamander Apartment Hotel">
       <div class="gallery">
         <div class="carousel" data-prop="5">
           <div class="carousel-track" data-prop="5" tabindex="0" aria-label="Фотографии Salamander Apartment Hotel">
@@ -2073,13 +2117,13 @@
               <span class="num">#05</span>
               <span class="badge-fav">Топ-5</span>
               <span class="plat-pill plat-booking">Booking</span>
-              <span class="term-pill term-ok">1 мес · всё включено</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="05" data-share-id="apt-05" title="Скопировать ссылку на #05" aria-label="Скопировать ссылку на #05"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="salamander" data-fav-num="05" aria-pressed="false" aria-label="В избранное: #05">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-ok">1 мес · всё включено</span></div>
           <div class="zone-line">У моря · An Hải (700 м Ми Кхе)</div>
           <h2 class="prop-name">Salamander Apartment Hotel</h2>
           <p class="address">Lê Thước, An Hải (700 м до пляжа Ми Кхе) <span class="map-prec map-prec-exact_building">· Точное здание</span></p>
@@ -2138,7 +2182,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="fb-an-thuong-36">
+      data-slug="fb-an-thuong-36"
+      data-note-card="fb-an-thuong-36"
+      data-note-title="#07 · 1BR · An Thượng 36 (6 этаж R602)">
       <div class="gallery">
         <div class="carousel" data-prop="7">
           <div class="carousel-track" data-prop="7" tabindex="0" aria-label="Фотографии 1BR · An Thượng 36 (6 этаж R602)">
@@ -2160,13 +2206,13 @@
               <span class="num">#07</span>
               
               <span class="plat-pill plat-facebook">Facebook</span>
-              <span class="term-pill">1 мес уточнить утром</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="07" data-share-id="apt-07" title="Скопировать ссылку на #07" aria-label="Скопировать ссылку на #07"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="fb-an-thuong-36" data-fav-num="07" aria-pressed="false" aria-label="В избранное: #07">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill">1 мес уточнить утром</span></div>
           <div class="zone-line">У моря · An Thuong (300 м пляж)</div>
           <h2 class="prop-name">1BR · An Thượng 36 (6 этаж R602)</h2>
           <p class="address">An Thượng 36, 6 этаж R602 (300 м до пляжа Ми Ан) <span class="map-prec map-prec-street_pin">· Точка на улице</span></p>
@@ -2225,7 +2271,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="tg-extra-chau-thi-vinh-te">
+      data-slug="tg-extra-chau-thi-vinh-te"
+      data-note-card="tg-extra-chau-thi-vinh-te"
+      data-note-title="#08 · Bright 1BR · Châu Thị Vĩnh Tế (R101/201)">
       <div class="gallery">
         <div class="carousel" data-prop="8">
           <div class="carousel-track" data-prop="8" tabindex="0" aria-label="Фотографии Bright 1BR · Châu Thị Vĩnh Tế (R101/201)">
@@ -2247,13 +2295,13 @@
               <span class="num">#08</span>
               
               <span class="plat-pill plat-telegram">Telegram</span>
-              <span class="term-pill">1 мес уточнить утром</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="08" data-share-id="apt-08" title="Скопировать ссылку на #08" aria-label="Скопировать ссылку на #08"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="tg-extra-chau-thi-vinh-te" data-fav-num="08" aria-pressed="false" aria-label="В избранное: #08">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill">1 мес уточнить утром</span></div>
           <div class="zone-line">У моря · Mỹ An (Châu Thị Vĩnh Tế)</div>
           <h2 class="prop-name">Bright 1BR · Châu Thị Vĩnh Tế (R101/201)</h2>
           <p class="address">Châu Thị Vĩnh Tế, Mỹ An (рядом с пляжем Ми Кхе) <span class="map-prec map-prec-street_pin">· Точка на улице</span></p>
@@ -2312,7 +2360,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="nhatot-an-hai-bac-13m">
+      data-slug="nhatot-an-hai-bac-13m"
+      data-note-card="nhatot-an-hai-bac-13m"
+      data-note-title="#09 · 2BR High Floor · Ho Nghinh Park">
       <div class="gallery">
         <div class="carousel" data-prop="9">
           <div class="carousel-track" data-prop="9" tabindex="0" aria-label="Фотографии 2BR High Floor · Ho Nghinh Park">
@@ -2334,13 +2384,13 @@
               <span class="num">#09</span>
               
               <span class="plat-pill plat-nhatot">Nhatot</span>
-              <span class="term-pill">1 мес уточнить утром</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="09" data-share-id="apt-09" title="Скопировать ссылку на #09" aria-label="Скопировать ссылку на #09"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="nhatot-an-hai-bac-13m" data-fav-num="09" aria-pressed="false" aria-label="В избранное: #09">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill">1 мес уточнить утром</span></div>
           <div class="zone-line">У моря · An Hải Bắc (у парка)</div>
           <h2 class="prop-name">2BR High Floor · Ho Nghinh Park</h2>
           <p class="address">Đường Dương Trí Trạch, An Hải Bắc, Sơn Trà <span class="map-prec map-prec-exact_building">· Точное здание</span></p>
@@ -2399,7 +2449,9 @@
       data-talk-stage="waiting_reply"
       data-talk-group="active"
       data-talk-order="4"
-      data-slug="fb-1br-13m">
+      data-slug="fb-1br-13m"
+      data-note-card="fb-1br-13m"
+      data-note-title="#10 · Modern 1BR с бассейном · Châu Thị Vĩnh Tế">
       <div class="gallery">
         <div class="carousel" data-prop="10">
           <div class="carousel-track" data-prop="10" tabindex="0" aria-label="Фотографии Modern 1BR с бассейном · Châu Thị Vĩnh Tế">
@@ -2421,13 +2473,13 @@
               <span class="num">#10</span>
               
               <span class="plat-pill plat-facebook">Facebook</span>
-              <span class="term-pill">1 мес уточнить утром</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="10" data-share-id="apt-10" title="Скопировать ссылку на #10" aria-label="Скопировать ссылку на #10"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="fb-1br-13m" data-fav-num="10" aria-pressed="false" aria-label="В избранное: #10">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill">1 мес уточнить утром</span></div>
           <div class="zone-line">У моря · My An (Châu Thị Vĩnh Tế)</div>
           <h2 class="prop-name">Modern 1BR с бассейном · Châu Thị Vĩnh Tế</h2>
           <p class="address">Châu Thị Vĩnh Tế, Mỹ An, Ngũ Hành Sơn <span class="map-prec map-prec-street_pin">· Точка на улице</span></p>
@@ -2486,7 +2538,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="airbnb-ami-mountain-sea">
+      data-slug="airbnb-ami-mountain-sea"
+      data-note-card="airbnb-ami-mountain-sea"
+      data-note-title="#12 · Ami Mountain Sea Da Nang 3">
       <div class="gallery">
         <div class="carousel" data-prop="12">
           <div class="carousel-track" data-prop="12" tabindex="0" aria-label="Фотографии Ami Mountain Sea Da Nang 3">
@@ -2508,13 +2562,13 @@
               <span class="num">#12</span>
               
               <span class="plat-pill plat-airbnb">Airbnb</span>
-              <span class="term-pill term-ok">14.12–14.01 · всё включено</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="12" data-share-id="apt-12" title="Скопировать ссылку на #12" aria-label="Скопировать ссылку на #12"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="airbnb-ami-mountain-sea" data-fav-num="12" aria-pressed="false" aria-label="В избранное: #12">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-ok">14.12–14.01 · всё включено</span></div>
           <div class="zone-line">У моря · Sơn Trà (тихий переулок)</div>
           <h2 class="prop-name">Ami Mountain Sea Da Nang 3</h2>
           <p class="address">Sơn Trà (~10 мин пешком до пляжа Phạm Văn Đồng) <span class="map-prec map-prec-area_pin">· Ориентир района</span></p>
@@ -2573,7 +2627,9 @@
       data-talk-stage="alt_search"
       data-talk-group="active"
       data-talk-order="3"
-      data-slug="tg-my-an-ba-huyen">
+      data-slug="tg-my-an-ba-huyen"
+      data-note-card="tg-my-an-ba-huyen"
+      data-note-title="#02 · Ba Huyền Thanh Quan 1BR">
       <div class="gallery">
         <div class="carousel" data-prop="13">
           <div class="carousel-track" data-prop="13" tabindex="0" aria-label="Фотографии Ba Huyền Thanh Quan 1BR">
@@ -2595,13 +2651,13 @@
               <span class="num">#02</span>
               
               <span class="plat-pill plat-telegram">Telegram</span>
-              <span class="term-pill">Свободна с 21.12</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="02" data-share-id="apt-02" title="Скопировать ссылку на #02" aria-label="Скопировать ссылку на #02"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="tg-my-an-ba-huyen" data-fav-num="02" aria-pressed="false" aria-label="В избранное: #02">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill">Свободна с 21.12</span></div>
           <div class="zone-line">У моря · My An / An Thuong</div>
           <h2 class="prop-name">Ba Huyền Thanh Quan 1BR</h2>
           <p class="address">Ba Huyền Thanh Quan, Mỹ An (&lt; 500 м до моря) <span class="map-prec map-prec-street_pin">· Точка на улице</span></p>
@@ -2660,7 +2716,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="han-riverfront">
+      data-slug="han-riverfront"
+      data-note-card="han-riverfront"
+      data-note-title="#14 · Han Riverfront Euro Villa Apt">
       <div class="gallery">
         <div class="carousel" data-prop="14">
           <div class="carousel-track" data-prop="14" tabindex="0" aria-label="Фотографии Han Riverfront Euro Villa Apt">
@@ -2682,13 +2740,13 @@
               <span class="num">#14</span>
               
               <span class="plat-pill plat-booking">Booking</span>
-              <span class="term-pill term-ok">1 мес · отмена до 13.12</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="14" data-share-id="apt-14" title="Скопировать ссылку на #14" aria-label="Скопировать ссылку на #14"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="han-riverfront" data-fav-num="14" aria-pressed="false" aria-label="В избранное: #14">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-ok">1 мес · отмена до 13.12</span></div>
           <div class="zone-line">У моря / река · An Hải</div>
           <h2 class="prop-name">Han Riverfront Euro Villa Apt</h2>
           <p class="address">Hoa Hồng 1, An Hải (у Monarchy, 2,3 км до Ми Кхе) <span class="map-prec map-prec-exact_building">· Точное здание</span></p>
@@ -2747,7 +2805,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="airbnb-golden-bay-inf">
+      data-slug="airbnb-golden-bay-inf"
+      data-note-card="airbnb-golden-bay-inf"
+      data-note-title="#15 · Golden Bay High-Floor Studio">
       <div class="gallery">
         <div class="carousel" data-prop="15">
           <div class="carousel-track" data-prop="15" tabindex="0" aria-label="Фотографии Golden Bay High-Floor Studio">
@@ -2769,13 +2829,13 @@
               <span class="num">#15</span>
               
               <span class="plat-pill plat-airbnb">Airbnb</span>
-              <span class="term-pill term-ok">14.12–14.01 · депозит 3 млн</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="15" data-share-id="apt-15" title="Скопировать ссылку на #15" aria-label="Скопировать ссылку на #15"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="airbnb-golden-bay-inf" data-fav-num="15" aria-pressed="false" aria-label="В избранное: #15">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-ok">14.12–14.01 · депозит 3 млн</span></div>
           <div class="zone-line">У моря · Sơn Trà (Golden Bay)</div>
           <h2 class="prop-name">Golden Bay High-Floor Studio</h2>
           <p class="address">ЖК Golden Bay, Sơn Trà (высокий этаж, вид на залив) <span class="map-prec map-prec-exact_building">· Точное здание</span></p>
@@ -2834,7 +2894,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="nami-hsuites">
+      data-slug="nami-hsuites"
+      data-note-card="nami-hsuites"
+      data-note-title="#16 · Nami by Hsuites">
       <div class="gallery">
         <div class="carousel" data-prop="16">
           <div class="carousel-track" data-prop="16" tabindex="0" aria-label="Фотографии Nami by Hsuites">
@@ -2856,13 +2918,13 @@
               <span class="num">#16</span>
               
               <span class="plat-pill plat-booking">Booking</span>
-              <span class="term-pill term-ok">1 мес · отмена до 13.12</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="16" data-share-id="apt-16" title="Скопировать ссылку на #16" aria-label="Скопировать ссылку на #16"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="nami-hsuites" data-fav-num="16" aria-pressed="false" aria-label="В избранное: #16">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-ok">1 мес · отмена до 13.12</span></div>
           <div class="zone-line">У моря · Bắc Mỹ An (тихий Kiệt)</div>
           <h2 class="prop-name">Nami by Hsuites</h2>
           <p class="address">Kiệt 486 Võ Nguyên Giáp, Ngũ Hành Sơn <span class="map-prec map-prec-exact_building">· Точное здание</span></p>
@@ -2921,7 +2983,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="tg-khue-my-cozy">
+      data-slug="tg-khue-my-cozy"
+      data-note-card="tg-khue-my-cozy"
+      data-note-title="#17 · Cozy 1BR · Khuê Mỹ Đông 12">
       <div class="gallery">
         <div class="carousel" data-prop="17">
           <div class="carousel-track" data-prop="17" tabindex="0" aria-label="Фотографии Cozy 1BR · Khuê Mỹ Đông 12">
@@ -2943,13 +3007,13 @@
               <span class="num">#17</span>
               
               <span class="plat-pill plat-telegram">Telegram</span>
-              <span class="term-pill term-ok">1 мес указан</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="17" data-share-id="apt-17" title="Скопировать ссылку на #17" aria-label="Скопировать ссылку на #17"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="tg-khue-my-cozy" data-fav-num="17" aria-pressed="false" aria-label="В избранное: #17">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-ok">1 мес указан</span></div>
           <div class="zone-line">У моря · Khuê Mỹ (&lt; 1 км море)</div>
           <h2 class="prop-name">Cozy 1BR · Khuê Mỹ Đông 12</h2>
           <p class="address">Khuê Mỹ Đông 12, Ngũ Hành Sơn (рядом пляж Бак Ми Ан) <span class="map-prec map-prec-street_pin">· Точка на улице</span></p>
@@ -3008,7 +3072,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="agoda-seashine-my-khe">
+      data-slug="agoda-seashine-my-khe"
+      data-note-card="agoda-seashine-my-khe"
+      data-note-title="#18 · Seashine Apartment">
       <div class="gallery">
         <div class="carousel" data-prop="18">
           <div class="carousel-track" data-prop="18" tabindex="0" aria-label="Фотографии Seashine Apartment">
@@ -3030,13 +3096,13 @@
               <span class="num">#18</span>
               
               <span class="plat-pill plat-agoda">Agoda</span>
-              <span class="term-pill term-ok">14.12–14.01 · всё включено</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="18" data-share-id="apt-18" title="Скопировать ссылку на #18" aria-label="Скопировать ссылку на #18"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="agoda-seashine-my-khe" data-fav-num="18" aria-pressed="false" aria-label="В избранное: #18">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-ok">14.12–14.01 · всё включено</span></div>
           <div class="zone-line">У моря · Phước Mỹ (550 м Ми Кхе)</div>
           <h2 class="prop-name">Seashine Apartment</h2>
           <p class="address">95/9 Trần Duy Chiến, Phước Mỹ (550 м до Ми Кхе) <span class="map-prec map-prec-exact_building">· Точное здание</span></p>
@@ -3095,7 +3161,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="tg-hai-chau-14m">
+      data-slug="tg-hai-chau-14m"
+      data-note-card="tg-hai-chau-14m"
+      data-note-title="#20 · Modern 1BR · Nguyễn Suy (Unit 401)">
       <div class="gallery">
         <div class="carousel" data-prop="20">
           <div class="carousel-track" data-prop="20" tabindex="0" aria-label="Фотографии Modern 1BR · Nguyễn Suy (Unit 401)">
@@ -3117,13 +3185,13 @@
               <span class="num">#20</span>
               
               <span class="plat-pill plat-telegram">Telegram</span>
-              <span class="term-pill">1 мес уточнить утром</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="20" data-share-id="apt-20" title="Скопировать ссылку на #20" aria-label="Скопировать ссылку на #20"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="tg-hai-chau-14m" data-fav-num="20" aria-pressed="false" aria-label="В избранное: #20">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill">1 мес уточнить утром</span></div>
           <div class="zone-line">Центр / Тише · Hải Châu (река Хан)</div>
           <h2 class="prop-name">Modern 1BR · Nguyễn Suy (Unit 401)</h2>
           <p class="address">Nguyễn Suy, Hải Châu, 4 этаж Unit 401 <span class="map-prec map-prec-street_pin">· Точка на улице</span></p>
@@ -3182,7 +3250,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="fb-group-hai-chau-2br">
+      data-slug="fb-group-hai-chau-2br"
+      data-note-card="fb-group-hai-chau-2br"
+      data-note-title="#21 · Spacious 2BR City View &amp; Washer">
       <div class="gallery">
         <div class="carousel" data-prop="21">
           <div class="carousel-track" data-prop="21" tabindex="0" aria-label="Фотографии Spacious 2BR City View &amp; Washer">
@@ -3204,13 +3274,13 @@
               <span class="num">#21</span>
               
               <span class="plat-pill plat-facebook">FB-группа</span>
-              <span class="term-pill">1 мес уточнить утром</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="21" data-share-id="apt-21" title="Скопировать ссылку на #21" aria-label="Скопировать ссылку на #21"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="fb-group-hai-chau-2br" data-fav-num="21" aria-pressed="false" aria-label="В избранное: #21">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill">1 мес уточнить утром</span></div>
           <div class="zone-line">Центр / Тише · Hải Châu</div>
           <h2 class="prop-name">Spacious 2BR City View &amp; Washer</h2>
           <p class="address">Quận Hải Châu (центр, западный берег реки Хан) <span class="map-prec map-prec-area_pin">· Ориентир района</span></p>
@@ -3269,7 +3339,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="central-star">
+      data-slug="central-star"
+      data-note-card="central-star"
+      data-note-title="#22 · Central Star Premium Apartments">
       <div class="gallery">
         <div class="carousel" data-prop="22">
           <div class="carousel-track" data-prop="22" tabindex="0" aria-label="Фотографии Central Star Premium Apartments">
@@ -3291,13 +3363,13 @@
               <span class="num">#22</span>
               
               <span class="plat-pill plat-booking">Booking</span>
-              <span class="term-pill term-ok">1 мес · всё включено</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="22" data-share-id="apt-22" title="Скопировать ссылку на #22" aria-label="Скопировать ссылку на #22"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="central-star" data-fav-num="22" aria-pressed="false" aria-label="В избранное: #22">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-ok">1 мес · всё включено</span></div>
           <div class="zone-line">Центр / Тише · Thanh Khê</div>
           <h2 class="prop-name">Central Star Premium Apartments</h2>
           <p class="address">15 Đào Duy Anh, Thanh Khê (1,4 км до моста Дракона) <span class="map-prec map-prec-exact_building">· Точное здание</span></p>
@@ -3356,7 +3428,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="tan-phuong-nam">
+      data-slug="tan-phuong-nam"
+      data-note-card="tan-phuong-nam"
+      data-note-title="#23 · Tan Phuong Nam Hotel &amp; Apartment">
       <div class="gallery">
         <div class="carousel" data-prop="23">
           <div class="carousel-track" data-prop="23" tabindex="0" aria-label="Фотографии Tan Phuong Nam Hotel &amp; Apartment">
@@ -3378,13 +3452,13 @@
               <span class="num">#23</span>
               
               <span class="plat-pill plat-booking">Booking</span>
-              <span class="term-pill term-ok">1 мес · свободная отмена</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="23" data-share-id="apt-23" title="Скопировать ссылку на #23" aria-label="Скопировать ссылку на #23"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="tan-phuong-nam" data-fav-num="23" aria-pressed="false" aria-label="В избранное: #23">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-ok">1 мес · свободная отмена</span></div>
           <div class="zone-line">Центр / Тише · Hải Châu (река Хан)</div>
           <h2 class="prop-name">Tan Phuong Nam Hotel &amp; Apartment</h2>
           <p class="address">468 Đường 2 Tháng 9, Hòa Cường <span class="map-prec map-prec-exact_building">· Точное здание</span></p>
@@ -3453,7 +3527,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="lamier-boutique">
+      data-slug="lamier-boutique"
+      data-note-card="lamier-boutique"
+      data-note-title="#F1 · Lamier Boutique (1BR Делюкс)">
       <div class="gallery">
         <div class="carousel" data-prop="24">
           <div class="carousel-track" data-prop="24" tabindex="0" aria-label="Фотографии Lamier Boutique (1BR Делюкс)">
@@ -3475,13 +3551,13 @@
               <span class="num">#F1</span>
               <span class="badge-fav">Топ-комфорт</span>
               <span class="plat-pill plat-booking">Booking</span>
-              <span class="term-pill term-ok">1 мес · отмена до 13.12</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="F1" data-share-id="apt-f1" title="Скопировать ссылку на #F1" aria-label="Скопировать ссылку на #F1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="lamier-boutique" data-fav-num="F1" aria-pressed="false" aria-label="В избранное: #F1">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-ok">1 мес · отмена до 13.12</span></div>
           <div class="zone-line">У моря · Bắc Mỹ An (у An Thượng)</div>
           <h2 class="prop-name">Lamier Boutique (1BR Делюкс)</h2>
           <p class="address">116 Hồ Xuân Hương, Ngũ Hành Sơn <span class="map-prec map-prec-exact_building">· Точное здание</span></p>
@@ -3540,7 +3616,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="dong-hai">
+      data-slug="dong-hai"
+      data-note-card="dong-hai"
+      data-note-title="#F2 · Đông Hải Apartment (Студия King)">
       <div class="gallery">
         <div class="carousel" data-prop="25">
           <div class="carousel-track" data-prop="25" tabindex="0" aria-label="Фотографии Đông Hải Apartment (Студия King)">
@@ -3562,13 +3640,13 @@
               <span class="num">#F2</span>
               <span class="badge-fav">Топ-комфорт</span>
               <span class="plat-pill plat-booking">Booking</span>
-              <span class="term-pill term-ok">1 мес · свободная отмена</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="F2" data-share-id="apt-f2" title="Скопировать ссылку на #F2" aria-label="Скопировать ссылку на #F2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="dong-hai" data-fav-num="F2" aria-pressed="false" aria-label="В избранное: #F2">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-ok">1 мес · свободная отмена</span></div>
           <div class="zone-line">У моря · An Thượng 40</div>
           <h2 class="prop-name">Đông Hải Apartment (Студия King)</h2>
           <p class="address">An Thượng 40, Ngũ Hành Sơn (&lt; 1 км до Ми Кхе) <span class="map-prec map-prec-exact_building">· Точное здание</span></p>
@@ -3627,7 +3705,9 @@
       data-talk-stage=""
       data-talk-group=""
       data-talk-order="999"
-      data-slug="lam-apartment">
+      data-slug="lam-apartment"
+      data-note-card="lam-apartment"
+      data-note-title="#F3 · LAM Apartment &amp; Hotel">
       <div class="gallery">
         <div class="carousel" data-prop="26">
           <div class="carousel-track" data-prop="26" tabindex="0" aria-label="Фотографии LAM Apartment &amp; Hotel">
@@ -3649,13 +3729,13 @@
               <span class="num">#F3</span>
               <span class="badge-fav">Топ-комфорт</span>
               <span class="plat-pill plat-booking">Booking</span>
-              <span class="term-pill term-ok">1 мес · отмена до 09.12</span>
             </div>
-            <div class="card-tools">
+            <div class="card-tools" data-note-slot>
               <button class="tool-btn share-btn" type="button" data-share-num="F3" data-share-id="apt-f3" title="Скопировать ссылку на #F3" aria-label="Скопировать ссылку на #F3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               <button class="tool-btn fav-btn" type="button" data-fav-slug="lam-apartment" data-fav-num="F3" aria-pressed="false" aria-label="В избранное: #F3">&#9734;</button>
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-ok">1 мес · отмена до 09.12</span></div>
           <div class="zone-line">Центр / Тише · Cẩm Lệ</div>
           <h2 class="prop-name">LAM Apartment &amp; Hotel</h2>
           <p class="address">Tổ dân phố 5, Cẩm Lệ (~2,8 км от центра) <span class="map-prec map-prec-exact_building">· Точное здание</span></p>
@@ -3758,13 +3838,13 @@
               <span class="num">#03</span>
               
               <span class="plat-pill plat-facebook">Facebook</span>
-              <span class="term-pill term-warn">Сдана</span>
             </div>
             <div class="card-tools">
               <button class="tool-btn share-btn" type="button" data-share-num="03" data-share-id="apt-03" title="Скопировать ссылку на #03" aria-label="Скопировать ссылку на #03"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-warn">Сдана</span></div>
           <div class="zone-line">У моря · An Thuong / An Hai</div>
           <h2 class="prop-name">1BR · An Thượng 20</h2>
           <p class="address">An Thượng 20, An Hải / Mỹ An (рядом с пляжем) <span class="map-prec map-prec-street_pin">· Точка на улице</span></p>
@@ -3845,13 +3925,13 @@
               <span class="num">#06</span>
               
               <span class="plat-pill plat-telegram">Telegram</span>
-              <span class="term-pill term-warn">Сдана</span>
             </div>
             <div class="card-tools">
               <button class="tool-btn share-btn" type="button" data-share-num="06" data-share-id="apt-06" title="Скопировать ссылку на #06" aria-label="Скопировать ссылку на #06"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-warn">Сдана</span></div>
           <div class="zone-line">У моря / река · Sơn Trà / An Hải</div>
           <h2 class="prop-name">Studio · An Trung Đông 7</h2>
           <p class="address">An Trung Đông 7, Sơn Trà (5–7 мин до моря) <span class="map-prec map-prec-street_pin">· Точка на улице</span></p>
@@ -3932,13 +4012,13 @@
               <span class="num">#11</span>
               
               <span class="plat-pill plat-facebook">Facebook</span>
-              <span class="term-pill term-warn">Сдана</span>
             </div>
             <div class="card-tools">
               <button class="tool-btn share-btn" type="button" data-share-num="11" data-share-id="apt-11" title="Скопировать ссылку на #11" aria-label="Скопировать ссылку на #11"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-warn">Сдана</span></div>
           <div class="zone-line">У моря · My An / An Thuong</div>
           <h2 class="prop-name">Luxury 1BR · Châu Thị Vĩnh Tế</h2>
           <p class="address">Châu Thị Vĩnh Tế, Mỹ An (тихая часть улицы) <span class="map-prec map-prec-street_pin">· Точка на улице</span></p>
@@ -4019,13 +4099,13 @@
               <span class="num">#19</span>
               
               <span class="plat-pill plat-telegram">Telegram</span>
-              <span class="term-pill term-warn">От 3 мес (отказ на 1 мес)</span>
             </div>
             <div class="card-tools">
               <button class="tool-btn share-btn" type="button" data-share-num="19" data-share-id="apt-19" title="Скопировать ссылку на #19" aria-label="Скопировать ссылку на #19"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
               
             </div>
           </div>
+          <div class="card-term-row"><span class="term-pill term-warn">От 3 мес (отказ на 1 мес)</span></div>
           <div class="zone-line">Центр / Тише · жилой квартал Trần Viễn</div>
           <h2 class="prop-name">Quiet 1BR · Trần Viễn</h2>
           <p class="address">Trần Viễn street, Đà Nẵng <span class="map-prec map-prec-street_pin">· Точка на улице</span></p>
@@ -4887,31 +4967,43 @@
     viewTrackTimer = setTimeout(trackVisibleCard, 250);
   }, { passive: true });
 
-  // Init
+  // Init: единая граница парсинга hash (отбрасывает служебный jnk=...)
+  function parseHashTarget(rawHash) {
+    const parts = String(rawHash || '').replace(/^#/, '').split('&').filter(Boolean);
+    for (const part of parts) {
+      if (part.startsWith('jnk=')) continue;
+      if (part === 'talks' || part.startsWith('apt-')) return part;
+    }
+    return '';
+  }
+
   loadStorage();
   syncFavButtons();
   const initParams = new URLSearchParams(window.location.search);
-  if (initParams.get('tab') === 'talks' || window.location.hash === '#talks') {
+  const initHash = parseHashTarget(window.location.hash);
+  if (initParams.get('tab') === 'talks' || initHash === 'talks') {
     activeQuick = 'talks';
   }
   applyFilters(false);
 
   window.addEventListener('hashchange', () => {
-    if (window.location.hash === '#talks') {
+    const targetHash = parseHashTarget(window.location.hash);
+    if (targetHash === 'talks') {
       activeQuick = 'talks';
       applyFilters(true);
-    } else if (window.location.hash && window.location.hash.startsWith('#apt-')) {
-      const target = document.getElementById(window.location.hash.slice(1));
+    } else if (targetHash.startsWith('apt-')) {
+      const target = document.getElementById(targetHash);
       if (target) scrollToCard(target);
     }
   });
 
-  if (window.location.hash && window.location.hash.startsWith('#apt-')) {
-    const hashTarget = document.getElementById(window.location.hash.slice(1));
+  if (initHash.startsWith('apt-')) {
+    const hashTarget = document.getElementById(initHash);
     if (hashTarget) {
       setTimeout(() => scrollToCard(hashTarget), 50);
     }
   }
 </script>
+<script defer src="jarvis-notes.js" data-project="danang-housing-1412" data-api-base="https://deft-canyon-3197.a.tuna.free" data-page-title="Гид по жилью в Дананге"></script>
 </body>
 </html>
