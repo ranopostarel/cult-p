@@ -1,4 +1,4 @@
-/* jarvis-notes.js 1.0 — drop-in виджет быстрых пометок. Без CDN, без секретов в коде.
+/* jarvis-notes.js 1.1 — drop-in виджет быстрых пометок. Без CDN, без секретов в коде.
    Подключение: <script defer src="jarvis-notes.js" data-project="..." data-api-base="https://..." data-page-title="..."></script>
    Активные карточки: [data-note-card="<id>"][data-note-title="<заголовок>"]; архив не размечается. */
 (function () {
@@ -75,21 +75,50 @@
   function isMobile() { return window.matchMedia('(max-width: 767px)').matches; }
   function getKey() { return lsGet(KEY_LS) || ''; }
 
-  // --- сеть
+  // --- сеть: каждый ответ классифицируется ровно один раз, здесь.
+  // kind: ok | auth | rate | rejected (4xx нашего API) | server (5xx нашего API)
+  //       | foreign (ответил не сервер пометок: HTML-заглушка прокси/туннеля, не наш JSON)
+  //       | network (запрос не дошёл / CORS) | timeout
+  function classify(status, j) {
+    if (!j || typeof j !== 'object' || typeof j.ok !== 'boolean') return 'foreign';
+    if (j.ok && status >= 200 && status < 300) return 'ok';
+    if (status === 401 || status === 403) return 'auth';
+    if (status === 429) return 'rate';
+    return status >= 500 ? 'server' : 'rejected';
+  }
   function api(method, path, body) {
     var h = { 'X-Notes-Key': getKey() };
     var opt = { method: method, headers: h, signal: AbortSignal.timeout(TIMEOUT), cache: 'no-store' };
     if (body) { h['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
     return fetch(API + '/api/subproject-notes' + path, opt).then(function (r) {
-      return r.text().then(function (t) { var j = null; try { j = JSON.parse(t); } catch (e) {} return { status: r.status, json: j }; });
+      return r.text().then(function (t) {
+        var j = null; try { j = JSON.parse(t); } catch (e) {}
+        return { kind: classify(r.status, j), status: r.status, json: j, error: j && j.error || '' };
+      });
+    }, function (e) {
+      return { kind: e && (e.name === 'TimeoutError' || e.name === 'AbortError') ? 'timeout' : 'network', status: 0, json: null, error: '' };
     });
   }
+  var REJECT_TEXT = { text_too_long: 'Текст длиннее 1000 знаков.', empty_text: 'Пустая пометка.' };
+  // единственное место, где класс ошибки превращается в русский текст
+  function failText(r, what) {
+    var code = r.status ? ' (ошибка ' + r.status + ')' : '';
+    switch (r.kind) {
+      case 'timeout': return 'Сервер пометок не ответил за 5 секунд. ' + what;
+      case 'network': return 'Нет связи с сервером пометок — проверьте интернет. ' + what;
+      case 'foreign': return 'Вместо сервера пометок ответил чужой узел' + (r.status >= 300 ? code : '') + '. ' + what;
+      case 'server': return 'Сбой на сервере пометок' + code + '. ' + what;
+      case 'rate': return 'Слишком много пометок подряд, подождите минуту. ' + what;
+      case 'rejected': return 'Сервер не принял пометку' + code + '. ' + (REJECT_TEXT[r.error] || '') + ' ' + what;
+      default: return 'Не получилось' + code + '. ' + what;
+    }
+  }
   function loadNotes() {
-    if (!getKey()) { NOTES = []; refreshAll(); return Promise.resolve('nokey'); }
+    if (!getKey()) { NOTES = []; refreshAll(); return Promise.resolve({ kind: 'auth' }); }
     return api('GET', '?project=' + encodeURIComponent(PROJECT)).then(function (r) {
-      if (r.status === 200 && r.json && r.json.notes) { NOTES = r.json.notes; refreshAll(); return 'ok'; }
-      return r.status === 401 || r.status === 403 ? 'nokey' : 'fail';
-    }).catch(function () { return 'fail'; });
+      if (r.kind === 'ok' && r.json.notes) { NOTES = r.json.notes; refreshAll(); }
+      return r;
+    });
   }
 
   // --- карточки и кнопки
@@ -183,9 +212,9 @@
   function delNote(n, row) {
     row.setAttribute('aria-busy', 'true');
     api('DELETE', '/' + n.id + '?project=' + encodeURIComponent(PROJECT)).then(function (r) {
-      if (r.status === 200 || r.status === 404) { NOTES = NOTES.filter(function (x) { return x.id !== n.id; }); refreshAll(); }
-      else throw new Error('x');
-    }).catch(function () { row.removeAttribute('aria-busy'); status('Не удалось удалить. Попробуйте ещё раз.', true); });
+      if (r.kind === 'ok' || (r.kind === 'rejected' && r.status === 404)) { NOTES = NOTES.filter(function (x) { return x.id !== n.id; }); refreshAll(); return; }
+      row.removeAttribute('aria-busy'); status(failText(r, 'Пометка не удалена.'), true);
+    });
   }
   function place() {
     var s = els.sheet; if (!s) return;
@@ -288,7 +317,7 @@
     renderList(); updateComposer();
     if (!getKey()) keyBlock(true);
     else { place(); focusEl(ta); }
-    if (getKey() && !NOTES.length) loadNotes().then(function (r) { if (r === 'fail' && els.status) status('Не удалось загрузить прошлые пометки · ', false, 'Обновить', function () { status(''); loadNotes(); }); });
+    if (getKey() && !NOTES.length) loadNotes().then(function (r) { if (r.kind !== 'ok' && r.kind !== 'auth' && els.status) status(failText(r, 'Прошлые пометки не загрузились.'), false, 'Обновить', function () { status(''); loadNotes(); }); });
   }
 
   function send() {
@@ -303,9 +332,10 @@
     var sheet = els.sheet;
     api('POST', '', { project: PROJECT, card_id: cardId, card_title: current.title, text: text,
       page_url: location.origin + location.pathname, client_note_id: cid }).then(function (r) {
-      if (!els.sheet || els.sheet !== sheet) { if (r.status === 200 || r.status === 201) { lsDel(CID_LS(cardId)); lsDel(DRAFT_LS(cardId)); loadNotes(); } return; }
+      var ok = r.kind === 'ok' && r.json.note;
+      if (!els.sheet || els.sheet !== sheet) { if (ok) { lsDel(CID_LS(cardId)); lsDel(DRAFT_LS(cardId)); loadNotes(); } return; }
       els.sending = false; els.cta.removeAttribute('aria-busy'); els.cta.textContent = 'Отправить в Жарвис';
-      if ((r.status === 200 || r.status === 201) && r.json && r.json.note) {
+      if (ok) {
         lsDel(CID_LS(cardId)); lsDel(DRAFT_LS(cardId));
         if (!NOTES.some(function (n) { return n.id === r.json.note.id; })) NOTES.push(r.json.note);
         els.ta.value = ''; refreshAll(); updateComposer(); setState('sent'); status('Ушло в Жарвис', false);
@@ -313,14 +343,8 @@
         return;
       }
       setState('error'); els.cta.disabled = false;
-      if (r.status === 401 || r.status === 403) { lsDel(KEY_LS); keyBlock(true, 'Ключ не подошёл — проверьте и введите заново.'); status('Ключ не подошёл — проверьте и введите заново.', true); return; }
-      if (r.status === 429) { status('Слишком много пометок подряд. Текст сохранён, попробуйте через минуту.', true, 'Повторить', send); return; }
-      status('Не удалось отправить — нет связи с сервером. Текст сохранён.', true, 'Повторить', send);
-    }).catch(function (e) {
-      if (!els.sheet || els.sheet !== sheet) return;
-      els.sending = false; els.cta.removeAttribute('aria-busy'); els.cta.textContent = 'Отправить в Жарвис'; els.cta.disabled = false;
-      setState('error');
-      status(e && e.name === 'TimeoutError' || e && e.name === 'AbortError' ? 'Сервер не ответил вовремя. Текст сохранён.' : 'Не удалось отправить — нет связи с сервером. Текст сохранён.', true, 'Повторить', send);
+      if (r.kind === 'auth') { lsDel(KEY_LS); keyBlock(true, 'Ключ не подошёл — проверьте и введите заново.'); status('Ключ не подошёл — проверьте и введите заново.', true); return; }
+      status(failText(r, 'Текст сохранён.'), true, 'Повторить', send);
     });
   }
 
@@ -333,6 +357,6 @@
     mo.observe(document.body, { childList: true, subtree: true });
     loadNotes();
   }
-  window.__jarvisNotes = { reload: loadNotes, version: '1.0' };
+  window.__jarvisNotes = { reload: loadNotes, version: '1.1' };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
