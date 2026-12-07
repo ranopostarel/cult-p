@@ -253,6 +253,251 @@
     color: var(--accent);
   }
 
+  .talks-summary {
+    margin: 4px 0 8px;
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+  }
+
+  .talks-summary[hidden],
+  .talks-dropped-section[hidden],
+  .realtors-backup[hidden] {
+    display: none;
+  }
+
+  .talks-summary-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    align-items: baseline;
+  }
+
+  .talks-kpi {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .talks-kpi strong {
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .talks-kpi-ready strong { color: var(--accent); }
+  .talks-kpi-active strong { color: var(--ink); }
+  .talks-kpi-dropped strong { color: var(--ink-2); }
+
+  .talks-summary-meta {
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .talk-box {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    padding: 2px 0 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  body.mode-talks .talk-box {
+    display: flex;
+  }
+
+  body.mode-talks .card.is-talk-dropped {
+    border-color: var(--border);
+  }
+
+  body.mode-talks .card.is-talk-dropped .carousel-slide img {
+    filter: saturate(0.45);
+  }
+
+  body.mode-talks .card.is-talk-dropped .term-warn {
+    display: none;
+  }
+
+  .talk-box-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 10px;
+  }
+
+  .talk-stage-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .talk-pill-viewing_ready {
+    color: var(--accent);
+  }
+
+  .talk-pill-alt_search,
+  .talk-pill-waiting_reply {
+    color: var(--ink);
+  }
+
+  .talk-pill-dropped {
+    color: var(--ink-2);
+  }
+
+  .talk-meta {
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .talk-summary {
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--ink);
+  }
+
+  .talk-confirmed {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0;
+    margin: 0;
+  }
+
+  .talk-confirmed li {
+    position: relative;
+    padding-left: 14px;
+    font-size: 13px;
+    line-height: 1.44;
+    color: var(--ink-2);
+  }
+
+  .talk-confirmed li::before {
+    content: "•";
+    position: absolute;
+    left: 2px;
+    color: var(--ink-3);
+  }
+
+  .talk-next {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+
+  .talk-next-lbl {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .talks-dropped-section,
+  .realtors-backup {
+    margin-top: 24px;
+  }
+
+  #resultsTop,
+  .card,
+  .flagship-section,
+  .talks-dropped-section,
+  .realtors-backup {
+    scroll-margin-top: 68px;
+  }
+
+  .realtors-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 8px 0 12px;
+  }
+
+  .realtor-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .realtor-card.is-realtor-dropped {
+    border-color: var(--border);
+  }
+
+  .realtor-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 10px;
+  }
+
+  .realtor-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .realtor-meta {
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .realtor-summary {
+    font-size: 13px;
+    line-height: 1.46;
+    color: var(--ink-2);
+  }
+
+  .realtor-actions {
+    margin-top: 2px;
+    display: flex;
+  }
+
+  .realtor-map-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .realtor-map-btn:hover {
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+
+  @media (max-width: 768px) {
+    .realtors-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .filter-meta {
     font-size: 13px;
     color: var(--ink-3);
@@ -1219,6 +1464,23 @@
       padding: 2px 0 4px;
       gap: 4px;
     }
+    .results-head-row {
+      min-height: 0;
+    }
+    body.mode-talks .talks-summary {
+      margin: 2px 0 6px;
+      padding: 6px 0;
+    }
+    body.mode-talks .carousel-track {
+      aspect-ratio: 16 / 8.5;
+    }
+    body.mode-talks .price-block {
+      padding: 9px 0;
+    }
+    body.mode-talks .card {
+      padding-top: 10px;
+      gap: 10px;
+    }
     .wrap.footer {
       padding: 20px 16px calc(88px + env(safe-area-inset-bottom));
     }
@@ -1302,6 +1564,7 @@
     <div class="wrap filter-inner">
       <div class="filters" role="group" aria-label="Основные фильтры">
         <button class="filter-btn is-active" type="button" data-quick="all" id="allFilterBtn">Все (26)</button>
+        <button class="filter-btn is-quick filter-btn-talks" type="button" data-quick="talks" id="talksFilterBtn">Общаемся (8)</button>
         <button class="filter-btn is-quick" type="button" data-quick="top5">Топ-5 (5)</button>
         <button class="filter-btn is-quick" type="button" data-quick="fav" id="favFilterBtn">&#9733; Избранное (0)</button>
         <button class="filter-btn is-quick" type="button" data-quick="under15">До 15 млн (8)</button>
@@ -1356,6 +1619,15 @@
       <div class="jump-bar" id="jumpBar" aria-label="Быстрый переход по квартирам"></div>
     </div>
 
+    <section class="talks-summary" id="talksSummary" hidden aria-label="Сводка переговоров">
+      <div class="talks-summary-grid">
+        <span class="talks-kpi talks-kpi-ready">Можно смотреть: <strong id="talksReadyCount">2</strong></span>
+        <span class="talks-kpi talks-kpi-active">В переписке: <strong id="talksActiveCount">4</strong></span>
+        <span class="talks-kpi talks-kpi-dropped">Отпали: <strong id="talksDroppedCount">2</strong></span>
+      </div>
+      <div class="talks-summary-meta">Обновлено 07.12.2026 08:16 МСК · даты 14.12 – 14.01 (1 месяц)</div>
+    </section>
+
     <div class="empty-state" id="emptyState">
       <div id="emptyStateText">По выбранной комбинации фильтров квартир нет. Сбросьте фильтры или выберите «Все (26)».</div>
       <button class="empty-reset-btn" type="button" id="resetFiltersBtn">Сбросить фильтры</button>
@@ -1367,6 +1639,7 @@
     <article class="card card-fav"
       id="apt-01"
       data-idx="0"
+      data-orig-order="0"
       data-num="01"
       data-short="Kata Home"
       data-section="main"
@@ -1377,6 +1650,10 @@
       data-mid1519="false"
       data-allin="true"
       data-term="true"
+      data-talk="true"
+      data-talk-stage="viewing_ready"
+      data-talk-group="ready"
+      data-talk-order="0"
       data-slug="airbnb-kata-han-river">
       <div class="gallery">
         <div class="carousel" data-prop="0">
@@ -1416,6 +1693,8 @@
           <div class="price-sub">~$478 база · ~$543 итого · 0 депозита · свет по счётчику 4 000 ₫/кВт·ч · Суперхозяин 5.0 (11 отз.)</div>
         </div>
 
+        <div class="talk-box talk-stage-viewing_ready"><div class="talk-box-head"><span class="talk-stage-pill talk-pill-viewing_ready">Можно смотреть сегодня</span><span class="talk-meta">07.12 08:14 МСК · WhatsApp (+84 90 551 2516)</span></div><div class="talk-summary">Хозяин подтвердил даты 14.12–14.01 напрямую без Airbnb и готов показать квартиру сегодня в любое время с 10:00 до 13:00 МСК (14:00–17:00 Дананг).</div><ul class="talk-confirmed"><li>11 млн ₫/мес напрямую (дешевле Airbnb)</li><li>Возвратный депозит 5,5 млн ₫</li><li>Свет 4 000 ₫/кВт·ч (~0,8–1 млн ₫/мес), 2 уборки включены</li><li>Два больших стола под ноут и 27&quot; монитор + проводной LAN + Wi-Fi 262/308 Мбит/с</li><li>Нюанс: напротив заканчивается стройка, внутри по словам хозяина тихо</li></ul><div class="talk-next"><span class="talk-next-lbl">Следующий шаг:</span> Ждём ответ хозяина про этаж, лифт и фото фасада, после чего решаем, во сколько сегодня заехать на просмотр.</div></div>
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -1445,6 +1724,7 @@
     <article class="card card-fav"
       id="apt-02"
       data-idx="1"
+      data-orig-order="1"
       data-num="02"
       data-short="Ba Huyền Thanh"
       data-section="main"
@@ -1455,6 +1735,10 @@
       data-mid1519="false"
       data-allin="false"
       data-term="true"
+      data-talk="true"
+      data-talk-stage="alt_search"
+      data-talk-group="active"
+      data-talk-order="2"
       data-slug="tg-my-an-ba-huyen">
       <div class="gallery">
         <div class="carousel" data-prop="1">
@@ -1494,6 +1778,8 @@
           <div class="price-sub">~$709 база · ~$780 итого · Депозит 1 мес · свет/вода по счётчику · уборка 1 раз/нед</div>
         </div>
 
+        <div class="talk-box talk-stage-alt_search"><div class="talk-box-head"><span class="talk-stage-pill talk-pill-alt_search">Свободна с 21.12 · ждём замены</span><span class="talk-meta">07.12 07:27 МСК · WhatsApp · Minhouse (+84 96 692 7027)</span></div><div class="talk-summary">Именно эта квартира освобождается только с 21 декабря. Агент подтвердил, что улица тихая, и пообещал сразу прислать другие свободные варианты на 14.12–14.01.</div><ul class="talk-confirmed"><li>Свободна только с 21 декабря (не подходит под заезд 14.12 без сдвига)</li><li>Улица тихая</li></ul><div class="talk-next"><span class="talk-next-lbl">Следующий шаг:</span> Ждём от Minhouse подборку похожих свободных квартир на 14.12–14.01 и точные условия по этой.</div></div>
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -1523,6 +1809,7 @@
     <article class="card card-fav"
       id="apt-03"
       data-idx="2"
+      data-orig-order="2"
       data-num="03"
       data-short="An Thượng 20"
       data-section="main"
@@ -1533,6 +1820,10 @@
       data-mid1519="false"
       data-allin="false"
       data-term="false"
+      data-talk="true"
+      data-talk-stage="waiting_reply"
+      data-talk-group="active"
+      data-talk-order="3"
       data-slug="fb-an-thuong-20">
       <div class="gallery">
         <div class="carousel" data-prop="2">
@@ -1572,6 +1863,8 @@
           <div class="price-sub">~$354 база · ~$425 итого · Депозит уточнить · свет 4 500 ₫/кВт·ч · вода/сервис 100 тыс. ₫</div>
         </div>
 
+        <div class="talk-box talk-stage-waiting_reply"><div class="talk-box-head"><span class="talk-stage-pill talk-pill-waiting_reply">Ждём ответ</span><span class="talk-meta">07.12 06:56 МСК · WhatsApp · Ms. Anh Thu (+84 37 923 8125)</span></div><div class="talk-summary">Написали агенту в WhatsApp по объявлению с Facebook (9 млн ₫): спросили про 1 месяц 14.12–14.01, цену и просмотр.</div><ul class="talk-confirmed"><li>Запрос отправлен в 06:56 МСК (10:56 Дананг)</li></ul><div class="talk-next"><span class="talk-next-lbl">Следующий шаг:</span> Ждём первый ответ от Ms. Anh Thu.</div></div>
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -1601,6 +1894,7 @@
     <article class="card card-fav"
       id="apt-04"
       data-idx="3"
+      data-orig-order="3"
       data-num="04"
       data-short="56 An Hải Đông"
       data-section="main"
@@ -1611,6 +1905,10 @@
       data-mid1519="true"
       data-allin="false"
       data-term="false"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="nhatot-an-hai-dong-14m">
       <div class="gallery">
         <div class="carousel" data-prop="3">
@@ -1650,6 +1948,8 @@
           <div class="price-sub">~$571 база · ~$650 итого · Гибкая оплата · свет/вода и депозит уточнить утром</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -1679,6 +1979,7 @@
     <article class="card card-fav"
       id="apt-05"
       data-idx="4"
+      data-orig-order="4"
       data-num="05"
       data-short="Salamander"
       data-section="main"
@@ -1689,6 +1990,10 @@
       data-mid1519="true"
       data-allin="true"
       data-term="true"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="salamander">
       <div class="gallery">
         <div class="carousel" data-prop="4">
@@ -1728,6 +2033,8 @@
           <div class="price-sub">~$628 · 0 депозита · частичный возврат · оплата до заезда · 8.7 (292 отз.)</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -1757,6 +2064,7 @@
     <article class="card"
       id="apt-06"
       data-idx="5"
+      data-orig-order="5"
       data-num="06"
       data-short="An Trung Đông 7"
       data-section="main"
@@ -1767,6 +2075,10 @@
       data-mid1519="false"
       data-allin="false"
       data-term="true"
+      data-talk="true"
+      data-talk-stage="waiting_reply"
+      data-talk-group="active"
+      data-talk-order="4"
       data-slug="tg-an-trung-dong-14dec">
       <div class="gallery">
         <div class="carousel" data-prop="5">
@@ -1806,6 +2118,8 @@
           <div class="price-sub">~$335 база · ~$406 итого · Свободна ровно 14.12 · срок 1 мес и коммуналку уточнить утром</div>
         </div>
 
+        <div class="talk-box talk-stage-waiting_reply"><div class="talk-box-head"><span class="talk-stage-pill talk-pill-waiting_reply">Ждём ответ</span><span class="talk-meta">07.12 05:11 МСК · WhatsApp · Tuyet (+84 33 515 3032)</span></div><div class="talk-summary">Переключились на эту студию у того же агента (Tuyet) сразу после того, как #19 оказалась только от 3 месяцев.</div><ul class="talk-confirmed"><li>Запрос на 1 месяц (14.12–14.01) и цену 8,5 млн ₫ отправлен в 05:11 МСК</li></ul><div class="talk-next"><span class="talk-next-lbl">Следующий шаг:</span> Ждём ответ Tuyet по доступности на 1 месяц и условиям.</div></div>
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -1835,6 +2149,7 @@
     <article class="card"
       id="apt-07"
       data-idx="6"
+      data-orig-order="6"
       data-num="07"
       data-short="An Thượng 36"
       data-section="main"
@@ -1845,6 +2160,10 @@
       data-mid1519="false"
       data-allin="false"
       data-term="false"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="fb-an-thuong-36">
       <div class="gallery">
         <div class="carousel" data-prop="6">
@@ -1884,6 +2203,8 @@
           <div class="price-sub">~$354 база · ~$425 итого · Доступна сейчас · депозит и тариф света/воды уточнить утром</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -1913,6 +2234,7 @@
     <article class="card"
       id="apt-08"
       data-idx="7"
+      data-orig-order="7"
       data-num="08"
       data-short="Châu Thị Vĩnh"
       data-section="main"
@@ -1923,6 +2245,10 @@
       data-mid1519="false"
       data-allin="false"
       data-term="false"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="tg-extra-chau-thi-vinh-te">
       <div class="gallery">
         <div class="carousel" data-prop="7">
@@ -1962,6 +2288,8 @@
           <div class="price-sub">~$394–$433 база · Депозит 1 мес · свет/вода отдельно · уточнить утром</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -1991,6 +2319,7 @@
     <article class="card"
       id="apt-09"
       data-idx="8"
+      data-orig-order="8"
       data-num="09"
       data-short="2BR High Floor"
       data-section="main"
@@ -2001,6 +2330,10 @@
       data-mid1519="false"
       data-allin="false"
       data-term="false"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="nhatot-an-hai-bac-13m">
       <div class="gallery">
         <div class="carousel" data-prop="8">
@@ -2040,6 +2373,8 @@
           <div class="price-sub">~$512 база · ~$579 итого · Депозит 1 мес · низкий тариф света 3 700 ₫/кВт·ч · вода 150 тыс. ₫</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -2069,8 +2404,9 @@
     <article class="card"
       id="apt-10"
       data-idx="9"
+      data-orig-order="9"
       data-num="10"
-      data-short="Modern 1BR с"
+      data-short="Modern 1BR"
       data-section="main"
       data-platform="facebook"
       data-zone="sea"
@@ -2079,6 +2415,10 @@
       data-mid1519="false"
       data-allin="false"
       data-term="false"
+      data-talk="true"
+      data-talk-stage="waiting_reply"
+      data-talk-group="active"
+      data-talk-order="5"
       data-slug="fb-1br-13m">
       <div class="gallery">
         <div class="carousel" data-prop="9">
@@ -2118,6 +2458,8 @@
           <div class="price-sub">~$512 база · ~$583 итого · Доступна сейчас · депозит и тариф света/воды уточнить утром</div>
         </div>
 
+        <div class="talk-box talk-stage-waiting_reply"><div class="talk-box-head"><span class="talk-stage-pill talk-pill-waiting_reply">Ждём ответ</span><span class="talk-meta">07.12 07:01 МСК · WhatsApp (+84 90 575 9953)</span></div><div class="talk-summary">Запросили дополнительные фото и видео (ванная, стол, кухня, балкон) и подтверждение аренды на 1 месяц 14.12–14.01.</div><ul class="talk-confirmed"><li>Запрос отправлен в 07:01 МСК (11:01 Дананг)</li></ul><div class="talk-next"><span class="talk-next-lbl">Следующий шаг:</span> Ждём фото/видео и условия на 1 месяц.</div></div>
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -2144,9 +2486,10 @@
         </div>
       </div>
     </article>
-    <article class="card"
+    <article class="card is-talk-dropped"
       id="apt-11"
       data-idx="10"
+      data-orig-order="10"
       data-num="11"
       data-short="Châu Thị Vĩnh"
       data-section="main"
@@ -2157,6 +2500,10 @@
       data-mid1519="true"
       data-allin="false"
       data-term="false"
+      data-talk="true"
+      data-talk-stage="dropped"
+      data-talk-group="dropped"
+      data-talk-order="7"
       data-slug="fb-my-an-luxury">
       <div class="gallery">
         <div class="carousel" data-prop="10">
@@ -2196,6 +2543,8 @@
           <div class="price-sub">~$591 база · ~$669 итого · Доступна с декабря · депозит 1 мес · тариф света уточнить</div>
         </div>
 
+        <div class="talk-box talk-stage-dropped"><div class="talk-box-head"><span class="talk-stage-pill talk-pill-dropped">Отпала (сдана)</span><span class="talk-meta">07.12 07:25 МСК · WhatsApp · Duc Anh (+84 91 993 1209)</span></div><div class="talk-summary">Агент подтвердил, что именно эта квартира уже сдана. Готов прислать другие 1BR на той же улице.</div><ul class="talk-confirmed"><li>Квартира уже сдана</li></ul><div class="talk-next"><span class="talk-next-lbl">Следующий шаг:</span> Закрыто.</div></div>
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -2225,6 +2574,7 @@
     <article class="card"
       id="apt-12"
       data-idx="11"
+      data-orig-order="11"
       data-num="12"
       data-short="Ami Mountain"
       data-section="main"
@@ -2235,6 +2585,10 @@
       data-mid1519="true"
       data-allin="true"
       data-term="true"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="airbnb-ami-mountain-sea">
       <div class="gallery">
         <div class="carousel" data-prop="11">
@@ -2274,6 +2628,8 @@
           <div class="price-sub">~$625 · 0 депозита · без доплат за свет · Суперхозяин 5.0 (9 отз.)</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -2303,6 +2659,7 @@
     <article class="card"
       id="apt-13"
       data-idx="12"
+      data-orig-order="12"
       data-num="13"
       data-short="Dang Nguyen"
       data-section="main"
@@ -2313,6 +2670,10 @@
       data-mid1519="true"
       data-allin="false"
       data-term="false"
+      data-talk="true"
+      data-talk-stage="viewing_ready"
+      data-talk-group="ready"
+      data-talk-order="1"
       data-slug="tg-extra-an-thuong-3">
       <div class="gallery">
         <div class="carousel" data-prop="12">
@@ -2352,6 +2713,8 @@
           <div class="price-sub">~$630 база (акция 1-й мес) · Депозит 1 мес · уборка 1 раз/нед включена · свет/вода отдельно</div>
         </div>
 
+        <div class="talk-box talk-stage-viewing_ready"><div class="talk-box-head"><span class="talk-stage-pill talk-pill-viewing_ready">Можно смотреть</span><span class="talk-meta">07.12 07:31 МСК · WhatsApp (+84 96 612 7757)</span></div><div class="talk-summary">Агент прислал дополнительные фото и 5 коротких видео, подтвердил аренду на 1 месяц (14.12–14.01) и ждёт, когда ты сможешь прийти посмотреть.</div><ul class="talk-confirmed"><li>16 млн ₫/мес за 1 месяц (14.12–14.01)</li><li>Свежие фото и 5 видео уже получены в WhatsApp</li><li>Агент готов показать в удобное время</li></ul><div class="talk-next"><span class="talk-next-lbl">Следующий шаг:</span> Если вариант нравится по фото/видео — назначаем просмотр и уточняем депозит, свет и рабочий стол.</div></div>
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -2381,6 +2744,7 @@
     <article class="card"
       id="apt-14"
       data-idx="13"
+      data-orig-order="13"
       data-num="14"
       data-short="Han Riverfront"
       data-section="main"
@@ -2391,6 +2755,10 @@
       data-mid1519="true"
       data-allin="true"
       data-term="true"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="han-riverfront">
       <div class="gallery">
         <div class="carousel" data-prop="13">
@@ -2430,6 +2798,8 @@
           <div class="price-sub">~$641 · 0 депозита · бесплатная отмена до 13.12 · оплата на месте</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -2459,6 +2829,7 @@
     <article class="card"
       id="apt-15"
       data-idx="14"
+      data-orig-order="14"
       data-num="15"
       data-short="Golden Bay"
       data-section="main"
@@ -2469,6 +2840,10 @@
       data-mid1519="true"
       data-allin="false"
       data-term="true"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="airbnb-golden-bay-inf">
       <div class="gallery">
         <div class="carousel" data-prop="14">
@@ -2508,6 +2883,8 @@
           <div class="price-sub">~$645 база · ~$728 итого · Депозит 3 млн ₫ · свет 3 500 ₫/кВт·ч + вода/упр. · 5.0 (2 отз.)</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -2537,6 +2914,7 @@
     <article class="card"
       id="apt-16"
       data-idx="15"
+      data-orig-order="15"
       data-num="16"
       data-short="Nami by Hsuites"
       data-section="main"
@@ -2547,6 +2925,10 @@
       data-mid1519="true"
       data-allin="true"
       data-term="true"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="nami-hsuites">
       <div class="gallery">
         <div class="carousel" data-prop="15">
@@ -2586,6 +2968,8 @@
           <div class="price-sub">~$663 · 0 депозита · бесплатная отмена до 13.12 · оплата на месте · 9.7 (4 отз.)</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -2615,6 +2999,7 @@
     <article class="card"
       id="apt-17"
       data-idx="16"
+      data-orig-order="16"
       data-num="17"
       data-short="Khuê Mỹ Đông 12"
       data-section="main"
@@ -2625,6 +3010,10 @@
       data-mid1519="true"
       data-allin="false"
       data-term="true"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="tg-khue-my-cozy">
       <div class="gallery">
         <div class="carousel" data-prop="16">
@@ -2664,6 +3053,8 @@
           <div class="price-sub">~$669 база · ~$740 итого · Мин. срок 1 мес · депозит 1 мес · бесплатный Wi-Fi и уборка 1 раз/нед</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -2693,6 +3084,7 @@
     <article class="card"
       id="apt-18"
       data-idx="17"
+      data-orig-order="17"
       data-num="18"
       data-short="Seashine"
       data-section="main"
@@ -2703,6 +3095,10 @@
       data-mid1519="true"
       data-allin="true"
       data-term="true"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="agoda-seashine-my-khe">
       <div class="gallery">
         <div class="carousel" data-prop="17">
@@ -2742,6 +3138,8 @@
           <div class="price-sub">~$752 · 0 депозита · свет, вода и налоги включены · 8.6 (86 отз.)</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -2768,9 +3166,10 @@
         </div>
       </div>
     </article>
-    <article class="card"
+    <article class="card is-talk-dropped"
       id="apt-19"
       data-idx="18"
+      data-orig-order="18"
       data-num="19"
       data-short="Trần Viễn"
       data-section="main"
@@ -2781,6 +3180,10 @@
       data-mid1519="false"
       data-allin="false"
       data-term="false"
+      data-talk="true"
+      data-talk-stage="dropped"
+      data-talk-group="dropped"
+      data-talk-order="6"
       data-slug="tg-tran-vien-1br">
       <div class="gallery">
         <div class="carousel" data-prop="18">
@@ -2820,6 +3223,8 @@
           <div class="price-sub">~$354 база · ~$425 итого · От 3 месяцев (отказ на 1 мес по ответу агента) · свет/вода и депозит при долгосроке</div>
         </div>
 
+        <div class="talk-box talk-stage-dropped"><div class="talk-box-head"><span class="talk-stage-pill talk-pill-dropped">Отпала (от 3 мес)</span><span class="talk-meta">07.12 05:09 МСК · WhatsApp · Tuyet (+84 33 515 3032)</span></div><div class="talk-summary">Агент Tuyet ответила, что эту квартиру сдают минимум на 3 месяца.</div><ul class="talk-confirmed"><li>Контракт строго от 3 месяцев — на 1 месяц не сдают</li></ul><div class="talk-next"><span class="talk-next-lbl">Следующий шаг:</span> Закрыто; у того же агента запросили #06 (Studio · An Trung Đông 7).</div></div>
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -2849,6 +3254,7 @@
     <article class="card"
       id="apt-20"
       data-idx="19"
+      data-orig-order="19"
       data-num="20"
       data-short="Nguyễn Suy"
       data-section="main"
@@ -2859,6 +3265,10 @@
       data-mid1519="true"
       data-allin="false"
       data-term="false"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="tg-hai-chau-14m">
       <div class="gallery">
         <div class="carousel" data-prop="19">
@@ -2898,6 +3308,8 @@
           <div class="price-sub">~$551 база · ~$630 итого · Свет 4 000 ₫/кВт·ч · вода 100 тыс. ₫ · сервис 300 тыс. ₫ (уборка 1 раз/2 нед)</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -2927,6 +3339,7 @@
     <article class="card"
       id="apt-21"
       data-idx="20"
+      data-orig-order="20"
       data-num="21"
       data-short="Spacious 2BR"
       data-section="main"
@@ -2937,6 +3350,10 @@
       data-mid1519="true"
       data-allin="false"
       data-term="false"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="fb-group-hai-chau-2br">
       <div class="gallery">
         <div class="carousel" data-prop="20">
@@ -2976,6 +3393,8 @@
           <div class="price-sub">~$591 база · ~$669 итого · Свежий пост 06.12 · депозит и свет/воду уточнить утром</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -3005,6 +3424,7 @@
     <article class="card"
       id="apt-22"
       data-idx="21"
+      data-orig-order="21"
       data-num="22"
       data-short="Central Star"
       data-section="main"
@@ -3015,6 +3435,10 @@
       data-mid1519="true"
       data-allin="true"
       data-term="true"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="central-star">
       <div class="gallery">
         <div class="carousel" data-prop="21">
@@ -3054,6 +3478,8 @@
           <div class="price-sub">~$683 · 0 депозита · оплата на месте · штраф 50% при отмене</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -3083,6 +3509,7 @@
     <article class="card"
       id="apt-23"
       data-idx="22"
+      data-orig-order="22"
       data-num="23"
       data-short="Tan Phuong Nam"
       data-section="main"
@@ -3093,6 +3520,10 @@
       data-mid1519="true"
       data-allin="true"
       data-term="true"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="tan-phuong-nam">
       <div class="gallery">
         <div class="carousel" data-prop="22">
@@ -3132,6 +3563,8 @@
           <div class="price-sub">~$736 · 0 депозита · бесплатная отмена в любое время · оплата на месте · 8.5 (321 отз.)</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -3161,6 +3594,14 @@
       </section>
     </div>
 
+    <div class="talks-dropped-section" id="talksDroppedBlock" hidden>
+      <div class="section-head" id="talksDroppedHead">
+        <h2>Отпали</h2>
+        <p>Варианты из переписки, которые уже сданы или не подходят на 1 месяц</p>
+      </div>
+      <section class="list" id="talksDroppedList"></section>
+    </div>
+
     <div class="flagship-section" id="flagshipBlock">
       <div class="section-head" id="flagshipHead">
         <h2>Топ-комфорт · всё включено 21–23 млн ₫</h2>
@@ -3171,6 +3612,7 @@
     <article class="card card-fav"
       id="apt-f1"
       data-idx="23"
+      data-orig-order="23"
       data-num="F1"
       data-short="Lamier Boutique"
       data-section="flagship"
@@ -3181,6 +3623,10 @@
       data-mid1519="false"
       data-allin="true"
       data-term="true"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="lamier-boutique">
       <div class="gallery">
         <div class="carousel" data-prop="23">
@@ -3220,6 +3666,8 @@
           <div class="price-sub">~$897 · 0 депозита · бесплатная отмена до 13.12 · оплата на месте · 8.0 (1 отз.)</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -3249,6 +3697,7 @@
     <article class="card card-fav"
       id="apt-f2"
       data-idx="24"
+      data-orig-order="24"
       data-num="F2"
       data-short="Đông Hải"
       data-section="flagship"
@@ -3259,6 +3708,10 @@
       data-mid1519="false"
       data-allin="true"
       data-term="true"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="dong-hai">
       <div class="gallery">
         <div class="carousel" data-prop="24">
@@ -3298,6 +3751,8 @@
           <div class="price-sub">~$880 · 0 депозита · бесплатная отмена в любое время · оплата на месте · 8.7 (3 отз.)</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -3327,8 +3782,9 @@
     <article class="card card-fav"
       id="apt-f3"
       data-idx="25"
+      data-orig-order="25"
       data-num="F3"
-      data-short="LAM Apartment &amp;"
+      data-short="LAM Apartment"
       data-section="flagship"
       data-platform="booking"
       data-zone="quiet"
@@ -3337,6 +3793,10 @@
       data-mid1519="false"
       data-allin="true"
       data-term="true"
+      data-talk="false"
+      data-talk-stage=""
+      data-talk-group=""
+      data-talk-order="999"
       data-slug="lam-apartment">
       <div class="gallery">
         <div class="carousel" data-prop="25">
@@ -3376,6 +3836,8 @@
           <div class="price-sub">~$853 · 0 депозита · бесплатная отмена до 09.12 · 9.0 (625 отз.)</div>
         </div>
 
+        
+
         <dl class="facts">
           <div class="fact">
             <dt>Формат</dt>
@@ -3404,6 +3866,20 @@
     </article>
       </section>
     </div>
+
+    <section class="realtors-backup" id="realtorsBackupBlock" hidden aria-label="Страховка от риэлторов">
+      <div class="section-head">
+        <h2>Страховка от риэлторов</h2>
+        <p>Параллельные запросы в WhatsApp на 14.12 – 14.01 (1 месяц)</p>
+      </div>
+      <div class="realtors-grid">
+        <article class="realtor-card"><div class="realtor-head"><h3 class="realtor-name">MT Hospitality</h3><span class="talk-stage-pill talk-pill-viewing_ready">Есть вариант (16 млн ₫)</span></div><div class="realtor-meta">07.12 06:51 МСК · WhatsApp (+84 93 500 7188)</div><p class="realtor-summary">Прислали фото квартиры на 22 Võ Như Hưng (Ngũ Hành Sơn): 16 млн ₫/мес (всё включено кроме света 4 200 ₫/кВт·ч), депозит 50% (8 млн ₫), стиралка есть, рабочий стол поставят.</p><div class="realtor-actions"><a class="realtor-map-btn" href="https://maps.app.goo.gl/pTjkyph86V3gs3LM8" target="_blank" rel="noopener noreferrer">Точка на карте</a></div></article>
+<article class="realtor-card"><div class="realtor-head"><h3 class="realtor-name">BalizaHome</h3><span class="talk-stage-pill talk-pill-waiting_reply">Проверяют календарь</span></div><div class="realtor-meta">07.12 05:26 МСК · WhatsApp (+84 97 829 7120)</div><p class="realtor-summary">Ответили в 05:26 МСК, что проверят календарь на 14.12–14.01 и вернутся.</p></article>
+<article class="realtor-card"><div class="realtor-head"><h3 class="realtor-name">Риэлтор #2</h3><span class="talk-stage-pill talk-pill-waiting_reply">Ищет варианты</span></div><div class="realtor-meta">07.12 05:03 МСК · WhatsApp (+84 33 743 9727)</div><p class="realtor-summary">Взял запрос в работу (14.12–14.01, 10–16 млн ₫, тихая студия/1BR).</p></article>
+<article class="realtor-card"><div class="realtor-head"><h3 class="realtor-name">Риэлтор #1</h3><span class="talk-stage-pill talk-pill-waiting_reply">Ждём ответ</span></div><div class="realtor-meta">07.12 05:01 МСК · WhatsApp (+84 90 117 9239)</div><p class="realtor-summary">Запрос отправлен утром в 05:01 МСК, ответа пока нет.</p></article>
+<article class="realtor-card is-realtor-dropped"><div class="realtor-head"><h3 class="realtor-name">Han Apartment</h3><span class="talk-stage-pill talk-pill-dropped">Не подходит по датам</span></div><div class="realtor-meta">07.12 06:16 МСК · WhatsApp (+84 90 464 4500)</div><p class="realtor-summary">Свободная комната есть только до 26 декабря (500 000 ₫/ночь).</p></article>
+      </div>
+    </section>
   </main>
 
   <footer class="wrap footer">
@@ -3455,13 +3931,24 @@
   const jumpBar = document.getElementById('jumpBar');
   const returnBtn = document.getElementById('returnBtn');
   const mainBlock = document.getElementById('mainBlock');
+  const mainList = document.getElementById('mainList');
   const flagshipBlock = document.getElementById('flagshipBlock');
+  const flagshipList = document.getElementById('flagshipList');
   const flagshipHead = document.getElementById('flagshipHead');
+  const talksSummary = document.getElementById('talksSummary');
+  const talksReadyCount = document.getElementById('talksReadyCount');
+  const talksActiveCount = document.getElementById('talksActiveCount');
+  const talksDroppedCount = document.getElementById('talksDroppedCount');
+  const talksDroppedBlock = document.getElementById('talksDroppedBlock');
+  const talksDroppedList = document.getElementById('talksDroppedList');
+  const realtorsBackupBlock = document.getElementById('realtorsBackupBlock');
   const emptyState = document.getElementById('emptyState');
   const emptyStateText = document.getElementById('emptyStateText');
   const toastEl = document.getElementById('toast');
+  const carouselControllers = new WeakMap();
 
   const QUICK_TITLES = {
+    talks: 'Выбранные · Общаемся',
     top5: 'Топ-5',
     fav: 'Избранное',
     under15: 'До 15 млн итого',
@@ -3486,6 +3973,7 @@
   let sheetDirty = false;
   let favorites = new Set();
   let lastViewed = null;
+  let sessionNavigated = false;
   let scrollLockDepth = 0;
   let savedScrollY = 0;
   let toastTimer = null;
@@ -3518,6 +4006,7 @@
 
   function setLastViewed(card) {
     if (!card) return;
+    sessionNavigated = true;
     lastViewed = {
       slug: card.dataset.slug,
       num: card.dataset.num,
@@ -3596,6 +4085,9 @@
 
   function scrollToCard(card) {
     if (!card) return;
+    if (card.hidden) {
+      resetAllFilters(false);
+    }
     const stickyH = getStickyHeight();
     const rectTop = card.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
     const targetY = Math.max(0, Math.round(rectTop - stickyH - 8));
@@ -3620,7 +4112,7 @@
 
   function updateReturnBtn() {
     if (!returnBtn) return;
-    if (!lastViewed) {
+    if (!sessionNavigated || !lastViewed) {
       returnBtn.hidden = true;
       return;
     }
@@ -3675,30 +4167,117 @@
     jumpBar.appendChild(frag);
   }
 
+  function syncUrlForTab() {
+    try {
+      const u = new URL(window.location.href);
+      if (activeQuick === 'talks') {
+        u.searchParams.set('tab', 'talks');
+        if (u.hash === '#talks') u.hash = '';
+      } else {
+        if (u.searchParams.get('tab') === 'talks') u.searchParams.delete('tab');
+        if (u.hash === '#talks') u.hash = '';
+      }
+      window.history.replaceState(null, '', u.toString());
+    } catch (e) {}
+  }
+
+  function reconcileListOrder(container, desiredCards) {
+    const moved = [];
+    for (let i = 0; i < desiredCards.length; i += 1) {
+      const card = desiredCards[i];
+      const currentAtPos = container.children[i];
+      if (currentAtPos === card) continue;
+      container.insertBefore(card, currentAtPos || null);
+      moved.push(card);
+    }
+    return moved;
+  }
+
+  function restoreOriginalCardOrder() {
+    const desiredMain = [];
+    const desiredFlag = [];
+    const sorted = [...cards].sort((a, b) => Number(a.dataset.origOrder) - Number(b.dataset.origOrder));
+    sorted.forEach((card) => {
+      if (card.dataset.section === 'flagship') desiredFlag.push(card);
+      else desiredMain.push(card);
+    });
+    return [
+      ...reconcileListOrder(mainList, desiredMain),
+      ...reconcileListOrder(flagshipList, desiredFlag),
+    ];
+  }
+
   function applyFilters(shouldScroll) {
     let visibleMain = 0;
     let visibleFlag = 0;
+    let visibleDropped = 0;
     const visibleCards = [];
+    const movedCards = [];
+    const isTalksMode = activeQuick === 'talks';
     const isFiltered = (activePlat !== 'all' || Boolean(activeQuick));
 
-    cards.forEach((card) => {
-      let show = activePlat === 'all' || card.dataset.platform === activePlat;
-      if (show && activeQuick) {
-        if (activeQuick === 'top5') show = card.dataset.top5 === 'true';
-        else if (activeQuick === 'fav') show = favorites.has(card.dataset.slug);
-        else if (activeQuick === 'under15') show = card.dataset.under15 === 'true';
-        else if (activeQuick === 'mid1519') show = card.dataset.mid1519 === 'true';
-        else if (activeQuick === 'allin') show = card.dataset.allin === 'true';
-        else if (activeQuick === 'sea') show = card.dataset.zone === 'sea';
-        else if (activeQuick === 'quiet') show = card.dataset.zone === 'quiet';
-        else if (activeQuick === 'term') show = card.dataset.term === 'true';
-      }
-      card.hidden = !show;
-      if (show) {
-        visibleCards.push(card);
-        if (card.dataset.section === 'flagship') visibleFlag += 1;
-        else visibleMain += 1;
-      }
+    document.body.classList.toggle('mode-talks', isTalksMode);
+    if (talksSummary) talksSummary.hidden = !isTalksMode;
+    if (realtorsBackupBlock) realtorsBackupBlock.hidden = !isTalksMode;
+
+    if (isTalksMode) {
+      const activeTalkCards = [];
+      const droppedTalkCards = [];
+      cards.forEach((card) => {
+        const matchPlat = activePlat === 'all' || card.dataset.platform === activePlat;
+        const show = matchPlat && card.dataset.talk === 'true';
+        card.hidden = !show;
+        if (show) {
+          if (card.dataset.talkGroup === 'dropped') droppedTalkCards.push(card);
+          else activeTalkCards.push(card);
+        }
+      });
+      activeTalkCards.sort((a, b) => Number(a.dataset.talkOrder) - Number(b.dataset.talkOrder));
+      droppedTalkCards.sort((a, b) => Number(a.dataset.talkOrder) - Number(b.dataset.talkOrder));
+      movedCards.push(...reconcileListOrder(mainList, activeTalkCards));
+      movedCards.push(...reconcileListOrder(talksDroppedList, droppedTalkCards));
+      visibleMain = activeTalkCards.length;
+      visibleDropped = droppedTalkCards.length;
+      visibleCards.push(...activeTalkCards, ...droppedTalkCards);
+
+      let readyCnt = 0;
+      let activeCnt = 0;
+      let droppedCnt = 0;
+      visibleCards.forEach((card) => {
+        const grp = card.dataset.talkGroup;
+        if (grp === 'ready') readyCnt += 1;
+        else if (grp === 'dropped') droppedCnt += 1;
+        else activeCnt += 1;
+      });
+      if (talksReadyCount) talksReadyCount.textContent = String(readyCnt);
+      if (talksActiveCount) talksActiveCount.textContent = String(activeCnt);
+      if (talksDroppedCount) talksDroppedCount.textContent = String(droppedCnt);
+    } else {
+      movedCards.push(...restoreOriginalCardOrder());
+      cards.forEach((card) => {
+        let show = activePlat === 'all' || card.dataset.platform === activePlat;
+        if (show && activeQuick) {
+          if (activeQuick === 'top5') show = card.dataset.top5 === 'true';
+          else if (activeQuick === 'fav') show = favorites.has(card.dataset.slug);
+          else if (activeQuick === 'under15') show = card.dataset.under15 === 'true';
+          else if (activeQuick === 'mid1519') show = card.dataset.mid1519 === 'true';
+          else if (activeQuick === 'allin') show = card.dataset.allin === 'true';
+          else if (activeQuick === 'sea') show = card.dataset.zone === 'sea';
+          else if (activeQuick === 'quiet') show = card.dataset.zone === 'quiet';
+          else if (activeQuick === 'term') show = card.dataset.term === 'true';
+        }
+        card.hidden = !show;
+        if (show) {
+          visibleCards.push(card);
+          if (card.dataset.section === 'flagship') visibleFlag += 1;
+          else visibleMain += 1;
+        }
+      });
+    }
+
+    movedCards.forEach((card) => {
+      const ctrl = carouselControllers.get(card);
+      if (ctrl) ctrl.markMoved();
     });
 
     const visibleTotal = visibleCards.length;
@@ -3714,9 +4293,15 @@
     });
 
     mainBlock.hidden = visibleMain === 0;
-    flagshipBlock.hidden = visibleFlag === 0;
+    if (talksDroppedBlock) talksDroppedBlock.hidden = !isTalksMode || visibleDropped === 0;
+    flagshipBlock.hidden = isTalksMode || visibleFlag === 0;
     if (flagshipHead) flagshipHead.hidden = isFiltered && visibleMain === 0;
     emptyState.classList.toggle('is-visible', visibleTotal === 0);
+
+    visibleCards.forEach((card) => {
+      const ctrl = carouselControllers.get(card);
+      if (ctrl) ctrl.restoreIfNeeded();
+    });
 
     if (visibleTotal === 0 && activeQuick === 'fav') {
       emptyStateText.textContent = 'В избранном пока пусто. Нажмите ☆ на любой понравившейся квартире, чтобы сохранить её здесь.';
@@ -3727,6 +4312,9 @@
     if (!isFiltered) {
       resultsTitle.textContent = 'Все квартиры · ' + pluralVariants(visibleTotal);
       resultsSub.textContent = 'Сначала Топ-5 фаворитов, затем варианты у моря, в центре и 3 флагмана «всё включено»';
+    } else if (isTalksMode && activePlat === 'all') {
+      resultsTitle.textContent = 'Выбранные · Общаемся · ' + pluralVariants(visibleTotal);
+      resultsSub.textContent = 'Сначала готовые к просмотру, затем в переписке и отпавшие; ниже — страховка от риэлторов';
     } else {
       const labelParts = [];
       if (activeQuick && QUICK_TITLES[activeQuick]) labelParts.push(QUICK_TITLES[activeQuick]);
@@ -3742,6 +4330,7 @@
     syncFilterButtonsUI();
     renderJumpBar(visibleCards, isFiltered);
     updateReturnBtn();
+    syncUrlForTab();
 
     if (shouldScroll) {
       scrollToResultsTop();
@@ -3867,7 +4456,7 @@
     });
   });
 
-  // Native swipe carousels + desktop arrows
+  // Native swipe carousels + desktop arrows (state-owned activeIdx survives DOM moves)
   document.querySelectorAll('.carousel').forEach((car) => {
     const track = car.querySelector('.carousel-track');
     const counter = car.querySelector('.photo-count');
@@ -3877,10 +4466,11 @@
     const isWindowed = dots.length < total;
     const card = car.closest('.card');
     let scrollTimer = null;
+    let activeIdx = 0;
+    let needsRestore = false;
+    let programmaticScrollUntil = 0;
 
-    function syncCarouselUI() {
-      const w = track.clientWidth || 1;
-      const idx = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / w)));
+    function renderCarouselUI(idx) {
       if (counter) counter.textContent = (idx + 1) + ' / ' + total;
       if (!isWindowed) {
         dots.forEach((d, i) => {
@@ -3901,10 +4491,51 @@
       }
     }
 
+    function syncCarouselFromScroll() {
+      const w = track.clientWidth;
+      if (!w) return;
+      activeIdx = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / w)));
+      renderCarouselUI(activeIdx);
+    }
+
+    function goToSlide(idx) {
+      activeIdx = Math.max(0, Math.min(total - 1, idx));
+      const w = track.clientWidth;
+      if (w > 0) {
+        programmaticScrollUntil = Date.now() + 150;
+        track.scrollTo({ left: activeIdx * w, behavior: 'auto' });
+        needsRestore = false;
+      } else {
+        needsRestore = true;
+      }
+      renderCarouselUI(activeIdx);
+    }
+
+    if (card) {
+      carouselControllers.set(card, {
+        markMoved() {
+          needsRestore = true;
+        },
+        restoreIfNeeded() {
+          if (!needsRestore) return;
+          const w = track.clientWidth;
+          if (!w) return;
+          programmaticScrollUntil = Date.now() + 150;
+          track.scrollTo({ left: activeIdx * w, behavior: 'auto' });
+          renderCarouselUI(activeIdx);
+          needsRestore = false;
+        },
+        getIndex() {
+          return activeIdx;
+        },
+      });
+    }
+
     track.addEventListener('scroll', () => {
+      if (Date.now() < programmaticScrollUntil) return;
       clearTimeout(scrollTimer);
       scrollTimer = setTimeout(() => {
-        syncCarouselUI();
+        syncCarouselFromScroll();
         setLastViewed(card);
       }, 40);
     }, { passive: true });
@@ -3913,11 +4544,8 @@
       arrow.addEventListener('click', (e) => {
         e.stopPropagation();
         const dir = Number(arrow.dataset.dir);
-        const w = track.clientWidth || 1;
-        const cur = Math.round(track.scrollLeft / w);
-        const next = (cur + dir + total) % total;
-        track.scrollTo({ left: next * w, behavior: 'auto' });
-        syncCarouselUI();
+        const next = (activeIdx + dir + total) % total;
+        goToSlide(next);
         setLastViewed(card);
       });
     });
@@ -4080,7 +4708,21 @@
   // Init
   loadStorage();
   syncFavButtons();
+  const initParams = new URLSearchParams(window.location.search);
+  if (initParams.get('tab') === 'talks' || window.location.hash === '#talks') {
+    activeQuick = 'talks';
+  }
   applyFilters(false);
+
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#talks') {
+      activeQuick = 'talks';
+      applyFilters(true);
+    } else if (window.location.hash && window.location.hash.startsWith('#apt-')) {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target) scrollToCard(target);
+    }
+  });
 
   if (window.location.hash && window.location.hash.startsWith('#apt-')) {
     const hashTarget = document.getElementById(window.location.hash.slice(1));
