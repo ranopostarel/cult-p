@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Триап — Стратегия продаж CG/VFX-студии и план показа</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0C0D10;
+    --surface: #14161B;
+    --surface-2: #1B1E25;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #F2F3F5;
+    --text-2: #A5ACB8;
+    --text-3: #717886;
+    --accent: #FF5722;
+    --accent-soft: rgba(255, 87, 34, 0.12);
+    --ok: #34D399;
+    --ok-soft: rgba(52, 211, 153, 0.12);
+    --warn: #FBBF24;
+    --warn-soft: rgba(251, 191, 36, 0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --maxw: 1160px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.58;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 2px; width: 0;
+    background: var(--accent); z-index: 100; transition: width 0.08s linear;
+  }
+
+  /* Header / Nav */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(12, 13, 16, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: var(--maxw); margin: 0 auto; padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 15px; letter-spacing: -0.02em; white-space: nowrap;
+  }
+  .brand-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+    display: inline-block;
+  }
+  .brand-sub {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 400;
+    color: var(--text-3); padding: 2px 7px; border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  .nav {
+    display: flex; align-items: center; gap: 6px; overflow-x: auto;
+    scrollbar-width: none; -ms-overflow-style: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    font-size: 13px; color: var(--text-2); padding: 6px 10px; border-radius: 6px;
+    white-space: nowrap; transition: color 0.15s, background 0.15s;
+  }
+  .nav a:hover, .nav a.active { color: var(--text); background: var(--surface-2); }
+
+  /* Layout */
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  .hero { padding: 56px 0 40px; border-bottom: 1px solid var(--border); }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent);
+    margin-bottom: 14px; display: inline-block;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 4.4vw, 46px);
+    line-height: 1.1; font-weight: 700; letter-spacing: -0.03em;
+    max-width: 820px; margin-bottom: 18px;
+  }
+  .hero-lead {
+    font-size: 16px; color: var(--text-2); max-width: 720px; margin-bottom: 28px;
+  }
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 18px;
+  }
+  .kpi-num {
+    font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .kpi-label { font-size: 12.5px; color: var(--text-2); line-height: 1.35; }
+
+  /* Notice callout */
+  .note-strip {
+    margin-top: 20px; background: var(--surface); border: 1px solid var(--border);
+    border-left: 3px solid var(--warn); border-radius: var(--radius-sm);
+    padding: 14px 16px; font-size: 13.5px; color: var(--text-2);
+  }
+  .note-strip strong { color: var(--text); }
+
+  /* Sections */
+  section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+  .sec-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 28px;
+  }
+  .sec-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-3);
+    margin-bottom: 6px; display: block;
+  }
+  .sec-title {
+    font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  .sec-desc { font-size: 14.5px; color: var(--text-2); max-width: 600px; margin-top: 8px; }
+
+  /* Benchmarks cards */
+  .bench-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-title { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+  .card-sub { font-size: 12.5px; color: var(--text-3); margin-top: 2px; }
+  .ext-link {
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
+    color: var(--text-2); padding: 5px 9px; border: 1px solid var(--border);
+    border-radius: 6px; white-space: nowrap; transition: border-color 0.15s, color 0.15s;
+  }
+  .ext-link:hover { border-color: var(--accent); color: var(--text); }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11.5px; color: var(--text-2); background: var(--surface-2);
+    border: 1px solid var(--border); padding: 3px 8px; border-radius: 5px;
+  }
+  .tag.accent { color: #FF8A65; background: var(--accent-soft); border-color: rgba(255,87,34,0.28); }
+  .kv-list { display: flex; flex-direction: column; gap: 11px; }
+  .kv-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-3);
+    margin-bottom: 3px;
+  }
+  .kv-val { font-size: 13.5px; color: var(--text-2); }
+  .kv-val strong { color: var(--text); font-weight: 600; }
+  .takeaway {
+    margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--text);
+  }
+  .takeaway span { color: var(--accent); font-weight: 600; }
+
+  /* Core Pillars */
+  .pillars {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 32px;
+  }
+  .pillar {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px;
+  }
+  .pillar-n {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .pillar h3 { font-size: 14.5px; font-weight: 600; line-height: 1.3; margin-bottom: 8px; }
+  .pillar p { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+
+  /* Website blueprint */
+  .blueprint {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+  }
+  .blueprint-head {
+    padding: 16px 22px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    background: var(--surface-2);
+  }
+  .blueprint-head h3 { font-size: 15px; font-weight: 600; }
+  .blueprint-head span { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-3); }
+  .bp-rows { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .bp-row {
+    padding: 16px 22px; border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+  .bp-row:nth-child(2n) { border-right: none; }
+  .bp-row:nth-last-child(-n+2) { border-bottom: none; }
+  .bp-step {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .bp-name { font-size: 14.5px; font-weight: 600; margin-bottom: 4px; }
+  .bp-desc { font-size: 13px; color: var(--text-2); }
+
+  /* Market Map / Filterable table */
+  .controls {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+  }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: var(--surface); border: 1px solid var(--border); color: var(--text-2);
+    font-size: 13px; padding: 7px 12px; border-radius: 8px; cursor: pointer;
+    font-family: inherit; transition: all 0.15s;
+  }
+  .pill:hover { border-color: var(--border-strong); color: var(--text); }
+  .pill.active { background: var(--text); color: #0C0D10; border-color: var(--text); font-weight: 600; }
+  .search-input {
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    font-family: inherit; font-size: 13.5px; padding: 8px 12px; border-radius: 8px;
+    min-width: 240px; outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .search-input::placeholder { color: var(--text-3); }
+
+  .market-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  }
+  .co-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 16px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .co-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .co-name { font-size: 15px; font-weight: 600; }
+  .co-tier {
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+    padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+    background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border);
+  }
+  .co-tier.t1 { color: #FF8A65; background: var(--accent-soft); border-color: rgba(255,87,34,0.25); }
+  .co-tier.t2 { color: #60A5FA; background: rgba(96,165,250,0.12); border-color: rgba(96,165,250,0.25); }
+  .co-tier.t3 { color: #C084FC; background: rgba(192,132,252,0.12); border-color: rgba(192,132,252,0.25); }
+  .co-tier.t4 { color: var(--ok); background: var(--ok-soft); border-color: rgba(52,211,153,0.25); }
+  .co-focus { font-size: 13px; color: var(--text-2); }
+  .co-meta {
+    margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--text-3); display: flex; flex-direction: column; gap: 3px;
+  }
+  .co-meta strong { color: var(--text-2); font-weight: 500; }
+  .count-note { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-3); margin-bottom: 12px; }
+
+  /* Show Package Checklist */
+  .pack-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px;
+  }
+  .pack-stat { font-size: 14px; color: var(--text-2); }
+  .pack-stat strong { color: var(--ok); font-size: 18px; margin-right: 6px; }
+  .meter {
+    flex: 1; min-width: 180px; max-width: 340px; height: 8px;
+    background: var(--surface-2); border-radius: 99px; overflow: hidden;
+  }
+  .meter-fill { height: 100%; width: 0%; background: var(--ok); transition: width 0.2s ease; }
+
+  .check-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .check-item {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px;
+    display: flex; gap: 14px; align-items: flex-start; cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .check-item:hover { border-color: var(--border-strong); }
+  .check-item.done { border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.04); }
+  .check-box {
+    width: 22px; height: 22px; flex-shrink: 0; border-radius: 6px;
+    border: 1.5px solid var(--border-strong); margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .check-item.done .check-box { background: var(--ok); border-color: var(--ok); color: #0C0D10; }
+  .check-box svg { opacity: 0; width: 14px; height: 14px; }
+  .check-item.done .check-box svg { opacity: 1; }
+  .check-title { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+  .check-item.done .check-title { color: var(--ok); }
+  .check-desc { font-size: 13px; color: var(--text-2); margin-bottom: 8px; }
+  .check-spec {
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--text-3);
+  }
+
+  /* Plan & Cadence */
+  .timeline {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px;
+  }
+  .phase {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px;
+  }
+  .phase-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent);
+    margin-bottom: 8px; display: block;
+  }
+  .phase h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .phase ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .phase li {
+    font-size: 13px; color: var(--text-2); padding-left: 12px; position: relative;
+  }
+  .phase li::before {
+    content: ""; position: absolute; left: 0; top: 8px;
+    width: 4px; height: 4px; border-radius: 50%; background: var(--text-3);
+  }
+
+  /* Pitch scripts */
+  .pitch-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+  }
+  .pitch-tabs {
+    display: flex; border-bottom: 1px solid var(--border); background: var(--surface-2);
+    overflow-x: auto;
+  }
+  .pitch-tab {
+    padding: 13px 18px; font-size: 13.5px; font-weight: 500; color: var(--text-2);
+    background: transparent; border: none; border-bottom: 2px solid transparent;
+    cursor: pointer; font-family: inherit; white-space: nowrap;
+  }
+  .pitch-tab.active { color: var(--text); border-bottom-color: var(--accent); }
+  .pitch-body { padding: 20px 22px; }
+  .pitch-meta {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .pitch-who { font-size: 13px; color: var(--text-2); }
+  .copy-btn {
+    background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text);
+    font-family: inherit; font-size: 12.5px; font-weight: 500;
+    padding: 7px 12px; border-radius: 7px; cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .copy-btn:hover { border-color: var(--accent); }
+  .copy-btn.copied { border-color: var(--ok); color: var(--ok); }
+  .pitch-text {
+    background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 16px 18px; font-size: 14px; line-height: 1.65; white-space: pre-wrap;
+    color: var(--text);
+  }
+  .pitch-cadence {
+    margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  }
+  .cad-step {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 12px 14px;
+  }
+  .cad-day { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); margin-bottom: 4px; }
+  .cad-desc { font-size: 12.5px; color: var(--text-2); }
+
+  /* Next steps */
+  .next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .next-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .next-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); margin-bottom: 8px; }
+  .next-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .next-card p { font-size: 13.5px; color: var(--text-2); }
+
+  footer {
+    padding: 28px 0 44px; font-size: 12.5px; color: var(--text-3);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .bench-grid, .market-grid, .next-grid { grid-template-columns: repeat(2, 1fr); }
+    .pillars { grid-template-columns: repeat(2, 1fr); }
+    .timeline { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .topbar-inner { padding: 12px 16px; }
+    .brand-sub { display: none; }
+    .wrap { padding: 0 16px; }
+    .hero { padding: 36px 0 28px; }
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .bench-grid, .market-grid, .check-grid, .timeline, .pillars, .bp-rows, .pitch-cadence, .next-grid {
+      grid-template-columns: 1fr;
+    }
+    .bp-row { border-right: none; border-bottom: 1px solid var(--border) !important; }
+    .bp-row:last-child { border-bottom: none !important; }
+    section { padding: 38px 0; }
+    .search-input { width: 100%; min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Триап</span>
+      <span class="brand-sub">G2M / VFX &amp; CG</span>
+    </div>
+    <nav class="nav" id="mainNav">
+      <a href="#benchmarks">Эталоны</a>
+      <a href="#core">Core-ядро</a>
+      <a href="#market">Продакшены</a>
+      <a href="#package">Пакет показа</a>
+      <a href="#plan">План и питчи</a>
+      <a href="#next">Дальше</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Разбор рынка и план запуска · 07.12.2026</span>
+    <h1>Как упаковать студию, собрать пакет показа и продавать себя продакшенам РФ</h1>
+    <p class="hero-lead">
+      Разбор эталонных студий (Carboncore, Stance, Optimystic), общее производственное ядро,
+      база из 32 заказчиков аутсорса по четырём эшелонам, интерактивный чек-лист пакета показа
+      и пошаговый план выхода на продюсеров.
+    </p>
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-num">3 + 1</div>
+        <div class="kpi-label">разобранные студии-ориентиры РФ и их сайты</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num">32</div>
+        <div class="kpi-label">продакшена, экосистемы и агентства под аутсорс</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num">6</div>
+        <div class="kpi-label">обязательных элементов пакета показа</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num">3–24 ч</div>
+        <div class="kpi-label">целевое окно ответа на тендерный борд</div>
+      </div>
+    </div>
+
+    <div class="note-strip">
+      <strong>Два уточнения по голосу:</strong> студия «Boro Team» в открытом рынке РФ как CG/VFX-игрок не ищется —
+      скорее всего, имелись в виду <strong>Dobro</strong> (трансформировались в Optimystic) или <strong>Buro («Рабочее название»)</strong>.
+      Также если у «Триапа» уже есть текущий сайт — скинь ссылку в ветку, добавлю отдельный построчный аудит прямо сюда.
+    </div>
+  </section>
+
+  <!-- SECTION 1: BENCHMARKS -->
+  <section id="benchmarks">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">01 / ЭТАЛОНЫ РЫНКА</span>
+        <h2 class="sec-title">Как продают себя Carboncore, Stance и Optimystic</h2>
+        <p class="sec-desc">Три разные бизнес-модели внутри одного рынка: тяжёлый VFX, международный Full CG и скоростной гибрид съёмки с AI.</p>
+      </div>
+    </div>
+
+    <div class="bench-grid">
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <h3 class="card-title">Carboncore VFX</h3>
+            <div class="card-sub">Технический VFX и сложная физика</div>
+          </div>
+          <a class="ext-link" href="https://carboncore.ru" target="_blank" rel="noopener">carboncore.ru ↗</a>
+        </div>
+        <div class="tag-row">
+          <span class="tag accent">Симуляции</span>
+          <span class="tag">Композитинг</span>
+          <span class="tag">Кино + реклама</span>
+          <span class="tag">Онсет</span>
+        </div>
+        <div class="kv-list">
+          <div>
+            <div class="kv-label">Структура сайта</div>
+            <div class="kv-val">Предельно сухой рабочий формат: шоурил, VFX-брейкдауны, услуги, список клиентов, прямой Telegram (<strong>@ccvfx</strong> и основатель Илья Рутковский).</div>
+          </div>
+          <div>
+            <div class="kv-label">С кем работают</div>
+            <div class="kv-val">Продакшены <strong>Hype, Bazelevs, Park Production, Action Film, Stereotactic, Zebra Hero</strong>; агентство BBDO; бренды Avito, KitKat, Nutella, Райффайзенбанк, М.Видео.</div>
+          </div>
+          <div>
+            <div class="kv-label">Как ищут клиентов</div>
+            <div class="kv-val">Закрытые тендеры продакшенов по репутации, регулярные брейкдауны на Vimeo/YouTube, прямая коммуникация с продюсерами в Telegram.</div>
+          </div>
+        </div>
+        <div class="takeaway"><span>Забрать себе:</span> брейкдаун «до и после» в 1 клик и прямой контакт продюсера без форм обратной связи.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <h3 class="card-title">Stance</h3>
+            <div class="card-sub">Премиальный Full CG и бренд-фильмы</div>
+          </div>
+          <a class="ext-link" href="https://stancefilm.com" target="_blank" rel="noopener">stancefilm.com ↗</a>
+        </div>
+        <div class="tag-row">
+          <span class="tag accent">Product Film</span>
+          <span class="tag">Full CG</span>
+          <span class="tag">Титры</span>
+          <span class="tag">РФ + Дубай</span>
+        </div>
+        <div class="kv-list">
+          <div>
+            <div class="kv-label">Структура сайта</div>
+            <div class="kv-val">Интерактивный лукбук-портфолио + отдельный лёгкий домен-презентация (<strong>stancepresentation.com</strong>) для быстрой пересылки продюсерам и клиентам с Telegram CEO.</div>
+          </div>
+          <div>
+            <div class="kv-label">С кем работают</div>
+            <div class="kv-val"><strong>Nike, Dior x Rimowa, Adidas, L'Oreal, Netflix</strong>, а также Сбер, Авито, МТС, Bork, Абрау-Дюрсо.</div>
+          </div>
+          <div>
+            <div class="kv-label">Как ищут клиентов</div>
+            <div class="kv-val">Кейсы на Sostav, Behance, Vimeo, LinkedIn; выход напрямую на бренд-продюсеров и креативных директоров, хаб в Дубае под международные бюджеты.</div>
+          </div>
+        </div>
+        <div class="takeaway"><span>Забрать себе:</span> отдельную компактную веб-презентацию, которую продюсеру удобно переслать клиенту в один клик.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <h3 class="card-title">Optimystic (экс-Dobro)</h3>
+            <div class="card-sub">Гибридный продакшн: съёмка + CG + AI</div>
+          </div>
+          <a class="ext-link" href="https://optimystic.team" target="_blank" rel="noopener">optimystic.team ↗</a>
+        </div>
+        <div class="tag-row">
+          <span class="tag accent">Footage + AI + CG</span>
+          <span class="tag">Персонажка</span>
+          <span class="tag">Моушн</span>
+          <span class="tag">Титры</span>
+        </div>
+        <div class="kv-list">
+          <div>
+            <div class="kv-label">Структура сайта</div>
+            <div class="kv-val">Чёткая рубрикация работ по типам пайплайна + раздел <strong>How we work</strong>: скорость за счёт AI, классическая доводка в 3D/Nuke, прозрачные роли (арт-директор, продюсер, онсет-супервайзер).</div>
+          </div>
+          <div>
+            <div class="kv-label">С кем работают</div>
+            <div class="kv-val">Федеральные экосистемы и ритейл: <strong>Сбер, Т-Банк, Яндекс, Ozon, Альфа-Банк, X5 Group, МТС, Ростелеком, Winline</strong>.</div>
+          </div>
+          <div>
+            <div class="kv-label">Как ищут клиентов</div>
+            <div class="kv-val">Позиционирование «быстро как AI, надёжно как классический пост», публикации о пайплайне, прямой B2B-аутрич по крупным брендам и агентствам.</div>
+          </div>
+        </div>
+        <div class="takeaway"><span>Забрать себе:</span> деление портфолио не по абстрактным «проектам», а по конкретным задачам заказчика.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CORE -->
+  <section id="core">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">02 / CORE-ЯДРО И АРХИТЕКТУРА САЙТА</span>
+        <h2 class="sec-title">На чём держится продажа CG-студии в 2026 году</h2>
+        <p class="sec-desc">Пять опор, общих для всех сильных студий, и точная схема экранов, которые должны быть на сайте «Триапа».</p>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-n">ОПОРА 01</div>
+        <h3>Узкий фокус вместо «делаем всё»</h3>
+        <p>Продюсер покупает снятие конкретной боли: клинап/композ, продуктовый Full CG, симуляции или гибрид AI + CG с чистым композом.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-n">ОПОРА 02</div>
+        <h3>Доказательство кухни</h3>
+        <p>Красивый финал не доказывает зрелость. Брейкдаун слоёв (plate, трекинг, грей-шейдер, финал) снимает страх, что команда «поплывёт».</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-n">ОПОРА 03</div>
+        <h3>Пайплайн CG + AI</h3>
+        <p>Рынок ждёт скорость AI на превизе и бордматике в связке с предсказуемостью классического 3D и Nuke/AE на финальной сборке.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-n">ОПОРА 04</div>
+        <h3>Контакт за 1 клик</h3>
+        <p>Никаких форм «мы свяжемся с вами». Telegram продюсера и почта для бордов обязаны быть на первом экране и в подвале.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-n">ОПОРА 05</div>
+        <h3>Смета за 3–24 часа</h3>
+        <p>Рекламные тендеры закрытые и срочные. Кто отдаёт адекватную вилку и тайминг в день запроса — забирает проект.</p>
+      </div>
+    </div>
+
+    <div class="blueprint">
+      <div class="blueprint-head">
+        <h3>Эталонная архитектура продающего сайта студии</h3>
+        <span>7 экранов · mobile-first · загрузка &lt; 2 с</span>
+      </div>
+      <div class="bp-rows">
+        <div class="bp-row">
+          <div class="bp-step">ЭКРАН 01 · HERO</div>
+          <div class="bp-name">Автоплей шоурила без звука + 1 строка оффера</div>
+          <div class="bp-desc">Сразу видно уровень картинки и специализацию. Две кнопки: «Смотреть шоурил со звуком» и «Скинуть борд в Telegram».</div>
+        </div>
+        <div class="bp-row">
+          <div class="bp-step">ЭКРАН 02 · НАПРАВЛЕНИЯ</div>
+          <div class="bp-name">Рубрикатор по задачам продюсера</div>
+          <div class="bp-desc">4–5 понятных тегов-фильтров (например: Full CG / Product, VFX &amp; Cleanup, AI + CG Hybrid, Motion &amp; Titles) — как у Optimystic.</div>
+        </div>
+        <div class="bp-row">
+          <div class="bp-step">ЭКРАН 03 · КЕЙСЫ</div>
+          <div class="bp-name">Сетка 6–9 лучших работ с брейкдаунами</div>
+          <div class="bp-desc">Внутри карточки: задача, что именно делала студия, срок, софт, ролик + разбор «до и после». Без воды про «вдохновляющий креатив».</div>
+        </div>
+        <div class="bp-row">
+          <div class="bp-step">ЭКРАН 04 · ПАЙПЛАЙН И РОЛИ</div>
+          <div class="bp-name">Как мы работаем и кто отвечает за результат</div>
+          <div class="bp-desc">Показать наличие продюсера, арт-директора и супервайзера, стек (Houdini/Blender/C4D/Nuke/AI) и работу по договору/ИП/ООО.</div>
+        </div>
+        <div class="bp-row">
+          <div class="bp-step">ЭКРАН 05 · ДОВЕРИЕ</div>
+          <div class="bp-name">Логотипы брендов, агентств и продакшенов</div>
+          <div class="bp-desc">Отдельной строкой отметить продакшены, с которыми уже делали субподряд: для EP это главный сигнал безопасности.</div>
+        </div>
+        <div class="bp-row">
+          <div class="bp-step">ЭКРАН 06 · ПРЕЗЕНТАЦИЯ</div>
+          <div class="bp-name">Ссылка на лёгкую веб-презентацию / PDF</div>
+          <div class="bp-desc">Отдельный URL (как stancepresentation.com) до 10 слайдов — удобно прикрепить к письму клиенту в тендере.</div>
+        </div>
+        <div class="bp-row">
+          <div class="bp-step">ЭКРАН 07 · CTA / КОНТАКТЫ</div>
+          <div class="bp-name">Быстрый просчёт борда + прямой Telegram</div>
+          <div class="bp-desc">Явное обещание: «Считаем сториборд за 3–24 часа». Прямой @username продюсера, почта, Vimeo/Behance/TG-канал.</div>
+        </div>
+        <div class="bp-row">
+          <div class="bp-step">ТЕХТРЕБОВАНИЯ</div>
+          <div class="bp-name">Скорость и просмотр внутри Telegram</div>
+          <div class="bp-desc">Превью-видео в H.264/MP4 с faststart и весом до 3–5 МБ, иначе в мобильном вебвью Telegram на iOS ролик висит чёрным квадратом.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: MARKET MAP -->
+  <section id="market">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">03 / БАЗА ЗАКАЗЧИКОВ АУТСОРСА (РФ)</span>
+        <h2 class="sec-title">Карта продакшенов, экосистем и агентств</h2>
+        <p class="sec-desc">Фильтруй по эшелону или ищи по названию. У каждого сегмента указаны ЛПР и рабочий повод для входа.</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="filter-pills" id="tierFilters">
+        <button class="pill active" data-tier="all">Все (32)</button>
+        <button class="pill" data-tier="t1">1. Видеопродакшены (14)</button>
+        <button class="pill" data-tier="t2">2. Экосистемы и холдинги (8)</button>
+        <button class="pill" data-tier="t3">3. Агентства (5)</button>
+        <button class="pill" data-tier="t4">4. Старшие VFX-студии (5)</button>
+      </div>
+      <input type="text" class="search-input" id="marketSearch" placeholder="Поиск по названию, профилю, ЛПР...">
+    </div>
+
+    <div class="count-note" id="marketCount">Показано: 32 из 32</div>
+    <div class="market-grid" id="marketGrid"></div>
+  </section>
+
+  <!-- SECTION 4: SHOW PACKAGE -->
+  <section id="package">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">04 / ПАКЕТ ПОКАЗА</span>
+        <h2 class="sec-title">Что собрать до первого сообщения продюсеру</h2>
+        <p class="sec-desc">Кликай по пунктам, чтобы отмечать готовность — прогресс сохраняется в браузере автоматически.</p>
+      </div>
+    </div>
+
+    <div class="pack-header">
+      <div class="pack-stat"><strong id="packPct">0%</strong> <span id="packFraction">0 из 6 готово</span></div>
+      <div class="meter"><div class="meter-fill" id="packFill"></div></div>
+    </div>
+
+    <div class="check-grid" id="checkGrid"></div>
+  </section>
+
+  <!-- SECTION 5: PLAN & PITCHES -->
+  <section id="plan">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">05 / ПЛАН ПОКАЗА И СКРИПТЫ КАСАНИЙ</span>
+        <h2 class="sec-title">Как системно заходить во все сегменты</h2>
+        <p class="sec-desc">В рекламе не покупают с первого холодного письма — покупают в день, когда горит тендер. Задача плана: оказаться в топ-10 диалогов Telegram у нужного продюсера.</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="phase">
+        <span class="phase-tag">НЕДЕЛЯ 1</span>
+        <h3>База и упаковка</h3>
+        <ul>
+          <li>Утверждаем 60–100 компаний из 4 эшелонов</li>
+          <li>Вытаскиваем по 1–2 ЛПР (EP, пост-продюсер) через титры Sostav, Vimeo и сайты</li>
+          <li>Собираем сайт, главный рил и 15-сек нативное видео для Telegram</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="phase-tag">НЕДЕЛЯ 2–3</span>
+        <h3>Волновой аутрич</h3>
+        <ul>
+          <li>По 10–15 персональных контактов в день, без массового спама</li>
+          <li>Под каждый сегмент — свой оффер и своя нарезка рила</li>
+          <li>Фиксируем ответы, свободные окна и запросы на просчёт в таблице</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="phase-tag">КАСАНИЯ 1 · 4 · 14 · 30</span>
+        <h3>Ритм напоминаний</h3>
+        <ul>
+          <li>День 1: короткий питч + нативное видео 15 с прямо в чат</li>
+          <li>День 4: один свежий брейкдаун без вопроса «ну что, посмотрели?»</li>
+          <li>День 14–30: повод раз в месяц (новый кейс, R&amp;D, свободные слоты)</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="phase-tag">ПАРАЛЛЕЛЬНЫЙ ФОН</span>
+        <h3>Входящие и доверие</h3>
+        <ul>
+          <li>Публикация кейсов с разбором пайплайна на Sostav, Vimeo, Behance</li>
+          <li>Свой канал студии в Telegram с кухней и тестами</li>
+          <li>Мониторинг закрытых продюсерских и VFX-чатов со срочным субподрядом</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pitch-box">
+      <div class="pitch-tabs" id="pitchTabs">
+        <button class="pitch-tab active" data-pitch="prod">Для видеопродакшена (EP / пост-продюсер)</button>
+        <button class="pitch-tab" data-pitch="agency">Для агентства / инхауса бренда</button>
+        <button class="pitch-tab" data-pitch="vfx">Для старшей VFX-студии (субподряд)</button>
+      </div>
+      <div class="pitch-body">
+        <div class="pitch-meta">
+          <div class="pitch-who" id="pitchWho"></div>
+          <button class="copy-btn" id="copyPitchBtn">Скопировать текст</button>
+        </div>
+        <div class="pitch-text" id="pitchText"></div>
+        <div class="pitch-cadence">
+          <div class="cad-step">
+            <div class="cad-day">ДЕНЬ 1 · ПЕРВЫЙ ЗАХОД</div>
+            <div class="cad-desc">Отправить текст + 15-сек MP4-превью нативно в Telegram (не только ссылкой).</div>
+          </div>
+          <div class="cad-step">
+            <div class="cad-day">ДЕНЬ 4 · ПОКАЗ КУХНИ</div>
+            <div class="cad-desc">Короткий брейкдаун одного шота (plate → финал) на 8–10 секунд. Без давления.</div>
+          </div>
+          <div class="cad-step">
+            <div class="cad-day">ДЕНЬ 14–30 · ОКНА И КЕЙС</div>
+            <div class="cad-desc">Раз в месяц: «Освобождается слот с [дата], вот свежий проект». Быть под рукой в момент дедлайна.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: NEXT STEPS -->
+  <section id="next">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">06 / ЧТО НУЖНО ДЛЯ СЛЕДУЮЩЕГО ШАГА</span>
+        <h2 class="sec-title">Три вводных, чтобы перейти к сборке</h2>
+        <p class="sec-desc">Ответь голосом или текстом в этой ветке — сразу превратим схему в боевой сайт и рабочую таблицу контактов.</p>
+      </div>
+    </div>
+
+    <div class="next-grid">
+      <div class="next-card">
+        <div class="next-num">ВВОДНАЯ 01</div>
+        <h3>Ссылка и названия</h3>
+        <p>Скинь ссылку на текущий сайт (если уже есть), точное написание «Триап» и уточни, кого имел в виду под «Boro Team».</p>
+      </div>
+      <div class="next-card">
+        <div class="next-num">ВВОДНАЯ 02</div>
+        <h3>Главное ремесло и кейсы</h3>
+        <p>На чём делаем упор (Full CG, VFX/клинап, симуляции, AI + CG, моушн) и какие 3–5 лучших работ есть на руках.</p>
+      </div>
+      <div class="next-card">
+        <div class="next-num">ВВОДНАЯ 03</div>
+        <h3>Первый артефакт</h3>
+        <p>Что собираем следующим: прототип сайта студии, расширенную таблицу продакшенов с контактами ЛПР или сценарий шоурила и PDF.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Триап · Внутренняя стратегия продаж и плана показа</span>
+    <span>noindex · Собрано для работы в ветке</span>
+  </footer>
+</main>
+
+<script>
+const COMPANIES = [
+  // Tier 1: Video Productions
+  { name: "Hype Production", tier: "t1", tierLabel: "Видеопродакшн", focus: "Высокобюджетная ТВ-реклама, кино, сложные постановки и трюки", lpr: "EP, постпродакшн-продюсер", hook: "Надёжный VFX/композ, симуляции и быстрый просчёт тендерного борда" },
+  { name: "Park Production", tier: "t1", tierLabel: "Видеопродакшн", focus: "Федеральная реклама полного цикла: банки, ритейл, телеком", lpr: "Исполнительный / линейный продюсер", hook: "Стабильный субподряд под ТВ-стандарты и жёсткие дедлайны" },
+  { name: "Action Film", tier: "t1", tierLabel: "Видеопродакшн", focus: "Крупные рекламные кампании, селебрити, клипы", lpr: "Пост-продюсер, EP", hook: "Клип-уровень графики, клинап, бьюти и интеграция CG в съёмку" },
+  { name: "Bazelevs", tier: "t1", tierLabel: "Видеопродакшн", focus: "Инновационная реклама, кино, VFX-ёмкие концепты и AI", lpr: "Постпродакшн-продюсер, CG-супервайзер", hook: "Гибрид AI + CG, симуляции, быстрый R&D и превизы" },
+  { name: "Daddy's Film", tier: "t1", tierLabel: "Видеопродакшн", focus: "Динамичная ТВ и digital-реклама, работа с крупными агентствами", lpr: "Линейный и пост-продюсер", hook: "Сильный моушн, продуктовый 3D и оперативная оценка смет" },
+  { name: "Ball-Park Production", tier: "t1", tierLabel: "Видеопродакшн", focus: "Full service и линейный продакшн под ключ для агентств", lpr: "EP, продюсер постпродакшна", hook: "Закрытие всего пост-блока под ключ без головной боли" },
+  { name: "Stereotactic", tier: "t1", tierLabel: "Видеопродакшн", focus: "Стильные бренд-фильмы, молодёжная культура, мода, музыка", lpr: "Продюсер, арт-директор", hook: "Авторский визуал, нестандартный Full CG и эстетичный VFX" },
+  { name: "Zebra Hero", tier: "t1", tierLabel: "Видеопродакшн", focus: "Вирусные OLV-кампании, бренд-контент, юмор и digital", lpr: "Продюсер, креативный директор", hook: "Быстрый CG/AI-гибрид, визуальные гэги, графика под digital" },
+  { name: "Spot Film", tier: "t1", tierLabel: "Видеопродакшн", focus: "TV/OLV споты и топовые музыкальные клипы", lpr: "EP, линейный продюсер", hook: "Смелая графика, клиповый VFX и скорость сборки" },
+  { name: "Fetish Film", tier: "t1", tierLabel: "Видеопродакшн", focus: "Коммерческая реклама, нестандартные форматы, клипы", lpr: "Продюсер, пост-продюсер", hook: "Сложный постпродакшн, 3D-вставки и стилизованный VFX" },
+  { name: "Dago", tier: "t1", tierLabel: "Видеопродакшн", focus: "ТВ-реклама, анимация, полный цикл видеопроизводства", lpr: "Продюсер постпродакшна", hook: "Аутсорс 3D-шотов, клинапа и симуляций на пике загрузки" },
+  { name: "Profilm", tier: "t1", tierLabel: "Видеопродакшн", focus: "Масштабная видео- и фотореклама для крупных брендов", lpr: "EP, линейный продюсер", hook: "Продуктовый CG, чистый композ, работа по договору" },
+  { name: "Fabula Production", tier: "t1", tierLabel: "Видеопродакшн", focus: "Павильонные съёмки, коммерческие шоу и бренд-видео", lpr: "Продюсер направления", hook: "Виртуальные расширения, CG-графика и пакетное оформление" },
+  { name: "Red Pepper Film", tier: "t1", tierLabel: "Видеопродакшн", focus: "Брендированный контент, киноформаты, фестивальные ролики", lpr: "Исполнительный продюсер", hook: "Киношный VFX, атмосфера, титры и аккуратная интеграция" },
+
+  // Tier 2: Ecosystems & Holdings
+  { name: "СберМаркетинг", tier: "t2", tierLabel: "Экосистема", focus: "Огромный поток видео, 3D, OOH и digital-кампаний экосистемы", lpr: "Head of Video / продюсер продакшна", hook: "Быстрые 3D/AI-ролики, DOOH-адаптации, высокая дисциплина" },
+  { name: "Яндекс (инхаус)", tier: "t2", tierLabel: "Экосистема", focus: "Продуктовые запуски, сервисы, маркет, медиафасады", lpr: "Продюсер бренд-студии / арт-директор", hook: "Чистый продуктовый 3D, моушн-системы, серийное качество" },
+  { name: "Т-Банк (инхаус)", tier: "t2", tierLabel: "Экосистема", focus: "Регулярные OLV/ТВ кампании, спецпроекты, финтех-графика", lpr: "Лид видеопродакшна, продюсер", hook: "Гибрид AI + CG, скорость запуска и аккуратный бренд-дизайн" },
+  { name: "Авито (инхаус)", tier: "t2", tierLabel: "Экосистема", focus: "Масштабные сезонные кампании, OLV, 3D-кейвижуалы", lpr: "Продюсер креативной студии", hook: "Бордматики, Full CG-вставки, быстрая пересборка форматов" },
+  { name: "Ozon (инхаус)", tier: "t2", tierLabel: "Экосистема", focus: "Регулярный перформанс и имиджевые ролики, промо-графика", lpr: "Продюсер видеоконтента", hook: "Потоковый 3D-моушн, симуляции продуктов, быстрые итерации" },
+  { name: "VK (инхаус)", tier: "t2", tierLabel: "Экосистема", focus: "Сервисы, ивенты, клипы, 3D-оформление и digital-кампании", lpr: "Продюсер, дизайн-лид", hook: "Яркий моушн, 3D-сцены, вертикальные digital-first ролики" },
+  { name: "ГК «Родная Речь»", tier: "t2", tierLabel: "Холдинг", focus: "Крупнейший рекламный холдинг с собственным продакшн-юнитом", lpr: "Head of Production, TV-продюсер", hook: "Вход в пул проверенных подрядчиков на тендеры федеральных брендов" },
+  { name: "Okkam / Media Instinct", tier: "t2", tierLabel: "Холдинг", focus: "Крупные рекламные группы с регулярным потоком клиентских тендеров", lpr: "Продюсер продакшн-департамента", hook: "Быстрая оценка смет, AI-бордматики и постпродакшн под ключ" },
+
+  // Tier 3: Creative Agencies
+  { name: "Friends Moscow", tier: "t3", tierLabel: "Агентство", focus: "Сильный креатив, имиджевые кампании, яркие концепты", lpr: "Креативный продюсер, арт-директор", hook: "Партнёр на тендерную визуализацию, Full CG и AI-концепты" },
+  { name: "Instinct", tier: "t3", tierLabel: "Агентство", focus: "Федеральные ТВ и digital-кампании для крупных брендов", lpr: "Агентский продюсер", hook: "Упаковка сложного визуала без раздутой съёмочной сметы" },
+  { name: "BBDO", tier: "t3", tierLabel: "Агентство", focus: "Крупные брендовые кампании, федеральный охват", lpr: "Продюсер продакшна, креативный директор", hook: "Технически чистый CG/VFX и предсказуемый пайплайн" },
+  { name: "Great", tier: "t3", tierLabel: "Агентство", focus: "Независимое креативное агентство, сильный продакшн-подход", lpr: "Продюсер, арт-директор", hook: "3D-ролики, графика для OLV/DOOH и быстрый превиз" },
+  { name: "Contrapunto / TutkovBudkov", tier: "t3", tierLabel: "Агентство", focus: "Смелые рекламные кампании и нестандартные медиапроекты", lpr: "Креативный продюсер", hook: "Визуальный R&D, нестандартный Full CG и авторский моушн" },
+
+  // Tier 4: Senior VFX / CG Studios (overflow)
+  { name: "Carboncore VFX", tier: "t4", tierLabel: "VFX-студия", focus: "Кино и крупная реклама, тяжёлые симуляции и VFX", lpr: "Продюсер студии, CG-супервайзер", hook: "Субподряд на пиках: клинап, ассеты, отдельные шоты по понятной ставке" },
+  { name: "Trehmer", tier: "t4", tierLabel: "VFX-студия", focus: "Крупное кино и сложная реклама (VFX + продакшн)", lpr: "VFX-продюсер, супервайзер", hook: "Дополнительные руки с чистым Nuke/Houdini/Blender пайплайном" },
+  { name: "Main Road Post / CGF", tier: "t4", tierLabel: "VFX-студия", focus: "Крупнейшие VFX-фабрики под кино и сериалы", lpr: "Ресурс-менеджер, VFX-продюсер", hook: "Закрытие рутинных и средних шотов (клинап, трекинг, энвайронмент)" },
+  { name: "Optimystic / Synticate", tier: "t4", tierLabel: "CG-студия", focus: "Рекламный CG, AI-гибриды, арт-дирекшн и моушн", lpr: "Продюсер, арт-директор", hook: "Подхват рекламных шотов, AI-доводка, 3D-анимация в горящие даты" },
+  { name: "Petrick / Algous Studio", tier: "t4", tierLabel: "CG/Анимация", focus: "Стилизованная 2D/3D-анимация, коммерческий VFX", lpr: "Продюсер студии", hook: "Усиление команды на срочных проектах по ассетам, рендеру и композу" }
+];
+
+const PACKAGE_ITEMS = [
+  {
+    id: "site",
+    title: "Сайт-витрина студии (1 страница + кейсы)",
+    desc: "Первый экран с автоплеем шоурила и 1 строкой позиционирования, фильтр работ по задачам, брейкдауны, блок про команду/пайплайн и прямой Telegram.",
+    spec: "Формат: Web · mobile-first · MP4 faststart < 5 МБ"
+  },
+  {
+    id: "main_reel",
+    title: "Главный коммерческий шоурил (45–60 секунд)",
+    desc: "Самые дорогие и коммерческие кадры в первые 5 секунд. Никакого затянутого логотипа на 8 секунд. Ритм под рекламу, а не под шоу-катушку для коллег.",
+    spec: "Формат: 16:9 · 1080p H.264 + ссылка Vimeo"
+  },
+  {
+    id: "narrow_reels",
+    title: "2–3 узких рила под конкретные боли (20–30 секунд)",
+    desc: "Отдельные нарезки под разные типы питчей: например, Product / Full CG, VFX & Cleanup, AI + CG Hybrid. Продюсер не любит искать нужный кадр в общем риле.",
+    spec: "Формат: MP4 · вес до 10 МБ для мгновенного просмотра"
+  },
+  {
+    id: "deck",
+    title: "Веб-презентация или лёгкий PDF (8–12 слайдов)",
+    desc: "По модели stancepresentation.com: документ, который продюсер пересылает клиенту внутри тендера. Внутри — 5 кейсов со ссылками, стек, роли, сроки оценки, контакты.",
+    spec: "Формат: отдельный URL + PDF до 15 МБ"
+  },
+  {
+    id: "tg_kit",
+    title: "Telegram-визитка для холодного захода",
+    desc: "Текст на 4–5 строк + нативное короткое видео на 10–15 секунд (или до/после брейкдаун) прямо в чат. Ссылки открывают редко, а автоплей в Телеге смотрят сразу.",
+    spec: "Формат: H.264 8-bit yuv420p + faststart + обложка"
+  },
+  {
+    id: "estimator",
+    title: "Внутренний калькулятор быстрой оценки борда",
+    desc: "Таблица ставок за шот, смену и типовой блок (клинап, 3D-продукт, симуляция, AI+CG), чтобы отдавать внятную вилку и тайминг за 3–24 часа.",
+    spec: "Формат: Google Sheets / шаблон сметы для ответа в день запроса"
+  }
+];
+
+const PITCHES = {
+  prod: {
+    who: "Кому: исполнительный продюсер (EP), линейный или постпродакшн-продюсер видеопродакшна",
+    text: `Привет, [Имя]!
+
+Мы студия [Триап] — делаем [ключевая специализация: например, рекламный CG, симуляции и гибрид AI + CG с чистым композом] для видеопродакшенов.
+
+Прикрепил короткую нарезку на 15 секунд, чтобы не гонять по ссылкам. Полный пакет и брейкдауны здесь: [ссылка на веб-презентацию].
+
+Считаем сториборды за 3–24 часа, работаем с понятным пайплайном и супервайзером на связи. Буду рад попасть в вашу базу проверенных команд — если на ближайшей неделе будет тендерный борд на прикидку, закинь, быстро просчитаем для знакомства.`
+  },
+  agency: {
+    who: "Кому: продюсер креативного агентства, руководитель видеопродакшна или арт-директор бренда",
+    text: `Привет, [Имя]!
+
+Мы студия [Триап] — собираем продуктовый Full CG, рекламную графику и быстрые AI + CG ролики под ключ (от превиза и бордматика до финального мастера).
+
+Скинул 15-секундное превью прямо сюда, а короткая презентация с кейсами и пайплайном лежит здесь: [ссылка].
+
+Умеем закрывать сложный визуал без раздутой съёмочной сметы и быстро делать тендерные тесты. Можно оставлю контакт в вашей базе на ближайшие запуски?`
+  },
+  vfx: {
+    who: "Кому: продюсер или CG-супервайзер крупной VFX/CG-студии (субподряд на пике загрузки)",
+    text: `Привет, [Имя]!
+
+Мы мини-студия [Триап], работаем в связке [Houdini / Blender / C4D / Nuke / AE]. Регулярно подхватываем шоты на субподряд у продакшенов и старших студий: [клинап / симуляции / ассеты / композ / AI-доводка].
+
+Вот 15-секундный брейкдаун нашей кухни, полный рил и стек — здесь: [ссылка].
+
+На [даты/месяц] есть свободные мощности. Если на текущих проектах начнёт подгорать по срокам — готовы оперативно подключиться по понятным ставкам за смену или шот.`
+  }
+};
+
+// Render Market
+let currentTier = "all";
+let searchQuery = "";
+
+function renderMarket() {
+  const grid = document.getElementById("marketGrid");
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = COMPANIES.filter(c => {
+    const tierOk = currentTier === "all" || c.tier === currentTier;
+    const textOk = !q || (c.name + " " + c.focus + " " + c.lpr + " " + c.hook + " " + c.tierLabel).toLowerCase().includes(q);
+    return tierOk && textOk;
+  });
+  document.getElementById("marketCount").textContent = `Показано: ${filtered.length} из ${COMPANIES.length}`;
+  grid.innerHTML = filtered.map(c => `
+    <article class="co-card">
+      <div class="co-top">
+        <div class="co-name">${c.name}</div>
+        <span class="co-tier ${c.tier}">${c.tierLabel}</span>
+      </div>
+      <div class="co-focus">${c.focus}</div>
+      <div class="co-meta">
+        <div><strong>ЛПР:</strong> ${c.lpr}</div>
+        <div><strong>Оффер:</strong> ${c.hook}</div>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.getElementById("tierFilters").addEventListener("click", (e) => {
+  const btn = e.target.closest(".pill");
+  if (!btn) return;
+  document.querySelectorAll("#tierFilters .pill").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  currentTier = btn.dataset.tier;
+  renderMarket();
+});
+
+document.getElementById("marketSearch").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  renderMarket();
+});
+
+// Render Checklist with localStorage
+const STORAGE_KEY = "triap_show_package_v1";
+let checkedSet = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  if (Array.isArray(saved)) checkedSet = new Set(saved);
+} catch (_) {}
+
+function saveChecklist() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...checkedSet])); } catch (_) {}
+}
+
+function renderChecklist() {
+  const grid = document.getElementById("checkGrid");
+  grid.innerHTML = PACKAGE_ITEMS.map(item => {
+    const done = checkedSet.has(item.id);
+    return `
+      <div class="check-item ${done ? "done" : ""}" data-id="${item.id}" role="checkbox" aria-checked="${done}" tabindex="0">
+        <div class="check-box">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="check-title">${item.title}</div>
+          <div class="check-desc">${item.desc}</div>
+          <div class="check-spec">${item.spec}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const pct = Math.round((checkedSet.size / PACKAGE_ITEMS.length) * 100);
+  document.getElementById("packPct").textContent = pct + "%";
+  document.getElementById("packFraction").textContent = `${checkedSet.size} из ${PACKAGE_ITEMS.length} готово`;
+  document.getElementById("packFill").style.width = pct + "%";
+}
+
+function toggleItem(el) {
+  const id = el.dataset.id;
+  if (checkedSet.has(id)) checkedSet.delete(id);
+  else checkedSet.add(id);
+  saveChecklist();
+  renderChecklist();
+}
+
+document.getElementById("checkGrid").addEventListener("click", (e) => {
+  const item = e.target.closest(".check-item");
+  if (item) toggleItem(item);
+});
+document.getElementById("checkGrid").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") {
+    const item = e.target.closest(".check-item");
+    if (item) { e.preventDefault(); toggleItem(item); }
+  }
+});
+
+// Pitch tabs & copy
+let activePitch = "prod";
+function renderPitch() {
+  const p = PITCHES[activePitch];
+  document.getElementById("pitchWho").textContent = p.who;
+  document.getElementById("pitchText").textContent = p.text;
+  const btn = document.getElementById("copyPitchBtn");
+  btn.textContent = "Скопировать текст";
+  btn.classList.remove("copied");
+}
+
+document.getElementById("pitchTabs").addEventListener("click", (e) => {
+  const tab = e.target.closest(".pitch-tab");
+  if (!tab) return;
+  document.querySelectorAll(".pitch-tab").forEach(t => t.classList.remove("active"));
+  tab.classList.add("active");
+  activePitch = tab.dataset.pitch;
+  renderPitch();
+});
+
+document.getElementById("copyPitchBtn").addEventListener("click", async () => {
+  const text = PITCHES[activePitch].text;
+  const btn = document.getElementById("copyPitchBtn");
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.textContent = "Скопировано";
+    btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = "Скопировать текст"; btn.classList.remove("copied"); }, 1800);
+  } catch (_) {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+    btn.textContent = "Скопировано";
+    btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = "Скопировать текст"; btn.classList.remove("copied"); }, 1800);
+  }
+});
+
+// Reading progress & active nav
+window.addEventListener("scroll", () => {
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+  document.getElementById("progressBar").style.width = pct + "%";
+}, { passive: true });
+
+// Init
+renderMarket();
+renderChecklist();
+renderPitch();
+</script>
+</body>
+</html>
