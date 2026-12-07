@@ -745,6 +745,79 @@ body {
   display: block;
 }
 
+
+/* ── V4 GOSHA EDITS: GIF LAYOUTS & OVERLAPPING COLOR MOODBOARD ── */
+.st-right.st-right-v4 {
+  grid-template-rows: 1.12fr 0.88fr;
+  gap: 20px;
+}
+.st-right-v4 .fig-inset {
+  width: 78%;
+  justify-self: end;
+}
+.asym-2-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 18px;
+  min-height: 0;
+}
+.filmstrip-cam2-v4 {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.moodboard-color {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.mb-item {
+  position: absolute;
+  overflow: hidden;
+  background: #1B1A19;
+  margin: 0;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
+}
+.mb-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
+.mb-bg-living  { top: 0%;  right: 0%;  width: 46%; height: 45%; z-index: 1; box-shadow: none; }
+.mb-bg-apt     { top: 47%; left: 10%;  width: 52%; height: 47%; z-index: 1; box-shadow: none; }
+.mb-berries    { top: 0%;  left: 0%;   width: 57%; height: 43%; z-index: 3; }
+.mb-book       { top: 13%; right: 6%;  width: 34%; height: 32%; z-index: 4; }
+.mb-kid        { top: 53%; right: 0%;  width: 46%; height: 35%; z-index: 5; }
+.mb-eyes       { bottom: 0%; left: 0%; width: 35%; height: 31%; z-index: 6; }
+
+.slide-chapter-domovenok .full-bg img {
+  object-position: center 22%;
+}
+.slide-chapter-domovenok .chapter-vignette {
+  background: linear-gradient(180deg, rgba(14,13,13,0.34) 0%, rgba(14,13,13,0.12) 34%, rgba(14,13,13,0.88) 100%);
+}
+.slide-chapter-sync .full-bg img {
+  object-position: center 26%;
+}
+.slide-chapter-sync .chapter-vignette {
+  background: linear-gradient(180deg, rgba(14,13,13,0.32) 0%, rgba(14,13,13,0.10) 36%, rgba(14,13,13,0.88) 100%);
+}
+.mono-plate-story {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  align-self: center;
+  border: 1px solid var(--line-l);
+  background: #fff;
+}
+.mono-plate-story img {
+  object-fit: contain;
+}
+
 /* ── PRESENTATION MODE & LIGHTBOX ── */
 body.present-mode { overflow: hidden; background: #000; }
 body.present-mode .deck { padding: 0; gap: 0; height: 100vh; justify-content: center; }
@@ -854,12 +927,12 @@ body.present-mode .slide-shell.cur { display: block; }
             <p class="st-statement">Жили-были двое. Задумал он устроить ей сюрприз, да вот беда — она на удалёнке. Кто хоть раз пытался тайком пронести что-нибудь на собственную кухню, знает, как громко в эту секунду шуршит самый обыкновенный пакет с продуктами.</p>
             <p class="st-sub">Всем понятна эта ситуация. Когда мы уже знаем о сюрпризе, но не выдаём себя, боясь испортить момент. Обе истории хочется рассказать с улыбкой, позволяя зрителям узнать себя в этой сказке.</p>
           </div>
-          <div class="st-right">
+          <div class="st-right st-right-v4">
             <figure class="fig fig-tall-top">
-              <img src="assets/img/mood_kitchen.jpg" alt="Пара на домашней кухне" class="zoomable" data-cap="Живая интонация двоих на обычной кухне">
+              <img src="assets/img/gosha_mood_01.gif" alt="Пара тепло переглядывается за столом" class="zoomable" data-cap="Тёплый рекламный образ: пара приятно переглядывается и ест за столом">
             </figure>
             <figure class="fig fig-inset">
-              <img src="assets/img/mood_evening.jpg" alt="Уютный домашний вечер" class="zoomable" data-cap="Тёплый вечер дома, в котором легко узнать себя">
+              <img src="assets/img/gosha_mood_02.gif" alt="Уютный тёплый вечер дома" class="zoomable" data-cap="Тёплый сказочный свет и интонация домашнего вечера">
             </figure>
           </div>
         </div>
@@ -888,7 +961,7 @@ body.present-mode .slide-shell.cur { display: block; }
           <div class="filmstrip-3">
             <figure class="fig"><img src="assets/img/tale_room.jpg" alt="Тёплая комната со сказочным светом" class="zoomable" data-cap="Сказка на уровне света и фактуры комнаты"></figure>
             <figure class="fig"><img src="assets/img/tale_table.jpg" alt="Стол со скатертью и пирожными" class="zoomable" data-cap="Финальный стол со скатертью — немного как в сказке"></figure>
-            <figure class="fig"><img src="assets/img/tale_everyday.jpg" alt="Живописная повседневность" class="zoomable" data-cap="Живописная обыденность без перегиба"></figure>
+            <figure class="fig"><img src="assets/img/gosha_tale_carpet.gif" alt="Параллель реальности и сказки на коврике" class="zoomable" data-cap="Лёгкая параллель между реальностью и сказкой"></figure>
           </div>
         </div>
   </section>
@@ -906,12 +979,9 @@ body.present-mode .slide-shell.cur { display: block; }
             <p class="body-p">По характеру камера здесь спокойная, чуть любопытная. Движение подсказывает сама сцена, и камера мягко ведёт зрителя по истории вплоть до появления продукта. Возможно небольшое дыхание по кадру — ручная камера может хорошо подчеркнуть достоверность происходящего.</p>
             <p class="body-p muted-p">Внутрикадровый монтаж позволит плавно переводить внимание. Сначала поймаем взгляд девушки, а затем чуть довернём камеру, чтобы увидеть источник звука.</p>
           </div>
-          <div class="col-vis asym-3">
-            <figure class="fig fig-main"><img src="assets/img/cam1_gaze.jpg" alt="Крупный план любопытного взгляда" class="zoomable" data-cap="Сначала ловим взгляд девушки на крупном плане"></figure>
-            <div class="asym-bottom-2">
-              <figure class="fig"><img src="assets/img/cam1_door.jpg" alt="Наблюдение через дверной проём на кухню" class="zoomable" data-cap="Перевод внимания через проём на источник звука"></figure>
-              <figure class="fig"><img src="assets/img/cam1_depth.jpg" alt="Внутрикадровый монтаж: передний и задний план" class="zoomable" data-cap="Глубина кадра: действие разворачивается позади героя"></figure>
-            </div>
+          <div class="col-vis asym-2-stack">
+            <figure class="fig"><img src="assets/img/gosha_cam1_01.gif" alt="Движение камеры из-за комода на героя" class="zoomable" data-cap="Камера в движении мягко открывает новую информацию в кадре"></figure>
+            <figure class="fig"><img src="assets/img/gosha_cam1_02.gif" alt="Аккуратная сказочная панорама" class="zoomable" data-cap="Сказочная аккуратная панорама — плавный перевод внимания по комнате"></figure>
           </div>
         </div>
   </section>
@@ -932,10 +1002,9 @@ body.present-mode .slide-shell.cur { display: block; }
               <p class="lead-p">Во второй истории камера является продолжением героев. На звонок в дверь камера замирает вместе с парой, будто тоже прислушивается. Когда они разом встают, она поднимается вместе с ними. Хочется так точно поймать их движения и паузы, чтобы в какой-то момент стало ясно, что камера с ними заодно.</p>
             </div>
           </div>
-          <div class="filmstrip-cam2">
-            <figure class="fig"><img src="assets/img/cam2_masks.jpg" alt="Пара в синхронной мизансцене" class="zoomable" data-cap="Зеркальность и общий ритм пары"></figure>
-            <figure class="fig"><img src="assets/img/cam2_pink.jpg" alt="Вид сверху: синхронность на диване" class="zoomable" data-cap="Камера подхватывает общую пластику героев"></figure>
-            <figure class="fig"><img src="assets/img/cam2_top.jpg" alt="Геометрия движения сверху" class="zoomable" data-cap="Точная геометрия движения и монтажных склеек"></figure>
+          <div class="filmstrip-cam2-v4">
+            <figure class="fig"><img src="assets/img/gosha_cam2_01.gif" alt="Камера повторяет движение головы с эффектом баунс" class="zoomable" data-cap="Камера отыгрывает движение героини с зацикленным эффектом баунс"></figure>
+            <figure class="fig"><img src="assets/img/gosha_cam2_02.gif" alt="Камера подхватывает динамику героев" class="zoomable" data-cap="Точный подхват движения и ритма в пространстве комнаты"></figure>
           </div>
         </div>
   </section>
@@ -953,18 +1022,20 @@ body.present-mode .slide-shell.cur { display: block; }
             <p class="body-p">Изображение должно работать на историю. Из сказочного изображения мне хочется взять не солнечные лучи и пылинки, а смелость и открытые цвета. У нас обычная квартира, но ей не обязательно быть бежевой. Пусть в кадре будет несколько плотных цветов. Сам свет я бы оставил домашним, мягким, по-своему живописным. Так крупный план девушки может на секунду показаться кадром из сказки.</p>
             <p class="body-p muted-p">За столом ту же палитру подхватит уже еда. Брусника, янтарный мёд, тёплая корочка калиток. Если в комнате цвет появлялся отдельными пятнами, то здесь они впервые собираются вместе. Свет остаётся тем же, домашним. Просто ещё секунду назад это был обычный кухонный стол, а теперь на нём будто сама собой развернулась скатерть-самобранка.</p>
           </div>
-          <div class="col-vis grid-color-4">
-            <figure class="fig fig-col-hero"><img src="assets/img/col_kitchen.jpg" alt="Сочная цветная кухня" class="zoomable" data-cap="Обычная квартира не обязана быть бежевой — плотные цветовые акценты"></figure>
-            <figure class="fig"><img src="assets/img/col_living.jpg" alt="Плотный цвет в живой квартире" class="zoomable" data-cap="Смелость цвета в домашнем мягком свете"></figure>
-            <figure class="fig"><img src="assets/img/col_apt.jpg" alt="Тёплая гостиная с плотным терракотовым диваном" class="zoomable" data-cap="Домашний свет: тёплый и живописный"></figure>
-            <figure class="fig"><img src="assets/img/col_steam.jpg" alt="Золотой киношный свет на кухне" class="zoomable" data-cap="Тёплая фактура и свет за кухонным столом"></figure>
+          <div class="col-vis moodboard-color">
+            <figure class="mb-item mb-bg-living"><img src="assets/img/col_living.jpg" alt="Плотный цвет в живой квартире" class="zoomable" data-cap="Смелость и открытые цвета в обычной квартире"></figure>
+            <figure class="mb-item mb-bg-apt"><img src="assets/img/col_apt.jpg" alt="Тёплая гостиная с плотным терракотовым диваном" class="zoomable" data-cap="Домашний свет: тёплый, мягкий и живописный"></figure>
+            <figure class="mb-item mb-berries"><img src="assets/img/gosha_col_berries.jpg" alt="Топ-шот с ягодами и блинчиком" class="zoomable" data-cap="Палитра еды: тёплое дерево, ягоды, живой свет на кухне"></figure>
+            <figure class="mb-item mb-book"><img src="assets/img/gosha_col_book.gif" alt="Девочка с книгой в тёплом сказочном свете" class="zoomable" data-cap="Мягкий живописный свет и плотный цвет комнаты"></figure>
+            <figure class="mb-item mb-kid"><img src="assets/img/gosha_col_kid.gif" alt="Ребёнок берёт ягоды со стола в золотом свете" class="zoomable" data-cap="Тёплый контровой свет за кухонным столом"></figure>
+            <figure class="mb-item mb-eyes"><img src="assets/img/gosha_col_eyes.gif" alt="Крупный план глаз и свет на лице" class="zoomable" data-cap="Крупный план, который на секунду кажется кадром из сказки"></figure>
           </div>
         </div>
   </section>
 </div><div class="slide-shell" id="slide-story-1" data-chapter="История #1">
-  <section class="slide dark slide-chapter">
+  <section class="slide dark slide-chapter slide-chapter-domovenok">
 
-        <div class="full-bg"><img src="assets/img/div_s1.jpg" alt=""></div>
+        <div class="full-bg"><img src="assets/img/div_s1_domovenok.jpg" alt="Домовёнок — первый кадр опции с уборкой"></div>
         <div class="chapter-vignette"></div>
         
     <div class="s-meta">
@@ -1112,8 +1183,8 @@ body.present-mode .slide-shell.cur { display: block; }
             <p class="st-statement-sm">Мне кажется, в этой истории есть место для маленького ответного сюрприза. Девушка ведь краем глаза заметила, что парень что-то задумал. Пока он накрывает на стол, она вполне могла заказать их любимое пирожное. Чтобы к чаю уж точно было что-нибудь вкусное.</p>
             <p class="body-p muted-p">Это можно трактовать по-разному. Захотела порадовать его в ответ или проследила и взяла на себя инициативу заказать то, что он сам забывает или порой жадничает купить. Для меня в этом и есть обаяние сцены.</p>
           </div>
-          <figure class="fig mono-plate">
-            <img src="assets/img/prop_pie.jpg" alt="Домашний ягодный пирог к чаю" class="zoomable" data-cap="Деталь ответного сюрприза — любимое угощение к чаю">
+          <figure class="fig mono-plate mono-plate-story">
+            <img src="assets/img/prop_story_frame.jpg" alt="Девушка ставит пирожное на стол — ответный сюрприз" class="zoomable" data-cap="Ответный сюрприз героини — любимое пирожное к чаю">
           </figure>
         </div>
   </section>
@@ -1216,9 +1287,9 @@ body.present-mode .slide-shell.cur { display: block; }
         </div>
   </section>
 </div><div class="slide-shell" id="slide-story-2" data-chapter="История #2">
-  <section class="slide dark slide-chapter">
+  <section class="slide dark slide-chapter slide-chapter-sync">
 
-        <div class="full-bg"><img src="assets/img/div_s2.jpg" alt=""></div>
+        <div class="full-bg"><img src="assets/img/gosha_s2_sync.gif" alt="Синхронная пара с телефонами"></div>
         <div class="chapter-vignette"></div>
         
     <div class="s-meta">
