@@ -818,6 +818,396 @@ body {
   object-fit: contain;
 }
 
+
+/* ── V5 GOSHA EDITS: SAMOKAT BRAND PALETTE, COLOR SLIDES, HEROES MOODBOARD, CASTING & SOUND ── */
+:root {
+  --paper: #F7F5F0;
+  --paper-alt: #ECE9E1;
+  --sam-bg: #EB4862;
+  --sam-pat: #B72E46;
+  --sam-accent: #E62E58;
+  --sam-sticker: #FD3260;
+}
+
+body {
+  background: #1B1618;
+}
+.topbar {
+  background: rgba(24, 18, 20, 0.90);
+  border-bottom-color: rgba(255, 255, 255, 0.10);
+}
+.tb-nav a.active {
+  color: #fff;
+  border-bottom-color: var(--sam-sticker);
+}
+.tb-btn-pdf {
+  background: var(--sam-sticker);
+  color: #fff;
+  border-color: var(--sam-sticker);
+}
+.tb-btn-pdf:hover {
+  background: #ff4771;
+  border-color: #ff4771;
+}
+
+/* Light slides: Samokat raspberry headings & accents */
+.slide.light .h2-ed,
+.slide.light .h3-ed {
+  color: var(--sam-accent);
+}
+.slide.light .h2-quiet {
+  color: var(--sam-accent);
+}
+.slide.light .sb-big-num,
+.slide.light .sb-sm-num,
+.slide.light .sb-vo-lbl,
+.slide.light .dlg-row span {
+  color: var(--sam-accent);
+}
+.slide.light .s-sec {
+  color: #7D5B62;
+}
+.slide.light .fig {
+  border-radius: 10px;
+}
+.slide.light .sb-fig,
+.slide.light .sb-img-box,
+.slide.light .mono-plate-story {
+  border-radius: 6px;
+}
+
+/* Brand slides (replacing heavy black slides with Samokat signature raspberry + geometric motif) */
+.slide.brand {
+  background-color: var(--sam-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='xMidYMid slice'%3E%3Cpath d='M840 0h180v180c0 99.4-80.6 180-180 180V0z' fill='%23B72E46' opacity='0.58'/%3E%3Cpath d='M840 360c0-99.4 80.6-180 180-180v180H840z' fill='%23B72E46' opacity='0.34'/%3E%3Cpath d='M840 360h180v360H840z' fill='%23B72E46' opacity='0.44'/%3E%3Cpath d='M840 720h180c99.4 0 180 80.6 180 180s-80.6 180-180 180H840V720z' fill='%23B72E46' opacity='0.58'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+  color: #FFFFFF;
+}
+.slide.brand > * {
+  position: relative;
+  z-index: 2;
+}
+.slide.brand .s-meta {
+  color: rgba(255, 255, 255, 0.78);
+}
+.slide.brand .h2-ed,
+.slide.brand .h3-ed {
+  color: #FFFFFF;
+}
+.slide.brand .h2-quiet {
+  color: rgba(255, 255, 255, 0.84);
+}
+.slide.brand .lead-p,
+.slide.brand .st-statement,
+.slide.brand .st-statement-sm {
+  color: #FFFFFF;
+}
+.slide.brand .body-p,
+.slide.brand .st-sub {
+  color: rgba(255, 255, 255, 0.93);
+}
+.slide.brand .muted-p {
+  color: rgba(255, 255, 255, 0.86);
+  opacity: 1;
+}
+.slide.brand .fig,
+.slide.brand .mb-item {
+  border-radius: 16px;
+  background: rgba(120, 20, 38, 0.35);
+  box-shadow: 0 18px 44px rgba(96, 14, 30, 0.32);
+}
+.slide.brand .mb-bg-living,
+.slide.brand .mb-bg-apt {
+  box-shadow: 0 10px 28px rgba(96, 14, 30, 0.22);
+}
+
+/* Slide 01: Vibrant Brand Cover with Tilted Samokat Sticker & Joyful Kitchen Photo */
+.slide.slide-cover-v5 {
+  padding: 0;
+  background-color: var(--sam-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='xMidYMid slice'%3E%3Ccircle cx='980' cy='180' r='290' fill='%23B72E46' opacity='0.52'/%3E%3Cpath d='M690 470h290v290H690z' fill='%23B72E46' opacity='0.36'/%3E%3Ccircle cx='980' cy='920' r='260' fill='%23B72E46' opacity='0.52'/%3E%3C/svg%3E");
+  background-size: cover;
+  color: #FFFFFF;
+}
+.cover-v5-grid {
+  position: relative;
+  z-index: 4;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  gap: 52px;
+  padding: 64px 80px 68px 88px;
+  height: 100%;
+  min-height: 0;
+}
+.cover-v5-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+.cover-v5-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.cover-v5-center {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: auto 0;
+  padding: 20px 0;
+}
+.cover-v5-kicker {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 22px;
+}
+.cover-v5-title-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 58px;
+}
+.cover-v5-h1 {
+  font-size: 118px;
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.036em;
+  color: #FFFFFF;
+}
+.cover-v5-sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  background: #FFFFFF;
+  padding: 16px 34px;
+  border-radius: 999px;
+  transform: rotate(-5.5deg);
+  box-shadow: 0 18px 42px rgba(102, 16, 34, 0.34);
+}
+.cover-v5-sticker img {
+  height: 46px;
+  width: auto;
+  display: block;
+}
+.cover-v5-foot {
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  padding-top: 24px;
+}
+.cover-v5-dir {
+  font-size: 28px;
+  font-weight: 500;
+  color: #FFFFFF;
+  margin-bottom: 6px;
+}
+.cover-v5-sub {
+  font-size: 21px;
+  color: rgba(255, 255, 255, 0.86);
+}
+.cover-v5-right {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+.cover-v5-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 28px 72px rgba(88, 12, 28, 0.42);
+  background: #C93550;
+}
+.cover-v5-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+.cover-v5-float-sticker {
+  position: absolute;
+  left: -44px;
+  bottom: 44px;
+  width: 248px;
+  filter: drop-shadow(0 16px 32px rgba(74, 10, 24, 0.42));
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+
+/* Slide 02 Brand Mood: larger white headline matching Gosha's reference image13.png */
+.slide.brand .mood-h2-v5 {
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.028em;
+  color: #FFFFFF;
+  margin-bottom: 30px;
+}
+.slide.brand .st-statement-v5 {
+  font-size: 35px;
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+  margin-bottom: 26px;
+}
+.slide.brand .st-sub-v5 {
+  font-size: 24px;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.90);
+}
+
+/* Chapter dividers (07 & 16): Samokat raspberry pill kicker */
+.slide-chapter .chapter-kicker {
+  display: inline-block;
+  background: var(--sam-sticker);
+  color: #FFFFFF;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+/* Slide 21: Heroes Moodboard (Point 9: bright Samokat faces & food scenes) */
+.heroes-v5-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 0.84fr 1.16fr;
+  gap: 56px;
+  align-items: center;
+}
+.heroes-v5-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.heroes-v5-h2 {
+  font-size: 86px;
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.032em;
+  color: #FFFFFF;
+  margin-bottom: 28px;
+}
+.heroes-v5-lead {
+  font-size: 29px;
+  line-height: 1.44;
+  color: rgba(255, 255, 255, 0.94);
+}
+.heroes-moodboard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.hm-01 { top: 0%;   left: 0%;   width: 39%; height: 53%; z-index: 3; }
+.hm-02 { top: 0%;   right: 0%;  width: 57%; height: 47%; z-index: 2; }
+.hm-03 { top: 38%;  left: 22%;  width: 33%; height: 29%; z-index: 5; }
+.hm-04 { bottom: 0%; left: 0%;  width: 37%; height: 42%; z-index: 4; }
+.hm-05 { bottom: 0%; right: 0%; width: 57%; height: 47%; z-index: 3; }
+.heroes-moodboard .mb-item img {
+  object-position: center 22%;
+}
+.heroes-moodboard .hm-05 img {
+  object-position: 62% 16%;
+}
+
+/* Slide 22: Domovenok 4-photo casting mosaic (Point 10) */
+.cast-dom-mosaic {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 1.12fr 0.88fr;
+  gap: 14px;
+}
+.cast-dom-top {
+  min-height: 0;
+}
+.cast-dom-top img {
+  object-position: center 24%;
+}
+.cast-dom-bot {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  min-height: 0;
+}
+.cast-dom-bot img {
+  object-position: center 18%;
+}
+
+/* Slide 23: Sound / Music (Point 11: 2 animated GIFs + clickable Vimeo reference link) */
+.sound-v5-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 56px;
+  align-items: center;
+}
+.sound-v5-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.sound-ref-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+  margin-top: 26px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--sam-accent);
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(96, 14, 30, 0.28);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.sound-ref-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(96, 14, 30, 0.36);
+}
+.sound-v5-gifs {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Slide 25: Brand Thanks slide with white CULT & Samokat logos */
+.slide.brand .fin-meta,
+.slide.brand .fin-role {
+  color: rgba(255, 255, 255, 0.78);
+}
+.slide.brand .fin-thanks,
+.slide.brand .fin-name {
+  color: #FFFFFF;
+}
+.slide.brand .fin-brand {
+  border-top-color: rgba(255, 255, 255, 0.28);
+}
+.fin-cult-white {
+  height: 118px;
+  width: auto;
+  display: block;
+}
+
 /* ── PRESENTATION MODE & LIGHTBOX ── */
 body.present-mode { overflow: hidden; background: #000; }
 body.present-mode .deck { padding: 0; gap: 0; height: 100vh; justify-content: center; }
@@ -891,30 +1281,38 @@ body.present-mode .slide-shell.cur { display: block; }
 
   <main class="deck">
     <div class="slide-shell" id="slide-cover" data-chapter="Обложка">
-  <section class="slide dark slide-cover">
-
-        <div class="full-bg"><img src="assets/img/cover_cinema.jpg" alt="Пара за тёплым домашним столом"></div>
-        <div class="cover-vignette"></div>
-        <div class="cover-inner">
-          <div class="cover-top">
-            <div class="brand-pair">
-              <img src="assets/img/samokat_white.png" alt="Самокат" class="logo-sam">
-              <span class="brand-x">×</span>
-              <img src="assets/img/cult_pink.png" alt="CULT" class="logo-cult">
+  <section class="slide brand slide-cover-v5">
+        <div class="cover-v5-grid">
+          <div class="cover-v5-left">
+            <div class="cover-v5-top">
+              <div class="brand-pair">
+                <img src="assets/img/cult_white.png" alt="CULT" class="logo-cult">
+              </div>
+              <div class="cover-tag">Гендерные праздники · 2026</div>
             </div>
-            <div class="cover-tag">Гендерные праздники · 2026</div>
+            <div class="cover-v5-center">
+              <div class="cover-v5-kicker">Режиссёрский тритмент · 15"</div>
+              <div class="cover-v5-title-wrap">
+                <h1 class="cover-v5-h1">Любо-выгодно</h1>
+                <div class="cover-v5-sticker">
+                  <img src="assets/img/samokat_pink.png" alt="Самокат">
+                </div>
+              </div>
+            </div>
+            <div class="cover-v5-foot">
+              <div class="cover-v5-dir">Гоша Евдокимов</div>
+              <div class="cover-v5-sub">Две тёплые домашние истории о сюрпризах для Самоката</div>
+            </div>
           </div>
-          <div class="cover-bottom">
-            <h1 class="cover-h1">Любо-выгодно</h1>
-            <div class="cover-credit">
-              <div>Режиссёрский тритмент Гоши Евдокимова</div>
-              <div class="cover-credit-sub">Две тёплые домашние истории о сюрпризах · Ролики 15" для Самоката</div>
+          <div class="cover-v5-right">
+            <div class="cover-v5-photo">
+              <img src="assets/img/cover_samokat_v5.jpg" alt="Живая радостная эмоция на кухне">
             </div>
           </div>
         </div>
   </section>
 </div><div class="slide-shell" id="slide-mood" data-chapter="Подход">
-  <section class="slide light">
+  <section class="slide brand">
 
         
     <div class="s-meta">
@@ -923,9 +1321,9 @@ body.present-mode .slide-shell.cur { display: block; }
     </div>
         <div class="st-wrap">
           <div class="st-left">
-            <h2 class="h2-quiet">Настроение и тональность</h2>
-            <p class="st-statement">Жили-были двое. Задумал он устроить ей сюрприз, да вот беда — она на удалёнке. Кто хоть раз пытался тайком пронести что-нибудь на собственную кухню, знает, как громко в эту секунду шуршит самый обыкновенный пакет с продуктами.</p>
-            <p class="st-sub">Всем понятна эта ситуация. Когда мы уже знаем о сюрпризе, но не выдаём себя, боясь испортить момент. Обе истории хочется рассказать с улыбкой, позволяя зрителям узнать себя в этой сказке.</p>
+            <h2 class="mood-h2-v5">Настроение<br>и тональность</h2>
+            <p class="st-statement-v5">Жили-были двое. Задумал он устроить ей сюрприз, да вот беда — она на удалёнке. Кто хоть раз пытался тайком пронести что-нибудь на собственную кухню, знает, как громко в эту секунду шуршит самый обыкновенный пакет с продуктами.</p>
+            <p class="st-sub-v5">Всем понятна эта ситуация. Когда мы уже знаем о сюрпризе, но не выдаём себя, боясь испортить момент. Обе истории хочется рассказать с улыбкой, позволяя зрителям узнать себя в этой сказке.</p>
           </div>
           <div class="st-right st-right-v4">
             <figure class="fig fig-tall-top">
@@ -986,7 +1384,7 @@ body.present-mode .slide-shell.cur { display: block; }
         </div>
   </section>
 </div><div class="slide-shell" id="slide-camera-2" data-chapter="Камера и цвет">
-  <section class="slide dark">
+  <section class="slide brand">
 
         
     <div class="s-meta">
@@ -1009,7 +1407,7 @@ body.present-mode .slide-shell.cur { display: block; }
         </div>
   </section>
 </div><div class="slide-shell" id="slide-color" data-chapter="Камера и цвет">
-  <section class="slide dark">
+  <section class="slide brand">
 
         
     <div class="s-meta">
@@ -1414,18 +1812,24 @@ body.present-mode .slide-shell.cur { display: block; }
         </div>
   </section>
 </div><div class="slide-shell" id="slide-heroes" data-chapter="Герои и мир">
-  <section class="slide dark slide-chapter">
+  <section class="slide brand">
 
-        <div class="full-bg"><img src="assets/img/hero_couple.jpg" alt="Живая пара смеётся за ужином"></div>
-        <div class="chapter-vignette"></div>
-        
     <div class="s-meta">
       <span class="s-sec">04 · Кастинг и работа с парой</span>
       <span class="s-num">21 / 25</span>
     </div>
-        <div class="chapter-inner">
-          <h2 class="chapter-h2">Герои</h2>
-          <p class="chapter-lead">Всегда интересно наблюдать за парами. Как они дополняют друг друга, заканчивают действия или даже предложения друг за друга. Хочется почувствовать эту близость в обеих историях, поэтому уже на коллбэке будем пробовать ребят в парах.</p>
+        <div class="heroes-v5-grid">
+          <div class="heroes-v5-copy">
+            <h2 class="heroes-v5-h2">Герои</h2>
+            <p class="heroes-v5-lead">Всегда интересно наблюдать за парами. Как они дополняют друг друга, заканчивают действия или даже предложения друг за друга. Хочется почувствовать эту близость в обеих историях, поэтому уже на коллбэке будем пробовать ребят в парах.</p>
+          </div>
+          <div class="heroes-moodboard">
+            <figure class="mb-item hm-01"><img src="assets/img/hero_mb_01.jpg" alt="Живое утро с круассанами и соком" class="zoomable" data-cap="Лёгкая, живая интонация Самоката и естественные эмоции с едой"></figure>
+            <figure class="mb-item hm-02"><img src="assets/img/hero_mb_02.jpg" alt="Улыбающаяся пара дома" class="zoomable" data-cap="Химия и игривая синхронность живой пары"></figure>
+            <figure class="mb-item hm-03"><img src="assets/img/hero_mb_03.jpg" alt="Тёплая искренняя улыбка героини" class="zoomable" data-cap="Настоящее лицо и мягкая живая улыбка без наигрыша"></figure>
+            <figure class="mb-item hm-04"><img src="assets/img/hero_mb_04.jpg" alt="Естественный портрет героя" class="zoomable" data-cap="Обаятельный, узнаваемый типаж без глянцевой дистанции"></figure>
+            <figure class="mb-item hm-05"><img src="assets/img/hero_mb_05.jpg" alt="Тёплая семейная сцена за завтраком" class="zoomable" data-cap="Приятные домашние ситуации с едой на обычной кухне"></figure>
+          </div>
         </div>
   </section>
 </div><div class="slide-shell" id="slide-casting" data-chapter="Герои и мир">
@@ -1442,9 +1846,13 @@ body.present-mode .slide-shell.cur { display: block; }
               <h3 class="h3-ed">Домовёнок</h3>
               <p class="body-p">Для «Домовёнка» ищем девушку с большими выразительными глазами и густой, чуть лохматой копной волос. Цвет здесь вторичен.</p>
             </div>
-            <div class="cast-pair">
-              <figure class="fig"><img src="assets/img/cast_curly1.jpg" alt="Выразительные глаза и густая копна кудрей" class="zoomable" data-cap="Домовёнок: большие выразительные глаза и живая копна кудрей"></figure>
-              <figure class="fig"><img src="assets/img/cast_curly2.jpg" alt="Естественная кудрявая мимика" class="zoomable" data-cap="Домовёнок: озорной живой взгляд, цвет волос вторичен"></figure>
+            <div class="cast-dom-mosaic">
+              <figure class="fig cast-dom-top"><img src="assets/img/cast_dom_hero.jpg" alt="Крупный план улыбающейся кудрявой девушки" class="zoomable" data-cap="Домовёнок: живая улыбка и пышная копна кудрей крупным планом (vimeo.com/379116669)"></figure>
+              <div class="cast-dom-bot">
+                <figure class="fig"><img src="assets/img/cast_dom_red.jpg" alt="Рыжая девушка с пышными кудрями на удалёнке" class="zoomable" data-cap="Рыжая копна кудрей — естественный образ на удалёнке"></figure>
+                <figure class="fig"><img src="assets/img/cast_curly2.jpg" alt="Естественная кудрявая мимика" class="zoomable" data-cap="Озорная живая мимика, цвет волос вторичен"></figure>
+                <figure class="fig"><img src="assets/img/cast_dom_eyes.jpg" alt="Выразительные глаза и мягкие локоны" class="zoomable" data-cap="Большие выразительные глаза и естественный свет на кухне"></figure>
+              </div>
             </div>
           </div>
           <div class="cast-half cast-half-r">
@@ -1461,22 +1869,23 @@ body.present-mode .slide-shell.cur { display: block; }
         </div>
   </section>
 </div><div class="slide-shell" id="slide-sound" data-chapter="Герои и мир">
-  <section class="slide dark">
+  <section class="slide brand">
 
-        
     <div class="s-meta">
       <span class="s-sec">05 · Звук и музыка</span>
       <span class="s-num">23 / 25</span>
     </div>
-        <div class="mono-split mono-split-dark">
-          <div class="mono-text">
+        <div class="sound-v5-grid">
+          <div class="sound-v5-copy">
             <h2 class="h2-ed">Музыка / звук</h2>
             <p class="st-statement-sm">По музыке я бы остался в современном звучании: лёгкая электроника с сухим, пружинистым битом. А от фольклора взял бы всего один звук. Например, короткий щипок гуслей (или другого инструмента из сказочной вселенной) или звонкий аккорд в тот момент, когда девушка-домовёнок поднимает глаза.</p>
             <p class="body-p muted-p">Этот звук легко встроится в мелодию, а главное — обозначит появление бренда и сделает аккуратный линк с вашей фольклорной эстетикой.</p>
+            <a class="sound-ref-link" href="https://vimeo.com/796214413" target="_blank" rel="noopener">Референс настроения → vimeo.com/796214413</a>
           </div>
-          <figure class="fig mono-plate-cinema">
-            <img src="assets/img/snd_mood.jpg" alt="Момент тишины и тонкого взгляда" class="zoomable" data-cap="Один точный фольклорный акцент в момент, когда героиня поднимает глаза">
-          </figure>
+          <div class="sound-v5-gifs">
+            <figure class="fig"><img src="assets/img/gosha_snd_01.gif" alt="Тёплый пружинистый ритм в наушниках" class="zoomable" data-cap="Яркое современное звучание с живым пружинистым битом (vimeo.com/796214413)"></figure>
+            <figure class="fig"><img src="assets/img/gosha_snd_02.gif" alt="Парень в наушниках ловит ритм" class="zoomable" data-cap="Лёгкое тёплое настроение и ритм в наушниках (vimeo.com/444171917)"></figure>
+          </div>
         </div>
   </section>
 </div><div class="slide-shell" id="slide-product" data-chapter="Герои и мир">
@@ -1494,16 +1903,16 @@ body.present-mode .slide-shell.cur { display: block; }
             <p class="body-p muted-p">На кухне оно смотрится вполне обыденно, но в пэкшоте ненавязчиво подхватывает орнамент Самоката. Вот вам и скатерть-самобранка.</p>
           </div>
           <div class="col-vis asym-3">
-            <figure class="fig fig-main"><img src="assets/img/food_oven.jpg" alt="Ягодный пирог прямо из духовки" class="zoomable" data-cap="Живое домашнее угощение — сказка в обыденности"></figure>
+            <figure class="fig fig-main"><img src="assets/img/gosha_prod_berries.jpg" alt="Сочный топ-шот с черникой, малиной и блинчиком" class="zoomable" data-cap="Топ-шот с ягодами: тёплый свет, сочный цвет и детали стола (vimeo.com/515817125)"></figure>
             <div class="asym-bottom-2">
-              <figure class="fig"><img src="assets/img/food_honey.jpg" alt="Янтарный мёд на просвет" class="zoomable" data-cap="Янтарный мёд и тёплая фактура домашнего стола"></figure>
-              <figure class="fig"><img src="assets/img/food_table.jpg" alt="Тёплый предметный натюрморт" class="zoomable" data-cap="Скатерть-самобранка в деталях: цвет, посуда, текстиль"></figure>
+              <figure class="fig"><img src="assets/img/gosha_prod_pie.jpg" alt="Сочный ягодный пирог в разрезе" class="zoomable" data-cap="Рубиновая начинка и тёплая корочка — живой сок в кадре"></figure>
+              <figure class="fig"><img src="assets/img/gosha_prod_rasp.jpg" alt="Свежая малина и голубика крупным планом" class="zoomable" data-cap="Спелые ягоды и плотный цвет без серости"></figure>
             </div>
           </div>
         </div>
   </section>
 </div><div class="slide-shell" id="slide-thanks" data-chapter="Финал">
-  <section class="slide dark">
+  <section class="slide brand">
 
         <div class="fin-wrap">
           <div class="fin-top">
@@ -1518,7 +1927,7 @@ body.present-mode .slide-shell.cur { display: block; }
             </div>
           </div>
           <div class="fin-brand">
-            <img src="assets/img/cult_pink_giant.png" alt="CULT" class="fin-cult-logo">
+            <img src="assets/img/cult_white.png" alt="CULT" class="fin-cult-white">
           </div>
         </div>
   </section>
