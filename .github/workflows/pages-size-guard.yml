@@ -1,0 +1,78 @@
+name: Pages Size Guard
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-head-size:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check HEAD tree size via GitHub Trees API
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          WARN_MB: "750"
+          FAIL_MB: "900"
+        run: |
+          python3 - << 'PY'
+          import json, os, sys, urllib.request
+          from collections import defaultdict
+
+          repo = os.environ["REPO"]
+          sha = os.environ["SHA"]
+          token = os.environ["GH_TOKEN"]
+          warn_mb = float(os.environ["WARN_MB"])
+          fail_mb = float(os.environ["FAIL_MB"])
+
+          url = f"https://api.github.com/repos/{repo}/git/trees/{sha}?recursive=1"
+          req = urllib.request.Request(url, headers={
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "cult-p-pages-size-guard",
+          })
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              data = json.loads(resp.read().decode("utf-8"))
+
+          if data.get("truncated"):
+              print("::warning::GitHub Trees API response truncated; size estimate is a lower bound.")
+
+          by_dir = defaultdict(int)
+          total_bytes = 0
+          for item in data.get("tree", []):
+              if item.get("type") != "blob":
+                  continue
+              p = item["path"]
+              if p.startswith(".github/"):
+                  continue
+              sz = int(item.get("size", 0))
+              total_bytes += sz
+              top = p.split("/", 1)[0] if "/" in p else "<ROOT>"
+              by_dir[top] += sz
+
+          total_mb = total_bytes / (1024 * 1024)
+          print(f"HEAD published tree size: {total_mb:.2f} MB ({total_bytes:,} bytes)")
+          print("Top 10 directories:")
+          for name, sz in sorted(by_dir.items(), key=lambda x: -x[1])[:10]:
+              print(f"  {sz / (1024 * 1024):7.2f} MB  {name}")
+
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as fh:
+                  fh.write(f"### GitHub Pages HEAD Size Guard\n\n")
+                  fh.write(f"- **Total HEAD (excl. `.github/`):** `{total_mb:.2f} MB` (warn `>{warn_mb:g} MB`, fail `>{fail_mb:g} MB`, Pages limit `1024 MB`)\n\n")
+                  fh.write("| Directory | Size (MB) |\n|---|---:|\n")
+                  for name, sz in sorted(by_dir.items(), key=lambda x: -x[1])[:10]:
+                      fh.write(f"| `{name}` | {sz / (1024 * 1024):.2f} |\n")
+
+          if total_mb > fail_mb:
+              print(f"::error::HEAD size {total_mb:.2f} MB exceeds {fail_mb:g} MB safety ceiling (GitHub Pages limit is 1024 MB).")
+              sys.exit(1)
+          if total_mb > warn_mb:
+              print(f"::warning::HEAD size {total_mb:.2f} MB exceeds {warn_mb:g} MB warning threshold (GitHub Pages limit is 1024 MB).")
+          PY
