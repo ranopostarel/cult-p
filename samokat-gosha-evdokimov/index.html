@@ -1255,6 +1255,114 @@ body.present-mode .slide-shell.cur { display: block; }
   }
   .slide-shell:last-child { page-break-after: auto; break-after: auto; }
   .slide { transform: none !important; }
+  .cover-v7-video { display: none !important; }
+}
+
+/* ── V7 COVER: GOSHA EDITORIAL WIDE FRAME (HD VIDEO WEB + TIFF STILL PDF) ── */
+.slide.slide-cover-v7 {
+  padding: 0;
+  background-color: var(--sam-bg);
+  background-image: none;
+  color: #FFFFFF;
+  position: relative;
+}
+.cover-v7-media {
+  position: absolute;
+  top: 68px;
+  right: 68px;
+  bottom: 68px;
+  left: 486px;
+  overflow: hidden;
+  background: #241214;
+  box-shadow: 0 28px 72px rgba(72, 10, 22, 0.34);
+  z-index: 2;
+}
+.cover-v7-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(90deg, rgba(18, 8, 10, 0.36) 0%, rgba(18, 8, 10, 0.14) 24%, rgba(18, 8, 10, 0) 50%),
+    linear-gradient(0deg, rgba(18, 8, 10, 0.38) 0%, rgba(18, 8, 10, 0) 24%);
+}
+.cover-v7-still,
+.cover-v7-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cover-v7-still { z-index: 0; }
+.cover-v7-video { z-index: 1; }
+.cover-v7-tag-top {
+  position: absolute;
+  top: 25px;
+  right: 68px;
+  z-index: 5;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+}
+.cover-v7-ui {
+  position: relative;
+  z-index: 4;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 68px 88px 88px;
+  height: 100%;
+  min-height: 0;
+  pointer-events: none;
+}
+.cover-v7-top {
+  display: flex;
+  align-items: center;
+}
+.cover-v7-center {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: auto 0;
+  padding: 20px 0 10px;
+}
+.cover-v7-kicker {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 20px;
+  text-shadow: 0 2px 14px rgba(24, 6, 10, 0.22);
+}
+.cover-v7-h1 {
+  font-size: 118px;
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.036em;
+  color: #FFFFFF;
+  text-shadow: 0 4px 28px rgba(20, 6, 10, 0.30);
+}
+.cover-v7-foot {
+  padding-top: 12px;
+}
+.cover-v7-dir {
+  font-size: 28px;
+  font-weight: 500;
+  color: #FFFFFF;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 14px rgba(20, 6, 10, 0.28);
+}
+.cover-v7-sub {
+  font-size: 21px;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 16px rgba(20, 6, 10, 0.40);
 }
 </style>
 </head>
@@ -1281,33 +1389,32 @@ body.present-mode .slide-shell.cur { display: block; }
 
   <main class="deck">
     <div class="slide-shell" id="slide-cover" data-chapter="Обложка">
-  <section class="slide brand slide-cover-v5">
-        <div class="cover-v5-grid">
-          <div class="cover-v5-left">
-            <div class="cover-v5-top">
-              <div class="brand-pair">
-                <img src="assets/img/cult_white.png" alt="CULT" class="logo-cult">
-              </div>
-              <div class="cover-tag">Гендерные праздники · 2026</div>
-            </div>
-            <div class="cover-v5-center">
-              <div class="cover-v5-kicker">Режиссёрский тритмент · 15"</div>
-              <div class="cover-v5-title-wrap">
-                <h1 class="cover-v5-h1">Любо-выгодно</h1>
-                <div class="cover-v5-sticker">
-                  <img src="assets/img/samokat_pink.png" alt="Самокат">
-                </div>
-              </div>
-            </div>
-            <div class="cover-v5-foot">
-              <div class="cover-v5-dir">Гоша Евдокимов</div>
-              <div class="cover-v5-sub">Две тёплые домашние истории о сюрпризах для Самоката</div>
+  <section class="slide slide-cover-v7">
+        <div class="cover-v7-tag-top">Гендерные праздники · 2026</div>
+        <div class="cover-v7-media">
+          <img class="cover-v7-still" src="assets/img/cover_marley_v7.jpg" alt="Тёплая встреча за столом — настроение тритмента">
+          <video class="cover-v7-video" autoplay loop muted playsinline preload="auto" poster="assets/img/cover_marley_v7.jpg">
+            <source src="assets/img/cover_marley_v7.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="cover-v7-ui">
+          <div class="cover-v7-top">
+            <div class="brand-pair">
+              <img src="assets/img/cult_white.png" alt="CULT" class="logo-cult">
             </div>
           </div>
-          <div class="cover-v5-right">
-            <div class="cover-v5-photo">
-              <img src="assets/img/cover_samokat_v5.jpg" alt="Живая радостная эмоция на кухне">
+          <div class="cover-v7-center">
+            <div class="cover-v7-kicker">Режиссёрский тритмент · 15"</div>
+            <div class="cover-v5-title-wrap">
+              <h1 class="cover-v7-h1">Любо-выгодно</h1>
+              <div class="cover-v5-sticker">
+                <img src="assets/img/samokat_pink.png" alt="Самокат">
+              </div>
             </div>
+          </div>
+          <div class="cover-v7-foot">
+            <div class="cover-v7-dir">Гоша Евдокимов</div>
+            <div class="cover-v7-sub">Две тёплые домашние истории о сюрпризах для Самоката</div>
           </div>
         </div>
   </section>
