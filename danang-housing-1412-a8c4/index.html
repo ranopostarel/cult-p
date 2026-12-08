@@ -288,14 +288,78 @@
     font-weight: 500;
     cursor: pointer;
   }
-  .lp-foot {
+  .lp-empty {
     padding: 10px 12px;
+    border-radius: var(--r-ctl);
+    background: var(--fill);
+    font-size: 12.5px;
+    color: var(--tx2);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .lp-empty[hidden] { display: none !important; }
+  .lp-empty-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    border: 0;
+    background: none;
+    color: var(--ac);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0 2px;
+  }
+  .list-empty {
+    margin: 20px 0;
+    padding: 24px 18px;
+    border-radius: var(--r-panel);
+    background: var(--sf);
+    border: 1px solid var(--line);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .list-empty[hidden] { display: none !important; }
+  .list-empty-t { font-size: 15px; font-weight: 600; color: var(--tx); }
+  .list-empty-s { font-size: 13px; color: var(--mut); }
+  .list-empty-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--tx);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .lp-foot {
+    padding: 9px 12px;
     border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--mut);
+  }
+  .lp-foot-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
+  }
+  .lp-fx {
     font-size: 12px;
-    color: var(--mut);
+    color: var(--tx2);
+    font-variant-numeric: tabular-nums;
   }
   .lp-foot-link {
     border: 0;
@@ -1111,6 +1175,8 @@
     .rmore { min-height: 40px; padding: 0 10px; }
     .ms-btn { min-height: 40px; }
     .lp-foot-link { min-height: 40px; }
+    .lp-empty-btn { min-height: 40px; }
+    .list-empty-btn { min-height: 44px; }
     .rp {
       position: fixed;
       inset: 0;
@@ -1260,9 +1326,13 @@
         </div>
       </div>
 
-      <input class="lp-search" id="searchInput" type="search" placeholder="Район, улица, агент…" aria-label="Поиск по каталогу">
+      <input class="lp-search" id="searchInput" type="search" placeholder="Airbnb, Booking, район, агент…" aria-label="Поиск по каталогу">
 
       <div class="lp-meta" id="lpMeta">54 активных · 17 риэлторов в WA</div>
+      <div class="lp-empty" id="lpEmpty" hidden role="status">
+        <span>Ничего не найдено по текущим фильтрам</span>
+        <button class="lp-empty-btn" type="button" data-reset-filters>Сбросить фильтры</button>
+      </div>
 
       <div>
         <div class="lp-sec-head">
@@ -1291,6 +1361,15 @@
         </div>
       </div>
 
+      <div>
+        <div class="lp-sec-head">
+          <span class="lp-sec-title">Площадка</span>
+        </div>
+        <div class="chips" id="platformChips" role="group" aria-label="Площадка">
+          <button class="chip" type="button" data-platform="telegram">Telegram <span class="cnum">20</span></button><button class="chip" type="button" data-platform="whatsapp">WhatsApp <span class="cnum">9</span></button><button class="chip" type="button" data-platform="airbnb">Airbnb <span class="cnum">8</span></button><button class="chip" type="button" data-platform="booking">Booking <span class="cnum">8</span></button><button class="chip" type="button" data-platform="facebook">Facebook <span class="cnum">3</span></button><button class="chip" type="button" data-platform="rentalfm">RentalFM <span class="cnum">3</span></button><button class="chip" type="button" data-platform="nhatot">Nhatot <span class="cnum">2</span></button><button class="chip" type="button" data-platform="agoda">Agoda <span class="cnum">1</span></button>
+        </div>
+      </div>
+
       <div id="realtorsChipBox">
         <div class="lp-sec-head">
           <span class="lp-sec-title">Риэлторы в работе</span>
@@ -1303,8 +1382,11 @@
       </div>
     </div>
     <div class="lp-foot">
-      <button class="lp-foot-link" type="button" id="resetBtn">Сбросить фильтры</button>
-      <span>60 в базе</span>
+      <div class="lp-foot-row">
+        <button class="lp-foot-link" type="button" id="resetBtn" data-reset-filters>Сбросить фильтры</button>
+        <span>60 в базе</span>
+      </div>
+      <div class="lp-fx" id="lpFxRate">Курс: 1 млн ₫ ≈ 3 330 ₽ · $38 (Rapira)</div>
     </div>
   </aside>
 
@@ -1322,6 +1404,12 @@
           <div class="mob-sub">Обновлено 08.12, 17:03 МСК · 10 к просмотру · 17 риэлторов</div>
         </div>
         <button class="mob-filter-btn" type="button" data-open-filters>Фильтры</button>
+      </div>
+
+      <div class="list-empty" id="listEmpty" hidden role="status">
+        <div class="list-empty-t">Ничего не найдено</div>
+        <div class="list-empty-s">Попробуйте изменить запрос или сбросить активные фильтры</div>
+        <button class="list-empty-btn" type="button" data-reset-filters>Сбросить фильтры</button>
       </div>
 
       <section class="lsec" id="listStage-view_ready" data-stage="view_ready"><div class="lsec-head"><h2><i class="dot" style="background:#16a34a"></i> Можно смотреть <span class="lsec-cnt" data-stage-cnt="view_ready">10</span></h2><p class="lsec-sub">Даты 14.12–14.01 и залог 0/50% подтверждены</p></div><div class="lgrid"><article class="lcard" data-slug="baliza-ths302" data-funnel="view_ready" data-note-card="baliza-ths302" data-note-title="#28 · BalizaHome · 35 Trường Hán Siêu (ths302)"><div class="lcard-thumb"><div class="lcard-track" data-card-track><div class="lcard-slide" data-card-lb="baliza-ths302" data-lb-idx="0"><img src="photos/baliza-ths302/01.jpg" alt="BalizaHome · 35 Trường Hán Siêu (ths302) — фото 1" loading="eager"></div><div class="lcard-slide" data-card-lb="baliza-ths302" data-lb-idx="1"><img src="photos/baliza-ths302/02.jpg" alt="BalizaHome · 35 Trường Hán Siêu (ths302) — фото 2" loading="lazy"></div><div class="lcard-slide" data-card-lb="baliza-ths302" data-lb-idx="2"><img src="photos/baliza-ths302/03.jpg" alt="BalizaHome · 35 Trường Hán Siêu (ths302) — фото 3" loading="lazy"></div><div class="lcard-slide" data-card-lb="baliza-ths302" data-lb-idx="3"><img src="photos/baliza-ths302/04.jpg" alt="BalizaHome · 35 Trường Hán Siêu (ths302) — фото 4" loading="lazy"></div><div class="lcard-slide" data-card-lb="baliza-ths302" data-lb-idx="4"><img src="photos/baliza-ths302/05.jpg" alt="BalizaHome · 35 Trường Hán Siêu (ths302) — фото 5" loading="lazy"></div><div class="lcard-slide" data-card-lb="baliza-ths302" data-lb-idx="5"><img src="photos/baliza-ths302/06.jpg" alt="BalizaHome · 35 Trường Hán Siêu (ths302) — фото 6" loading="lazy"></div><div class="lcard-slide" data-card-lb="baliza-ths302" data-lb-idx="6"><img src="photos/baliza-ths302/07.jpg" alt="BalizaHome · 35 Trường Hán Siêu (ths302) — фото 7" loading="lazy"></div><div class="lcard-slide" data-card-lb="baliza-ths302" data-lb-idx="7"><img src="photos/baliza-ths302/08.jpg" alt="BalizaHome · 35 Trường Hán Siêu (ths302) — фото 8" loading="lazy"></div><div class="lcard-slide" data-card-lb="baliza-ths302" data-lb-idx="8"><img src="photos/baliza-ths302/09.jpg" alt="BalizaHome · 35 Trường Hán Siêu (ths302) — фото 9" loading="lazy"></div><div class="lcard-slide" data-card-lb="baliza-ths302" data-lb-idx="9"><img src="photos/baliza-ths302/10.jpg" alt="BalizaHome · 35 Trường Hán Siêu (ths302) — фото 10" loading="lazy"></div></div><button class="lcard-nav lcard-nav-prev" type="button" data-card-prev aria-label="Предыдущее фото">‹</button><button class="lcard-nav lcard-nav-next" type="button" data-card-next aria-label="Следующее фото">›</button><span class="lcard-cnt" data-card-cnt>1 / 10</span></div><div class="lcard-head-row"><button class="lcard-star" type="button" data-star-slug="baliza-ths302" title="В избранное" aria-label="В избранное">☆</button><button class="lcard-meta-hit" type="button" data-open-slug="baliza-ths302" aria-label="Открыть #28 BalizaHome · 35 Trường Hán Siêu (ths302)"><span class="lcard-num">#28</span><span class="lcard-plat">BalizaHome</span></button></div><button class="lcard-hit" type="button" data-open-slug="baliza-ths302" aria-label="Открыть #28 BalizaHome · 35 Trường Hán Siêu (ths302)"><div class="lcard-body"><h3 class="lcard-title">BalizaHome · 35 Trường Hán Siêu (ths302)</h3><p class="lcard-addr">35 Trường Hán Siêu, Sơn Trà (рядом с рекой Хан и пляжем)</p><p class="lcard-fx">12,5 млн ₫ (41 600 ₽ · $475) · залог 0</p><div class="mtags"><span class="mtag">Стол уточняем</span><span class="mtag">Тихая Sơn Trà</span></div><p class="lcard-step"><span class="lcard-step-lbl">Сейчас:</span> Объединённый просмотр ПТ 11.12 в окне 11:00–16:00 с THT402 — ждём подтверждение точного времени. (08.12 15:00 МСК)</p></div></button><div class="lcard-note-preview" data-note-preview-slot></div><div class="lcard-foot"><a class="lcard-map" href="https://www.google.com/maps/search/?api=1&amp;query=16.077840,108.234260" target="_blank" rel="noopener noreferrer">Google Maps</a><a class="lcard-ext" href="https://airbnb.com.vn/h/ths302" target="_blank" rel="noopener noreferrer">BalizaHome ↗</a><span class="lcard-note" data-note-slot></span></div></article><article class="lcard" data-slug="baliza-tht42" data-funnel="view_ready" data-note-card="baliza-tht42" data-note-title="#29 · BalizaHome · Sơn Trà (tht42)"><div class="lcard-thumb"><div class="lcard-track" data-card-track><div class="lcard-slide" data-card-lb="baliza-tht42" data-lb-idx="0"><img src="photos/baliza-tht42/01.jpg" alt="BalizaHome · Sơn Trà (tht42) — фото 1" loading="eager"></div><div class="lcard-slide" data-card-lb="baliza-tht42" data-lb-idx="1"><img src="photos/baliza-tht42/02.jpg" alt="BalizaHome · Sơn Trà (tht42) — фото 2" loading="lazy"></div><div class="lcard-slide" data-card-lb="baliza-tht42" data-lb-idx="2"><img src="photos/baliza-tht42/03.jpg" alt="BalizaHome · Sơn Trà (tht42) — фото 3" loading="lazy"></div><div class="lcard-slide" data-card-lb="baliza-tht42" data-lb-idx="3"><img src="photos/baliza-tht42/04.jpg" alt="BalizaHome · Sơn Trà (tht42) — фото 4" loading="lazy"></div><div class="lcard-slide" data-card-lb="baliza-tht42" data-lb-idx="4"><img src="photos/baliza-tht42/05.jpg" alt="BalizaHome · Sơn Trà (tht42) — фото 5" loading="lazy"></div><div class="lcard-slide" data-card-lb="baliza-tht42" data-lb-idx="5"><img src="photos/baliza-tht42/06.jpg" alt="BalizaHome · Sơn Trà (tht42) — фото 6" loading="lazy"></div><div class="lcard-slide" data-card-lb="baliza-tht42" data-lb-idx="6"><img src="photos/baliza-tht42/07.jpg" alt="BalizaHome · Sơn Trà (tht42) — фото 7" loading="lazy"></div><div class="lcard-slide" data-card-lb="baliza-tht42" data-lb-idx="7"><img src="photos/baliza-tht42/08.jpg" alt="BalizaHome · Sơn Trà (tht42) — фото 8" loading="lazy"></div><div class="lcard-slide" data-card-lb="baliza-tht42" data-lb-idx="8"><img src="photos/baliza-tht42/09.jpg" alt="BalizaHome · Sơn Trà (tht42) — фото 9" loading="lazy"></div><div class="lcard-slide" data-card-lb="baliza-tht42" data-lb-idx="9"><img src="photos/baliza-tht42/10.jpg" alt="BalizaHome · Sơn Trà (tht42) — фото 10" loading="lazy"></div></div><button class="lcard-nav lcard-nav-prev" type="button" data-card-prev aria-label="Предыдущее фото">‹</button><button class="lcard-nav lcard-nav-next" type="button" data-card-next aria-label="Следующее фото">›</button><span class="lcard-cnt" data-card-cnt>1 / 10</span></div><div class="lcard-head-row"><button class="lcard-star" type="button" data-star-slug="baliza-tht42" title="В избранное" aria-label="В избранное">☆</button><button class="lcard-meta-hit" type="button" data-open-slug="baliza-tht42" aria-label="Открыть #29 BalizaHome · Sơn Trà (tht42)"><span class="lcard-num">#29</span><span class="lcard-plat">BalizaHome</span></button></div><button class="lcard-hit" type="button" data-open-slug="baliza-tht42" aria-label="Открыть #29 BalizaHome · Sơn Trà (tht42)"><div class="lcard-body"><h3 class="lcard-title">BalizaHome · Sơn Trà (tht42)</h3><p class="lcard-addr">Sơn Trà, у пляжа Ми Кхе (точный адрес запрошен)</p><p class="lcard-fx">11,5 млн ₫ (38 300 ₽ · $437) · залог 0</p><div class="mtags"><span class="mtag">Рабочий стол есть</span><span class="mtag">Тихая Sơn Trà</span></div><p class="lcard-step"><span class="lcard-step-lbl">Сейчас:</span> Свободен с 10.12 и может уйти до ПТ 11.12! Маршрут: 91 Tô Hiến Thành (~10–12 мин на Grab от Doan Khue) отлично ложится в ЧТ 10.12 (12:30 или 15:30 вокруг Doan Khue 14:00). Если не выйдет в ЧТ — объединённый просмотр с THS302 в ПТ 11.12 11:00–16:00. (08.12 15:00 МСК)</p></div></button><div class="lcard-note-preview" data-note-preview-slot></div><div class="lcard-foot"><a class="lcard-map" href="https://www.google.com/maps/search/?api=1&amp;query=16.068500,108.241500" target="_blank" rel="noopener noreferrer">Google Maps</a><a class="lcard-ext" href="https://airbnb.com.vn/h/tht42" target="_blank" rel="noopener noreferrer">BalizaHome ↗</a><span class="lcard-note" data-note-slot></span></div></article><article class="lcard" data-slug="airbnb-kata-han-river" data-funnel="view_ready" data-note-card="airbnb-kata-han-river" data-note-title="#01 · Kata Home Apartment Near Han River"><div class="lcard-thumb"><div class="lcard-track" data-card-track><div class="lcard-slide" data-card-lb="airbnb-kata-han-river" data-lb-idx="0"><img src="photos/airbnb-kata-han-river/04.jpg" alt="Kata Home Apartment Near Han River — фото 1" loading="eager"></div><div class="lcard-slide" data-card-lb="airbnb-kata-han-river" data-lb-idx="1"><img src="photos/airbnb-kata-han-river/02.jpg" alt="Kata Home Apartment Near Han River — фото 2" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-kata-han-river" data-lb-idx="2"><img src="photos/airbnb-kata-han-river/03.jpg" alt="Kata Home Apartment Near Han River — фото 3" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-kata-han-river" data-lb-idx="3"><img src="photos/airbnb-kata-han-river/01.jpg" alt="Kata Home Apartment Near Han River — фото 4" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-kata-han-river" data-lb-idx="4"><img src="photos/airbnb-kata-han-river/extra_01.jpg" alt="Kata Home Apartment Near Han River — фото 5" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-kata-han-river" data-lb-idx="5"><img src="photos/airbnb-kata-han-river/extra_02.jpg" alt="Kata Home Apartment Near Han River — фото 6" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-kata-han-river" data-lb-idx="6"><img src="photos/airbnb-kata-han-river/extra_05.jpg" alt="Kata Home Apartment Near Han River — фото 7" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-kata-han-river" data-lb-idx="7"><img src="photos/airbnb-kata-han-river/extra_06.jpg" alt="Kata Home Apartment Near Han River — фото 8" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-kata-han-river" data-lb-idx="8"><img src="photos/airbnb-kata-han-river/extra_07.jpg" alt="Kata Home Apartment Near Han River — фото 9" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-kata-han-river" data-lb-idx="9"><img src="photos/airbnb-kata-han-river/extra_08.jpg" alt="Kata Home Apartment Near Han River — фото 10" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-kata-han-river" data-lb-idx="10"><img src="photos/airbnb-kata-han-river/extra_10.jpg" alt="Kata Home Apartment Near Han River — фото 11" loading="lazy"></div></div><button class="lcard-nav lcard-nav-prev" type="button" data-card-prev aria-label="Предыдущее фото">‹</button><button class="lcard-nav lcard-nav-next" type="button" data-card-next aria-label="Следующее фото">›</button><span class="lcard-cnt" data-card-cnt>1 / 11</span></div><div class="lcard-head-row"><button class="lcard-star" type="button" data-star-slug="airbnb-kata-han-river" title="В избранное" aria-label="В избранное">☆</button><button class="lcard-meta-hit" type="button" data-open-slug="airbnb-kata-han-river" aria-label="Открыть #01 Kata Home Apartment Near Han River"><span class="lcard-num">#01</span><span class="lcard-plat">Airbnb</span></button></div><button class="lcard-hit" type="button" data-open-slug="airbnb-kata-han-river" aria-label="Открыть #01 Kata Home Apartment Near Han River"><div class="lcard-body"><h3 class="lcard-title">Kata Home Apartment Near Han River</h3><p class="lcard-addr">Переулок 20/1–22 Trần Quý Cáp, Hải Châu (2 этаж, ~10 мин до реки Хан)</p><p class="lcard-fx">12 + залог 5,5 = 17,5 млн ₫ (58 300 ₽ · $665)</p><div class="mtags"><span class="mtag">2 стола 27&quot; + LAN</span><span class="mtag">Стройка рядом</span></div><p class="lcard-step"><span class="lcard-step-lbl">Сейчас:</span> Пинганули Susan 08.12 19:50 — запросили просмотр 2-го этажа на ЧТ 10.12 (12:00–17:00) или ПТ 11.12 (11:00–16:00).</p></div></button><div class="lcard-note-preview" data-note-preview-slot></div><div class="lcard-foot"><a class="lcard-map" href="https://www.google.com/maps/search/?api=1&amp;query=16.081329,108.220891" target="_blank" rel="noopener noreferrer">Google Maps</a><a class="lcard-ext" href="https://www.airbnb.com/rooms/1412290164570807414" target="_blank" rel="noopener noreferrer">Airbnb ↗</a><span class="lcard-note" data-note-slot></span></div></article><article class="lcard" data-slug="ab-balcony-studio-walk-beach" data-funnel="view_ready" data-note-card="ab-balcony-studio-walk-beach" data-note-title="#31 · Balcony Studio · Walk to Beach (4.91 · 77 отз.)"><div class="lcard-thumb"><div class="lcard-track" data-card-track><div class="lcard-slide" data-card-lb="ab-balcony-studio-walk-beach" data-lb-idx="0"><img src="photos/ab-balcony-studio-walk-beach/01.jpg" alt="Balcony Studio · Walk to Beach (4.91 · 77 отз.) — фото 1" loading="eager"></div><div class="lcard-slide" data-card-lb="ab-balcony-studio-walk-beach" data-lb-idx="1"><img src="photos/ab-balcony-studio-walk-beach/02.jpg" alt="Balcony Studio · Walk to Beach (4.91 · 77 отз.) — фото 2" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-balcony-studio-walk-beach" data-lb-idx="2"><img src="photos/ab-balcony-studio-walk-beach/03.jpg" alt="Balcony Studio · Walk to Beach (4.91 · 77 отз.) — фото 3" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-balcony-studio-walk-beach" data-lb-idx="3"><img src="photos/ab-balcony-studio-walk-beach/04.jpg" alt="Balcony Studio · Walk to Beach (4.91 · 77 отз.) — фото 4" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-balcony-studio-walk-beach" data-lb-idx="4"><img src="photos/ab-balcony-studio-walk-beach/05.jpg" alt="Balcony Studio · Walk to Beach (4.91 · 77 отз.) — фото 5" loading="lazy"></div></div><button class="lcard-nav lcard-nav-prev" type="button" data-card-prev aria-label="Предыдущее фото">‹</button><button class="lcard-nav lcard-nav-next" type="button" data-card-next aria-label="Следующее фото">›</button><span class="lcard-cnt" data-card-cnt>1 / 5</span></div><div class="lcard-head-row"><button class="lcard-star" type="button" data-star-slug="ab-balcony-studio-walk-beach" title="В избранное" aria-label="В избранное">☆</button><button class="lcard-meta-hit" type="button" data-open-slug="ab-balcony-studio-walk-beach" aria-label="Открыть #31 Balcony Studio · Walk to Beach (4.91 · 77 отз.)"><span class="lcard-num">#31</span><span class="lcard-plat">Airbnb · Волна 3</span></button></div><button class="lcard-hit" type="button" data-open-slug="ab-balcony-studio-walk-beach" aria-label="Открыть #31 Balcony Studio · Walk to Beach (4.91 · 77 отз.)"><div class="lcard-body"><h3 class="lcard-title">Balcony Studio · Walk to Beach (4.91 · 77 отз.)</h3><p class="lcard-addr">Mỹ An / Ngũ Hành Sơn (у моря)</p><p class="lcard-fx">15,82 млн ₫ (52 700 ₽ · $602) · залог 0</p><div class="mtags"><span class="mtag">Стол у окна есть</span><span class="mtag">Стройки 667 м</span></div><p class="lcard-step"><span class="lcard-step-lbl">Сейчас:</span> Airbnb 0% залога на 14.12–14.01, но первые 30 ночей невозвратные — сначала запросить у хоста видео стола и окна.</p></div></button><div class="lcard-note-preview" data-note-preview-slot></div><div class="lcard-foot"><a class="lcard-map" href="https://www.google.com/maps/search/?api=1&amp;query=16.049800,108.239000" target="_blank" rel="noopener noreferrer">Google Maps</a><a class="lcard-ext" href="https://www.airbnb.com/rooms/768494804564196817" target="_blank" rel="noopener noreferrer">Airbnb ↗</a><span class="lcard-note" data-note-slot></span></div></article><article class="lcard" data-slug="ab-cozy-1br-wabisabi-sontra" data-funnel="view_ready" data-note-card="ab-cozy-1br-wabisabi-sontra" data-note-title="#32 · Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost)"><div class="lcard-thumb"><div class="lcard-track" data-card-track><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="0"><img src="photos/ab-cozy-1br-wabisabi-sontra/01.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 1" loading="eager"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="1"><img src="photos/ab-cozy-1br-wabisabi-sontra/02.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 2" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="2"><img src="photos/ab-cozy-1br-wabisabi-sontra/03.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 3" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="3"><img src="photos/ab-cozy-1br-wabisabi-sontra/04.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 4" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="4"><img src="photos/ab-cozy-1br-wabisabi-sontra/05.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 5" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="5"><img src="photos/ab-cozy-1br-wabisabi-sontra/06.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 6" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="6"><img src="photos/ab-cozy-1br-wabisabi-sontra/07.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 7" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="7"><img src="photos/ab-cozy-1br-wabisabi-sontra/08.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 8" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="8"><img src="photos/ab-cozy-1br-wabisabi-sontra/09.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 9" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="9"><img src="photos/ab-cozy-1br-wabisabi-sontra/10.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 10" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="10"><img src="photos/ab-cozy-1br-wabisabi-sontra/11.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 11" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="11"><img src="photos/ab-cozy-1br-wabisabi-sontra/12.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 12" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="12"><img src="photos/ab-cozy-1br-wabisabi-sontra/13.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 13" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="13"><img src="photos/ab-cozy-1br-wabisabi-sontra/14.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 14" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="14"><img src="photos/ab-cozy-1br-wabisabi-sontra/15.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 15" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="15"><img src="photos/ab-cozy-1br-wabisabi-sontra/16.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 16" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="16"><img src="photos/ab-cozy-1br-wabisabi-sontra/17.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 17" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="17"><img src="photos/ab-cozy-1br-wabisabi-sontra/18.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 18" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="18"><img src="photos/ab-cozy-1br-wabisabi-sontra/19.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 19" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="19"><img src="photos/ab-cozy-1br-wabisabi-sontra/20.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 20" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="20"><img src="photos/ab-cozy-1br-wabisabi-sontra/21.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 21" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="21"><img src="photos/ab-cozy-1br-wabisabi-sontra/22.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 22" loading="lazy"></div><div class="lcard-slide" data-card-lb="ab-cozy-1br-wabisabi-sontra" data-lb-idx="22"><img src="photos/ab-cozy-1br-wabisabi-sontra/23.jpg" alt="Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost) — фото 23" loading="lazy"></div></div><button class="lcard-nav lcard-nav-prev" type="button" data-card-prev aria-label="Предыдущее фото">‹</button><button class="lcard-nav lcard-nav-next" type="button" data-card-next aria-label="Следующее фото">›</button><span class="lcard-cnt" data-card-cnt>1 / 23</span></div><div class="lcard-head-row"><button class="lcard-star" type="button" data-star-slug="ab-cozy-1br-wabisabi-sontra" title="В избранное" aria-label="В избранное">☆</button><button class="lcard-meta-hit" type="button" data-open-slug="ab-cozy-1br-wabisabi-sontra" aria-label="Открыть #32 Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost)"><span class="lcard-num">#32</span><span class="lcard-plat">Airbnb · Волна 3</span></button></div><button class="lcard-hit" type="button" data-open-slug="ab-cozy-1br-wabisabi-sontra" aria-label="Открыть #32 Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost)"><div class="lcard-body"><h3 class="lcard-title">Cozy 1BR Wabi-Sabi · Sơn Trà (Superhost)</h3><p class="lcard-addr">Sơn Trà (тихий жилой квартал у пляжа)</p><p class="lcard-fx">14,76 млн ₫ (49 200 ₽ · $561) · залог 0</p><div class="mtags"><span class="mtag">Стол уточнить</span><span class="mtag">Стройки 541 м</span></div><p class="lcard-step"><span class="lcard-step-lbl">Сейчас:</span> Airbnb 0% залога на 14.12–14.01, но первые 30 ночей невозвратные — сначала запросить у хоста видео стола и окна.</p></div></button><div class="lcard-note-preview" data-note-preview-slot></div><div class="lcard-foot"><a class="lcard-map" href="https://www.google.com/maps/search/?api=1&amp;query=16.069500,108.237400" target="_blank" rel="noopener noreferrer">Google Maps</a><a class="lcard-ext" href="https://www.airbnb.com/rooms/1679055657363138836" target="_blank" rel="noopener noreferrer">Airbnb ↗</a><span class="lcard-note" data-note-slot></span></div></article><article class="lcard" data-slug="donna_anhduc_10m" data-funnel="view_ready" data-note-card="donna_anhduc_10m" data-note-title="#46 · 1BR с бассейном и BBQ · Anh Đức (Thanh Doanh)"><div class="lcard-thumb"><div class="lcard-track" data-card-track><div class="lcard-slide" data-card-lb="donna_anhduc_10m" data-lb-idx="0"><img src="photos/donna_anhduc_10m/01.jpg" alt="1BR с бассейном и BBQ · Anh Đức (Thanh Doanh) — фото 1" loading="eager"></div><div class="lcard-slide" data-card-lb="donna_anhduc_10m" data-lb-idx="1"><img src="photos/donna_anhduc_10m/02.jpg" alt="1BR с бассейном и BBQ · Anh Đức (Thanh Doanh) — фото 2" loading="lazy"></div><div class="lcard-slide" data-card-lb="donna_anhduc_10m" data-lb-idx="2"><img src="photos/donna_anhduc_10m/03.jpg" alt="1BR с бассейном и BBQ · Anh Đức (Thanh Doanh) — фото 3" loading="lazy"></div><div class="lcard-slide" data-card-lb="donna_anhduc_10m" data-lb-idx="3"><img src="photos/donna_anhduc_10m/04.jpg" alt="1BR с бассейном и BBQ · Anh Đức (Thanh Doanh) — фото 4" loading="lazy"></div><div class="lcard-slide" data-card-lb="donna_anhduc_10m" data-lb-idx="4"><img src="photos/donna_anhduc_10m/05.jpg" alt="1BR с бассейном и BBQ · Anh Đức (Thanh Doanh) — фото 5" loading="lazy"></div><div class="lcard-slide" data-card-lb="donna_anhduc_10m" data-lb-idx="5"><img src="photos/donna_anhduc_10m/06.jpg" alt="1BR с бассейном и BBQ · Anh Đức (Thanh Doanh) — фото 6" loading="lazy"></div><div class="lcard-slide" data-card-lb="donna_anhduc_10m" data-lb-idx="6"><img src="photos/donna_anhduc_10m/07.jpg" alt="1BR с бассейном и BBQ · Anh Đức (Thanh Doanh) — фото 7" loading="lazy"></div><div class="lcard-slide" data-card-lb="donna_anhduc_10m" data-lb-idx="7"><img src="photos/donna_anhduc_10m/09.jpg" alt="1BR с бассейном и BBQ · Anh Đức (Thanh Doanh) — фото 8" loading="lazy"></div></div><button class="lcard-nav lcard-nav-prev" type="button" data-card-prev aria-label="Предыдущее фото">‹</button><button class="lcard-nav lcard-nav-next" type="button" data-card-next aria-label="Следующее фото">›</button><span class="lcard-cnt" data-card-cnt>1 / 8</span></div><div class="lcard-head-row"><button class="lcard-star" type="button" data-star-slug="donna_anhduc_10m" title="В избранное" aria-label="В избранное">☆</button><button class="lcard-meta-hit" type="button" data-open-slug="donna_anhduc_10m" aria-label="Открыть #46 1BR с бассейном и BBQ · Anh Đức (Thanh Doanh)"><span class="lcard-num">#46</span><span class="lcard-plat">TravelAsk · 08.12</span></button></div><button class="lcard-hit" type="button" data-open-slug="donna_anhduc_10m" aria-label="Открыть #46 1BR с бассейном и BBQ · Anh Đức (Thanh Doanh)"><div class="lcard-body"><h3 class="lcard-title">1BR с бассейном и BBQ · Anh Đức (Thanh Doanh)</h3><p class="lcard-addr">Đường Anh Đức, Ngũ Hành Sơn</p><p class="lcard-fx">11,5 + залог 10 = 21,5 млн ₫ (71 600 ₽ · $817)</p><div class="mtags"><span class="mtag">Стол уточняем</span><span class="mtag">Стройки 798 м</span></div><p class="lcard-step"><span class="lcard-step-lbl">Сейчас:</span> Одобрили залог 10 млн, уточняем даты 14.12–14.01, коммуналку и стол; предложили просмотр на ЧТ 10.12 (12:30 или 15:00).</p></div></button><div class="lcard-note-preview" data-note-preview-slot></div><div class="lcard-foot"><a class="lcard-map" href="https://www.google.com/maps/search/?api=1&amp;query=16.006660,108.246177" target="_blank" rel="noopener noreferrer">Google Maps</a><a class="lcard-ext" href="https://t.me/donnahuynh" target="_blank" rel="noopener noreferrer">TravelAsk ↗</a><span class="lcard-note" data-note-slot></span></div></article><article class="lcard" data-slug="wa-saron-doan-khue" data-funnel="view_ready" data-note-card="wa-saron-doan-khue" data-note-title="#47 · Doan Khue (Saron)"><div class="lcard-thumb"><div class="lcard-track" data-card-track><div class="lcard-slide" data-card-lb="wa-saron-doan-khue" data-lb-idx="0"><img src="photos/wa-saron-doan-khue/01.jpg" alt="Doan Khue (Saron) — фото 1" loading="eager"></div><div class="lcard-slide" data-card-lb="wa-saron-doan-khue" data-lb-idx="1"><img src="photos/wa-saron-doan-khue/02.jpg" alt="Doan Khue (Saron) — фото 2" loading="lazy"></div><div class="lcard-slide" data-card-lb="wa-saron-doan-khue" data-lb-idx="2"><img src="photos/wa-saron-doan-khue/03.jpg" alt="Doan Khue (Saron) — фото 3" loading="lazy"></div><div class="lcard-slide" data-card-lb="wa-saron-doan-khue" data-lb-idx="3"><img src="photos/wa-saron-doan-khue/04.jpg" alt="Doan Khue (Saron) — фото 4" loading="lazy"></div><div class="lcard-slide" data-card-lb="wa-saron-doan-khue" data-lb-idx="4"><img src="photos/wa-saron-doan-khue/05.jpg" alt="Doan Khue (Saron) — фото 5" loading="lazy"></div><div class="lcard-slide" data-card-lb="wa-saron-doan-khue" data-lb-idx="5"><img src="photos/wa-saron-doan-khue/06.jpg" alt="Doan Khue (Saron) — фото 6" loading="lazy"></div><div class="lcard-slide" data-card-lb="wa-saron-doan-khue" data-lb-idx="6"><img src="photos/wa-saron-doan-khue/08.jpg" alt="Doan Khue (Saron) — фото 7" loading="lazy"></div><div class="lcard-slide" data-card-lb="wa-saron-doan-khue" data-lb-idx="7"><img src="photos/wa-saron-doan-khue/09.jpg" alt="Doan Khue (Saron) — фото 8" loading="lazy"></div><div class="lcard-slide" data-card-lb="wa-saron-doan-khue" data-lb-idx="8"><img src="photos/wa-saron-doan-khue/10.jpg" alt="Doan Khue (Saron) — фото 9" loading="lazy"></div><div class="lcard-slide" data-card-lb="wa-saron-doan-khue" data-lb-idx="9"><img src="photos/wa-saron-doan-khue/11.jpg" alt="Doan Khue (Saron) — фото 10" loading="lazy"></div><div class="lcard-slide" data-card-lb="wa-saron-doan-khue" data-lb-idx="10"><img src="photos/wa-saron-doan-khue/12.jpg" alt="Doan Khue (Saron) — фото 11" loading="lazy"></div><div class="lcard-slide" data-card-lb="wa-saron-doan-khue" data-lb-idx="11"><img src="photos/wa-saron-doan-khue/13.jpg" alt="Doan Khue (Saron) — фото 12" loading="lazy"></div></div><button class="lcard-nav lcard-nav-prev" type="button" data-card-prev aria-label="Предыдущее фото">‹</button><button class="lcard-nav lcard-nav-next" type="button" data-card-next aria-label="Следующее фото">›</button><span class="lcard-cnt" data-card-cnt>1 / 12</span></div><div class="lcard-head-row"><button class="lcard-star" type="button" data-star-slug="wa-saron-doan-khue" title="В избранное" aria-label="В избранное">☆</button><button class="lcard-meta-hit" type="button" data-open-slug="wa-saron-doan-khue" aria-label="Открыть #47 Doan Khue (Saron)"><span class="lcard-num">#47</span><span class="lcard-plat">WhatsApp · 08.12</span></button></div><button class="lcard-hit" type="button" data-open-slug="wa-saron-doan-khue" aria-label="Открыть #47 Doan Khue (Saron)"><div class="lcard-body"><h3 class="lcard-title">Doan Khue (Saron)</h3><p class="lcard-addr">Đoàn Khuê, Khuê Mỹ, Ngũ Hành Sơn, Đà Nẵng</p><p class="lcard-fx">~12 млн ₫ (40 000 ₽ · $456) · залог уточняем (0–50%)</p><div class="mtags"><span class="mtag">Стол проверим 10.12</span><span class="mtag">Тихая Khuê Mỹ</span></div><p class="lcard-step"><span class="lcard-step-lbl">Сейчас:</span> Подтвердить утром 10.12 в 10:30 и совместить маршрут с Kata Home. (08.12 16:20 МСК)</p></div></button><div class="lcard-note-preview" data-note-preview-slot></div><div class="lcard-foot"><a class="lcard-map" href="https://www.google.com/maps/search/?api=1&amp;query=16.034800,108.241200" target="_blank" rel="noopener noreferrer">Google Maps</a><a class="lcard-ext" href="https://wa.me/84326785431" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><span class="lcard-note" data-note-slot></span></div></article><article class="lcard" data-slug="wa-rentnhanh-bds2572" data-funnel="view_ready" data-note-card="wa-rentnhanh-bds2572" data-note-title="#50 · P.503 Nguyễn Hữu Hào · Новая 1BR с бассейном"><div class="lcard-thumb"><div class="lcard-track" data-card-track><div class="lcard-slide" data-card-lb="wa-rentnhanh-bds2572" data-lb-idx="0"><img src="photos/wa-rentnhanh-bds2572/01.jpg" alt="P.503 Nguyễn Hữu Hào · Новая 1BR с бассейном — фото 1" loading="eager"></div><div class="lcard-slide" data-card-lb="wa-rentnhanh-bds2572" data-lb-idx="1"><img src="photos/wa-rentnhanh-bds2572/02.jpg" alt="P.503 Nguyễn Hữu Hào · Новая 1BR с бассейном — фото 2" loading="lazy"></div><div class="lcard-slide" data-card-lb="wa-rentnhanh-bds2572" data-lb-idx="2"><img src="photos/wa-rentnhanh-bds2572/03.jpg" alt="P.503 Nguyễn Hữu Hào · Новая 1BR с бассейном — фото 3" loading="lazy"></div><div class="lcard-slide" data-card-lb="wa-rentnhanh-bds2572" data-lb-idx="3"><img src="photos/wa-rentnhanh-bds2572/04.jpg" alt="P.503 Nguyễn Hữu Hào · Новая 1BR с бассейном — фото 4" loading="lazy"></div><div class="lcard-slide" data-card-lb="wa-rentnhanh-bds2572" data-lb-idx="4"><img src="photos/wa-rentnhanh-bds2572/05.jpg" alt="P.503 Nguyễn Hữu Hào · Новая 1BR с бассейном — фото 5" loading="lazy"></div><div class="lcard-slide" data-card-lb="wa-rentnhanh-bds2572" data-lb-idx="5"><img src="photos/wa-rentnhanh-bds2572/06.jpg" alt="P.503 Nguyễn Hữu Hào · Новая 1BR с бассейном — фото 6" loading="lazy"></div><div class="lcard-slide" data-card-lb="wa-rentnhanh-bds2572" data-lb-idx="6"><img src="photos/wa-rentnhanh-bds2572/07.jpg" alt="P.503 Nguyễn Hữu Hào · Новая 1BR с бассейном — фото 7" loading="lazy"></div></div><button class="lcard-nav lcard-nav-prev" type="button" data-card-prev aria-label="Предыдущее фото">‹</button><button class="lcard-nav lcard-nav-next" type="button" data-card-next aria-label="Следующее фото">›</button><span class="lcard-cnt" data-card-cnt>1 / 7</span></div><div class="lcard-head-row"><button class="lcard-star" type="button" data-star-slug="wa-rentnhanh-bds2572" title="В избранное" aria-label="В избранное">☆</button><button class="lcard-meta-hit" type="button" data-open-slug="wa-rentnhanh-bds2572" aria-label="Открыть #50 P.503 Nguyễn Hữu Hào · Новая 1BR с бассейном"><span class="lcard-num">#50</span><span class="lcard-plat">WhatsApp · 08.12</span></button></div><button class="lcard-hit" type="button" data-open-slug="wa-rentnhanh-bds2572" aria-label="Открыть #50 P.503 Nguyễn Hữu Hào · Новая 1BR с бассейном"><div class="lcard-body"><h3 class="lcard-title">P.503 Nguyễn Hữu Hào · Новая 1BR с бассейном</h3><p class="lcard-addr">Nguyễn Hữu Hào, Ngũ Hành Sơn</p><p class="lcard-fx">11,3 + залог 10 = 21,3 млн ₫ (71 000 ₽ · $810)</p><div class="mtags"><span class="mtag">Стол у окна</span><span class="mtag">Тихо без стройки</span></div><p class="lcard-step"><span class="lcard-step-lbl">Сейчас:</span> Просмотр подтверждён на ЧТ 10.12 в 17:00 местн. (13:00 МСК) — 5-й просмотр дня, стоит в календаре. (08.12 20:12 МСК)</p></div></button><div class="lcard-note-preview" data-note-preview-slot></div><div class="lcard-foot"><a class="lcard-map" href="https://www.google.com/maps/search/?api=1&amp;query=16.0325,108.2480" target="_blank" rel="noopener noreferrer">Google Maps</a><a class="lcard-ext" href="https://rentnhanh.com/BDS-2572" target="_blank" rel="noopener noreferrer">WhatsApp · RentNhanh ↗</a><span class="lcard-note" data-note-slot></span></div></article><article class="lcard" data-slug="wa-21-an-thuong-4" data-funnel="view_ready" data-note-card="wa-21-an-thuong-4" data-note-title="#67 · 21 An Thượng 4 · Студия"><div class="lcard-thumb"><div class="lcard-track" data-card-track><div class="lcard-slide" data-card-lb="wa-21-an-thuong-4" data-lb-idx="0"><img src="photos/wa-21-an-thuong-4/in_01.jpg" alt="21 An Thượng 4 · Студия — фото 1" loading="eager"></div><div class="lcard-slide" data-card-lb="wa-21-an-thuong-4" data-lb-idx="1"><img src="photos/wa-21-an-thuong-4/in_02.jpg" alt="21 An Thượng 4 · Студия — фото 2" loading="lazy"></div><div class="lcard-slide" data-card-lb="wa-21-an-thuong-4" data-lb-idx="2"><img src="photos/wa-21-an-thuong-4/in_03.jpg" alt="21 An Thượng 4 · Студия — фото 3" loading="lazy"></div></div><button class="lcard-nav lcard-nav-prev" type="button" data-card-prev aria-label="Предыдущее фото">‹</button><button class="lcard-nav lcard-nav-next" type="button" data-card-next aria-label="Следующее фото">›</button><span class="lcard-cnt" data-card-cnt>1 / 3</span></div><div class="lcard-head-row"><button class="lcard-star" type="button" data-star-slug="wa-21-an-thuong-4" title="В избранное" aria-label="В избранное">☆</button><button class="lcard-meta-hit" type="button" data-open-slug="wa-21-an-thuong-4" aria-label="Открыть #67 21 An Thượng 4 · Студия"><span class="lcard-num">#67</span><span class="lcard-plat">WhatsApp · 08.12</span></button></div><button class="lcard-hit" type="button" data-open-slug="wa-21-an-thuong-4" aria-label="Открыть #67 21 An Thượng 4 · Студия"><div class="lcard-body"><h3 class="lcard-title">21 An Thượng 4 · Студия</h3><p class="lcard-addr">21 An Thượng 4, Mỹ An, Ngũ Hành Sơn</p><p class="lcard-fx">12 + залог 5,25 = 17,25 млн ₫ (57 500 ₽ · $656)</p><div class="mtags"><span class="mtag">Стол уточнить</span><span class="mtag">Туристический квартал</span></div><p class="lcard-step"><span class="lcard-step-lbl">Сейчас:</span> Просмотр ЧТ 10.12 в 15:00 (между Doan Khue 14:00 и Donna 16:00). (08.12 16:15 МСК)</p></div></button><div class="lcard-note-preview" data-note-preview-slot></div><div class="lcard-foot"><a class="lcard-map" href="https://www.google.com/maps/search/?api=1&amp;query=16.047416,108.240674" target="_blank" rel="noopener noreferrer">Google Maps</a><a class="lcard-ext" href="https://wa.me/84779479275" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><span class="lcard-note" data-note-slot></span></div></article><article class="lcard" data-slug="airbnb-ami-mountain-sea" data-funnel="view_ready" data-note-card="airbnb-ami-mountain-sea" data-note-title="#12 · Ami Mountain Sea Da Nang 3"><div class="lcard-thumb"><div class="lcard-track" data-card-track><div class="lcard-slide" data-card-lb="airbnb-ami-mountain-sea" data-lb-idx="0"><img src="photos/airbnb-ami-mountain-sea/02.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 1" loading="eager"></div><div class="lcard-slide" data-card-lb="airbnb-ami-mountain-sea" data-lb-idx="1"><img src="photos/airbnb-ami-mountain-sea/03.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 2" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-ami-mountain-sea" data-lb-idx="2"><img src="photos/airbnb-ami-mountain-sea/04.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 3" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-ami-mountain-sea" data-lb-idx="3"><img src="photos/airbnb-ami-mountain-sea/01.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 4" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-ami-mountain-sea" data-lb-idx="4"><img src="photos/airbnb-ami-mountain-sea/extra_01.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 5" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-ami-mountain-sea" data-lb-idx="5"><img src="photos/airbnb-ami-mountain-sea/extra_02.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 6" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-ami-mountain-sea" data-lb-idx="6"><img src="photos/airbnb-ami-mountain-sea/extra_03.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 7" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-ami-mountain-sea" data-lb-idx="7"><img src="photos/airbnb-ami-mountain-sea/extra_04.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 8" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-ami-mountain-sea" data-lb-idx="8"><img src="photos/airbnb-ami-mountain-sea/extra_05.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 9" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-ami-mountain-sea" data-lb-idx="9"><img src="photos/airbnb-ami-mountain-sea/extra_07.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 10" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-ami-mountain-sea" data-lb-idx="10"><img src="photos/airbnb-ami-mountain-sea/extra_10.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 11" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-ami-mountain-sea" data-lb-idx="11"><img src="photos/airbnb-ami-mountain-sea/extra_11.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 12" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-ami-mountain-sea" data-lb-idx="12"><img src="photos/airbnb-ami-mountain-sea/extra_12.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 13" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-ami-mountain-sea" data-lb-idx="13"><img src="photos/airbnb-ami-mountain-sea/extra_13.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 14" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-ami-mountain-sea" data-lb-idx="14"><img src="photos/airbnb-ami-mountain-sea/extra_14.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 15" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-ami-mountain-sea" data-lb-idx="15"><img src="photos/airbnb-ami-mountain-sea/extra_15.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 16" loading="lazy"></div><div class="lcard-slide" data-card-lb="airbnb-ami-mountain-sea" data-lb-idx="16"><img src="photos/airbnb-ami-mountain-sea/extra_16.jpg" alt="Ami Mountain Sea Da Nang 3 — фото 17" loading="lazy"></div></div><button class="lcard-nav lcard-nav-prev" type="button" data-card-prev aria-label="Предыдущее фото">‹</button><button class="lcard-nav lcard-nav-next" type="button" data-card-next aria-label="Следующее фото">›</button><span class="lcard-cnt" data-card-cnt>1 / 17</span></div><div class="lcard-head-row"><button class="lcard-star" type="button" data-star-slug="airbnb-ami-mountain-sea" title="В избранное" aria-label="В избранное">☆</button><button class="lcard-meta-hit" type="button" data-open-slug="airbnb-ami-mountain-sea" aria-label="Открыть #12 Ami Mountain Sea Da Nang 3"><span class="lcard-num">#12</span><span class="lcard-plat">Airbnb</span></button></div><button class="lcard-hit" type="button" data-open-slug="airbnb-ami-mountain-sea" aria-label="Открыть #12 Ami Mountain Sea Da Nang 3"><div class="lcard-body"><h3 class="lcard-title">Ami Mountain Sea Da Nang 3</h3><p class="lcard-addr">Sơn Trà (~10 мин пешком до пляжа Phạm Văn Đồng)</p><p class="lcard-fx">15,88 млн ₫ (52 900 ₽ · $604) · залог 0</p><div class="mtags"><span class="mtag">Стол уточнить</span><span class="mtag">Тихая зона</span></div><p class="lcard-step"><span class="lcard-step-lbl">Сейчас:</span> 0% залога, всё включено на 14.12–14.01 — можно бронировать или заехать посмотреть.</p></div></button><div class="lcard-note-preview" data-note-preview-slot></div><div class="lcard-foot"><a class="lcard-map" href="https://www.google.com/maps/search/?api=1&amp;query=16.072112,108.232944" target="_blank" rel="noopener noreferrer">Google Maps</a><a class="lcard-ext" href="https://www.airbnb.com/rooms/1659888623634136407" target="_blank" rel="noopener noreferrer">Airbnb ↗</a><span class="lcard-note" data-note-slot></span></div></article></div></section>
@@ -1392,10 +1480,60 @@
 
   let filterFunnel = 'all';
   let filterCond = null;
+  let filterPlatform = null;
   let searchQ = '';
   let selectedSlug = null;
   let lbPhotos = [];
   let lbIdx = 0;
+
+  const SEARCH_ALIASES = {
+    airbnb: 'эирбнб аирбнб эйрбнб аэрбнб эйрбнби bnb airbnb',
+    booking: 'букинг букинге booking',
+    whatsapp: 'ватсап вотсап вацап ватсапп wa whatsapp',
+    telegram: 'телеграм телега тг tg telegram travelask травеласк',
+    facebook: 'фейсбук фб fb facebook',
+    agoda: 'агода agoda',
+    nhatot: 'нятот нхатот nhatot',
+    rentalfm: 'ренталфм рентал rentalfm',
+  };
+
+  function normalizeSearchText(raw) {
+    return String(raw || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+  }
+
+  function buildSearchHaystack(it) {
+    const pKey = String(it.platform || '').toLowerCase();
+    const aliases = SEARCH_ALIASES[pKey] || '';
+    const sigText = (it.signals || []).map(s => (s.k || '') + ' ' + (s.v || '')).join(' ');
+    const numStr = String(it.num || '').trim();
+    const parts = [
+      it.name,
+      it.address,
+      it.contact,
+      it.zone_label,
+      numStr,
+      numStr ? ('#' + numStr) : '',
+      it.platform,
+      it.platform_label,
+      it.platform_display,
+      it.ad_url,
+      it.price_fx,
+      it.pros,
+      it.cons,
+      it.work,
+      it.deposit_cancel,
+      it.step_line,
+      it.room_type,
+      it.talk_summary,
+      it.talk_channel,
+      sigText,
+      it.is_fresh_0812 ? 'свежие 08.12 волна 3' : '',
+      aliases,
+    ];
+    return normalizeSearchText(parts.join(' '));
+  }
+
+  ITEMS.forEach(it => { it._hay = buildSearchHaystack(it); });
 
   const isMobile = () => window.matchMedia('(max-width: 860px)').matches;
   const mapEl = document.getElementById('map');
@@ -1412,6 +1550,8 @@
   const btnViewList = document.getElementById('btnViewList');
   const searchInput = document.getElementById('searchInput');
   const lpMeta = document.getElementById('lpMeta');
+  const lpEmpty = document.getElementById('lpEmpty');
+  const listEmpty = document.getElementById('listEmpty');
   const favChip = document.getElementById('favChip');
 
   // Unified layer manager (list -> filters .lp -> detail .rp -> lightbox .lb) with iOS Safari/TG WebView scroll-lock + inert
@@ -1537,31 +1677,76 @@
     });
   }
 
+  function matchesFilters(it, ignorePlatform) {
+    if (filterFunnel === 'all') {
+      if (it.funnel === 'dropped') return false;
+    } else if (it.funnel !== filterFunnel) {
+      return false;
+    }
+    if (filterCond === 'wave3' && !it.is_fresh_0812) return false;
+    if (filterCond === 'zero_dep' && !it.all_in_zero_dep) return false;
+    if (filterCond === 'under15' && !(it.total_num > 0 && it.total_num <= 15.0)) return false;
+    if (filterCond === 'desk_ok' && !(it.signals[2] && it.signals[2].t === 'ok')) return false;
+    if (filterCond === 'fav' && !favs.has(it.slug)) return false;
+    if (!ignorePlatform && filterPlatform && String(it.platform || '').toLowerCase() !== filterPlatform) {
+      return false;
+    }
+    const q = normalizeSearchText(searchQ);
+    if (q) {
+      const tokens = q.split(' ').filter(Boolean);
+      const hay = it._hay || buildSearchHaystack(it);
+      if (!tokens.every(t => hay.includes(t))) return false;
+    }
+    return true;
+  }
+
   function getFilteredItems() {
-    const q = searchQ.trim().toLowerCase();
-    return ITEMS.filter(it => {
-      if (filterFunnel === 'all') {
-        if (it.funnel === 'dropped') return false;
-      } else if (it.funnel !== filterFunnel) {
-        return false;
-      }
-      if (filterCond === 'wave3' && !it.is_fresh_0812) return false;
-      if (filterCond === 'zero_dep' && !it.all_in_zero_dep) return false;
-      if (filterCond === 'under15' && !(it.total_num > 0 && it.total_num <= 15.0)) return false;
-      if (filterCond === 'desk_ok' && !(it.signals[2] && it.signals[2].t === 'ok')) return false;
-      if (filterCond === 'fav' && !favs.has(it.slug)) return false;
-      if (q) {
-        const hay = (it.name + ' ' + it.address + ' ' + it.contact + ' ' + it.zone_label + ' ' + it.num + (it.wave === 3 ? ' волна 3' : '')).toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
+    return ITEMS.filter(it => matchesFilters(it, false));
+  }
+
+  function updatePlatformChipCounts() {
+    const pCounts = {};
+    ITEMS.forEach(it => {
+      if (!matchesFilters(it, true)) return;
+      const pk = String(it.platform || '').toLowerCase();
+      if (pk) pCounts[pk] = (pCounts[pk] || 0) + 1;
+    });
+    document.querySelectorAll('[data-platform]').forEach(btn => {
+      const pk = btn.dataset.platform;
+      const cnt = pCounts[pk] || 0;
+      const cnum = btn.querySelector('.cnum');
+      if (cnum) cnum.textContent = String(cnt);
+      btn.classList.toggle('is-on', filterPlatform === pk);
     });
   }
 
-  function syncMarkersAndList() {
+  function syncMarkersAndList(opts) {
+    const fitMap = !!(opts && opts.fitMap);
     const vis = getFilteredItems();
     const visSet = new Set(vis.map(x => x.slug));
     if (lpMeta) lpMeta.textContent = vis.length + ' показано · ' + REALTORS.length + ' риэлторов в WA';
+    if (lpEmpty) lpEmpty.hidden = vis.length > 0;
+    if (listEmpty) listEmpty.hidden = vis.length > 0;
+    updatePlatformChipCounts();
+
+    // Keep right inspector consistent with filtered set
+    if (selectedSlug && !visSet.has(selectedSlug)) {
+      if (vis.length === 0) {
+        rightPanel.hidden = true;
+        document.body.classList.remove('inspector-open');
+        selectedSlug = null;
+        syncLayerState();
+      } else if (!isMobile()) {
+        openItem(vis[0].slug, false, true);
+      } else {
+        rightPanel.hidden = true;
+        document.body.classList.remove('inspector-open');
+        selectedSlug = null;
+        syncLayerState();
+      }
+    } else if (!selectedSlug && vis.length > 0 && fitMap && !isMobile() && !document.body.classList.contains('view-list')) {
+      openItem(vis[0].slug, false, true);
+    }
 
     if (map) {
       ITEMS.forEach(it => {
@@ -1576,6 +1761,19 @@
           if (dot) dot.classList.toggle('is-sel', it.slug === selectedSlug);
         }
       });
+      if (fitMap && vis.length > 0 && !document.body.classList.contains('view-list')) {
+        if (vis.length === 1) {
+          map.setView([vis[0].lat, vis[0].lng], Math.min(15, Math.max(map.getZoom(), 14)), { animate: true });
+        } else {
+          const bounds = L.latLngBounds(vis.map(x => [x.lat, x.lng]));
+          map.fitBounds(bounds, {
+            maxZoom: 15,
+            paddingTopLeft: isMobile() ? [24, 24] : [348, 36],
+            paddingBottomRight: isMobile() ? [24, 72] : [420, 48],
+            animate: true,
+          });
+        }
+      }
     }
 
     // Sync list cards
@@ -1596,23 +1794,19 @@
     const droppedSec = document.getElementById('listStage-dropped');
     if (droppedSec) {
       if (filterFunnel === 'dropped') {
-        droppedSec.hidden = false;
-        droppedSec.open = true;
+        droppedSec.hidden = stageCounts.dropped === 0;
+        droppedSec.open = stageCounts.dropped > 0;
       } else {
-        droppedSec.hidden = filterFunnel !== 'all';
+        droppedSec.hidden = (filterFunnel !== 'all') || (stageCounts.dropped === 0 && (!!filterCond || !!filterPlatform || !!normalizeSearchText(searchQ)));
       }
     }
     syncStarButtons();
   }
 
-  function openItem(slug, panMap) {
+  function openItem(slug, panMap, skipSync) {
     const it = bySlug[slug];
     if (!it) return;
     selectedSlug = slug;
-    const vis = getFilteredItems();
-    const pos = vis.findIndex(x => x.slug === slug);
-    const prevSlug = pos > 0 ? vis[pos - 1].slug : (vis.length ? vis[vis.length - 1].slug : slug);
-    const nextSlug = (pos >= 0 && pos < vis.length - 1) ? vis[pos + 1].slug : (vis.length ? vis[0].slug : slug);
     const isFav = favs.has(slug);
 
     const slides = (it.photos || []).map((ph, i) =>
@@ -1641,8 +1835,8 @@
       +   '<a class="btn-ico" href="' + esc(it.ad_url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(it.platform_label) + '" aria-label="Открыть объявление">↗</a>'
       +   (it.funnel !== 'dropped' ? '<span class="rp-note-slot" data-note-slot></span>' : '')
       +   '<button class="btn-ico' + (isFav ? ' is-on' : '') + '" type="button" id="rpFavBtn" title="В избранное" aria-label="В избранное">' + (isFav ? '★' : '☆') + '</button>'
-      +   '<button class="btn-ico" type="button" data-jump-slug="' + esc(prevSlug) + '" aria-label="Предыдущий вариант">‹</button>'
-      +   '<button class="btn-ico" type="button" data-jump-slug="' + esc(nextSlug) + '" aria-label="Следующий вариант">›</button>'
+      +   '<button class="btn-ico" type="button" data-jump-dir="-1" aria-label="Предыдущий вариант">‹</button>'
+      +   '<button class="btn-ico" type="button" data-jump-dir="1" aria-label="Следующий вариант">›</button>'
       + '</div>'
       + (it.photos.length ? (
           '<div class="rp-media">'
@@ -1693,8 +1887,15 @@
       openItem(slug, false);
       syncMarkersAndList();
     };
-    rpScroll.querySelectorAll('[data-jump-slug]').forEach(b => {
-      b.onclick = () => openItem(b.dataset.jumpSlug, true);
+    rpScroll.querySelectorAll('[data-jump-dir]').forEach(b => {
+      b.onclick = () => {
+        const dir = Number(b.dataset.jumpDir || 0);
+        const vis = getFilteredItems();
+        if (!vis.length) return;
+        const pos = vis.findIndex(x => x.slug === selectedSlug);
+        const nextIdx = pos < 0 ? 0 : (pos + dir + vis.length) % vis.length;
+        openItem(vis[nextIdx].slug, true);
+      };
     });
     const track = document.getElementById('rpTrack');
     const cntEl = document.getElementById('rpPhCnt');
@@ -1717,7 +1918,7 @@
     if (panMap && map) {
       map.panTo([it.lat, it.lng], { animate: true });
     }
-    syncMarkersAndList();
+    if (!skipSync) syncMarkersAndList();
   }
 
   function openRealtorInspector(idx) {
@@ -1813,11 +2014,23 @@
   btnViewMap.onclick = () => setViewMode('map');
   btnViewList.onclick = () => setViewMode('list');
 
+  function resetAllFilters() {
+    filterFunnel = 'all';
+    filterCond = null;
+    filterPlatform = null;
+    searchQ = '';
+    searchInput.value = '';
+    document.querySelectorAll('[data-funnel-filter]').forEach(x => x.classList.toggle('is-on', x.dataset.funnelFilter === 'all'));
+    document.querySelectorAll('[data-cond]').forEach(x => x.classList.remove('is-on'));
+    document.querySelectorAll('[data-platform]').forEach(x => x.classList.remove('is-on'));
+    syncMarkersAndList({ fitMap: true });
+  }
+
   document.querySelectorAll('[data-funnel-filter]').forEach(b => {
     b.onclick = () => {
       filterFunnel = b.dataset.funnelFilter;
       document.querySelectorAll('[data-funnel-filter]').forEach(x => x.classList.toggle('is-on', x === b));
-      syncMarkersAndList();
+      syncMarkersAndList({ fitMap: true });
       if (isMobile()) closeFilters();
     };
   });
@@ -1826,17 +2039,44 @@
       const c = b.dataset.cond;
       filterCond = (filterCond === c) ? null : c;
       document.querySelectorAll('[data-cond]').forEach(x => x.classList.toggle('is-on', x.dataset.cond === filterCond));
-      syncMarkersAndList();
+      syncMarkersAndList({ fitMap: true });
       if (isMobile()) closeFilters();
     };
   });
-  searchInput.addEventListener('input', () => { searchQ = searchInput.value; syncMarkersAndList(); });
-  document.getElementById('resetBtn').onclick = () => {
-    filterFunnel = 'all'; filterCond = null; searchQ = ''; searchInput.value = '';
-    document.querySelectorAll('[data-funnel-filter]').forEach(x => x.classList.toggle('is-on', x.dataset.funnelFilter === 'all'));
-    document.querySelectorAll('[data-cond]').forEach(x => x.classList.remove('is-on'));
-    syncMarkersAndList();
-  };
+  document.querySelectorAll('[data-platform]').forEach(b => {
+    b.onclick = () => {
+      const pk = b.dataset.platform;
+      filterPlatform = (filterPlatform === pk) ? null : pk;
+      document.querySelectorAll('[data-platform]').forEach(x => x.classList.toggle('is-on', x.dataset.platform === filterPlatform));
+      syncMarkersAndList({ fitMap: true });
+      if (isMobile()) closeFilters();
+    };
+  });
+  searchInput.addEventListener('input', () => {
+    searchQ = searchInput.value;
+    syncMarkersAndList({ fitMap: true });
+  });
+  searchInput.addEventListener('search', () => {
+    searchQ = searchInput.value;
+    syncMarkersAndList({ fitMap: true });
+  });
+  searchInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      searchQ = searchInput.value;
+      syncMarkersAndList({ fitMap: true });
+      if (isMobile()) closeFilters();
+    } else if (e.key === 'Escape' && searchInput.value) {
+      e.preventDefault();
+      e.stopPropagation();
+      searchInput.value = '';
+      searchQ = '';
+      syncMarkersAndList({ fitMap: true });
+    }
+  });
+  document.querySelectorAll('[data-reset-filters]').forEach(btn => {
+    btn.onclick = resetAllFilters;
+  });
 
   const rMoreBtn = document.getElementById('realtorsMoreBtn');
   if (rMoreBtn) {
