@@ -175,6 +175,13 @@
     justify-content: space-between;
     gap: 8px;
   }
+  .lp-head-acts {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lp-close { display: none; }
+  .lp-backdrop { display: none; }
   .lp-brand {
     font-size: 16px;
     font-weight: 700;
@@ -1046,6 +1053,20 @@
       margin-left: 12px !important;
       margin-top: calc(64px + var(--sat)) !important;
     }
+    .lp-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 41;
+      background: rgba(12, 12, 16, .48);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+    }
+    .lp-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
     .lp {
       top: auto;
       left: 0;
@@ -1055,12 +1076,35 @@
       max-height: 82dvh;
       border-radius: 18px 18px 0 0;
       background: var(--sf);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       transform: translateY(105%);
       transition: transform .22s ease;
-      z-index: 40;
+      overscroll-behavior: contain;
+      z-index: 42;
       visibility: hidden;
     }
     .lp.is-open { transform: translateY(0); visibility: visible; }
+    .lp-scroll {
+      padding-bottom: calc(20px + var(--sab));
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+    .lp-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--fill);
+      color: var(--tx);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
     .lp-search { min-height: 44px; font-size: 16px; }
     .chip { min-height: 40px; padding: 0 12px; }
     .rchip { min-height: 40px; padding: 0 11px; }
@@ -1202,6 +1246,7 @@
   </div>
 
   <!-- Left Floating Panel (Desktop always visible; Mobile slide-up sheet) -->
+  <div class="lp-backdrop" id="lpBackdrop" aria-hidden="true"></div>
   <aside class="lp" id="leftPanel" aria-label="Фильтры и воронка">
     <div class="lp-scroll">
       <div class="lp-head">
@@ -1209,7 +1254,10 @@
           <div class="lp-brand">Дананг · Жильё</div>
           <div class="lp-date">Обновлено 08.12, 16:20 МСК</div>
         </div>
-        <div data-note-page-slot></div>
+        <div class="lp-head-acts">
+          <div data-note-page-slot></div>
+          <button class="lp-close" id="lpCloseBtn" type="button" aria-label="Закрыть фильтры">×</button>
+        </div>
       </div>
 
       <input class="lp-search" id="searchInput" type="search" placeholder="Район, улица, агент…" aria-label="Поиск по каталогу">
@@ -1353,6 +1401,9 @@
   const mapEl = document.getElementById('map');
   const listOverlay = document.getElementById('listOverlay');
   const leftPanel = document.getElementById('leftPanel');
+  const lpBackdrop = document.getElementById('lpBackdrop');
+  const lpCloseBtn = document.getElementById('lpCloseBtn');
+  const modeSwitchEl = document.querySelector('.mode-switch');
   const rightPanel = document.getElementById('rightPanel');
   const rpScroll = document.getElementById('rpScroll');
   const lightboxEl = document.getElementById('lightbox');
@@ -1363,7 +1414,7 @@
   const lpMeta = document.getElementById('lpMeta');
   const favChip = document.getElementById('favChip');
 
-  // Unified layer manager (list -> detail -> lightbox) with iOS Safari/TG WebView scroll-lock + inert
+  // Unified layer manager (list -> filters .lp -> detail .rp -> lightbox .lb) with iOS Safari/TG WebView scroll-lock + inert
   let modalLocked = false;
   let savedScrollY = 0;
   let savedListScrollTop = 0;
@@ -1371,7 +1422,8 @@
   function syncLayerState() {
     const isLbOpen = !!(lightboxEl && lightboxEl.classList.contains('is-open'));
     const isDetailOpen = !!(rightPanel && !rightPanel.hidden && isMobile());
-    const needLock = isLbOpen || isDetailOpen;
+    const isFiltersOpen = !!(leftPanel && leftPanel.classList.contains('is-open') && isMobile());
+    const needLock = isLbOpen || isDetailOpen || isFiltersOpen;
 
     if (needLock && !modalLocked) {
       savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
@@ -1387,11 +1439,35 @@
       if (listOverlay) listOverlay.scrollTop = savedListScrollTop;
     }
 
+    if (lpBackdrop) lpBackdrop.classList.toggle('is-open', isFiltersOpen);
     if (mapEl) mapEl.inert = needLock;
-    if (leftPanel) leftPanel.inert = needLock;
     if (listOverlay) listOverlay.inert = needLock;
+    if (modeSwitchEl) modeSwitchEl.inert = needLock;
+    if (leftPanel) leftPanel.inert = isLbOpen || isDetailOpen;
     if (rightPanel) rightPanel.inert = isLbOpen;
   }
+
+  function closeFilters() {
+    if (leftPanel && leftPanel.classList.contains('is-open')) {
+      leftPanel.classList.remove('is-open');
+      syncLayerState();
+    }
+  }
+
+  function toggleFilters() {
+    if (!leftPanel) return;
+    leftPanel.classList.toggle('is-open');
+    syncLayerState();
+  }
+
+  if (lpBackdrop) {
+    lpBackdrop.onclick = closeFilters;
+    lpBackdrop.addEventListener('touchmove', e => {
+      if (lpBackdrop.classList.contains('is-open')) e.preventDefault();
+    }, { passive: false });
+  }
+  if (lpCloseBtn) lpCloseBtn.onclick = closeFilters;
+  window.addEventListener('resize', syncLayerState);
 
   function closeInspector() {
     rightPanel.hidden = true;
@@ -1719,6 +1795,8 @@
       else if (e.key === 'ArrowRight') lbStep(1);
     } else if (e.key === 'Escape' && rightPanel && !rightPanel.hidden && isMobile()) {
       closeInspector();
+    } else if (e.key === 'Escape' && leftPanel && leftPanel.classList.contains('is-open') && isMobile()) {
+      closeFilters();
     }
   });
 
@@ -1740,7 +1818,7 @@
       filterFunnel = b.dataset.funnelFilter;
       document.querySelectorAll('[data-funnel-filter]').forEach(x => x.classList.toggle('is-on', x === b));
       syncMarkersAndList();
-      if (isMobile()) leftPanel.classList.remove('is-open');
+      if (isMobile()) closeFilters();
     };
   });
   document.querySelectorAll('[data-cond]').forEach(b => {
@@ -1749,7 +1827,7 @@
       filterCond = (filterCond === c) ? null : c;
       document.querySelectorAll('[data-cond]').forEach(x => x.classList.toggle('is-on', x.dataset.cond === filterCond));
       syncMarkersAndList();
-      if (isMobile()) leftPanel.classList.remove('is-open');
+      if (isMobile()) closeFilters();
     };
   });
   searchInput.addEventListener('input', () => { searchQ = searchInput.value; syncMarkersAndList(); });
@@ -1771,7 +1849,7 @@
   document.querySelectorAll('[data-realtor-idx]').forEach(b => {
     b.onclick = () => {
       openRealtorInspector(Number(b.dataset.realtorIdx));
-      if (isMobile()) leftPanel.classList.remove('is-open');
+      if (isMobile()) closeFilters();
     };
   });
   document.querySelectorAll('[data-open-slug]').forEach(b => {
@@ -1801,7 +1879,7 @@
     });
   });
   document.querySelectorAll('[data-open-filters]').forEach(b => {
-    b.onclick = () => leftPanel.classList.toggle('is-open');
+    b.onclick = toggleFilters;
   });
 
   // Initial state: Desktop -> Map + #28 ths302 open on right (exact 3up-places); Mobile -> List funnel
