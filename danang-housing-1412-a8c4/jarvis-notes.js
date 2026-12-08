@@ -1,5 +1,5 @@
-/* jarvis-notes.js 1.1 — drop-in виджет быстрых пометок. Без CDN, без секретов в коде.
-   Подключение: <script defer src="jarvis-notes.js" data-project="..." data-api-base="https://..." data-page-title="..."></script>
+/* jarvis-notes.js 1.2 — drop-in виджет быстрых пометок. Без CDN, без секретов в коде.
+   Подключение: <script defer src="jarvis-notes.js" data-project="..." data-api-base="https://..." data-page-title="..." data-empty-card-text="..."></script>
    Активные карточки: [data-note-card="<id>"][data-note-title="<заголовок>"]; архив не размечается. */
 (function () {
   'use strict';
@@ -8,6 +8,10 @@
   var PROJECT = script.getAttribute('data-project') || '';
   var API = (script.getAttribute('data-api-base') || '').replace(/\/+$/, '');
   var PAGE_TITLE = script.getAttribute('data-page-title') || document.title;
+  var EMPTY_CARD_TEXT = (script.getAttribute('data-empty-card-text') || '').trim() || 'По этой карточке пометок пока нет.';
+  var EMPTY_PAGE_TEXT = (script.getAttribute('data-empty-page-text') || '').trim() || 'Общих пометок по странице пока нет.';
+  var CARD_PLACEHOLDER = (script.getAttribute('data-card-placeholder') || '').trim() || 'Напишите пометку по этой карточке';
+  var PAGE_PLACEHOLDER = (script.getAttribute('data-page-placeholder') || '').trim() || 'Общая мысль или правка по странице';
   if (!PROJECT || !API || window.__jarvisNotes) return;
   var KEY_LS = 'jarvis_notes_key:' + PROJECT;
   var DRAFT_LS = function (c) { return 'jarvis_notes_draft:' + PROJECT + ':' + c; };
@@ -196,7 +200,7 @@
     var ns = notesFor(current.cardId).slice().reverse();
     if (!ns.length) {
       box.className = '';
-      box.appendChild(el('p', 'jn-empty', current.cardId === '__page__' ? 'Общих пометок по странице пока нет.' : 'По этой квартире пометок пока нет. Напишите, что проверить или спросить у агента.'));
+      box.appendChild(el('p', 'jn-empty', current.cardId === '__page__' ? EMPTY_PAGE_TEXT : current.emptyCardText));
       return;
     }
     box.className = 'jn-list';
@@ -286,7 +290,10 @@
   }
   function openSheet(cardId, title, anchor) {
     if (els.sheet) closeSheet();
-    current = { cardId: cardId, title: title, anchor: anchor };
+    var cardEl = cardId !== '__page__' && anchor && anchor.closest ? anchor.closest('[data-note-card]') : null;
+    var emptyCardText = (cardEl && cardEl.getAttribute('data-empty-card-text') || '').trim() || EMPTY_CARD_TEXT;
+    var cardPlaceholder = (cardEl && cardEl.getAttribute('data-card-placeholder') || '').trim() || CARD_PLACEHOLDER;
+    current = { cardId: cardId, title: title, anchor: anchor, emptyCardText: emptyCardText, cardPlaceholder: cardPlaceholder };
     var mobile = isMobile();
     var back = el('div', 'jn-back'); back.addEventListener('click', closeSheet);
     var s = el('div', 'jn-sheet ' + (mobile ? 'jn-mobile' : 'jn-desktop'));
@@ -298,7 +305,7 @@
     var x = el('button', 'jn-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Закрыть'); x.addEventListener('click', closeSheet);
     head.appendChild(ht); head.appendChild(x);
     var ta = el('textarea', 'jn-ta'); ta.maxLength = MAXLEN + 200;
-    ta.placeholder = cardId === '__page__' ? 'Общая мысль или правка по подборке' : 'Например: уточнить тишину вечером и ширину стола';
+    ta.placeholder = cardId === '__page__' ? PAGE_PLACEHOLDER : current.cardPlaceholder;
     ta.setAttribute('aria-label', 'Текст пометки'); ta.value = lsGet(DRAFT_LS(cardId)) || '';
     var count = el('div', 'jn-count');
     var keybox = el('div'); keybox.hidden = true;
@@ -357,6 +364,6 @@
     mo.observe(document.body, { childList: true, subtree: true });
     loadNotes();
   }
-  window.__jarvisNotes = { reload: loadNotes, version: '1.1' };
+  window.__jarvisNotes = { reload: loadNotes, version: '1.2' };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
