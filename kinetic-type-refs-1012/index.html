@@ -5,24 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#07070A">
 <meta name="robots" content="noindex, nofollow">
-<title>Тайтлы 9:16 — рефы кинетики</title>
+<title>Тайтлы 9:16 — витрина кинетики</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js-ready');</script>
 <style>
   :root {
-    /* Канон Дани · Режим A (Тёмная швейцарская витрина / инструмент) */
+    /* Канон Дани · Режим A (Тёмная швейцарская витрина, острые углы, 0 декоративных рамок) */
     --bg: #07070A;
     --bg2: #0D0D12;
     --panel: #101016;
-    --stage-bg: #040406;
+    --stage-bg: #08080C;
     --ink: #F4F4F7;
-    --ink2: #C4C4CE;
-    --mute: #80808C;
-    --line: rgba(255, 255, 255, 0.09);
-    --line-strong: rgba(255, 255, 255, 0.22);
-    --hover: rgba(255, 255, 255, 0.05);
+    --ink2: #CBCBD4;
+    /* Поднятый вторичный токен: WCAG ~8.1:1 на #0D0D12, APCA Lc -53.5 (порог >= 45) */
+    --mute: #A4A4B0;
+    --line: rgba(255, 255, 255, 0.10);
+    --line-strong: rgba(255, 255, 255, 0.24);
+    --hover: rgba(255, 255, 255, 0.06);
     --inv-bg: #F4F4F7;
     --inv-ink: #07070A;
     --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
@@ -31,17 +32,17 @@
     --sab: env(safe-area-inset-bottom, 0px);
     --spd: 1;
 
-    /* Мост для jarvis-notes.js (тёмная монохромная тема) */
+    /* Мост для jarvis-notes.js (монохромный тёмный) */
     --surface: #101016;
     --surface-2: #16161E;
-    --border: rgba(255, 255, 255, 0.10);
-    --border-strong: rgba(255, 255, 255, 0.22);
-    --ink-2: #C4C4CE;
-    --ink-3: #80808C;
+    --border: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.26);
+    --ink-2: #CBCBD4;
+    --ink-3: #A4A4B0;
     --accent: #F4F4F7;
     --jn-accent-ink: #07070A;
     --accent-soft: rgba(244, 244, 247, 0.08);
-    --accent-border: rgba(244, 244, 247, 0.28);
+    --accent-border: rgba(244, 244, 247, 0.30);
     --radius: 0px;
     --radius-sm: 0px;
   }
@@ -51,6 +52,10 @@
     margin: 0;
     padding: 0;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  [hidden] {
+    display: none !important;
   }
 
   html, body {
@@ -65,21 +70,46 @@
   }
 
   body {
-    padding-bottom: calc(96px + var(--sab));
+    padding-bottom: calc(40px + var(--sab));
   }
 
   body.has-selection {
-    padding-bottom: calc(140px + var(--sab));
+    padding-bottom: calc(108px + var(--sab));
   }
 
-  /* Исключаем наезд FAB заметок (.jn-page-fab) на нижнюю панель шортлиста */
-  .jn-page-fab {
+  /* Встроенные кнопки jarvis-notes.js (0 плавающих fixed-FAB поверх ленты) */
+  .head-note-slot .jn-page-btn {
+    min-height: 40px;
+    padding: 0 12px;
     border-radius: 0 !important;
-    transition: bottom 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
   }
 
-  body.has-selection .jn-page-fab {
-    bottom: calc(78px + var(--sab)) !important;
+  .card-note-slot {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .card-note-slot .jn-card-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 0 !important;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink2);
+    font-size: 12px;
+  }
+
+  .card-note-slot .jn-card-btn:hover,
+  .card-note-slot .jn-card-btn:active {
+    border-color: var(--line-strong);
+    color: var(--ink);
   }
 
   .jn-sheet .jn-cta:not(:disabled) {
@@ -91,7 +121,7 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    background: rgba(7, 7, 10, 0.92);
+    background: rgba(7, 7, 10, 0.94);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--line);
@@ -99,17 +129,17 @@
   }
 
   .topbar-inner {
-    max-width: 920px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 14px 16px 0;
+    padding: 12px 16px 0;
   }
 
   .head-row {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
   }
 
   .title {
@@ -118,21 +148,30 @@
     letter-spacing: -0.025em;
     line-height: 1.15;
     color: var(--ink);
+    white-space: nowrap;
   }
 
-  .meta-counter {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--mute);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+  .sub-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-bottom: 10px;
   }
 
   .sub-note {
     font-size: 13px;
     color: var(--mute);
-    margin-bottom: 12px;
     line-height: 1.35;
+  }
+
+  .meta-counter {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--mute);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   /* Фильтры — чистая инверсия без цветных плашек */
@@ -177,18 +216,19 @@
 
   .filter-count {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
-    opacity: 0.65;
+    color: var(--mute);
   }
 
   .filter-btn[aria-pressed="true"] .filter-count {
-    opacity: 0.75;
+    color: var(--inv-ink);
+    opacity: 0.78;
   }
 
   /* ── Сетка витрины ── */
   .main {
-    max-width: 920px;
+    max-width: 1120px;
     margin: 0 auto;
     padding: 16px 16px 0;
   }
@@ -206,7 +246,14 @@
     }
   }
 
-  /* ── Карточка примера (0 коробок в коробках, тонкий 1px край) ── */
+  @media (min-width: 1020px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+
+  /* ── Карточка примера: 1 внешний 1px край, 0 коробок-в-коробках, 0% letterbox ── */
   .card {
     border: 1px solid var(--line);
     background: var(--bg2);
@@ -219,91 +266,66 @@
     border-color: var(--inv-bg);
   }
 
-  /* Сцена 9:16 */
-  .stage-wrap {
-    position: relative;
-    background: var(--stage-bg);
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 18px 16px;
-    cursor: pointer;
-    user-select: none;
-    overflow: hidden;
-  }
-
+  /* Сцена 9:16 занимает 100% ширины карточки без мёртвых боковых полей */
   .stage-916 {
     position: relative;
     width: 100%;
-    max-width: 236px;
     aspect-ratio: 9 / 16;
-    background: #08080C;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--stage-bg);
+    border-bottom: 1px solid var(--line);
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-
-  /* Тонкая разметка безопасной зоны 9:16 (как в монтажке) */
-  .stage-916::before {
-    content: "";
-    position: absolute;
-    inset: 14% 8% 18% 8%;
-    border: 1px dashed rgba(255, 255, 255, 0.05);
-    pointer-events: none;
-    z-index: 1;
+    cursor: pointer;
+    user-select: none;
+    container-type: inline-size;
   }
 
   .stage-hud {
     position: absolute;
-    top: 8px;
+    top: 10px;
     left: 10px;
     right: 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     z-index: 4;
     pointer-events: none;
   }
 
-  .stage-idx {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--mute);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.04em;
-  }
-
+  .stage-idx,
   .stage-tag {
     font-family: var(--font-mono);
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--mute);
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--ink2);
+    background: rgba(7, 7, 10, 0.86);
+    padding: 3px 7px;
+    font-variant-numeric: tabular-nums;
   }
 
   .stage-controls {
     position: absolute;
-    bottom: 8px;
-    right: 8px;
+    bottom: 10px;
+    right: 10px;
     display: flex;
-    gap: 4px;
+    gap: 6px;
     z-index: 5;
   }
 
   .stage-mini-btn {
     appearance: none;
-    border: 1px solid var(--line);
-    background: rgba(7, 7, 10, 0.84);
-    color: var(--ink2);
+    border: 1px solid var(--line-strong);
+    background: rgba(7, 7, 10, 0.90);
+    color: var(--ink);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
-    min-width: 40px;
-    min-height: 36px;
-    padding: 0 8px;
+    min-width: 44px;
+    min-height: 40px;
+    padding: 0 10px;
     cursor: pointer;
     transition: background-color 120ms ease, color 120ms ease;
   }
@@ -316,11 +338,14 @@
 
   .stage-hint {
     position: absolute;
-    bottom: 14px;
+    bottom: 16px;
     left: 10px;
     font-family: var(--font-mono);
-    font-size: 10px;
-    color: rgba(255, 255, 255, 0.32);
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--ink2);
+    background: rgba(7, 7, 10, 0.86);
+    padding: 4px 8px;
     pointer-events: none;
     z-index: 4;
   }
@@ -356,7 +381,7 @@
 
   .card-source {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     color: var(--mute);
     white-space: nowrap;
   }
@@ -364,11 +389,11 @@
   .card-recipe {
     font-size: 13px;
     color: var(--ink2);
-    line-height: 1.4;
+    line-height: 1.42;
   }
 
   .card-actions {
-    margin-top: 6px;
+    margin-top: auto;
     padding-top: 10px;
     border-top: 1px solid var(--line);
     display: flex;
@@ -422,7 +447,7 @@
     color: var(--ink);
   }
 
-  /* Пустое состояние (например, фильтр «Выбранные» пуст) */
+  /* Пустое состояние */
   .empty-state {
     display: none;
     border: 1px solid var(--line);
@@ -444,7 +469,7 @@
   .empty-desc {
     font-size: 13px;
     color: var(--mute);
-    max-width: 300px;
+    max-width: 320px;
     margin: 0 auto 18px;
     line-height: 1.45;
   }
@@ -462,7 +487,7 @@
     cursor: pointer;
   }
 
-  /* ── Нижняя панель выбора (показывается только при >= 1 выбранном) ── */
+  /* ── Нижняя панель выбора ── */
   .dock {
     position: fixed;
     left: 0;
@@ -475,15 +500,19 @@
     border-top: 1px solid var(--line-strong);
     padding: 10px 16px calc(10px + var(--sab));
     transform: translateY(110%);
-    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), visibility 180ms ease;
   }
 
   body.has-selection .dock {
     transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .dock-inner {
-    max-width: 920px;
+    max-width: 1120px;
     margin: 0 auto;
     display: flex;
     align-items: center;
@@ -503,9 +532,9 @@
     appearance: none;
     min-height: 44px;
     padding: 0 12px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-strong);
     background: transparent;
-    color: var(--mute);
+    color: var(--ink2);
     font-family: var(--font-sans);
     font-size: 13px;
     cursor: pointer;
@@ -560,9 +589,7 @@
 
   .footer-label {
     font-family: var(--font-mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-size: 12px;
     color: var(--mute);
     margin-bottom: 12px;
   }
@@ -574,8 +601,8 @@
   }
 
   .footer-link {
-    min-height: 36px;
-    padding: 0 10px;
+    min-height: 40px;
+    padding: 0 12px;
     border: 1px solid var(--line);
     color: var(--ink2);
     text-decoration: none;
@@ -584,16 +611,25 @@
     align-items: center;
   }
 
+  .footer-link:hover,
+  .footer-link:active {
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+
   /* ═══════════════════════════════════════════════════════════════
-     14 ЖИВЫХ КИНЕТИЧЕСКИХ СЦЕН 9:16 (60fps, GPU transform / clip)
+     14 ЖИВЫХ КИНЕТИЧЕСКИХ СЦЕН 9:16 (60fps, GPU transform / clip,
+     масштаб через cqi — 0 обрезки на любой ширине, 0 пустых стартов)
      ═══════════════════════════════════════════════════════════════ */
   .k-scene {
     position: relative;
     width: 100%;
     height: 100%;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 16% 6%;
     overflow: hidden;
     font-family: var(--font-sans);
     z-index: 2;
@@ -602,341 +638,409 @@
   .k-word {
     font-weight: 900;
     letter-spacing: -0.04em;
-    line-height: 0.9;
+    line-height: 0.92;
     text-transform: uppercase;
     color: #F4F4F7;
     white-space: nowrap;
   }
 
-  /* 01 · Горизонтальный срез 50/50 */
-  .k01-wrap { position: relative; width: 100%; height: 64px; display: flex; align-items: center; justify-content: center; }
-  .k01-half { position: absolute; font-size: 52px; }
+  .k-kicker {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--mute);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .k-rule {
+    width: 84%;
+    height: 1px;
+    background: rgba(244, 244, 247, 0.22);
+    margin: 12px 0;
+  }
+
+  /* 01 · Горизонтальный срез 50/50 ("10 ЧАСОВ" — старт в собранной фазе!) */
+  .k01-wrap { position: relative; width: 100%; height: 22cqi; display: flex; align-items: center; justify-content: center; }
+  .k01-half { position: absolute; font-size: clamp(36px, 16.5cqi, 64px); }
   .k01-top {
     clip-path: inset(0 0 50% 0);
-    animation: k01Top calc(2.4s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    animation: k01Top calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
   .k01-bot {
     clip-path: inset(50% 0 0 0);
-    animation: k01Bot calc(2.4s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    animation: k01Bot calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
   .k01-seam {
     position: absolute;
-    left: 10%;
-    right: 10%;
+    left: 6%;
+    right: 6%;
     height: 1px;
-    background: rgba(255, 255, 255, 0.45);
-    animation: k01Seam calc(2.4s * var(--spd)) ease-out infinite;
+    background: rgba(244, 244, 247, 0.55);
+    animation: k01Seam calc(2.6s * var(--spd)) ease-out infinite;
   }
   @keyframes k01Top {
-    0%, 8% { transform: translateX(-110%); }
-    24% { transform: translateX(4%); }
-    30%, 76% { transform: translateX(0); }
-    88%, 100% { transform: translateX(115%); }
+    0%, 56% { transform: translateX(0); }
+    68% { transform: translateX(115%); }
+    72% { transform: translateX(-115%); }
+    88% { transform: translateX(3%); }
+    94%, 100% { transform: translateX(0); }
   }
   @keyframes k01Bot {
-    0%, 8% { transform: translateX(110%); }
-    24% { transform: translateX(-4%); }
-    30%, 76% { transform: translateX(0); }
-    88%, 100% { transform: translateX(-115%); }
+    0%, 56% { transform: translateX(0); }
+    68% { transform: translateX(-115%); }
+    72% { transform: translateX(115%); }
+    88% { transform: translateX(-3%); }
+    94%, 100% { transform: translateX(0); }
   }
   @keyframes k01Seam {
-    0%, 10% { transform: scaleX(0); opacity: 0; }
-    22% { transform: scaleX(1); opacity: 0.9; }
-    34%, 100% { transform: scaleX(1); opacity: 0; }
+    0%, 58% { transform: scaleX(0); opacity: 0; }
+    72%, 86% { transform: scaleX(1); opacity: 0.9; }
+    94%, 100% { transform: scaleX(1); opacity: 0; }
   }
 
   /* 02 · Раздвоение из вертикальной оси ("6 | СТЕНДОВ") */
-  .k02-wrap { display: flex; align-items: center; justify-content: center; gap: 10px; position: relative; }
+  .k02-wrap { display: flex; align-items: center; justify-content: center; gap: 3.5cqi; position: relative; max-width: 92%; }
   .k02-left-mask, .k02-right-mask { overflow: hidden; }
   .k02-num {
-    font-size: 62px;
+    font-size: clamp(56px, 24cqi, 92px);
     display: block;
     font-variant-numeric: tabular-nums;
-    animation: k02Left calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    animation: k02Left calc(2.8s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
   .k02-axis {
     width: 2px;
-    height: 62px;
+    height: 24cqi;
     background: #F4F4F7;
     transform-origin: center;
-    animation: k02Axis calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    flex-shrink: 0;
+    animation: k02Axis calc(2.8s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k02-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    animation: k02Right calc(2.8s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
   .k02-label {
-    font-size: 24px;
-    letter-spacing: -0.02em;
+    font-size: clamp(24px, 10.5cqi, 40px);
+    letter-spacing: -0.025em;
     display: block;
-    animation: k02Right calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
   @keyframes k02Axis {
-    0%, 6% { transform: scaleY(0); }
-    18%, 82% { transform: scaleY(1); }
-    92%, 100% { transform: scaleY(0); }
+    0%, 60% { transform: scaleY(1); }
+    70%, 76% { transform: scaleY(0); }
+    86%, 100% { transform: scaleY(1); }
   }
   @keyframes k02Left {
-    0%, 14% { transform: translateX(110%); }
-    32%, 78% { transform: translateX(0); }
-    90%, 100% { transform: translateX(110%); }
+    0%, 58% { transform: translateX(0); }
+    70%, 78% { transform: translateX(115%); }
+    92%, 100% { transform: translateX(0); }
   }
   @keyframes k02Right {
-    0%, 16% { transform: translateX(-110%); }
-    34%, 78% { transform: translateX(0); }
-    90%, 100% { transform: translateX(-110%); }
+    0%, 58% { transform: translateX(0); }
+    70%, 78% { transform: translateX(-115%); }
+    92%, 100% { transform: translateX(0); }
   }
 
-  /* 03 · Слайс-шторки (3 полосы со сдвигом фазы) */
-  .k03-wrap { position: relative; width: 100%; height: 58px; display: flex; align-items: center; justify-content: center; }
-  .k03-strip { position: absolute; font-size: 42px; }
-  .k03-s1 { clip-path: inset(0 0 66% 0); animation: k03Slide calc(2.5s * var(--spd)) cubic-bezier(0.19, 1, 0.22, 1) infinite; }
-  .k03-s2 { clip-path: inset(33% 0 33% 0); animation: k03SlideRev calc(2.5s * var(--spd)) cubic-bezier(0.19, 1, 0.22, 1) 0.05s infinite; }
-  .k03-s3 { clip-path: inset(66% 0 0 0); animation: k03Slide calc(2.5s * var(--spd)) cubic-bezier(0.19, 1, 0.22, 1) 0.1s infinite; }
+  /* 03 · Слайс-шторки в 3 полосы ("НОЧНАЯ / ЗАСТРОЙКА") */
+  .k03-wrap { position: relative; width: 100%; height: 22cqi; display: flex; align-items: center; justify-content: center; }
+  .k03-strip { position: absolute; font-size: clamp(38px, 16.5cqi, 64px); }
+  .k03-s1 { clip-path: inset(0 0 66% 0); animation: k03Slide calc(2.7s * var(--spd)) cubic-bezier(0.19, 1, 0.22, 1) infinite; }
+  .k03-s2 { clip-path: inset(33% 0 33% 0); animation: k03SlideRev calc(2.7s * var(--spd)) cubic-bezier(0.19, 1, 0.22, 1) 0.05s infinite; }
+  .k03-s3 { clip-path: inset(66% 0 0 0); animation: k03Slide calc(2.7s * var(--spd)) cubic-bezier(0.19, 1, 0.22, 1) 0.1s infinite; }
+  .k03-subword {
+    font-size: clamp(20px, 8.8cqi, 34px);
+    color: var(--ink2);
+    margin-top: 8px;
+  }
   @keyframes k03Slide {
-    0%, 8% { transform: translateX(-125%); }
-    28%, 74% { transform: translateX(0); }
-    90%, 100% { transform: translateX(125%); }
+    0%, 56% { transform: translateX(0); }
+    68% { transform: translateX(125%); }
+    72% { transform: translateX(-125%); }
+    90%, 100% { transform: translateX(0); }
   }
   @keyframes k03SlideRev {
-    0%, 8% { transform: translateX(125%); }
-    28%, 74% { transform: translateX(0); }
-    90%, 100% { transform: translateX(-125%); }
+    0%, 56% { transform: translateX(0); }
+    68% { transform: translateX(-125%); }
+    72% { transform: translateX(125%); }
+    90%, 100% { transform: translateX(0); }
   }
 
-  /* 04 · Инверсный сплит-экран */
+  /* 04 · Инверсный сплит-экран ("КОНТРАСТ" — запас по краям через cqi) */
   .k04-scene { position: relative; width: 100%; height: 100%; }
   .k04-top-bg { position: absolute; top: 0; left: 0; right: 0; height: 50%; background: #08080C; overflow: hidden; }
   .k04-bot-bg { position: absolute; bottom: 0; left: 0; right: 0; height: 50%; background: #F4F4F7; overflow: hidden; }
   .k04-txt {
     position: absolute;
-    left: 0;
-    right: 0;
+    left: 6%;
+    right: 6%;
     text-align: center;
-    font-size: 40px;
+    font-size: clamp(32px, 14cqi, 52px);
     font-weight: 900;
     letter-spacing: -0.04em;
     line-height: 1;
+    white-space: nowrap;
   }
   .k04-top-bg .k04-txt {
     color: #F4F4F7;
-    bottom: -20px;
-    animation: k04Move calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    bottom: -0.5em;
+    animation: k04Move calc(2.8s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
   .k04-bot-bg .k04-txt {
     color: #08080C;
-    top: -20px;
-    animation: k04Move calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    top: -0.5em;
+    animation: k04Move calc(2.8s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k04-meta-top {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 22%;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--mute);
+  }
+  .k04-meta-bot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 24%;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #2A2A32;
   }
   @keyframes k04Move {
-    0%, 10% { transform: translateY(-64px); }
-    28%, 48% { transform: translateY(0); }
-    64%, 82% { transform: translateY(58px); }
-    94%, 100% { transform: translateY(-64px); }
+    0%, 34% { transform: translateY(0); }
+    48%, 68% { transform: translateY(48px); }
+    80%, 92% { transform: translateY(-48px); }
+    100% { transform: translateY(0); }
   }
 
-  /* 05 · Вертикальный разрыв строки + проявка субтитра */
-  .k05-wrap { position: relative; width: 100%; height: 120px; display: flex; align-items: center; justify-content: center; }
-  .k05-top, .k05-bot { position: absolute; font-size: 44px; }
+  /* 05 · Вертикальный разрыв строки ("10 ЧАСОВ" + "21:00 — 07:00") */
+  .k05-wrap { position: relative; width: 100%; height: 40cqi; display: flex; align-items: center; justify-content: center; }
+  .k05-top, .k05-bot { position: absolute; font-size: clamp(36px, 16cqi, 62px); }
   .k05-top {
     clip-path: inset(0 0 50% 0);
-    animation: k05Top calc(2.8s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    animation: k05Top calc(2.9s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
   .k05-bot {
     clip-path: inset(50% 0 0 0);
-    animation: k05Bot calc(2.8s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    animation: k05Bot calc(2.9s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
   .k05-sub {
     font-family: var(--font-mono);
     font-size: 13px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.10em;
     color: #F4F4F7;
     font-variant-numeric: tabular-nums;
-    animation: k05Sub calc(2.8s * var(--spd)) ease-out infinite;
+    animation: k05Sub calc(2.9s * var(--spd)) ease-out infinite;
   }
   @keyframes k05Top {
-    0%, 14%, 84%, 100% { transform: translateY(0); }
-    30%, 68% { transform: translateY(-22px); }
+    0%, 52% { transform: translateY(-24px); }
+    68%, 84% { transform: translateY(0); }
+    94%, 100% { transform: translateY(-24px); }
   }
   @keyframes k05Bot {
-    0%, 14%, 84%, 100% { transform: translateY(0); }
-    30%, 68% { transform: translateY(22px); }
+    0%, 52% { transform: translateY(24px); }
+    68%, 84% { transform: translateY(0); }
+    94%, 100% { transform: translateY(24px); }
   }
   @keyframes k05Sub {
-    0%, 18%, 78%, 100% { opacity: 0; transform: scaleX(0.85); }
-    32%, 66% { opacity: 1; transform: scaleX(1); }
+    0%, 50% { opacity: 1; transform: scaleX(1); }
+    64%, 84% { opacity: 0; transform: scaleX(0.86); }
+    94%, 100% { opacity: 1; transform: scaleX(1); }
   }
 
-  /* 06 · Вертикальный эхо-стек (5 копий) */
-  .k06-wrap { position: relative; width: 100%; height: 220px; display: flex; align-items: center; justify-content: center; }
+  /* 06 · Вертикальный эхо-стек (5 копий, "50 ЧЕЛОВЕК") */
+  .k06-wrap { position: relative; width: 100%; height: 74cqi; display: flex; align-items: center; justify-content: center; }
   .k06-copy {
     position: absolute;
-    font-size: 46px;
-    animation: k06Drop calc(2.5s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    font-size: clamp(36px, 16cqi, 62px);
+    animation: k06Drop calc(2.7s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
-  .k06-c1 { opacity: 0.14; animation-delay: 0.14s; }
-  .k06-c2 { opacity: 0.24; animation-delay: 0.105s; }
-  .k06-c3 { opacity: 0.40; animation-delay: 0.07s; }
-  .k06-c4 { opacity: 0.65; animation-delay: 0.035s; }
+  .k06-c1 { opacity: 0.16; animation-delay: 0.14s; }
+  .k06-c2 { opacity: 0.28; animation-delay: 0.105s; }
+  .k06-c3 { opacity: 0.44; animation-delay: 0.07s; }
+  .k06-c4 { opacity: 0.68; animation-delay: 0.035s; }
   .k06-c5 { opacity: 1; animation-delay: 0s; }
   @keyframes k06Drop {
-    0%, 6% { transform: translateY(-130px); }
-    28%, 72% { transform: translateY(0); }
-    90%, 100% { transform: translateY(130px); }
+    0%, 54% { transform: translateY(0); }
+    68% { transform: translateY(150px); }
+    72% { transform: translateY(-150px); }
+    90%, 100% { transform: translateY(0); }
   }
 
-  /* 07 · RGB-сдвиг на пике скорости ("00 → 50") */
-  .k07-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
-  .k07-layer { position: absolute; font-size: 50px; font-variant-numeric: tabular-nums; }
-  .k07-r {
-    color: #FF2E4C;
-    mix-blend-mode: screen;
-    animation: k07R calc(2.3s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  /* 07 · Монохромный стрейч-шлейф (Anti-Preset: 0 RGB-сплита, переменный scaleX-шлейф DIA/Dumbar) */
+  .k07-wrap { position: relative; width: 100%; height: 24cqi; display: flex; align-items: center; justify-content: center; }
+  .k07-layer {
+    position: absolute;
+    font-size: clamp(44px, 19.5cqi, 72px);
+    font-variant-numeric: tabular-nums;
   }
-  .k07-c {
-    color: #00E5FF;
-    mix-blend-mode: screen;
-    animation: k07C calc(2.3s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  .k07-e1 {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(244, 244, 247, 0.40);
+    animation: k07Echo1 calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k07-e2 {
+    color: rgba(244, 244, 247, 0.26);
+    animation: k07Echo2 calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
   .k07-main {
-    position: relative;
     color: #F4F4F7;
-    animation: k07Main calc(2.3s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    animation: k07Main calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
   @keyframes k07Main {
-    0%, 8% { transform: translateX(-110px) scaleX(1.25); opacity: 0; }
-    20% { transform: translateX(4px) scaleX(0.96); opacity: 1; }
-    26%, 76% { transform: translateX(0) scaleX(1); opacity: 1; }
-    88%, 100% { transform: translateX(110px) scaleX(1.2); opacity: 0; }
+    0%, 56% { transform: translateX(0) scaleX(1); }
+    68% { transform: translateX(110px) scaleX(1.22); opacity: 0; }
+    72% { transform: translateX(-110px) scaleX(1.26); opacity: 0; }
+    88% { transform: translateX(4px) scaleX(0.96); opacity: 1; }
+    94%, 100% { transform: translateX(0) scaleX(1); opacity: 1; }
   }
-  @keyframes k07R {
-    0%, 8% { transform: translateX(-124px); opacity: 0; }
-    18% { transform: translateX(-8px); opacity: 0.9; }
-    26%, 76% { transform: translateX(0); opacity: 0; }
-    84% { transform: translateX(10px); opacity: 0.85; }
-    92%, 100% { transform: translateX(120px); opacity: 0; }
+  @keyframes k07Echo1 {
+    0%, 56% { transform: translateX(0) scaleX(1); opacity: 0; }
+    64% { transform: translateX(26px) scaleX(1.16); opacity: 0.7; }
+    74% { transform: translateX(-90px) scaleX(1.32); opacity: 0.65; }
+    86% { transform: translateX(-14px) scaleX(1.08); opacity: 0.8; }
+    94%, 100% { transform: translateX(0) scaleX(1); opacity: 0; }
   }
-  @keyframes k07C {
-    0%, 8% { transform: translateX(-96px); opacity: 0; }
-    18% { transform: translateX(9px); opacity: 0.9; }
-    26%, 76% { transform: translateX(0); opacity: 0; }
-    84% { transform: translateX(-10px); opacity: 0.85; }
-    92%, 100% { transform: translateX(100px); opacity: 0; }
+  @keyframes k07Echo2 {
+    0%, 56% { transform: translateX(0) scaleX(1); opacity: 0; }
+    66% { transform: translateX(14px) scaleX(1.10); opacity: 0.55; }
+    76% { transform: translateX(-60px) scaleX(1.20); opacity: 0.5; }
+    88% { transform: translateX(-7px) scaleX(1.04); opacity: 0.6; }
+    94%, 100% { transform: translateX(0) scaleX(1); opacity: 0; }
   }
 
-  /* 08 · Контурный шлейф-след (stroke ghosts) */
-  .k08-wrap { position: relative; width: 100%; height: 180px; display: flex; align-items: center; justify-content: center; }
+  /* 08 · Контурный шлейф-след (stroke ghosts, "МОНТАЖ") */
+  .k08-wrap { position: relative; width: 100%; height: 60cqi; display: flex; align-items: center; justify-content: center; }
   .k08-item {
     position: absolute;
-    font-size: 42px;
-    animation: k08Diag calc(2.5s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    font-size: clamp(38px, 16.5cqi, 64px);
+    animation: k08Diag calc(2.7s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
   .k08-ghost {
     color: transparent;
-    -webkit-text-stroke: 1px rgba(244, 244, 247, 0.45);
+    -webkit-text-stroke: 1px rgba(244, 244, 247, 0.50);
   }
-  .k08-g1 { animation-delay: 0.12s; opacity: 0.3; }
-  .k08-g2 { animation-delay: 0.08s; opacity: 0.5; }
-  .k08-g3 { animation-delay: 0.04s; opacity: 0.75; }
+  .k08-g1 { animation-delay: 0.12s; opacity: 0.35; }
+  .k08-g2 { animation-delay: 0.08s; opacity: 0.55; }
+  .k08-g3 { animation-delay: 0.04s; opacity: 0.78; }
   .k08-solid { animation-delay: 0s; color: #F4F4F7; }
   @keyframes k08Diag {
-    0%, 8% { transform: translate(-75px, 68px); }
-    28%, 74% { transform: translate(0, 0); }
-    92%, 100% { transform: translate(75px, -68px); }
+    0%, 56% { transform: translate(0, 0); }
+    68% { transform: translate(82px, -74px); }
+    72% { transform: translate(-82px, 74px); }
+    90%, 100% { transform: translate(0, 0); }
   }
 
-  /* 09 · Кинетическая волна-эхо (стек из 5 строк) */
-  .k09-stack { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  /* 09 · Фазовая волна повторов (стек из 5 строк, "ЗАСТРОЙКА") */
+  .k09-stack { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; }
   .k09-row {
-    font-size: 38px;
-    line-height: 0.88;
-    animation: k09Wave calc(2.2s * var(--spd)) cubic-bezier(0.45, 0, 0.25, 1) infinite;
+    font-size: clamp(32px, 13.5cqi, 52px);
+    line-height: 0.9;
+    animation: k09Wave calc(2.4s * var(--spd)) cubic-bezier(0.45, 0, 0.25, 1) infinite;
   }
-  .k09-r1 { opacity: 0.22; animation-delay: 0s; }
-  .k09-r2 { opacity: 0.45; animation-delay: 0.07s; }
+  .k09-r1 { opacity: 0.24; animation-delay: 0s; }
+  .k09-r2 { opacity: 0.48; animation-delay: 0.07s; }
   .k09-r3 { opacity: 1; animation-delay: 0.14s; }
-  .k09-r4 { opacity: 0.45; animation-delay: 0.21s; }
-  .k09-r5 { opacity: 0.22; animation-delay: 0.28s; }
+  .k09-r4 { opacity: 0.48; animation-delay: 0.21s; }
+  .k09-r5 { opacity: 0.24; animation-delay: 0.28s; }
   @keyframes k09Wave {
-    0%, 100% { transform: translateX(-22px) scaleX(0.92); }
-    50% { transform: translateX(22px) scaleX(1.08); }
+    0%, 100% { transform: translateX(-14px) scaleX(0.95); }
+    50% { transform: translateX(14px) scaleX(1.04); }
   }
 
-  /* 10 · Оптический блюр → резкость ("2 ЗАЛА") */
+  /* 10 · Оптический смаз в резкость ("2 ЗАЛА") */
   .k10-word {
-    font-size: 46px;
-    animation: k10Snap calc(2.4s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    font-size: clamp(44px, 19cqi, 72px);
+    animation: k10Snap calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
   @keyframes k10Snap {
-    0%, 8% { transform: translateY(72px) scaleY(1.45); filter: blur(9px); opacity: 0; }
-    22% { transform: translateY(-2px) scaleY(0.98); filter: blur(0px); opacity: 1; }
-    28%, 76% { transform: translateY(0) scaleY(1); filter: blur(0px); opacity: 1; }
-    88%, 100% { transform: translateY(-72px) scaleY(1.4); filter: blur(8px); opacity: 0; }
+    0%, 58% { transform: translateY(0) scaleY(1); filter: blur(0px); opacity: 1; }
+    68% { transform: translateY(-76px) scaleY(1.4); filter: blur(8px); opacity: 0; }
+    72% { transform: translateY(76px) scaleY(1.45); filter: blur(9px); opacity: 0; }
+    88% { transform: translateY(-2px) scaleY(0.98); filter: blur(0px); opacity: 1; }
+    94%, 100% { transform: translateY(0) scaleY(1); filter: blur(0px); opacity: 1; }
   }
 
-  /* 11 · Хлыст с жёстким стопом ("5 ЧЕЛОВЕК") */
+  /* 11 · Хлыст с жёсткой остановкой ("5 ЧЕЛОВЕК") */
   .k11-word {
-    font-size: 36px;
-    animation: k11Whip calc(2.4s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    font-size: clamp(32px, 13.8cqi, 54px);
+    animation: k11Whip calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
   @keyframes k11Whip {
-    0%, 8% { transform: translateX(135%) skewX(-16deg); }
-    21% { transform: translateX(-4%) skewX(4deg); }
-    27%, 75% { transform: translateX(0) skewX(0deg); }
-    88%, 100% { transform: translateX(-135%) skewX(16deg); }
+    0%, 58% { transform: translateX(0) skewX(0deg); }
+    68% { transform: translateX(-135%) skewX(15deg); }
+    72% { transform: translateX(135%) skewX(-15deg); }
+    87% { transform: translateX(-3%) skewX(3deg); }
+    93%, 100% { transform: translateX(0) skewX(0deg); }
   }
 
-  /* 12 · Барабан-счётчик (механический слот) */
+  /* 12 · Механический слот-барабан (отдельный .k12-viewport ровно на 1 строку — 0 обрезки соседних цифр!) */
   .k12-plate {
     background: #F4F4F7;
     color: #07070A;
-    padding: 8px 14px;
+    padding: 12px 18px;
+  }
+  .k12-viewport {
+    height: 56px;
     overflow: hidden;
-    height: 62px;
-    display: flex;
-    align-items: flex-start;
   }
   .k12-reel {
     display: flex;
     flex-direction: column;
-    font-size: 46px;
+    font-size: 52px;
     font-weight: 900;
-    line-height: 46px;
+    line-height: 56px;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.04em;
-    animation: k12Roll calc(3.0s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    animation: k12Roll calc(3.2s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k12-reel span {
+    height: 56px;
+    display: block;
   }
   @keyframes k12Roll {
-    0%, 22% { transform: translateY(0); }
-    34%, 56% { transform: translateY(-46px); }
-    68%, 90% { transform: translateY(-92px); }
-    100% { transform: translateY(-138px); }
+    0%, 24% { transform: translateY(0); }
+    34%, 58% { transform: translateY(-56px); }
+    68%, 90% { transform: translateY(-112px); }
+    100% { transform: translateY(-168px); }
   }
 
-  /* 13 · Ударный масштаб (Slam 2.1x → 1.0x) */
+  /* 13 · Ударный сброс масштаба ("ФИНАЛ") */
   .k13-word {
-    font-size: 48px;
-    animation: k13Slam calc(2.4s * var(--spd)) cubic-bezier(0.12, 1, 0.25, 1) infinite;
+    font-size: clamp(46px, 20cqi, 76px);
+    animation: k13Slam calc(2.6s * var(--spd)) cubic-bezier(0.12, 1, 0.25, 1) infinite;
   }
   @keyframes k13Slam {
-    0%, 8% { transform: scale(2.25); opacity: 0; }
-    19% { transform: scale(0.96); opacity: 1; }
-    25%, 76% { transform: scale(1); opacity: 1; }
-    88%, 100% { transform: scale(0.76); opacity: 0; }
+    0%, 58% { transform: scale(1); opacity: 1; }
+    68% { transform: scale(0.76); opacity: 0; }
+    72% { transform: scale(2.15); opacity: 0; }
+    85% { transform: scale(0.96); opacity: 1; }
+    92%, 100% { transform: scale(1); opacity: 1; }
   }
 
-  /* 14 · Каскад по строкам из маски с паузой на чтение */
-  .k14-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 84%; }
+  /* 14 · Каскад строк из-под маски ("КРУПНЫЙ / ВЕРТИКАЛЬНЫЙ / ТАЙТЛ 9:16" — гарантированно влезает через cqi) */
+  .k14-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 90%; }
   .k14-mask { overflow: hidden; width: 100%; }
   .k14-line {
-    display: block;
-    font-size: 29px;
-    line-height: 1.02;
-    animation: k14Up calc(2.8s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    display: inline-block;
+    font-size: clamp(20px, 8.8cqi, 34px);
+    line-height: 1.04;
+    animation: k14Up calc(2.9s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
   .k14-l1 { animation-delay: 0s; }
   .k14-l2 { animation-delay: 0.06s; color: var(--ink2); }
   .k14-l3 { animation-delay: 0.12s; }
   @keyframes k14Up {
-    0%, 8% { transform: translateY(115%); }
-    26%, 76% { transform: translateY(0); }
-    90%, 100% { transform: translateY(-115%); }
+    0%, 56% { transform: translateY(0); }
+    68% { transform: translateY(-115%); }
+    72% { transform: translateY(115%); }
+    90%, 100% { transform: translateY(0); }
   }
 </style>
 </head>
@@ -945,10 +1049,13 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="head-row">
-      <h1 class="title">Тайтлы 9:16 — рефы</h1>
+      <h1 class="title">Тайтлы 9:16</h1>
+      <div class="head-note-slot" data-note-page-slot></div>
+    </div>
+    <div class="sub-row">
+      <p class="sub-note">Сплит, эхо-шлейф и жёсткая инерция. Тап по кадру — повтор, «0.5×» — разбор.</p>
       <span class="meta-counter" id="metaCounter">14 примеров · 0 выбрано</span>
     </div>
-    <p class="sub-note">Сплит, эхо-шлейф и жёсткая инерция. Тап по кадру — повтор, кнопка «0.5×» — разбор по кадрам.</p>
     <nav class="filters" aria-label="Фильтр по приёмам">
       <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Все <span class="filter-count" id="cnt-all">14</span></button>
       <button type="button" class="filter-btn" data-filter="split" aria-pressed="false">Сплит <span class="filter-count" id="cnt-split">5</span></button>
@@ -969,16 +1076,16 @@
   </div>
 
   <footer class="footer-refs">
-    <p class="footer-label">Дополнительные архивы и генераторы</p>
+    <p class="footer-label">Дополнительные архивы и подборки</p>
     <div class="footer-links">
       <a class="footer-link" href="https://demofestival.com/" target="_blank" rel="noopener">DEMO Festival ↗</a>
       <a class="footer-link" href="https://motionographer.com/" target="_blank" rel="noopener">Motionographer ↗</a>
       <a class="footer-link" href="https://artofthetitle.com/" target="_blank" rel="noopener">Art of the Title ↗</a>
       <a class="footer-link" href="https://stashmedia.tv/" target="_blank" rel="noopener">Stash ↗</a>
-      <a class="footer-link" href="https://www.are.na/search/kinetic%20typography" target="_blank" rel="noopener">Are.na ↗</a>
+      <a class="footer-link" href="https://www.are.na/search/kinetic%20typography" target="_blank" rel="noopener">Are.na · поиск ↗</a>
       <a class="footer-link" href="https://savee.it/" target="_blank" rel="noopener">Savee ↗</a>
       <a class="footer-link" href="https://refs.gallery/" target="_blank" rel="noopener">Refs.Gallery ↗</a>
-      <a class="footer-link" href="https://vimeo.com/search?q=kinetic%20typography%20titles" target="_blank" rel="noopener">Vimeo Titles ↗</a>
+      <a class="footer-link" href="https://vimeo.com/search?q=kinetic%20typography%20titles" target="_blank" rel="noopener">Vimeo · тайтлы ↗</a>
     </div>
   </footer>
 </main>
@@ -995,7 +1102,7 @@
 
 <script>
 (() => {
-  const STORAGE_KEY = 'kinetic_type_refs_1012_picked_v1';
+  const STORAGE_KEY = 'kinetic_type_refs_1012_picked_v2';
 
   const REFS = [
     {
@@ -1006,8 +1113,9 @@
       title: 'Горизонтальный срез 50/50',
       source: 'DEMO Festival',
       url: 'https://demofestival.com/',
+      linkLabel: 'Архив ↗',
       recipe: 'Слово режется по центру: верх и низ влетают навстречу с жёстким овершутом и паузой на чтение.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k01-wrap"><div class="k-word k01-half k01-top">СПЛИТ</div><div class="k-word k01-half k01-bot">СПЛИТ</div><div class="k01-seam"></div></div></div>`
+      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">НОЧНАЯ ЗАСТРОЙКА</span><div class="k-rule"></div><div class="k01-wrap"><div class="k-word k01-half k01-top">10 ЧАСОВ</div><div class="k-word k01-half k01-bot">10 ЧАСОВ</div><div class="k01-seam"></div></div><div class="k-rule"></div><span class="k-kicker">21:00 — 07:00</span></div>`
     },
     {
       id: '02-axis-split',
@@ -1017,8 +1125,9 @@
       title: 'Раздвоение из центральной оси',
       source: 'Studio Dumbar',
       url: 'https://studiodumbar.com/',
+      linkLabel: 'Студия ↗',
       recipe: 'Вертикальная линия-маска 2 px: цифра и подпись выезжают из центра в разные стороны без фейда.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k02-wrap"><div class="k02-left-mask"><span class="k-word k02-num">6</span></div><div class="k02-axis"></div><div class="k02-right-mask"><span class="k-word k02-label">СТЕНДОВ</span></div></div></div>`
+      stageHtml: `<div class="k-scene k-anim"><div class="k02-wrap"><div class="k02-left-mask"><span class="k-word k02-num">6</span></div><div class="k02-axis"></div><div class="k02-right-mask"><div class="k02-right-col"><span class="k-word k02-label">СТЕНДОВ</span><span class="k-kicker">ЗА ОДНУ НОЧЬ</span></div></div></div></div>`
     },
     {
       id: '03-three-slices',
@@ -1028,8 +1137,9 @@
       title: 'Слайс-шторки в три полосы',
       source: 'TYPE01',
       url: 'https://type-01.com/',
+      linkLabel: 'Архив ↗',
       recipe: 'Три горизонтальные полосы со сдвигом фазы в 2 кадра собираются в монолитный заголовок.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k03-wrap"><div class="k-word k03-strip k03-s1">НОЧНАЯ</div><div class="k-word k03-strip k03-s2">НОЧНАЯ</div><div class="k-word k03-strip k03-s3">НОЧНАЯ</div></div></div>`
+      stageHtml: `<div class="k-scene k-anim"><div class="k03-wrap"><div class="k-word k03-strip k03-s1">НОЧНАЯ</div><div class="k-word k03-strip k03-s2">НОЧНАЯ</div><div class="k-word k03-strip k03-s3">НОЧНАЯ</div></div><span class="k-word k03-subword">ЗАСТРОЙКА</span></div>`
     },
     {
       id: '04-invert-horizon',
@@ -1039,8 +1149,9 @@
       title: 'Инверсный сплит-экран',
       source: 'Ribbit',
       url: 'https://ribbit.dk/',
+      linkLabel: 'Студия ↗',
       recipe: 'Стык чёрного и белого по горизонту: титр проходит линию реза и мгновенно меняет полярность.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k04-scene"><div class="k04-top-bg"><div class="k04-txt">КОНТРАСТ</div></div><div class="k04-bot-bg"><div class="k04-txt">КОНТРАСТ</div></div></div></div>`
+      stageHtml: `<div class="k-scene k-anim" style="padding:0"><div class="k04-scene"><div class="k04-top-bg"><span class="k04-meta-top">ДО ОТКРЫТИЯ</span><div class="k04-txt">КОНТРАСТ</div></div><div class="k04-bot-bg"><div class="k04-txt">КОНТРАСТ</div><span class="k04-meta-bot">ПОСЛЕ МОНТАЖА</span></div></div></div>`
     },
     {
       id: '05-vertical-fracture',
@@ -1048,8 +1159,9 @@
       cat: 'split',
       catLabel: 'Сплит',
       title: 'Вертикальный разрыв строки',
-      source: 'Behance · Split',
+      source: 'Behance',
       url: 'https://www.behance.net/search/projects?search=kinetic%20typography%20echo%20split',
+      linkLabel: 'Примеры ↗',
       recipe: 'Крупный титр расходится вверх и вниз, открывая внутри щели точный таймкод или подпись.',
       stageHtml: `<div class="k-scene k-anim"><div class="k05-wrap"><div class="k-word k05-top">10 ЧАСОВ</div><div class="k05-sub">21:00 — 07:00</div><div class="k-word k05-bot">10 ЧАСОВ</div></div></div>`
     },
@@ -1061,19 +1173,21 @@
       title: 'Вертикальный эхо-стек',
       source: 'DIA Studio',
       url: 'https://www.dia.studio/',
+      linkLabel: 'Студия ↗',
       recipe: 'Пять копий падают с шагом 1 кадр и затуханием по прозрачности, схлопываясь в плотный титр.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k06-wrap"><div class="k-word k06-copy k06-c1">ТИТРЫ</div><div class="k-word k06-copy k06-c2">ТИТРЫ</div><div class="k-word k06-copy k06-c3">ТИТРЫ</div><div class="k-word k06-copy k06-c4">ТИТРЫ</div><div class="k-word k06-copy k06-c5">ТИТРЫ</div></div></div>`
+      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">КОМАНДА ЗАСТРОЙКИ</span><div class="k06-wrap"><div class="k-word k06-copy k06-c1">50 ЛЮДЕЙ</div><div class="k-word k06-copy k06-c2">50 ЛЮДЕЙ</div><div class="k-word k06-copy k06-c3">50 ЛЮДЕЙ</div><div class="k-word k06-copy k06-c4">50 ЛЮДЕЙ</div><div class="k-word k06-copy k06-c5">50 ЛЮДЕЙ</div></div></div>`
     },
     {
-      id: '07-rgb-velocity-split',
+      id: '07-variable-stretch-echo',
       num: '07',
       cat: 'echo',
       catLabel: 'Эхо-шлейф',
-      title: 'Сдвиг RGB-каналов на пике',
-      source: 'Eyecannndy',
-      url: 'https://eyecannndy.com/',
-      recipe: 'Красный и голубой каналы разъезжаются на 6 px строго в момент разгона; на паузе — чистый белый.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k07-wrap"><div class="k-word k07-layer k07-r">00 → 50</div><div class="k-word k07-layer k07-c">00 → 50</div><div class="k-word k07-main">00 → 50</div></div></div>`
+      title: 'Монохромный стрейч-шлейф',
+      source: 'Behance',
+      url: 'https://www.behance.net/search/projects?search=vertical%20kinetic%20typography',
+      linkLabel: 'Примеры ↗',
+      recipe: 'Два монохромных слоя (контур и полутон) тянутся по горизонтали на разгоне и схлопываются в чёткий набор.',
+      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">ЛЮДЕЙ НА ЗАСТРОЙКЕ</span><div class="k-rule"></div><div class="k07-wrap"><div class="k-word k07-layer k07-e1">00 → 50</div><div class="k-word k07-layer k07-e2">00 → 50</div><div class="k-word k07-layer k07-main">00 → 50</div></div><div class="k-rule"></div><span class="k-kicker">ОДНА СМЕНА</span></div>`
     },
     {
       id: '08-stroke-trail',
@@ -1083,8 +1197,9 @@
       title: 'Контурный шлейф-след',
       source: 'Space Type',
       url: 'https://spacetypegenerator.com/',
+      linkLabel: 'Примеры ↗',
       recipe: 'За плотным словом тянутся три контурных дубля 1 px с задержкой 1–2 кадра по диагонали.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k08-wrap"><div class="k-word k08-item k08-ghost k08-g1">МОНТАЖ</div><div class="k-word k08-item k08-ghost k08-g2">МОНТАЖ</div><div class="k-word k08-item k08-ghost k08-g3">МОНТАЖ</div><div class="k-word k08-item k08-solid">МОНТАЖ</div></div></div>`
+      stageHtml: `<div class="k-scene k-anim"><div class="k08-wrap"><div class="k-word k08-item k08-ghost k08-g1">МОНТАЖ</div><div class="k-word k08-item k08-ghost k08-g2">МОНТАЖ</div><div class="k-word k08-item k08-ghost k08-g3">МОНТАЖ</div><div class="k-word k08-item k08-solid">МОНТАЖ</div></div><span class="k-kicker">СМЕНА 10 ЧАСОВ</span></div>`
     },
     {
       id: '09-phase-echo-wave',
@@ -1092,10 +1207,11 @@
       cat: 'echo',
       catLabel: 'Эхо-шлейф',
       title: 'Фазовая волна повторов',
-      source: 'Cosmos · Type',
+      source: 'Cosmos',
       url: 'https://cosmos.so/search/elements/kinetic%20type',
+      linkLabel: 'Примеры ↗',
       recipe: 'Пять вертикальных строк раскачиваются со сдвигом фазы — плотный плакатный ритм без мыла.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k09-stack"><div class="k-word k09-row k09-r1">РИТМ</div><div class="k-word k09-row k09-r2">РИТМ</div><div class="k-word k09-row k09-r3">РИТМ</div><div class="k-word k09-row k09-r4">РИТМ</div><div class="k-word k09-row k09-r5">РИТМ</div></div></div>`
+      stageHtml: `<div class="k-scene k-anim"><div class="k09-stack"><div class="k-word k09-row k09-r1">ЗАСТРОЙКА</div><div class="k-word k09-row k09-r2">ЗАСТРОЙКА</div><div class="k-word k09-row k09-r3">ЗАСТРОЙКА</div><div class="k-word k09-row k09-r4">ЗАСТРОЙКА</div><div class="k-word k09-row k09-r5">ЗАСТРОЙКА</div></div></div>`
     },
     {
       id: '10-optical-blur-snap',
@@ -1105,8 +1221,9 @@
       title: 'Оптический смаз в резкость',
       source: '60fps.design',
       url: 'https://60fps.design/',
+      linkLabel: 'Архив ↗',
       recipe: 'Вход за 4 кадра из вертикального растяжения и смаза с мгновенной посадкой в бритвенный фокус.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k-word k10-word">2 ЗАЛА</div></div>`
+      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">ПЛОЩАДКА</span><div class="k-rule"></div><div class="k-word k10-word">2 ЗАЛА</div><div class="k-rule"></div><span class="k-kicker">СВЕТ · ЗВУК · ЭКРАНЫ</span></div>`
     },
     {
       id: '11-whip-hard-stop',
@@ -1116,8 +1233,9 @@
       title: 'Хлыст с жёсткой остановкой',
       source: 'Kinisi',
       url: 'https://www.kinisi.tv/projects/',
-      recipe: 'Скоростной влёт с наклоном −16°, короткий отскок на 3% и мёртвая фиксация на чтение.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k-word k11-word">5 ЧЕЛОВЕК</div></div>`
+      linkLabel: 'Студия ↗',
+      recipe: 'Скоростной влёт с наклоном −15°, короткий отскок на 3% и мёртвая фиксация на чтение.',
+      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">ЯДРО КОМАНДЫ</span><div class="k-rule"></div><div class="k-word k11-word">5 ЧЕЛОВЕК</div><div class="k-rule"></div><span class="k-kicker">ПРОДАКШН НА ПЛОЩАДКЕ</span></div>`
     },
     {
       id: '12-slot-drum-counter',
@@ -1127,8 +1245,9 @@
       title: 'Механический слот-барабан',
       source: 'Ravie',
       url: 'https://ravie.co/',
-      recipe: 'Контрастная белая плашка без скруглений и моноширинные цифры с резким торможением в слоте.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k12-plate"><div class="k12-reel"><span>21:00</span><span>03:00</span><span>07:00</span><span>21:00</span></div></div></div>`
+      linkLabel: 'Студия ↗',
+      recipe: 'Контрастная белая плашка без скруглений и внутренний клип ровно на одну строку цифр.',
+      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker" style="margin-bottom:14px">ТАЙМЛАЙН ЗАСТРОЙКИ</span><div class="k12-plate"><div class="k12-viewport"><div class="k12-reel"><span>21:00</span><span>03:00</span><span>07:00</span><span>21:00</span></div></div></div><span class="k-kicker" style="margin-top:14px">БЕЗ ОСТАНОВКИ</span></div>`
     },
     {
       id: '13-scale-slam',
@@ -1138,8 +1257,9 @@
       title: 'Ударный сброс масштаба',
       source: 'Vucko',
       url: 'https://vucko.co/',
-      recipe: 'Падение кегля с 2,2× до 1,0× за 4 кадра с микро-отдачей — работает как жёсткий акцент на бит.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k-word k13-word">ФИНАЛ</div></div>`
+      linkLabel: 'Студия ↗',
+      recipe: 'Падение кегля с 2,1× до 1,0× за 4 кадра с микро-отдачей — работает как жёсткий акцент на бит.',
+      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">2 ЗАЛА · 6 СТЕНДОВ</span><div class="k-rule"></div><div class="k-word k13-word">ФИНАЛ</div><div class="k-rule"></div><span class="k-kicker">ГОТОВО К 07:00</span></div>`
     },
     {
       id: '14-baseline-cascade',
@@ -1149,8 +1269,9 @@
       title: 'Каскад строк из-под маски',
       source: 'Goodmoves',
       url: 'https://goodmoves.tv/',
-      recipe: 'Три плотные строки выстреливают из базовой линии с шагом 2 кадра и держат паузу 1,1 с.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k14-stack"><div class="k14-mask"><span class="k-word k14-line k14-l1">КРУПНЫЙ</span></div><div class="k14-mask"><span class="k-word k14-line k14-l2">ВЕРТИКАЛЬНЫЙ</span></div><div class="k14-mask"><span class="k-word k14-line k14-l3">ТАЙТЛ</span></div></div></div>`
+      linkLabel: 'Архив ↗',
+      recipe: 'Три плотные строки выстреливают из базовой линии с шагом 2 кадра и держат паузу 1,5 с.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k14-stack"><div class="k14-mask"><span class="k-word k14-line k14-l1">КРУПНЫЙ</span></div><div class="k14-mask"><span class="k-word k14-line k14-l2">ВЕРТИКАЛЬНЫЙ</span></div><div class="k14-mask"><span class="k-word k14-line k14-l3">ТАЙТЛ 9:16</span></div></div></div>`
     }
   ];
 
@@ -1210,17 +1331,15 @@
 
       const isPicked = picked.has(item.id);
       card.innerHTML = `
-        <div class="stage-wrap" data-replay-stage title="Нажмите для повтора">
-          <div class="stage-916">
-            <div class="stage-hud">
-              <span class="stage-idx">${item.num} / 14</span>
-              <span class="stage-tag">${item.catLabel}</span>
-            </div>
-            ${item.stageHtml}
-            <span class="stage-hint">9:16 · повтор</span>
-            <div class="stage-controls">
-              <button type="button" class="stage-mini-btn" data-slow-btn aria-pressed="false" aria-label="Замедлить в 2 раза">0.5×</button>
-            </div>
+        <div class="stage-916" data-replay-stage title="Нажмите для повтора">
+          <div class="stage-hud">
+            <span class="stage-idx">${item.num} / 14</span>
+            <span class="stage-tag">${item.catLabel}</span>
+          </div>
+          ${item.stageHtml}
+          <span class="stage-hint">9:16 · повтор</span>
+          <div class="stage-controls">
+            <button type="button" class="stage-mini-btn" data-slow-btn aria-pressed="false" aria-label="Замедлить в 2 раза">0.5×</button>
           </div>
         </div>
         <div class="card-body">
@@ -1229,9 +1348,11 @@
             <span class="card-source">${item.source}</span>
           </div>
           <p class="card-recipe">${item.recipe}</p>
+          <div data-note-preview-slot></div>
           <div class="card-actions">
             <button type="button" class="pick-btn" data-pick-btn="${item.id}" aria-pressed="${isPicked ? 'true' : 'false'}">${isPicked ? 'Выбрано' : 'Выбрать'}</button>
-            <a class="ref-link" href="${item.url}" target="_blank" rel="noopener">Реф ↗</a>
+            <a class="ref-link" href="${item.url}" target="_blank" rel="noopener">${item.linkLabel}</a>
+            <span class="card-note-slot" data-note-slot></span>
           </div>
         </div>
       `;
@@ -1284,8 +1405,8 @@
     if (activeFilter === 'picked') applyFilter();
   }
 
-  function replayStage(stageWrap) {
-    const scene = stageWrap.querySelector('.k-scene');
+  function replayStage(stageEl) {
+    const scene = stageEl.querySelector('.k-scene');
     if (!scene) return;
     const clone = scene.cloneNode(true);
     scene.parentNode.replaceChild(clone, scene);
@@ -1306,13 +1427,13 @@
       const isSlow = slowBtn.getAttribute('aria-pressed') === 'true';
       slowBtn.setAttribute('aria-pressed', isSlow ? 'false' : 'true');
       stage.style.setProperty('--spd', isSlow ? '1' : '2');
-      replayStage(slowBtn.closest('.stage-wrap'));
+      replayStage(stage);
       return;
     }
 
-    const stageWrap = e.target.closest('[data-replay-stage]');
-    if (stageWrap) {
-      replayStage(stageWrap);
+    const stageEl = e.target.closest('[data-replay-stage]');
+    if (stageEl) {
+      replayStage(stageEl);
       return;
     }
 
@@ -1373,6 +1494,6 @@
   updateCounters();
 })();
 </script>
-<script defer src="jarvis-notes.js" data-project="kinetic-type-refs-1012" data-api-base="https://kostas-macbook-pro-1787.tail5ff0d6.ts.net" data-page-title="Тайтлы 9:16 — рефы" data-empty-card-text="По этому рефу пометок пока нет."></script>
+<script defer src="jarvis-notes.js" data-project="kinetic-type-refs-1012" data-api-base="https://kostas-macbook-pro-1787.tail5ff0d6.ts.net" data-page-title="Тайтлы 9:16" data-empty-card-text="По этому рефу пометок пока нет."></script>
 </body>
 </html>
