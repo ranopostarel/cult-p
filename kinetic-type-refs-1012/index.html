@@ -1042,6 +1042,82 @@
     72% { transform: translateY(115%); }
     90%, 100% { transform: translateY(0); }
   }
+
+  /* Панель выбора текста ролика (не sticky — не съедает экран при скролле) */
+  .copy-strip {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .copy-strip-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .copy-strip-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  .copy-strip-hint {
+    font-size: 12px;
+    color: var(--mute);
+  }
+
+  .copy-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .copy-pills::-webkit-scrollbar { display: none; }
+
+  .copy-btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--bg2);
+    color: var(--ink2);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 40px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .copy-btn:active {
+    background: var(--hover);
+  }
+
+  .copy-btn[aria-pressed="true"] {
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    border-color: var(--inv-bg);
+  }
+
+  /* Адаптивный кегль для длинных фраз ролика без выхода за края 9:16 */
+  .k-word.is-long {
+    font-size: clamp(26px, 11.8cqi, 44px) !important;
+  }
+  .k04-txt.is-long {
+    font-size: clamp(26px, 11.5cqi, 44px) !important;
+  }
+  .k02-label.is-long {
+    font-size: clamp(18px, 7.6cqi, 28px) !important;
+  }
 </style>
 </head>
 <body data-ux-screen="kinetic-refs">
@@ -1053,7 +1129,7 @@
       <div class="head-note-slot" data-note-page-slot></div>
     </div>
     <div class="sub-row">
-      <p class="sub-note">Сплит, эхо-шлейф и жёсткая инерция. Тап по кадру — повтор, «0.5×» — разбор.</p>
+      <p class="sub-note">Ночная застройка · 14 приёмов на наших текстах. Тап — повтор, «0.5×» — разбор.</p>
       <span class="meta-counter" id="metaCounter">14 примеров · 0 выбрано</span>
     </div>
     <nav class="filters" aria-label="Фильтр по приёмам">
@@ -1067,6 +1143,21 @@
 </header>
 
 <main class="main">
+  <section class="copy-strip" aria-label="Тексты ролика">
+    <div class="copy-strip-head">
+      <span class="copy-strip-label">Тексты ролика</span>
+      <span class="copy-strip-hint">Примерить любой титр на все 14 приёмов</span>
+    </div>
+    <div class="copy-pills">
+      <button type="button" class="copy-btn" data-copy="auto" aria-pressed="true">Все 5 по ролику</button>
+      <button type="button" class="copy-btn" data-copy="10h" aria-pressed="false">10 часов</button>
+      <button type="button" class="copy-btn" data-copy="5team" aria-pressed="false">5 человек команды</button>
+      <button type="button" class="copy-btn" data-copy="50build" aria-pressed="false">50 на застройке</button>
+      <button type="button" class="copy-btn" data-copy="2halls" aria-pressed="false">2 зала</button>
+      <button type="button" class="copy-btn" data-copy="6stands" aria-pressed="false">6 стендов</button>
+    </div>
+  </section>
+
   <section class="grid" id="cardsGrid" aria-live="polite"></section>
 
   <div class="empty-state" id="emptyState" role="status">
@@ -1104,178 +1195,307 @@
 (() => {
   const STORAGE_KEY = 'kinetic_type_refs_1012_picked_v2';
 
+  const COPY_PRESETS = {
+    '10h': {
+      label: '10 часов',
+      main: '10 ЧАСОВ',
+      num: '10',
+      unit: 'ЧАСОВ',
+      subword: 'НОЧНАЯ СМЕНА',
+      topKicker: 'НОЧНАЯ СМЕНА',
+      botKicker: '21:00 — 07:00',
+      slotText: '21:00 — 07:00',
+      stretch: '10 ЧАСОВ',
+      reel: ['21:00', '03:41', '05:55', '07:00'],
+      reelTop: 'ТАЙМЛАЙН ЗАСТРОЙКИ',
+      reelBot: '10 ЧАСОВ БЕЗ ОСТАНОВКИ',
+      lines: ['10 ЧАСОВ', 'НОЧНОЙ СМЕНЫ', '21:00 — 07:00'],
+      longMain: false,
+      longUnit: false
+    },
+    '5team': {
+      label: '5 человек команды',
+      main: '5 ЧЕЛОВЕК',
+      num: '5',
+      unit: 'ЧЕЛОВЕК',
+      subword: 'КОМАНДЫ',
+      topKicker: 'ЯДРО КОМАНДЫ',
+      botKicker: '5 ЧЕЛОВЕК КОМАНДЫ',
+      slotText: 'КОМАНДЫ НА ПЛОЩАДКЕ',
+      stretch: '5 ЧЕЛОВЕК',
+      reel: ['01', '03', '05', '01'],
+      reelTop: 'ЧЕЛОВЕК КОМАНДЫ',
+      reelBot: 'ПРОДАКШН НА ПЛОЩАДКЕ',
+      lines: ['5 ЧЕЛОВЕК', 'КОМАНДЫ', 'НА ПЛОЩАДКЕ'],
+      longMain: true,
+      longUnit: false
+    },
+    '50build': {
+      label: '50 на застройке',
+      main: '50 ЧЕЛОВЕК',
+      num: '50',
+      unit: 'НА ЗАСТРОЙКЕ',
+      subword: 'НА ЗАСТРОЙКЕ',
+      k02Sub: 'ОДНА НОЧНАЯ СМЕНА',
+      topKicker: '50 НА ЗАСТРОЙКЕ',
+      botKicker: 'ОДНА НОЧНАЯ СМЕНА',
+      slotText: 'НА ЗАСТРОЙКЕ',
+      stretch: '00 → 50',
+      reel: ['00→15', '15→35', '35→50', '00→15'],
+      reelTop: 'ЛЮДЕЙ НА ЗАСТРОЙКЕ',
+      reelBot: 'ОДНА СМЕНА · 50 ЧЕЛОВЕК',
+      lines: ['50 ЧЕЛОВЕК', 'НА ЗАСТРОЙКЕ', '2 ЗАЛА · 6 СТЕНДОВ'],
+      longMain: true,
+      longUnit: true
+    },
+    '2halls': {
+      label: '2 зала',
+      main: '2 ЗАЛА',
+      num: '2',
+      unit: 'ЗАЛА',
+      subword: 'НОЧНАЯ ЗАСТРОЙКА',
+      topKicker: 'МАСШТАБ ПЛОЩАДКИ',
+      botKicker: 'СВЕТ · ЗВУК · ЭКРАНЫ',
+      slotText: 'МАСШТАБ ПЛОЩАДКИ',
+      stretch: '2 ЗАЛА',
+      reel: ['ЗАЛ 1', 'ЗАЛ 2', '2 ЗАЛА', 'ЗАЛ 1'],
+      reelTop: 'МАСШТАБ ПЛОЩАДКИ',
+      reelBot: 'НОЧНАЯ ЗАСТРОЙКА',
+      lines: ['2 ЗАЛА', 'НОЧНОЙ', 'ЗАСТРОЙКИ'],
+      longMain: false,
+      longUnit: false
+    },
+    '6stands': {
+      label: '6 стендов',
+      main: '6 СТЕНДОВ',
+      num: '6',
+      unit: 'СТЕНДОВ',
+      subword: 'ЗА ОДНУ НОЧЬ',
+      topKicker: 'ГОТОВО К ОТКРЫТИЮ',
+      botKicker: '07:00 · СТАРТ',
+      slotText: 'ЗА ОДНУ НОЧЬ',
+      stretch: '6 СТЕНДОВ',
+      reel: ['01/06', '03/06', '06/06', '01/06'],
+      reelTop: '6 СТЕНДОВ',
+      reelBot: 'ГОТОВО К 07:00',
+      lines: ['6 СТЕНДОВ', 'ЗА ОДНУ НОЧЬ', 'ГОТОВО К 07:00'],
+      longMain: true,
+      longUnit: false
+    }
+  };
+
+  function buildStageHtml(num, key) {
+    const c = COPY_PRESETS[key] || COPY_PRESETS['10h'];
+    const lc = c.longMain ? ' is-long' : '';
+    const ulc = c.longUnit ? ' is-long' : '';
+    switch (num) {
+      case '01':
+        return `<div class="k-scene k-anim"><span class="k-kicker">${c.topKicker}</span><div class="k-rule"></div><div class="k01-wrap"><div class="k-word k01-half k01-top${lc}">${c.main}</div><div class="k-word k01-half k01-bot${lc}">${c.main}</div><div class="k01-seam"></div></div><div class="k-rule"></div><span class="k-kicker">${c.botKicker}</span></div>`;
+      case '02':
+        return `<div class="k-scene k-anim"><div class="k02-wrap"><div class="k02-left-mask"><span class="k-word k02-num">${c.num}</span></div><div class="k02-axis"></div><div class="k02-right-mask"><div class="k02-right-col"><span class="k-word k02-label${ulc}">${c.unit}</span><span class="k-kicker">${c.k02Sub || c.subword}</span></div></div></div></div>`;
+      case '03':
+        return `<div class="k-scene k-anim"><div class="k03-wrap"><div class="k-word k03-strip k03-s1${lc}">${c.main}</div><div class="k-word k03-strip k03-s2${lc}">${c.main}</div><div class="k-word k03-strip k03-s3${lc}">${c.main}</div></div><span class="k-word k03-subword">${c.subword}</span></div>`;
+      case '04':
+        return `<div class="k-scene k-anim" style="padding:0"><div class="k04-scene"><div class="k04-top-bg"><span class="k04-meta-top">${c.topKicker}</span><div class="k04-txt${lc}">${c.main}</div></div><div class="k04-bot-bg"><div class="k04-txt${lc}">${c.main}</div><span class="k04-meta-bot">${c.botKicker}</span></div></div></div>`;
+      case '05':
+        return `<div class="k-scene k-anim"><div class="k05-wrap"><div class="k-word k05-top${lc}">${c.main}</div><div class="k05-sub">${c.slotText}</div><div class="k-word k05-bot${lc}">${c.main}</div></div></div>`;
+      case '06':
+        return `<div class="k-scene k-anim"><span class="k-kicker">${c.subword}</span><div class="k06-wrap"><div class="k-word k06-copy k06-c1${lc}">${c.main}</div><div class="k-word k06-copy k06-c2${lc}">${c.main}</div><div class="k-word k06-copy k06-c3${lc}">${c.main}</div><div class="k-word k06-copy k06-c4${lc}">${c.main}</div><div class="k-word k06-copy k06-c5${lc}">${c.main}</div></div></div>`;
+      case '07': {
+        const slc = c.stretch.length > 7 ? ' is-long' : '';
+        return `<div class="k-scene k-anim"><span class="k-kicker">${c.topKicker}</span><div class="k-rule"></div><div class="k07-wrap"><div class="k-word k07-layer k07-e1${slc}">${c.stretch}</div><div class="k-word k07-layer k07-e2${slc}">${c.stretch}</div><div class="k-word k07-layer k07-main${slc}">${c.stretch}</div></div><div class="k-rule"></div><span class="k-kicker">${c.botKicker}</span></div>`;
+      }
+      case '08':
+        return `<div class="k-scene k-anim"><div class="k08-wrap"><div class="k-word k08-item k08-ghost k08-g1${lc}">${c.main}</div><div class="k-word k08-item k08-ghost k08-g2${lc}">${c.main}</div><div class="k-word k08-item k08-ghost k08-g3${lc}">${c.main}</div><div class="k-word k08-item k08-solid${lc}">${c.main}</div></div><span class="k-kicker">${c.botKicker}</span></div>`;
+      case '09':
+        return `<div class="k-scene k-anim"><div class="k09-stack"><div class="k-word k09-row k09-r1${lc}">${c.main}</div><div class="k-word k09-row k09-r2${lc}">${c.main}</div><div class="k-word k09-row k09-r3${lc}">${c.main}</div><div class="k-word k09-row k09-r4${lc}">${c.main}</div><div class="k-word k09-row k09-r5${lc}">${c.main}</div></div><span class="k-kicker" style="margin-top:12px">${c.subword}</span></div>`;
+      case '10':
+        return `<div class="k-scene k-anim"><span class="k-kicker">${c.topKicker}</span><div class="k-rule"></div><div class="k-word k10-word${lc}">${c.main}</div><div class="k-rule"></div><span class="k-kicker">${c.botKicker}</span></div>`;
+      case '11':
+        return `<div class="k-scene k-anim"><span class="k-kicker">${c.topKicker}</span><div class="k-rule"></div><div class="k-word k11-word${lc}">${c.main}</div><div class="k-rule"></div><span class="k-kicker">${c.botKicker}</span></div>`;
+      case '12':
+        return `<div class="k-scene k-anim"><span class="k-kicker" style="margin-bottom:14px">${c.reelTop}</span><div class="k12-plate"><div class="k12-viewport"><div class="k12-reel">${c.reel.map((r) => `<span>${r}</span>`).join('')}</div></div></div><span class="k-kicker" style="margin-top:14px">${c.reelBot}</span></div>`;
+      case '13':
+        return `<div class="k-scene k-anim"><span class="k-kicker">${c.topKicker}</span><div class="k-rule"></div><div class="k-word k13-word${lc}">${c.main}</div><div class="k-rule"></div><span class="k-kicker">${c.botKicker}</span></div>`;
+      case '14':
+      default:
+        return `<div class="k-scene k-anim"><div class="k14-stack"><div class="k14-mask"><span class="k-word k14-line k14-l1">${c.lines[0]}</span></div><div class="k14-mask"><span class="k-word k14-line k14-l2">${c.lines[1]}</span></div><div class="k14-mask"><span class="k-word k14-line k14-l3">${c.lines[2]}</span></div></div></div>`;
+    }
+  }
+
   const REFS = [
     {
       id: '01-horizontal-split',
       num: '01',
       cat: 'split',
       catLabel: 'Сплит',
+      defaultCopy: '10h',
       title: 'Горизонтальный срез 50/50',
       source: 'DEMO Festival',
       url: 'https://demofestival.com/',
       linkLabel: 'Архив ↗',
-      recipe: 'Слово режется по центру: верх и низ влетают навстречу с жёстким овершутом и паузой на чтение.',
-      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">НОЧНАЯ ЗАСТРОЙКА</span><div class="k-rule"></div><div class="k01-wrap"><div class="k-word k01-half k01-top">10 ЧАСОВ</div><div class="k-word k01-half k01-bot">10 ЧАСОВ</div><div class="k01-seam"></div></div><div class="k-rule"></div><span class="k-kicker">21:00 — 07:00</span></div>`
+      recipe: 'Слово режется по центру: верх и низ влетают навстречу с жёстким овершутом и паузой на чтение.'
     },
     {
       id: '02-axis-split',
       num: '02',
       cat: 'split',
       catLabel: 'Сплит',
+      defaultCopy: '6stands',
       title: 'Раздвоение из центральной оси',
       source: 'Studio Dumbar',
       url: 'https://studiodumbar.com/',
       linkLabel: 'Студия ↗',
-      recipe: 'Вертикальная линия-маска 2 px: цифра и подпись выезжают из центра в разные стороны без фейда.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k02-wrap"><div class="k02-left-mask"><span class="k-word k02-num">6</span></div><div class="k02-axis"></div><div class="k02-right-mask"><div class="k02-right-col"><span class="k-word k02-label">СТЕНДОВ</span><span class="k-kicker">ЗА ОДНУ НОЧЬ</span></div></div></div></div>`
+      recipe: 'Вертикальная линия-маска 2 px: цифра и подпись выезжают из центра в разные стороны без фейда.'
     },
     {
       id: '03-three-slices',
       num: '03',
       cat: 'split',
       catLabel: 'Сплит',
+      defaultCopy: '5team',
       title: 'Слайс-шторки в три полосы',
       source: 'TYPE01',
       url: 'https://type-01.com/',
       linkLabel: 'Архив ↗',
-      recipe: 'Три горизонтальные полосы со сдвигом фазы в 2 кадра собираются в монолитный заголовок.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k03-wrap"><div class="k-word k03-strip k03-s1">НОЧНАЯ</div><div class="k-word k03-strip k03-s2">НОЧНАЯ</div><div class="k-word k03-strip k03-s3">НОЧНАЯ</div></div><span class="k-word k03-subword">ЗАСТРОЙКА</span></div>`
+      recipe: 'Три горизонтальные полосы со сдвигом фазы в 2 кадра собираются в монолитный заголовок.'
     },
     {
       id: '04-invert-horizon',
       num: '04',
       cat: 'split',
       catLabel: 'Сплит',
+      defaultCopy: '2halls',
       title: 'Инверсный сплит-экран',
       source: 'Ribbit',
       url: 'https://ribbit.dk/',
       linkLabel: 'Студия ↗',
-      recipe: 'Стык чёрного и белого по горизонту: титр проходит линию реза и мгновенно меняет полярность.',
-      stageHtml: `<div class="k-scene k-anim" style="padding:0"><div class="k04-scene"><div class="k04-top-bg"><span class="k04-meta-top">ДО ОТКРЫТИЯ</span><div class="k04-txt">КОНТРАСТ</div></div><div class="k04-bot-bg"><div class="k04-txt">КОНТРАСТ</div><span class="k04-meta-bot">ПОСЛЕ МОНТАЖА</span></div></div></div>`
+      recipe: 'Стык чёрного и белого по горизонту: титр проходит линию реза и мгновенно меняет полярность.'
     },
     {
       id: '05-vertical-fracture',
       num: '05',
       cat: 'split',
       catLabel: 'Сплит',
+      defaultCopy: '10h',
       title: 'Вертикальный разрыв строки',
       source: 'Behance',
       url: 'https://www.behance.net/search/projects?search=kinetic%20typography%20echo%20split',
       linkLabel: 'Примеры ↗',
-      recipe: 'Крупный титр расходится вверх и вниз, открывая внутри щели точный таймкод или подпись.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k05-wrap"><div class="k-word k05-top">10 ЧАСОВ</div><div class="k05-sub">21:00 — 07:00</div><div class="k-word k05-bot">10 ЧАСОВ</div></div></div>`
+      recipe: 'Крупный титр расходится вверх и вниз, открывая внутри щели точный таймкод или подпись.'
     },
     {
       id: '06-vertical-echo-stack',
       num: '06',
       cat: 'echo',
       catLabel: 'Эхо-шлейф',
+      defaultCopy: '50build',
       title: 'Вертикальный эхо-стек',
       source: 'DIA Studio',
       url: 'https://www.dia.studio/',
       linkLabel: 'Студия ↗',
-      recipe: 'Пять копий падают с шагом 1 кадр и затуханием по прозрачности, схлопываясь в плотный титр.',
-      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">КОМАНДА ЗАСТРОЙКИ</span><div class="k06-wrap"><div class="k-word k06-copy k06-c1">50 ЛЮДЕЙ</div><div class="k-word k06-copy k06-c2">50 ЛЮДЕЙ</div><div class="k-word k06-copy k06-c3">50 ЛЮДЕЙ</div><div class="k-word k06-copy k06-c4">50 ЛЮДЕЙ</div><div class="k-word k06-copy k06-c5">50 ЛЮДЕЙ</div></div></div>`
+      recipe: 'Пять копий падают с шагом 1 кадр и затуханием по прозрачности, схлопываясь в плотный титр.'
     },
     {
       id: '07-variable-stretch-echo',
       num: '07',
       cat: 'echo',
       catLabel: 'Эхо-шлейф',
+      defaultCopy: '50build',
       title: 'Монохромный стрейч-шлейф',
       source: 'Behance',
       url: 'https://www.behance.net/search/projects?search=vertical%20kinetic%20typography',
       linkLabel: 'Примеры ↗',
-      recipe: 'Два монохромных слоя (контур и полутон) тянутся по горизонтали на разгоне и схлопываются в чёткий набор.',
-      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">ЛЮДЕЙ НА ЗАСТРОЙКЕ</span><div class="k-rule"></div><div class="k07-wrap"><div class="k-word k07-layer k07-e1">00 → 50</div><div class="k-word k07-layer k07-e2">00 → 50</div><div class="k-word k07-layer k07-main">00 → 50</div></div><div class="k-rule"></div><span class="k-kicker">ОДНА СМЕНА</span></div>`
+      recipe: 'Два монохромных слоя (контур и полутон) тянутся по горизонтали на разгоне и схлопываются в чёткий набор.'
     },
     {
       id: '08-stroke-trail',
       num: '08',
       cat: 'echo',
       catLabel: 'Эхо-шлейф',
+      defaultCopy: '6stands',
       title: 'Контурный шлейф-след',
       source: 'Space Type',
       url: 'https://spacetypegenerator.com/',
       linkLabel: 'Примеры ↗',
-      recipe: 'За плотным словом тянутся три контурных дубля 1 px с задержкой 1–2 кадра по диагонали.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k08-wrap"><div class="k-word k08-item k08-ghost k08-g1">МОНТАЖ</div><div class="k-word k08-item k08-ghost k08-g2">МОНТАЖ</div><div class="k-word k08-item k08-ghost k08-g3">МОНТАЖ</div><div class="k-word k08-item k08-solid">МОНТАЖ</div></div><span class="k-kicker">СМЕНА 10 ЧАСОВ</span></div>`
+      recipe: 'За плотным словом тянутся три контурных дубля 1 px с задержкой 1–2 кадра по диагонали.'
     },
     {
       id: '09-phase-echo-wave',
       num: '09',
       cat: 'echo',
       catLabel: 'Эхо-шлейф',
+      defaultCopy: '5team',
       title: 'Фазовая волна повторов',
       source: 'Cosmos',
       url: 'https://cosmos.so/search/elements/kinetic%20type',
       linkLabel: 'Примеры ↗',
-      recipe: 'Пять вертикальных строк раскачиваются со сдвигом фазы — плотный плакатный ритм без мыла.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k09-stack"><div class="k-word k09-row k09-r1">ЗАСТРОЙКА</div><div class="k-word k09-row k09-r2">ЗАСТРОЙКА</div><div class="k-word k09-row k09-r3">ЗАСТРОЙКА</div><div class="k-word k09-row k09-r4">ЗАСТРОЙКА</div><div class="k-word k09-row k09-r5">ЗАСТРОЙКА</div></div></div>`
+      recipe: 'Пять вертикальных строк раскачиваются со сдвигом фазы — плотный плакатный ритм без мыла.'
     },
     {
       id: '10-optical-blur-snap',
       num: '10',
       cat: 'echo',
       catLabel: 'Эхо-шлейф',
+      defaultCopy: '2halls',
       title: 'Оптический смаз в резкость',
       source: '60fps.design',
       url: 'https://60fps.design/',
       linkLabel: 'Архив ↗',
-      recipe: 'Вход за 4 кадра из вертикального растяжения и смаза с мгновенной посадкой в бритвенный фокус.',
-      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">ПЛОЩАДКА</span><div class="k-rule"></div><div class="k-word k10-word">2 ЗАЛА</div><div class="k-rule"></div><span class="k-kicker">СВЕТ · ЗВУК · ЭКРАНЫ</span></div>`
+      recipe: 'Вход за 4 кадра из вертикального растяжения и смаза с мгновенной посадкой в бритвенный фокус.'
     },
     {
       id: '11-whip-hard-stop',
       num: '11',
       cat: 'inertia',
       catLabel: 'Инерция',
+      defaultCopy: '5team',
       title: 'Хлыст с жёсткой остановкой',
       source: 'Kinisi',
       url: 'https://www.kinisi.tv/projects/',
       linkLabel: 'Студия ↗',
-      recipe: 'Скоростной влёт с наклоном −15°, короткий отскок на 3% и мёртвая фиксация на чтение.',
-      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">ЯДРО КОМАНДЫ</span><div class="k-rule"></div><div class="k-word k11-word">5 ЧЕЛОВЕК</div><div class="k-rule"></div><span class="k-kicker">ПРОДАКШН НА ПЛОЩАДКЕ</span></div>`
+      recipe: 'Скоростной влёт с наклоном −15°, короткий отскок на 3% и мёртвая фиксация на чтение.'
     },
     {
       id: '12-slot-drum-counter',
       num: '12',
       cat: 'inertia',
       catLabel: 'Инерция',
+      defaultCopy: '10h',
       title: 'Механический слот-барабан',
       source: 'Ravie',
       url: 'https://ravie.co/',
       linkLabel: 'Студия ↗',
-      recipe: 'Контрастная белая плашка без скруглений и внутренний клип ровно на одну строку цифр.',
-      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker" style="margin-bottom:14px">ТАЙМЛАЙН ЗАСТРОЙКИ</span><div class="k12-plate"><div class="k12-viewport"><div class="k12-reel"><span>21:00</span><span>03:00</span><span>07:00</span><span>21:00</span></div></div></div><span class="k-kicker" style="margin-top:14px">БЕЗ ОСТАНОВКИ</span></div>`
+      recipe: 'Контрастная белая плашка без скруглений и внутренний клип ровно на одну строку цифр.'
     },
     {
       id: '13-scale-slam',
       num: '13',
       cat: 'inertia',
       catLabel: 'Инерция',
+      defaultCopy: '6stands',
       title: 'Ударный сброс масштаба',
       source: 'Vucko',
       url: 'https://vucko.co/',
       linkLabel: 'Студия ↗',
-      recipe: 'Падение кегля с 2,1× до 1,0× за 4 кадра с микро-отдачей — работает как жёсткий акцент на бит.',
-      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">2 ЗАЛА · 6 СТЕНДОВ</span><div class="k-rule"></div><div class="k-word k13-word">ФИНАЛ</div><div class="k-rule"></div><span class="k-kicker">ГОТОВО К 07:00</span></div>`
+      recipe: 'Падение кегля с 2,1× до 1,0× за 4 кадра с микро-отдачей — работает как жёсткий акцент на бит.'
     },
     {
       id: '14-baseline-cascade',
       num: '14',
       cat: 'inertia',
       catLabel: 'Инерция',
+      defaultCopy: '50build',
       title: 'Каскад строк из-под маски',
       source: 'Goodmoves',
       url: 'https://goodmoves.tv/',
       linkLabel: 'Архив ↗',
-      recipe: 'Три плотные строки выстреливают из базовой линии с шагом 2 кадра и держат паузу 1,5 с.',
-      stageHtml: `<div class="k-scene k-anim"><div class="k14-stack"><div class="k14-mask"><span class="k-word k14-line k14-l1">КРУПНЫЙ</span></div><div class="k14-mask"><span class="k-word k14-line k14-l2">ВЕРТИКАЛЬНЫЙ</span></div><div class="k14-mask"><span class="k-word k14-line k14-l3">ТАЙТЛ 9:16</span></div></div></div>`
+      recipe: 'Три плотные строки выстреливают из базовой линии с шагом 2 кадра и держат паузу 1,5 с.'
     }
   ];
 
   let activeFilter = 'all';
+  let activeCopy = 'auto';
   let picked = new Set();
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -1330,13 +1550,15 @@
       card.setAttribute('data-note-title', `${item.num} · ${item.title}`);
 
       const isPicked = picked.has(item.id);
+      const copyKey = activeCopy === 'auto' ? item.defaultCopy : activeCopy;
+      const stageHtml = buildStageHtml(item.num, copyKey);
       card.innerHTML = `
         <div class="stage-916" data-replay-stage title="Нажмите для повтора">
           <div class="stage-hud">
             <span class="stage-idx">${item.num} / 14</span>
             <span class="stage-tag">${item.catLabel}</span>
           </div>
-          ${item.stageHtml}
+          ${stageHtml}
           <span class="stage-hint">9:16 · повтор</span>
           <div class="stage-controls">
             <button type="button" class="stage-mini-btn" data-slow-btn aria-pressed="false" aria-label="Замедлить в 2 раза">0.5×</button>
@@ -1384,6 +1606,24 @@
     applyFilter();
   }
 
+  function setCopy(next) {
+    activeCopy = next;
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.copy === next ? 'true' : 'false');
+    });
+    REFS.forEach((item) => {
+      const card = gridEl.querySelector(`.card[data-id="${item.id}"]`);
+      if (!card) return;
+      const oldScene = card.querySelector('.k-scene');
+      if (!oldScene) return;
+      const copyKey = activeCopy === 'auto' ? item.defaultCopy : activeCopy;
+      const tmp = document.createElement('div');
+      tmp.innerHTML = buildStageHtml(item.num, copyKey);
+      const newScene = tmp.firstElementChild;
+      if (newScene) oldScene.replaceWith(newScene);
+    });
+  }
+
   function togglePick(id) {
     if (picked.has(id)) {
       picked.delete(id);
@@ -1417,6 +1657,12 @@
     const filterBtn = e.target.closest('.filter-btn');
     if (filterBtn) {
       setFilter(filterBtn.dataset.filter);
+      return;
+    }
+
+    const copyBtn = e.target.closest('.copy-btn');
+    if (copyBtn) {
+      setCopy(copyBtn.dataset.copy);
       return;
     }
 
@@ -1468,8 +1714,11 @@
     if (e.target.closest('#copyPickedBtn')) {
       const chosen = REFS.filter((r) => picked.has(r.id));
       if (!chosen.length) return;
+      const copyNote = activeCopy === 'auto'
+        ? 'Отобранные рефы тайтлов 9:16 (Ночная застройка):'
+        : `Отобранные рефы под титр «${COPY_PRESETS[activeCopy].label}»:`;
       const text = [
-        'Отобранные рефы тайтлов 9:16:',
+        copyNote,
         ...chosen.map((r) => `${r.num}. ${r.title} (${r.catLabel}, ${r.source}) — ${r.url}`)
       ].join('\n');
       if (navigator.clipboard && navigator.clipboard.writeText) {
