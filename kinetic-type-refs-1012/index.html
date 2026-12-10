@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07070A">
+<meta name="robots" content="noindex, nofollow">
+<title>Тайтлы 9:16 — рефы кинетики</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js-ready');</script>
+<style>
+  :root {
+    /* Канон Дани · Режим A (Тёмная швейцарская витрина / инструмент) */
+    --bg: #07070A;
+    --bg2: #0D0D12;
+    --panel: #101016;
+    --stage-bg: #040406;
+    --ink: #F4F4F7;
+    --ink2: #C4C4CE;
+    --mute: #80808C;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.22);
+    --hover: rgba(255, 255, 255, 0.05);
+    --inv-bg: #F4F4F7;
+    --inv-ink: #07070A;
+    --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --spd: 1;
+
+    /* Мост для jarvis-notes.js (тёмная монохромная тема) */
+    --surface: #101016;
+    --surface-2: #16161E;
+    --border: rgba(255, 255, 255, 0.10);
+    --border-strong: rgba(255, 255, 255, 0.22);
+    --ink-2: #C4C4CE;
+    --ink-3: #80808C;
+    --accent: #F4F4F7;
+    --jn-accent-ink: #07070A;
+    --accent-soft: rgba(244, 244, 247, 0.08);
+    --accent-border: rgba(244, 244, 247, 0.28);
+    --radius: 0px;
+    --radius-sm: 0px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    padding-bottom: calc(96px + var(--sab));
+  }
+
+  body.has-selection {
+    padding-bottom: calc(140px + var(--sab));
+  }
+
+  /* Исключаем наезд FAB заметок (.jn-page-fab) на нижнюю панель шортлиста */
+  .jn-page-fab {
+    border-radius: 0 !important;
+    transition: bottom 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body.has-selection .jn-page-fab {
+    bottom: calc(78px + var(--sab)) !important;
+  }
+
+  .jn-sheet .jn-cta:not(:disabled) {
+    color: var(--inv-ink);
+  }
+
+  /* ── Шапка ── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(7, 7, 10, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+    padding-top: var(--sat);
+  }
+
+  .topbar-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 14px 16px 0;
+  }
+
+  .head-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .title {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .meta-counter {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--mute);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .sub-note {
+    font-size: 13px;
+    color: var(--mute);
+    margin-bottom: 12px;
+    line-height: 1.35;
+  }
+
+  /* Фильтры — чистая инверсия без цветных плашек */
+  .filters {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+
+  .filter-btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink2);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 40px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .filter-btn:active {
+    background: var(--hover);
+  }
+
+  .filter-btn[aria-pressed="true"] {
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    border-color: var(--inv-bg);
+  }
+
+  .filter-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.65;
+  }
+
+  .filter-btn[aria-pressed="true"] .filter-count {
+    opacity: 0.75;
+  }
+
+  /* ── Сетка витрины ── */
+  .main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px 16px 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  @media (min-width: 680px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+
+  /* ── Карточка примера (0 коробок в коробках, тонкий 1px край) ── */
+  .card {
+    border: 1px solid var(--line);
+    background: var(--bg2);
+    display: flex;
+    flex-direction: column;
+    transition: border-color 140ms ease;
+  }
+
+  .card.is-picked {
+    border-color: var(--inv-bg);
+  }
+
+  /* Сцена 9:16 */
+  .stage-wrap {
+    position: relative;
+    background: var(--stage-bg);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 16px;
+    cursor: pointer;
+    user-select: none;
+    overflow: hidden;
+  }
+
+  .stage-916 {
+    position: relative;
+    width: 100%;
+    max-width: 236px;
+    aspect-ratio: 9 / 16;
+    background: #08080C;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Тонкая разметка безопасной зоны 9:16 (как в монтажке) */
+  .stage-916::before {
+    content: "";
+    position: absolute;
+    inset: 14% 8% 18% 8%;
+    border: 1px dashed rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .stage-hud {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .stage-idx {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--mute);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+
+  .stage-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--mute);
+  }
+
+  .stage-controls {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    display: flex;
+    gap: 4px;
+    z-index: 5;
+  }
+
+  .stage-mini-btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: rgba(7, 7, 10, 0.84);
+    color: var(--ink2);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    min-width: 40px;
+    min-height: 36px;
+    padding: 0 8px;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .stage-mini-btn[aria-pressed="true"] {
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    border-color: var(--inv-bg);
+  }
+
+  .stage-hint {
+    position: absolute;
+    bottom: 14px;
+    left: 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.32);
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  /* Пауза вне вьюпорта для плавного скролла на iPhone */
+  .card.is-paused .k-anim,
+  .card.is-paused .k-anim * {
+    animation-play-state: paused !important;
+  }
+
+  /* Метаданные карточки */
+  .card-body {
+    padding: 14px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .card-source {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--mute);
+    white-space: nowrap;
+  }
+
+  .card-recipe {
+    font-size: 13px;
+    color: var(--ink2);
+    line-height: 1.4;
+  }
+
+  .card-actions {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pick-btn {
+    appearance: none;
+    flex: 1;
+    min-height: 44px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .pick-btn[aria-pressed="true"] {
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    border-color: var(--inv-bg);
+    font-weight: 600;
+  }
+
+  .ref-link {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    color: var(--ink2);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    transition: border-color 120ms ease, color 120ms ease;
+  }
+
+  .ref-link:hover,
+  .ref-link:active {
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+
+  /* Пустое состояние (например, фильтр «Выбранные» пуст) */
+  .empty-state {
+    display: none;
+    border: 1px solid var(--line);
+    background: var(--bg2);
+    padding: 36px 20px;
+    text-align: center;
+  }
+
+  .empty-state.is-visible {
+    display: block;
+  }
+
+  .empty-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .empty-desc {
+    font-size: 13px;
+    color: var(--mute);
+    max-width: 300px;
+    margin: 0 auto 18px;
+    line-height: 1.45;
+  }
+
+  .empty-cta {
+    appearance: none;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--inv-bg);
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* ── Нижняя панель выбора (показывается только при >= 1 выбранном) ── */
+  .dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: rgba(16, 16, 22, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--line-strong);
+    padding: 10px 16px calc(10px + var(--sab));
+    transform: translateY(110%);
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body.has-selection .dock {
+    transform: translateY(0);
+  }
+
+  .dock-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dock-count {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink2);
+    font-variant-numeric: tabular-nums;
+    margin-right: auto;
+    white-space: nowrap;
+  }
+
+  .dock-reset {
+    appearance: none;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--mute);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .dock-copy {
+    appearance: none;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--inv-bg);
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Тост уведомления */
+  .toast {
+    position: fixed;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -100%);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 90;
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border: 1px solid var(--inv-bg);
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease, visibility 180ms ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .toast.is-open {
+    transform: translate(-50%, calc(14px + var(--sat)));
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* ── Футер со сводными базами ── */
+  .footer-refs {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--mute);
+    margin-bottom: 12px;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .footer-link {
+    min-height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    color: var(--ink2);
+    text-decoration: none;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     14 ЖИВЫХ КИНЕТИЧЕСКИХ СЦЕН 9:16 (60fps, GPU transform / clip)
+     ═══════════════════════════════════════════════════════════════ */
+  .k-scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    z-index: 2;
+  }
+
+  .k-word {
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: #F4F4F7;
+    white-space: nowrap;
+  }
+
+  /* 01 · Горизонтальный срез 50/50 */
+  .k01-wrap { position: relative; width: 100%; height: 64px; display: flex; align-items: center; justify-content: center; }
+  .k01-half { position: absolute; font-size: 52px; }
+  .k01-top {
+    clip-path: inset(0 0 50% 0);
+    animation: k01Top calc(2.4s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k01-bot {
+    clip-path: inset(50% 0 0 0);
+    animation: k01Bot calc(2.4s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k01-seam {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.45);
+    animation: k01Seam calc(2.4s * var(--spd)) ease-out infinite;
+  }
+  @keyframes k01Top {
+    0%, 8% { transform: translateX(-110%); }
+    24% { transform: translateX(4%); }
+    30%, 76% { transform: translateX(0); }
+    88%, 100% { transform: translateX(115%); }
+  }
+  @keyframes k01Bot {
+    0%, 8% { transform: translateX(110%); }
+    24% { transform: translateX(-4%); }
+    30%, 76% { transform: translateX(0); }
+    88%, 100% { transform: translateX(-115%); }
+  }
+  @keyframes k01Seam {
+    0%, 10% { transform: scaleX(0); opacity: 0; }
+    22% { transform: scaleX(1); opacity: 0.9; }
+    34%, 100% { transform: scaleX(1); opacity: 0; }
+  }
+
+  /* 02 · Раздвоение из вертикальной оси ("6 | СТЕНДОВ") */
+  .k02-wrap { display: flex; align-items: center; justify-content: center; gap: 10px; position: relative; }
+  .k02-left-mask, .k02-right-mask { overflow: hidden; }
+  .k02-num {
+    font-size: 62px;
+    display: block;
+    font-variant-numeric: tabular-nums;
+    animation: k02Left calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k02-axis {
+    width: 2px;
+    height: 62px;
+    background: #F4F4F7;
+    transform-origin: center;
+    animation: k02Axis calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k02-label {
+    font-size: 24px;
+    letter-spacing: -0.02em;
+    display: block;
+    animation: k02Right calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  @keyframes k02Axis {
+    0%, 6% { transform: scaleY(0); }
+    18%, 82% { transform: scaleY(1); }
+    92%, 100% { transform: scaleY(0); }
+  }
+  @keyframes k02Left {
+    0%, 14% { transform: translateX(110%); }
+    32%, 78% { transform: translateX(0); }
+    90%, 100% { transform: translateX(110%); }
+  }
+  @keyframes k02Right {
+    0%, 16% { transform: translateX(-110%); }
+    34%, 78% { transform: translateX(0); }
+    90%, 100% { transform: translateX(-110%); }
+  }
+
+  /* 03 · Слайс-шторки (3 полосы со сдвигом фазы) */
+  .k03-wrap { position: relative; width: 100%; height: 58px; display: flex; align-items: center; justify-content: center; }
+  .k03-strip { position: absolute; font-size: 42px; }
+  .k03-s1 { clip-path: inset(0 0 66% 0); animation: k03Slide calc(2.5s * var(--spd)) cubic-bezier(0.19, 1, 0.22, 1) infinite; }
+  .k03-s2 { clip-path: inset(33% 0 33% 0); animation: k03SlideRev calc(2.5s * var(--spd)) cubic-bezier(0.19, 1, 0.22, 1) 0.05s infinite; }
+  .k03-s3 { clip-path: inset(66% 0 0 0); animation: k03Slide calc(2.5s * var(--spd)) cubic-bezier(0.19, 1, 0.22, 1) 0.1s infinite; }
+  @keyframes k03Slide {
+    0%, 8% { transform: translateX(-125%); }
+    28%, 74% { transform: translateX(0); }
+    90%, 100% { transform: translateX(125%); }
+  }
+  @keyframes k03SlideRev {
+    0%, 8% { transform: translateX(125%); }
+    28%, 74% { transform: translateX(0); }
+    90%, 100% { transform: translateX(-125%); }
+  }
+
+  /* 04 · Инверсный сплит-экран */
+  .k04-scene { position: relative; width: 100%; height: 100%; }
+  .k04-top-bg { position: absolute; top: 0; left: 0; right: 0; height: 50%; background: #08080C; overflow: hidden; }
+  .k04-bot-bg { position: absolute; bottom: 0; left: 0; right: 0; height: 50%; background: #F4F4F7; overflow: hidden; }
+  .k04-txt {
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .k04-top-bg .k04-txt {
+    color: #F4F4F7;
+    bottom: -20px;
+    animation: k04Move calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k04-bot-bg .k04-txt {
+    color: #08080C;
+    top: -20px;
+    animation: k04Move calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  @keyframes k04Move {
+    0%, 10% { transform: translateY(-64px); }
+    28%, 48% { transform: translateY(0); }
+    64%, 82% { transform: translateY(58px); }
+    94%, 100% { transform: translateY(-64px); }
+  }
+
+  /* 05 · Вертикальный разрыв строки + проявка субтитра */
+  .k05-wrap { position: relative; width: 100%; height: 120px; display: flex; align-items: center; justify-content: center; }
+  .k05-top, .k05-bot { position: absolute; font-size: 44px; }
+  .k05-top {
+    clip-path: inset(0 0 50% 0);
+    animation: k05Top calc(2.8s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k05-bot {
+    clip-path: inset(50% 0 0 0);
+    animation: k05Bot calc(2.8s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k05-sub {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: #F4F4F7;
+    font-variant-numeric: tabular-nums;
+    animation: k05Sub calc(2.8s * var(--spd)) ease-out infinite;
+  }
+  @keyframes k05Top {
+    0%, 14%, 84%, 100% { transform: translateY(0); }
+    30%, 68% { transform: translateY(-22px); }
+  }
+  @keyframes k05Bot {
+    0%, 14%, 84%, 100% { transform: translateY(0); }
+    30%, 68% { transform: translateY(22px); }
+  }
+  @keyframes k05Sub {
+    0%, 18%, 78%, 100% { opacity: 0; transform: scaleX(0.85); }
+    32%, 66% { opacity: 1; transform: scaleX(1); }
+  }
+
+  /* 06 · Вертикальный эхо-стек (5 копий) */
+  .k06-wrap { position: relative; width: 100%; height: 220px; display: flex; align-items: center; justify-content: center; }
+  .k06-copy {
+    position: absolute;
+    font-size: 46px;
+    animation: k06Drop calc(2.5s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k06-c1 { opacity: 0.14; animation-delay: 0.14s; }
+  .k06-c2 { opacity: 0.24; animation-delay: 0.105s; }
+  .k06-c3 { opacity: 0.40; animation-delay: 0.07s; }
+  .k06-c4 { opacity: 0.65; animation-delay: 0.035s; }
+  .k06-c5 { opacity: 1; animation-delay: 0s; }
+  @keyframes k06Drop {
+    0%, 6% { transform: translateY(-130px); }
+    28%, 72% { transform: translateY(0); }
+    90%, 100% { transform: translateY(130px); }
+  }
+
+  /* 07 · RGB-сдвиг на пике скорости ("00 → 50") */
+  .k07-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
+  .k07-layer { position: absolute; font-size: 50px; font-variant-numeric: tabular-nums; }
+  .k07-r {
+    color: #FF2E4C;
+    mix-blend-mode: screen;
+    animation: k07R calc(2.3s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k07-c {
+    color: #00E5FF;
+    mix-blend-mode: screen;
+    animation: k07C calc(2.3s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k07-main {
+    position: relative;
+    color: #F4F4F7;
+    animation: k07Main calc(2.3s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  @keyframes k07Main {
+    0%, 8% { transform: translateX(-110px) scaleX(1.25); opacity: 0; }
+    20% { transform: translateX(4px) scaleX(0.96); opacity: 1; }
+    26%, 76% { transform: translateX(0) scaleX(1); opacity: 1; }
+    88%, 100% { transform: translateX(110px) scaleX(1.2); opacity: 0; }
+  }
+  @keyframes k07R {
+    0%, 8% { transform: translateX(-124px); opacity: 0; }
+    18% { transform: translateX(-8px); opacity: 0.9; }
+    26%, 76% { transform: translateX(0); opacity: 0; }
+    84% { transform: translateX(10px); opacity: 0.85; }
+    92%, 100% { transform: translateX(120px); opacity: 0; }
+  }
+  @keyframes k07C {
+    0%, 8% { transform: translateX(-96px); opacity: 0; }
+    18% { transform: translateX(9px); opacity: 0.9; }
+    26%, 76% { transform: translateX(0); opacity: 0; }
+    84% { transform: translateX(-10px); opacity: 0.85; }
+    92%, 100% { transform: translateX(100px); opacity: 0; }
+  }
+
+  /* 08 · Контурный шлейф-след (stroke ghosts) */
+  .k08-wrap { position: relative; width: 100%; height: 180px; display: flex; align-items: center; justify-content: center; }
+  .k08-item {
+    position: absolute;
+    font-size: 42px;
+    animation: k08Diag calc(2.5s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k08-ghost {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(244, 244, 247, 0.45);
+  }
+  .k08-g1 { animation-delay: 0.12s; opacity: 0.3; }
+  .k08-g2 { animation-delay: 0.08s; opacity: 0.5; }
+  .k08-g3 { animation-delay: 0.04s; opacity: 0.75; }
+  .k08-solid { animation-delay: 0s; color: #F4F4F7; }
+  @keyframes k08Diag {
+    0%, 8% { transform: translate(-75px, 68px); }
+    28%, 74% { transform: translate(0, 0); }
+    92%, 100% { transform: translate(75px, -68px); }
+  }
+
+  /* 09 · Кинетическая волна-эхо (стек из 5 строк) */
+  .k09-stack { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .k09-row {
+    font-size: 38px;
+    line-height: 0.88;
+    animation: k09Wave calc(2.2s * var(--spd)) cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  }
+  .k09-r1 { opacity: 0.22; animation-delay: 0s; }
+  .k09-r2 { opacity: 0.45; animation-delay: 0.07s; }
+  .k09-r3 { opacity: 1; animation-delay: 0.14s; }
+  .k09-r4 { opacity: 0.45; animation-delay: 0.21s; }
+  .k09-r5 { opacity: 0.22; animation-delay: 0.28s; }
+  @keyframes k09Wave {
+    0%, 100% { transform: translateX(-22px) scaleX(0.92); }
+    50% { transform: translateX(22px) scaleX(1.08); }
+  }
+
+  /* 10 · Оптический блюр → резкость ("2 ЗАЛА") */
+  .k10-word {
+    font-size: 46px;
+    animation: k10Snap calc(2.4s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  @keyframes k10Snap {
+    0%, 8% { transform: translateY(72px) scaleY(1.45); filter: blur(9px); opacity: 0; }
+    22% { transform: translateY(-2px) scaleY(0.98); filter: blur(0px); opacity: 1; }
+    28%, 76% { transform: translateY(0) scaleY(1); filter: blur(0px); opacity: 1; }
+    88%, 100% { transform: translateY(-72px) scaleY(1.4); filter: blur(8px); opacity: 0; }
+  }
+
+  /* 11 · Хлыст с жёстким стопом ("5 ЧЕЛОВЕК") */
+  .k11-word {
+    font-size: 36px;
+    animation: k11Whip calc(2.4s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  @keyframes k11Whip {
+    0%, 8% { transform: translateX(135%) skewX(-16deg); }
+    21% { transform: translateX(-4%) skewX(4deg); }
+    27%, 75% { transform: translateX(0) skewX(0deg); }
+    88%, 100% { transform: translateX(-135%) skewX(16deg); }
+  }
+
+  /* 12 · Барабан-счётчик (механический слот) */
+  .k12-plate {
+    background: #F4F4F7;
+    color: #07070A;
+    padding: 8px 14px;
+    overflow: hidden;
+    height: 62px;
+    display: flex;
+    align-items: flex-start;
+  }
+  .k12-reel {
+    display: flex;
+    flex-direction: column;
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 46px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+    animation: k12Roll calc(3.0s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  @keyframes k12Roll {
+    0%, 22% { transform: translateY(0); }
+    34%, 56% { transform: translateY(-46px); }
+    68%, 90% { transform: translateY(-92px); }
+    100% { transform: translateY(-138px); }
+  }
+
+  /* 13 · Ударный масштаб (Slam 2.1x → 1.0x) */
+  .k13-word {
+    font-size: 48px;
+    animation: k13Slam calc(2.4s * var(--spd)) cubic-bezier(0.12, 1, 0.25, 1) infinite;
+  }
+  @keyframes k13Slam {
+    0%, 8% { transform: scale(2.25); opacity: 0; }
+    19% { transform: scale(0.96); opacity: 1; }
+    25%, 76% { transform: scale(1); opacity: 1; }
+    88%, 100% { transform: scale(0.76); opacity: 0; }
+  }
+
+  /* 14 · Каскад по строкам из маски с паузой на чтение */
+  .k14-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 84%; }
+  .k14-mask { overflow: hidden; width: 100%; }
+  .k14-line {
+    display: block;
+    font-size: 29px;
+    line-height: 1.02;
+    animation: k14Up calc(2.8s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k14-l1 { animation-delay: 0s; }
+  .k14-l2 { animation-delay: 0.06s; color: var(--ink2); }
+  .k14-l3 { animation-delay: 0.12s; }
+  @keyframes k14Up {
+    0%, 8% { transform: translateY(115%); }
+    26%, 76% { transform: translateY(0); }
+    90%, 100% { transform: translateY(-115%); }
+  }
+</style>
+</head>
+<body data-ux-screen="kinetic-refs">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="head-row">
+      <h1 class="title">Тайтлы 9:16 — рефы</h1>
+      <span class="meta-counter" id="metaCounter">14 примеров · 0 выбрано</span>
+    </div>
+    <p class="sub-note">Сплит, эхо-шлейф и жёсткая инерция. Тап по кадру — повтор, кнопка «0.5×» — разбор по кадрам.</p>
+    <nav class="filters" aria-label="Фильтр по приёмам">
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Все <span class="filter-count" id="cnt-all">14</span></button>
+      <button type="button" class="filter-btn" data-filter="split" aria-pressed="false">Сплит <span class="filter-count" id="cnt-split">5</span></button>
+      <button type="button" class="filter-btn" data-filter="echo" aria-pressed="false">Эхо-шлейф <span class="filter-count" id="cnt-echo">5</span></button>
+      <button type="button" class="filter-btn" data-filter="inertia" aria-pressed="false">Инерция <span class="filter-count" id="cnt-inertia">4</span></button>
+      <button type="button" class="filter-btn" data-filter="picked" aria-pressed="false">Выбранные <span class="filter-count" id="cnt-picked">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="main">
+  <section class="grid" id="cardsGrid" aria-live="polite"></section>
+
+  <div class="empty-state" id="emptyState" role="status">
+    <p class="empty-title">В шортлисте пока пусто</p>
+    <p class="empty-desc">Нажмите «Выбрать» на подходящих примерах, чтобы собрать короткий список для монтажа.</p>
+    <button type="button" class="empty-cta" id="resetFilterBtn">Показать все 14</button>
+  </div>
+
+  <footer class="footer-refs">
+    <p class="footer-label">Дополнительные архивы и генераторы</p>
+    <div class="footer-links">
+      <a class="footer-link" href="https://demofestival.com/" target="_blank" rel="noopener">DEMO Festival ↗</a>
+      <a class="footer-link" href="https://motionographer.com/" target="_blank" rel="noopener">Motionographer ↗</a>
+      <a class="footer-link" href="https://artofthetitle.com/" target="_blank" rel="noopener">Art of the Title ↗</a>
+      <a class="footer-link" href="https://stashmedia.tv/" target="_blank" rel="noopener">Stash ↗</a>
+      <a class="footer-link" href="https://www.are.na/search/kinetic%20typography" target="_blank" rel="noopener">Are.na ↗</a>
+      <a class="footer-link" href="https://savee.it/" target="_blank" rel="noopener">Savee ↗</a>
+      <a class="footer-link" href="https://refs.gallery/" target="_blank" rel="noopener">Refs.Gallery ↗</a>
+      <a class="footer-link" href="https://vimeo.com/search?q=kinetic%20typography%20titles" target="_blank" rel="noopener">Vimeo Titles ↗</a>
+    </div>
+  </footer>
+</main>
+
+<div class="dock" id="selectionDock" aria-live="polite">
+  <div class="dock-inner">
+    <span class="dock-count" id="dockCount">Выбрано: 0</span>
+    <button type="button" class="dock-reset" id="clearPickedBtn">Сбросить</button>
+    <button type="button" class="dock-copy" id="copyPickedBtn" data-ux-primary="true">Скопировать выбор</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'kinetic_type_refs_1012_picked_v1';
+
+  const REFS = [
+    {
+      id: '01-horizontal-split',
+      num: '01',
+      cat: 'split',
+      catLabel: 'Сплит',
+      title: 'Горизонтальный срез 50/50',
+      source: 'DEMO Festival',
+      url: 'https://demofestival.com/',
+      recipe: 'Слово режется по центру: верх и низ влетают навстречу с жёстким овершутом и паузой на чтение.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k01-wrap"><div class="k-word k01-half k01-top">СПЛИТ</div><div class="k-word k01-half k01-bot">СПЛИТ</div><div class="k01-seam"></div></div></div>`
+    },
+    {
+      id: '02-axis-split',
+      num: '02',
+      cat: 'split',
+      catLabel: 'Сплит',
+      title: 'Раздвоение из центральной оси',
+      source: 'Studio Dumbar',
+      url: 'https://studiodumbar.com/',
+      recipe: 'Вертикальная линия-маска 2 px: цифра и подпись выезжают из центра в разные стороны без фейда.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k02-wrap"><div class="k02-left-mask"><span class="k-word k02-num">6</span></div><div class="k02-axis"></div><div class="k02-right-mask"><span class="k-word k02-label">СТЕНДОВ</span></div></div></div>`
+    },
+    {
+      id: '03-three-slices',
+      num: '03',
+      cat: 'split',
+      catLabel: 'Сплит',
+      title: 'Слайс-шторки в три полосы',
+      source: 'TYPE01',
+      url: 'https://type-01.com/',
+      recipe: 'Три горизонтальные полосы со сдвигом фазы в 2 кадра собираются в монолитный заголовок.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k03-wrap"><div class="k-word k03-strip k03-s1">НОЧНАЯ</div><div class="k-word k03-strip k03-s2">НОЧНАЯ</div><div class="k-word k03-strip k03-s3">НОЧНАЯ</div></div></div>`
+    },
+    {
+      id: '04-invert-horizon',
+      num: '04',
+      cat: 'split',
+      catLabel: 'Сплит',
+      title: 'Инверсный сплит-экран',
+      source: 'Ribbit',
+      url: 'https://ribbit.dk/',
+      recipe: 'Стык чёрного и белого по горизонту: титр проходит линию реза и мгновенно меняет полярность.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k04-scene"><div class="k04-top-bg"><div class="k04-txt">КОНТРАСТ</div></div><div class="k04-bot-bg"><div class="k04-txt">КОНТРАСТ</div></div></div></div>`
+    },
+    {
+      id: '05-vertical-fracture',
+      num: '05',
+      cat: 'split',
+      catLabel: 'Сплит',
+      title: 'Вертикальный разрыв строки',
+      source: 'Behance · Split',
+      url: 'https://www.behance.net/search/projects?search=kinetic%20typography%20echo%20split',
+      recipe: 'Крупный титр расходится вверх и вниз, открывая внутри щели точный таймкод или подпись.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k05-wrap"><div class="k-word k05-top">10 ЧАСОВ</div><div class="k05-sub">21:00 — 07:00</div><div class="k-word k05-bot">10 ЧАСОВ</div></div></div>`
+    },
+    {
+      id: '06-vertical-echo-stack',
+      num: '06',
+      cat: 'echo',
+      catLabel: 'Эхо-шлейф',
+      title: 'Вертикальный эхо-стек',
+      source: 'DIA Studio',
+      url: 'https://www.dia.studio/',
+      recipe: 'Пять копий падают с шагом 1 кадр и затуханием по прозрачности, схлопываясь в плотный титр.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k06-wrap"><div class="k-word k06-copy k06-c1">ТИТРЫ</div><div class="k-word k06-copy k06-c2">ТИТРЫ</div><div class="k-word k06-copy k06-c3">ТИТРЫ</div><div class="k-word k06-copy k06-c4">ТИТРЫ</div><div class="k-word k06-copy k06-c5">ТИТРЫ</div></div></div>`
+    },
+    {
+      id: '07-rgb-velocity-split',
+      num: '07',
+      cat: 'echo',
+      catLabel: 'Эхо-шлейф',
+      title: 'Сдвиг RGB-каналов на пике',
+      source: 'Eyecannndy',
+      url: 'https://eyecannndy.com/',
+      recipe: 'Красный и голубой каналы разъезжаются на 6 px строго в момент разгона; на паузе — чистый белый.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k07-wrap"><div class="k-word k07-layer k07-r">00 → 50</div><div class="k-word k07-layer k07-c">00 → 50</div><div class="k-word k07-main">00 → 50</div></div></div>`
+    },
+    {
+      id: '08-stroke-trail',
+      num: '08',
+      cat: 'echo',
+      catLabel: 'Эхо-шлейф',
+      title: 'Контурный шлейф-след',
+      source: 'Space Type',
+      url: 'https://spacetypegenerator.com/',
+      recipe: 'За плотным словом тянутся три контурных дубля 1 px с задержкой 1–2 кадра по диагонали.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k08-wrap"><div class="k-word k08-item k08-ghost k08-g1">МОНТАЖ</div><div class="k-word k08-item k08-ghost k08-g2">МОНТАЖ</div><div class="k-word k08-item k08-ghost k08-g3">МОНТАЖ</div><div class="k-word k08-item k08-solid">МОНТАЖ</div></div></div>`
+    },
+    {
+      id: '09-phase-echo-wave',
+      num: '09',
+      cat: 'echo',
+      catLabel: 'Эхо-шлейф',
+      title: 'Фазовая волна повторов',
+      source: 'Cosmos · Type',
+      url: 'https://cosmos.so/search/elements/kinetic%20type',
+      recipe: 'Пять вертикальных строк раскачиваются со сдвигом фазы — плотный плакатный ритм без мыла.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k09-stack"><div class="k-word k09-row k09-r1">РИТМ</div><div class="k-word k09-row k09-r2">РИТМ</div><div class="k-word k09-row k09-r3">РИТМ</div><div class="k-word k09-row k09-r4">РИТМ</div><div class="k-word k09-row k09-r5">РИТМ</div></div></div>`
+    },
+    {
+      id: '10-optical-blur-snap',
+      num: '10',
+      cat: 'echo',
+      catLabel: 'Эхо-шлейф',
+      title: 'Оптический смаз в резкость',
+      source: '60fps.design',
+      url: 'https://60fps.design/',
+      recipe: 'Вход за 4 кадра из вертикального растяжения и смаза с мгновенной посадкой в бритвенный фокус.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k-word k10-word">2 ЗАЛА</div></div>`
+    },
+    {
+      id: '11-whip-hard-stop',
+      num: '11',
+      cat: 'inertia',
+      catLabel: 'Инерция',
+      title: 'Хлыст с жёсткой остановкой',
+      source: 'Kinisi',
+      url: 'https://www.kinisi.tv/projects/',
+      recipe: 'Скоростной влёт с наклоном −16°, короткий отскок на 3% и мёртвая фиксация на чтение.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k-word k11-word">5 ЧЕЛОВЕК</div></div>`
+    },
+    {
+      id: '12-slot-drum-counter',
+      num: '12',
+      cat: 'inertia',
+      catLabel: 'Инерция',
+      title: 'Механический слот-барабан',
+      source: 'Ravie',
+      url: 'https://ravie.co/',
+      recipe: 'Контрастная белая плашка без скруглений и моноширинные цифры с резким торможением в слоте.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k12-plate"><div class="k12-reel"><span>21:00</span><span>03:00</span><span>07:00</span><span>21:00</span></div></div></div>`
+    },
+    {
+      id: '13-scale-slam',
+      num: '13',
+      cat: 'inertia',
+      catLabel: 'Инерция',
+      title: 'Ударный сброс масштаба',
+      source: 'Vucko',
+      url: 'https://vucko.co/',
+      recipe: 'Падение кегля с 2,2× до 1,0× за 4 кадра с микро-отдачей — работает как жёсткий акцент на бит.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k-word k13-word">ФИНАЛ</div></div>`
+    },
+    {
+      id: '14-baseline-cascade',
+      num: '14',
+      cat: 'inertia',
+      catLabel: 'Инерция',
+      title: 'Каскад строк из-под маски',
+      source: 'Goodmoves',
+      url: 'https://goodmoves.tv/',
+      recipe: 'Три плотные строки выстреливают из базовой линии с шагом 2 кадра и держат паузу 1,1 с.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k14-stack"><div class="k14-mask"><span class="k-word k14-line k14-l1">КРУПНЫЙ</span></div><div class="k14-mask"><span class="k-word k14-line k14-l2">ВЕРТИКАЛЬНЫЙ</span></div><div class="k14-mask"><span class="k-word k14-line k14-l3">ТАЙТЛ</span></div></div></div>`
+    }
+  ];
+
+  let activeFilter = 'all';
+  let picked = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    if (Array.isArray(saved)) saved.forEach(id => picked.add(id));
+  } catch (_) {}
+
+  const gridEl = document.getElementById('cardsGrid');
+  const emptyEl = document.getElementById('emptyState');
+  const metaCounterEl = document.getElementById('metaCounter');
+  const dockCountEl = document.getElementById('dockCount');
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-open');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-open'), 1900);
+  }
+
+  function savePicked() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(picked)));
+    } catch (_) {}
+  }
+
+  function updateCounters() {
+    const n = picked.size;
+    metaCounterEl.textContent = `${REFS.length} примеров · ${n} выбрано`;
+    document.getElementById('cnt-picked').textContent = String(n);
+    dockCountEl.textContent = `Выбрано: ${n}`;
+    document.body.classList.toggle('has-selection', n > 0);
+  }
+
+  // IntersectionObserver: паузим анимацию у карточек вне экрана
+  const observer = ('IntersectionObserver' in window)
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('is-paused', !entry.isIntersecting);
+        });
+      }, { rootMargin: '80px 0px' })
+    : null;
+
+  function buildCards() {
+    const frag = document.createDocumentFragment();
+    REFS.forEach((item) => {
+      const card = document.createElement('article');
+      card.className = 'card' + (picked.has(item.id) ? ' is-picked' : '');
+      card.dataset.id = item.id;
+      card.dataset.cat = item.cat;
+      card.setAttribute('data-note-card', item.id);
+      card.setAttribute('data-note-title', `${item.num} · ${item.title}`);
+
+      const isPicked = picked.has(item.id);
+      card.innerHTML = `
+        <div class="stage-wrap" data-replay-stage title="Нажмите для повтора">
+          <div class="stage-916">
+            <div class="stage-hud">
+              <span class="stage-idx">${item.num} / 14</span>
+              <span class="stage-tag">${item.catLabel}</span>
+            </div>
+            ${item.stageHtml}
+            <span class="stage-hint">9:16 · повтор</span>
+            <div class="stage-controls">
+              <button type="button" class="stage-mini-btn" data-slow-btn aria-pressed="false" aria-label="Замедлить в 2 раза">0.5×</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <h2 class="card-title">${item.title}</h2>
+            <span class="card-source">${item.source}</span>
+          </div>
+          <p class="card-recipe">${item.recipe}</p>
+          <div class="card-actions">
+            <button type="button" class="pick-btn" data-pick-btn="${item.id}" aria-pressed="${isPicked ? 'true' : 'false'}">${isPicked ? 'Выбрано' : 'Выбрать'}</button>
+            <a class="ref-link" href="${item.url}" target="_blank" rel="noopener">Реф ↗</a>
+          </div>
+        </div>
+      `;
+      frag.appendChild(card);
+      if (observer) observer.observe(card);
+    });
+    gridEl.appendChild(frag);
+  }
+
+  function applyFilter() {
+    let visible = 0;
+    gridEl.querySelectorAll('.card').forEach((card) => {
+      const id = card.dataset.id;
+      const cat = card.dataset.cat;
+      const show =
+        activeFilter === 'all' ||
+        (activeFilter === 'picked' ? picked.has(id) : cat === activeFilter);
+      card.style.display = show ? '' : 'none';
+      if (show) visible += 1;
+    });
+    emptyEl.classList.toggle('is-visible', visible === 0);
+  }
+
+  function setFilter(next) {
+    activeFilter = next;
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.filter === next ? 'true' : 'false');
+    });
+    applyFilter();
+  }
+
+  function togglePick(id) {
+    if (picked.has(id)) {
+      picked.delete(id);
+    } else {
+      picked.add(id);
+    }
+    savePicked();
+    const card = gridEl.querySelector(`.card[data-id="${id}"]`);
+    if (card) {
+      const on = picked.has(id);
+      card.classList.toggle('is-picked', on);
+      const btn = card.querySelector('[data-pick-btn]');
+      if (btn) {
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.textContent = on ? 'Выбрано' : 'Выбрать';
+      }
+    }
+    updateCounters();
+    if (activeFilter === 'picked') applyFilter();
+  }
+
+  function replayStage(stageWrap) {
+    const scene = stageWrap.querySelector('.k-scene');
+    if (!scene) return;
+    const clone = scene.cloneNode(true);
+    scene.parentNode.replaceChild(clone, scene);
+  }
+
+  // Единое делегирование событий
+  document.addEventListener('click', (e) => {
+    const filterBtn = e.target.closest('.filter-btn');
+    if (filterBtn) {
+      setFilter(filterBtn.dataset.filter);
+      return;
+    }
+
+    const slowBtn = e.target.closest('[data-slow-btn]');
+    if (slowBtn) {
+      e.stopPropagation();
+      const stage = slowBtn.closest('.stage-916');
+      const isSlow = slowBtn.getAttribute('aria-pressed') === 'true';
+      slowBtn.setAttribute('aria-pressed', isSlow ? 'false' : 'true');
+      stage.style.setProperty('--spd', isSlow ? '1' : '2');
+      replayStage(slowBtn.closest('.stage-wrap'));
+      return;
+    }
+
+    const stageWrap = e.target.closest('[data-replay-stage]');
+    if (stageWrap) {
+      replayStage(stageWrap);
+      return;
+    }
+
+    const pickBtn = e.target.closest('[data-pick-btn]');
+    if (pickBtn) {
+      togglePick(pickBtn.dataset.pickBtn);
+      return;
+    }
+
+    if (e.target.closest('#resetFilterBtn')) {
+      setFilter('all');
+      return;
+    }
+
+    if (e.target.closest('#clearPickedBtn')) {
+      picked.clear();
+      savePicked();
+      gridEl.querySelectorAll('.card').forEach((card) => {
+        card.classList.remove('is-picked');
+        const btn = card.querySelector('[data-pick-btn]');
+        if (btn) {
+          btn.setAttribute('aria-pressed', 'false');
+          btn.textContent = 'Выбрать';
+        }
+      });
+      updateCounters();
+      if (activeFilter === 'picked') applyFilter();
+      showToast('Выбор сброшен');
+      return;
+    }
+
+    if (e.target.closest('#copyPickedBtn')) {
+      const chosen = REFS.filter((r) => picked.has(r.id));
+      if (!chosen.length) return;
+      const text = [
+        'Отобранные рефы тайтлов 9:16:',
+        ...chosen.map((r) => `${r.num}. ${r.title} (${r.catLabel}, ${r.source}) — ${r.url}`)
+      ].join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(`Скопировано: ${chosen.length}`))
+          .catch(() => showToast('Не удалось скопировать'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`Скопировано: ${chosen.length}`);
+      }
+    }
+  });
+
+  buildCards();
+  updateCounters();
+})();
+</script>
+<script defer src="jarvis-notes.js" data-project="kinetic-type-refs-1012" data-api-base="https://kostas-macbook-pro-1787.tail5ff0d6.ts.net" data-page-title="Тайтлы 9:16 — рефы" data-empty-card-text="По этому рефу пометок пока нет."></script>
+</body>
+</html>
