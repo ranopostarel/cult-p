@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07070A">
+<meta name="robots" content="noindex, nofollow">
+<title>Ночная застройка — тайтлы 9:16 с текстами ролика</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js-ready');</script>
+<style>
+  :root {
+    --bg: #07070A;
+    --bg2: #0D0D12;
+    --panel: #101016;
+    --stage-bg: #08080C;
+    --ink: #F4F4F7;
+    --ink2: #CBCBD4;
+    --mute: #A4A4B0;
+    --line: rgba(255, 255, 255, 0.10);
+    --line-strong: rgba(255, 255, 255, 0.24);
+    --hover: rgba(255, 255, 255, 0.06);
+    --inv-bg: #F4F4F7;
+    --inv-ink: #07070A;
+
+    --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    --font-unb: "Unbounded", "Inter Tight", sans-serif;
+    --font-cond: "Sofia Sans Extra Condensed", "Inter Tight", sans-serif;
+    --font-dela: "Dela Gothic One", "Unbounded", sans-serif;
+    --font-apple: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    --font-golos: "Golos Text", "Inter", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --spd: 1;
+
+    /* Мост для jarvis-notes.js */
+    --surface: #101016;
+    --surface-2: #16161E;
+    --border: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.26);
+    --ink-2: #CBCBD4;
+    --ink-3: #A4A4B0;
+    --accent: #F4F4F7;
+    --jn-accent-ink: #07070A;
+    --accent-soft: rgba(244, 244, 247, 0.08);
+    --accent-border: rgba(244, 244, 247, 0.30);
+    --radius: 0px;
+    --radius-sm: 0px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [hidden] { display: none !important; }
+
+  html, body {
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body { padding-bottom: calc(40px + var(--sab)); }
+  body.has-selection { padding-bottom: calc(108px + var(--sab)); }
+
+  .head-note-slot .jn-page-btn {
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 0 !important;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .card-note-slot { display: inline-flex; flex-shrink: 0; }
+  .card-note-slot .jn-card-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 0 !important;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink2);
+    font-size: 12px;
+  }
+  .card-note-slot .jn-card-btn:hover,
+  .card-note-slot .jn-card-btn:active {
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+  .jn-sheet .jn-cta:not(:disabled) { color: var(--inv-ink); }
+
+  /* ── Шапка ── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(7, 7, 10, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+    padding-top: var(--sat);
+  }
+
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+  }
+
+  .head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  .title {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .sub-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-bottom: 10px;
+  }
+
+  .sub-note {
+    font-size: 13px;
+    color: var(--mute);
+    line-height: 1.35;
+  }
+
+  .meta-counter {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--mute);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .filters {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+
+  .filter-btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink2);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 40px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .filter-btn:active { background: var(--hover); }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    border-color: var(--inv-bg);
+  }
+
+  .filter-count {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--mute);
+  }
+
+  .filter-btn[aria-pressed="true"] .filter-count {
+    color: var(--inv-ink);
+    opacity: 0.78;
+  }
+
+  /* ── Сетка ── */
+  .main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 16px 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  @media (min-width: 680px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+
+  @media (min-width: 1020px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+
+  .card {
+    border: 1px solid var(--line);
+    background: var(--bg2);
+    display: flex;
+    flex-direction: column;
+    transition: border-color 140ms ease;
+  }
+
+  .card.is-picked { border-color: var(--inv-bg); }
+
+  .stage-916 {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    background: var(--stage-bg);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    container-type: inline-size;
+  }
+
+  .stage-hud {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .stage-idx,
+  .stage-tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--ink2);
+    background: rgba(7, 7, 10, 0.88);
+    padding: 3px 7px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stage-controls {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    display: flex;
+    gap: 6px;
+    z-index: 5;
+  }
+
+  .stage-mini-btn {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: rgba(7, 7, 10, 0.90);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    min-width: 44px;
+    min-height: 40px;
+    padding: 0 10px;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .stage-mini-btn[aria-pressed="true"] {
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    border-color: var(--inv-bg);
+  }
+
+  .stage-hint {
+    position: absolute;
+    bottom: 16px;
+    left: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--ink2);
+    background: rgba(7, 7, 10, 0.88);
+    padding: 4px 8px;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .card.is-paused .k-anim,
+  .card.is-paused .k-anim * {
+    animation-play-state: paused !important;
+  }
+
+  .card-body {
+    padding: 14px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .card-font {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--mute);
+    white-space: nowrap;
+  }
+
+  .card-meta-line {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--mute);
+  }
+
+  .card-recipe {
+    font-size: 13px;
+    color: var(--ink2);
+    line-height: 1.42;
+  }
+
+  .card-actions {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pick-btn {
+    appearance: none;
+    flex: 1;
+    min-height: 44px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .pick-btn[aria-pressed="true"] {
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    border-color: var(--inv-bg);
+    font-weight: 600;
+  }
+
+  .empty-state {
+    display: none;
+    border: 1px solid var(--line);
+    background: var(--bg2);
+    padding: 36px 20px;
+    text-align: center;
+  }
+
+  .empty-state.is-visible { display: block; }
+  .empty-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .empty-desc {
+    font-size: 13px;
+    color: var(--mute);
+    max-width: 320px;
+    margin: 0 auto 18px;
+    line-height: 1.45;
+  }
+  .empty-cta {
+    appearance: none;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--inv-bg);
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* ── Нижняя панель выбора ── */
+  .dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: rgba(16, 16, 22, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--line-strong);
+    padding: 10px 16px calc(10px + var(--sab));
+    transform: translateY(110%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), visibility 180ms ease;
+  }
+
+  body.has-selection .dock {
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .dock-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dock-count {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink2);
+    font-variant-numeric: tabular-nums;
+    margin-right: auto;
+    white-space: nowrap;
+  }
+
+  .dock-reset {
+    appearance: none;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink2);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .dock-copy {
+    appearance: none;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--inv-bg);
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -100%);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 90;
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border: 1px solid var(--inv-bg);
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease, visibility 180ms ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .toast.is-open {
+    transform: translate(-50%, calc(14px + var(--sat)));
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     16 ЖИВЫХ СЦЕН 9:16 С РЕАЛЬНЫМИ ТЕКСТАМИ РОЛИКА + РАЗНЫЕ ШРИФТЫ
+     ═══════════════════════════════════════════════════════════════ */
+  .k-scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16% 6%;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    z-index: 2;
+  }
+
+  .k-word {
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.94;
+    text-transform: uppercase;
+    color: #F4F4F7;
+    white-space: nowrap;
+  }
+
+  .f-tight { font-family: var(--font-sans); }
+  .f-unb { font-family: var(--font-unb); letter-spacing: -0.03em; }
+  .f-cond { font-family: var(--font-cond); letter-spacing: -0.01em; }
+  .f-dela { font-family: var(--font-dela); font-weight: 400; letter-spacing: -0.02em; }
+  .f-apple { font-family: var(--font-apple); text-transform: none; letter-spacing: -0.03em; }
+  .f-golos { font-family: var(--font-golos); text-transform: none; letter-spacing: -0.025em; }
+
+  .k-kicker {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--mute);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .k-rule {
+    width: 84%;
+    height: 1px;
+    background: rgba(244, 244, 247, 0.22);
+    margin: 12px 0;
+  }
+
+  /* 01 · 10 ЧАСОВ — Горизонтальный срез 50/50 (Inter Tight) */
+  .k01-wrap { position: relative; width: 100%; height: 22cqi; display: flex; align-items: center; justify-content: center; }
+  .k01-half { position: absolute; font-size: clamp(34px, 15.5cqi, 62px); }
+  .k01-top { clip-path: inset(0 0 50% 0); animation: k01Top calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+  .k01-bot { clip-path: inset(50% 0 0 0); animation: k01Bot calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+  .k01-seam { position: absolute; left: 6%; right: 6%; height: 1px; background: rgba(244, 244, 247, 0.55); animation: k01Seam calc(2.6s * var(--spd)) ease-out infinite; }
+  @keyframes k01Top {
+    0%, 56% { transform: translateX(0); }
+    68% { transform: translateX(115%); }
+    72% { transform: translateX(-115%); }
+    88% { transform: translateX(3%); }
+    94%, 100% { transform: translateX(0); }
+  }
+  @keyframes k01Bot {
+    0%, 56% { transform: translateX(0); }
+    68% { transform: translateX(-115%); }
+    72% { transform: translateX(115%); }
+    88% { transform: translateX(-3%); }
+    94%, 100% { transform: translateX(0); }
+  }
+  @keyframes k01Seam {
+    0%, 58% { transform: scaleX(0); opacity: 0; }
+    72%, 86% { transform: scaleX(1); opacity: 0.9; }
+    94%, 100% { transform: scaleX(1); opacity: 0; }
+  }
+
+  /* 02 · 10 ЧАСОВ — Вертикальный разрыв строки (Unbounded) */
+  .k02-wrap { position: relative; width: 100%; height: 38cqi; display: flex; align-items: center; justify-content: center; }
+  .k02-top, .k02-bot { position: absolute; font-size: clamp(24px, 11.2cqi, 42px); font-weight: 900; }
+  .k02-top { clip-path: inset(0 0 50% 0); animation: k02Top calc(2.9s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+  .k02-bot { clip-path: inset(50% 0 0 0); animation: k02Bot calc(2.9s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+  .k02-sub { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.10em; color: #F4F4F7; font-variant-numeric: tabular-nums; animation: k02Sub calc(2.9s * var(--spd)) ease-out infinite; }
+  @keyframes k02Top {
+    0%, 52% { transform: translateY(-24px); }
+    68%, 84% { transform: translateY(0); }
+    94%, 100% { transform: translateY(-24px); }
+  }
+  @keyframes k02Bot {
+    0%, 52% { transform: translateY(24px); }
+    68%, 84% { transform: translateY(0); }
+    94%, 100% { transform: translateY(24px); }
+  }
+  @keyframes k02Sub {
+    0%, 50% { opacity: 1; transform: scaleX(1); }
+    64%, 84% { opacity: 0; transform: scaleX(0.86); }
+    94%, 100% { opacity: 1; transform: scaleX(1); }
+  }
+
+  /* 03 · 10 часов — Воздушный подъём Apple (Inter) */
+  .k03-apple-box { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 88%; }
+  .k03-mask { overflow: hidden; padding: 2px 6px; }
+  .k03-hero {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2.5cqi;
+    animation: k03AppleIn calc(3.2s * var(--spd)) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .k03-num { font-size: clamp(50px, 21cqi, 80px); font-weight: 600; color: #F4F4F7; line-height: 1; font-variant-numeric: tabular-nums; }
+  .k03-unit { font-size: clamp(26px, 11cqi, 42px); font-weight: 300; color: var(--ink2); line-height: 1; }
+  .k03-sub {
+    font-family: var(--font-apple);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--mute);
+    letter-spacing: 0.01em;
+    animation: k03AppleSub calc(3.2s * var(--spd)) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes k03AppleIn {
+    0%, 62% { transform: translateY(0); opacity: 1; letter-spacing: -0.03em; }
+    74% { transform: translateY(-105%); opacity: 0; letter-spacing: 0.04em; }
+    78% { transform: translateY(105%); opacity: 0; letter-spacing: 0.06em; }
+    94%, 100% { transform: translateY(0); opacity: 1; letter-spacing: -0.03em; }
+  }
+  @keyframes k03AppleSub {
+    0%, 60% { transform: translateY(0); opacity: 1; }
+    74%, 82% { transform: translateY(10px); opacity: 0; }
+    95%, 100% { transform: translateY(0); opacity: 1; }
+  }
+
+  /* 04 · 5 ЧЕЛОВЕК — Хлыст с жёсткой остановкой (Sofia Sans Extra Condensed) */
+  .k04-word {
+    font-size: clamp(46px, 20cqi, 78px);
+    font-weight: 900;
+    line-height: 0.92;
+    animation: k04Whip calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  @keyframes k04Whip {
+    0%, 58% { transform: translateX(0) skewX(0deg); }
+    68% { transform: translateX(-135%) skewX(14deg); }
+    72% { transform: translateX(135%) skewX(-14deg); }
+    87% { transform: translateX(-3%) skewX(3deg); }
+    93%, 100% { transform: translateX(0) skewX(0deg); }
+  }
+
+  /* 05 · 5 ЧЕЛОВЕК КОМАНДЫ — Каскад строк из-под маски (Unbounded) */
+  .k05-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 90%; }
+  .k05-mask { overflow: hidden; width: 100%; }
+  .k05-line {
+    display: inline-block;
+    font-size: clamp(20px, 8.8cqi, 34px);
+    font-weight: 800;
+    line-height: 1.08;
+    animation: k05Up calc(2.9s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k05-l1 { animation-delay: 0s; }
+  .k05-l2 { animation-delay: 0.06s; color: var(--ink2); }
+  .k05-l3 { animation-delay: 0.12s; }
+  @keyframes k05Up {
+    0%, 56% { transform: translateY(0); }
+    68% { transform: translateY(-115%); }
+    72% { transform: translateY(115%); }
+    90%, 100% { transform: translateY(0); }
+  }
+
+  /* 06 · 5 человек команды — Чистый фокус Apple (Golos Text) */
+  .k06-apple { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; width: 88%; }
+  .k06-a1 {
+    font-size: clamp(32px, 13.5cqi, 52px);
+    font-weight: 600;
+    color: #F4F4F7;
+    line-height: 1.05;
+    animation: k06Focus1 calc(3.2s * var(--spd)) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .k06-a2 {
+    font-size: clamp(18px, 7.6cqi, 28px);
+    font-weight: 400;
+    color: var(--ink2);
+    line-height: 1.15;
+    animation: k06Focus2 calc(3.2s * var(--spd)) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes k06Focus1 {
+    0%, 60% { transform: translateY(0) scale(1); filter: blur(0px); opacity: 1; }
+    72% { transform: translateY(-12px) scale(0.97); filter: blur(5px); opacity: 0; }
+    78% { transform: translateY(14px) scale(1.03); filter: blur(6px); opacity: 0; }
+    92%, 100% { transform: translateY(0) scale(1); filter: blur(0px); opacity: 1; }
+  }
+  @keyframes k06Focus2 {
+    0%, 60% { transform: translateY(0); filter: blur(0px); opacity: 1; }
+    74%, 82% { transform: translateY(10px); filter: blur(4px); opacity: 0; }
+    95%, 100% { transform: translateY(0); filter: blur(0px); opacity: 1; }
+  }
+
+  /* 07 · 50 ЧЕЛОВЕК — Вертикальный эхо-стек (Inter Tight) */
+  .k07-wrap { position: relative; width: 100%; height: 70cqi; display: flex; align-items: center; justify-content: center; }
+  .k07-copy {
+    position: absolute;
+    font-size: clamp(32px, 14cqi, 54px);
+    animation: k07Drop calc(2.7s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k07-c1 { opacity: 0.16; animation-delay: 0.14s; }
+  .k07-c2 { opacity: 0.28; animation-delay: 0.105s; }
+  .k07-c3 { opacity: 0.44; animation-delay: 0.07s; }
+  .k07-c4 { opacity: 0.68; animation-delay: 0.035s; }
+  .k07-c5 { opacity: 1; animation-delay: 0s; }
+  @keyframes k07Drop {
+    0%, 54% { transform: translateY(0); }
+    68% { transform: translateY(145px); }
+    72% { transform: translateY(-145px); }
+    90%, 100% { transform: translateY(0); }
+  }
+
+  /* 08 · 00 → 50 — Монохромный стрейч-шлейф (Unbounded) */
+  .k08-wrap { position: relative; width: 100%; height: 24cqi; display: flex; align-items: center; justify-content: center; }
+  .k08-layer {
+    position: absolute;
+    font-size: clamp(28px, 12.8cqi, 48px);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+  .k08-e1 {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(244, 244, 247, 0.42);
+    animation: k08Echo1 calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k08-e2 {
+    color: rgba(244, 244, 247, 0.26);
+    animation: k08Echo2 calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k08-main {
+    color: #F4F4F7;
+    animation: k08Main calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  @keyframes k08Main {
+    0%, 56% { transform: translateX(0) scaleX(1); opacity: 1; }
+    68% { transform: translateX(105px) scaleX(1.20); opacity: 0; }
+    72% { transform: translateX(-105px) scaleX(1.24); opacity: 0; }
+    88% { transform: translateX(4px) scaleX(0.96); opacity: 1; }
+    94%, 100% { transform: translateX(0) scaleX(1); opacity: 1; }
+  }
+  @keyframes k08Echo1 {
+    0%, 56% { transform: translateX(0) scaleX(1); opacity: 0; }
+    64% { transform: translateX(24px) scaleX(1.15); opacity: 0.7; }
+    74% { transform: translateX(-85px) scaleX(1.28); opacity: 0.65; }
+    86% { transform: translateX(-14px) scaleX(1.08); opacity: 0.8; }
+    94%, 100% { transform: translateX(0) scaleX(1); opacity: 0; }
+  }
+  @keyframes k08Echo2 {
+    0%, 56% { transform: translateX(0) scaleX(1); opacity: 0; }
+    66% { transform: translateX(14px) scaleX(1.10); opacity: 0.55; }
+    76% { transform: translateX(-56px) scaleX(1.18); opacity: 0.5; }
+    88% { transform: translateX(-7px) scaleX(1.04); opacity: 0.6; }
+    94%, 100% { transform: translateX(0) scaleX(1); opacity: 0; }
+  }
+
+  /* 09 · 50 НА ЗАСТРОЙКЕ — Фазовая волна повторов (Sofia Sans Extra Condensed) */
+  .k09-stack { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; }
+  .k09-row {
+    font-size: clamp(32px, 14cqi, 54px);
+    font-weight: 900;
+    line-height: 0.9;
+    animation: k09Wave calc(2.4s * var(--spd)) cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  }
+  .k09-r1 { opacity: 0.24; animation-delay: 0s; }
+  .k09-r2 { opacity: 0.48; animation-delay: 0.07s; }
+  .k09-r3 { opacity: 1; animation-delay: 0.14s; }
+  .k09-r4 { opacity: 0.48; animation-delay: 0.21s; }
+  .k09-r5 { opacity: 0.24; animation-delay: 0.28s; }
+  @keyframes k09Wave {
+    0%, 100% { transform: translateX(-12px) scaleX(0.96); }
+    50% { transform: translateX(12px) scaleX(1.03); }
+  }
+
+  /* 10 · 2 ЗАЛА — Оптический смаз в резкость (Dela Gothic One) */
+  .k10-word {
+    font-size: clamp(30px, 13.5cqi, 52px);
+    animation: k10Snap calc(2.6s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  @keyframes k10Snap {
+    0%, 58% { transform: translateY(0) scaleY(1); filter: blur(0px); opacity: 1; }
+    68% { transform: translateY(-76px) scaleY(1.38); filter: blur(8px); opacity: 0; }
+    72% { transform: translateY(76px) scaleY(1.42); filter: blur(9px); opacity: 0; }
+    88% { transform: translateY(-2px) scaleY(0.98); filter: blur(0px); opacity: 1; }
+    94%, 100% { transform: translateY(0) scaleY(1); filter: blur(0px); opacity: 1; }
+  }
+
+  /* 11 · 2 зала — Лёгкий контраст Apple (Inter) */
+  .k11-apple { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 84%; }
+  .k11-row { overflow: hidden; display: flex; align-items: baseline; justify-content: center; gap: 2.4cqi; }
+  .k11-num {
+    font-size: clamp(54px, 22cqi, 82px);
+    font-weight: 600;
+    color: #F4F4F7;
+    line-height: 0.96;
+    animation: k11Glide calc(3.2s * var(--spd)) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .k11-label {
+    font-size: clamp(28px, 12cqi, 46px);
+    font-weight: 300;
+    color: var(--ink2);
+    line-height: 1;
+    animation: k11Glide2 calc(3.2s * var(--spd)) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .k11-hairline {
+    width: 100%;
+    height: 1px;
+    background: rgba(244, 244, 247, 0.28);
+    transform-origin: center;
+    animation: k11Line calc(3.2s * var(--spd)) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes k11Glide {
+    0%, 62% { transform: translateY(0); opacity: 1; }
+    74% { transform: translateY(-100%); opacity: 0; }
+    78% { transform: translateY(100%); opacity: 0; }
+    93%, 100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes k11Glide2 {
+    0%, 62% { transform: translateY(0); opacity: 1; }
+    74% { transform: translateY(-100%); opacity: 0; }
+    80% { transform: translateY(100%); opacity: 0; }
+    96%, 100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes k11Line {
+    0%, 60% { transform: scaleX(1); opacity: 1; }
+    74%, 80% { transform: scaleX(0); opacity: 0; }
+    94%, 100% { transform: scaleX(1); opacity: 1; }
+  }
+
+  /* 12 · 6 | СТЕНДОВ — Раздвоение из центральной оси (Inter Tight + Unbounded) */
+  .k12-wrap { display: flex; align-items: center; justify-content: center; gap: 3.5cqi; position: relative; max-width: 92%; }
+  .k12-left-mask, .k12-right-mask { overflow: hidden; }
+  .k12-num {
+    font-size: clamp(54px, 23cqi, 88px);
+    display: block;
+    font-variant-numeric: tabular-nums;
+    animation: k12Left calc(2.8s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k12-axis {
+    width: 2px;
+    height: 23cqi;
+    background: #F4F4F7;
+    transform-origin: center;
+    flex-shrink: 0;
+    animation: k12Axis calc(2.8s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k12-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    animation: k12Right calc(2.8s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k12-label {
+    font-size: clamp(18px, 8.2cqi, 30px);
+    font-weight: 800;
+    display: block;
+  }
+  @keyframes k12Axis {
+    0%, 60% { transform: scaleY(1); }
+    70%, 76% { transform: scaleY(0); }
+    86%, 100% { transform: scaleY(1); }
+  }
+  @keyframes k12Left {
+    0%, 58% { transform: translateX(0); }
+    70%, 78% { transform: translateX(115%); }
+    92%, 100% { transform: translateX(0); }
+  }
+  @keyframes k12Right {
+    0%, 58% { transform: translateX(0); }
+    70%, 78% { transform: translateX(-115%); }
+    92%, 100% { transform: translateX(0); }
+  }
+
+  /* 13 · 6 СТЕНДОВ — Контурный шлейф-след (Unbounded) */
+  .k13-wrap { position: relative; width: 100%; height: 58cqi; display: flex; align-items: center; justify-content: center; }
+  .k13-item {
+    position: absolute;
+    font-size: clamp(22px, 10cqi, 38px);
+    font-weight: 900;
+    animation: k13Diag calc(2.7s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .k13-ghost { color: transparent; -webkit-text-stroke: 1px rgba(244, 244, 247, 0.50); }
+  .k13-g1 { animation-delay: 0.12s; opacity: 0.35; }
+  .k13-g2 { animation-delay: 0.08s; opacity: 0.55; }
+  .k13-g3 { animation-delay: 0.04s; opacity: 0.78; }
+  .k13-solid { animation-delay: 0s; color: #F4F4F7; }
+  @keyframes k13Diag {
+    0%, 56% { transform: translate(0, 0); }
+    68% { transform: translate(76px, -68px); }
+    72% { transform: translate(-76px, 68px); }
+    90%, 100% { transform: translate(0, 0); }
+  }
+
+  /* 14 · 6 СТЕНДОВ — Ударный сброс масштаба (Dela Gothic One) */
+  .k14-word {
+    font-size: clamp(22px, 9.6cqi, 36px);
+    animation: k14Slam calc(2.6s * var(--spd)) cubic-bezier(0.12, 1, 0.25, 1) infinite;
+  }
+  @keyframes k14Slam {
+    0%, 58% { transform: scale(1); opacity: 1; }
+    68% { transform: scale(0.76); opacity: 0; }
+    72% { transform: scale(2.05); opacity: 0; }
+    85% { transform: scale(0.96); opacity: 1; }
+    92%, 100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* 15 · 21:00 → 07:00 — Инверсный сплит-горизонт (Inter Tight) */
+  .k15-scene { position: relative; width: 100%; height: 100%; }
+  .k15-top-bg { position: absolute; top: 0; left: 0; right: 0; height: 50%; background: #08080C; overflow: hidden; }
+  .k15-bot-bg { position: absolute; bottom: 0; left: 0; right: 0; height: 50%; background: #F4F4F7; overflow: hidden; }
+  .k15-txt {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    text-align: center;
+    font-size: clamp(22px, 10.4cqi, 40px);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .k15-top-bg .k15-txt { color: #F4F4F7; bottom: -0.5em; animation: k15Move calc(2.8s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+  .k15-bot-bg .k15-txt { color: #08080C; top: -0.5em; animation: k15Move calc(2.8s * var(--spd)) cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+  .k15-meta-top {
+    position: absolute; left: 0; right: 0; top: 22%; text-align: center;
+    font-family: var(--font-mono); font-size: 12px; color: var(--mute);
+  }
+  .k15-meta-bot {
+    position: absolute; left: 0; right: 0; bottom: 24%; text-align: center;
+    font-family: var(--font-mono); font-size: 12px; color: #2A2A32;
+  }
+  @keyframes k15Move {
+    0%, 34% { transform: translateY(0); }
+    48%, 68% { transform: translateY(46px); }
+    80%, 92% { transform: translateY(-46px); }
+    100% { transform: translateY(0); }
+  }
+
+  /* 16 · 21:00 → 07:00 — Механический слот-барабан Apple (JetBrains Mono + Inter) */
+  .k16-plate {
+    background: #F4F4F7;
+    color: #07070A;
+    padding: 14px 20px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 196px;
+  }
+  .k16-viewport { height: 52px; overflow: hidden; }
+  .k16-reel {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-sans);
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 52px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+    text-align: center;
+    animation: k16Roll calc(4.0s * var(--spd)) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .k16-reel span { height: 52px; display: block; }
+  .k16-bar-bg { width: 100%; height: 3px; background: rgba(7, 7, 10, 0.16); overflow: hidden; }
+  .k16-bar-fill {
+    width: 100%;
+    height: 100%;
+    background: #07070A;
+    transform-origin: left center;
+    animation: k16Prog calc(4.0s * var(--spd)) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes k16Roll {
+    0%, 18% { transform: translateY(0); }
+    25%, 43% { transform: translateY(-52px); }
+    50%, 68% { transform: translateY(-104px); }
+    75%, 92% { transform: translateY(-156px); }
+    100% { transform: translateY(-208px); }
+  }
+  @keyframes k16Prog {
+    0%, 18% { transform: scaleX(0.12); }
+    25%, 43% { transform: scaleX(0.45); }
+    50%, 68% { transform: scaleX(0.76); }
+    75%, 94% { transform: scaleX(1.0); }
+    100% { transform: scaleX(0.12); }
+  }
+</style>
+</head>
+<body data-ux-screen="nochnaya-titles">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="head-row">
+      <h1 class="title">Ночная застройка · 9:16</h1>
+      <div class="head-note-slot" data-note-page-slot></div>
+    </div>
+    <div class="sub-row">
+      <p class="sub-note">Все 5 титров ролика и таймер в разных шрифтах: сильная кинетика + лёгкий Apple. Тап по кадру — повтор.</p>
+      <span class="meta-counter" id="metaCounter">16 вариантов · 0 выбрано</span>
+    </div>
+    <nav class="filters" aria-label="Фильтр по титрам ролика">
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Все <span class="filter-count" id="cnt-all">16</span></button>
+      <button type="button" class="filter-btn" data-filter="t1" aria-pressed="false">10 часов <span class="filter-count">3</span></button>
+      <button type="button" class="filter-btn" data-filter="t2" aria-pressed="false">5 человек <span class="filter-count">3</span></button>
+      <button type="button" class="filter-btn" data-filter="t3" aria-pressed="false">50 на застройке <span class="filter-count">3</span></button>
+      <button type="button" class="filter-btn" data-filter="t4" aria-pressed="false">2 зала <span class="filter-count">2</span></button>
+      <button type="button" class="filter-btn" data-filter="t5" aria-pressed="false">6 стендов <span class="filter-count">3</span></button>
+      <button type="button" class="filter-btn" data-filter="timer" aria-pressed="false">Таймер <span class="filter-count">2</span></button>
+      <button type="button" class="filter-btn" data-filter="apple" aria-pressed="false">Лёгкий Apple <span class="filter-count">4</span></button>
+      <button type="button" class="filter-btn" data-filter="picked" aria-pressed="false">Выбранные <span class="filter-count" id="cnt-picked">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="main">
+  <section class="grid" id="cardsGrid" aria-live="polite"></section>
+
+  <div class="empty-state" id="emptyState" role="status">
+    <p class="empty-title">В шортлисте пока пусто</p>
+    <p class="empty-desc">Отметьте по одному варианту на каждый титр ролика — соберётся готовый список в сборку.</p>
+    <button type="button" class="empty-cta" id="resetFilterBtn">Показать все 16</button>
+  </div>
+</main>
+
+<div class="dock" id="selectionDock" aria-live="polite">
+  <div class="dock-inner">
+    <span class="dock-count" id="dockCount">Выбрано: 0</span>
+    <button type="button" class="dock-reset" id="clearPickedBtn">Сбросить</button>
+    <button type="button" class="dock-copy" id="copyPickedBtn" data-ux-primary="true">Скопировать выбор</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'nochnaya_zastroika_titles_picked_v1';
+
+  const REFS = [
+    {
+      id: '01-10h-split',
+      num: '01',
+      block: 't1',
+      blockLabel: 'Титр 1 · 10 часов',
+      mood: 'strong',
+      moodLabel: 'Сильная кинетика',
+      fontName: 'Inter Tight Black',
+      title: '10 ЧАСОВ — срез 50/50',
+      recipe: 'Плотный швейцарский гротеск. Слово режется по центру: верх и низ влетают навстречу с коротким овершутом.',
+      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">НОЧНАЯ СМЕНА</span><div class="k-rule"></div><div class="k01-wrap"><div class="k-word f-tight k01-half k01-top">10 ЧАСОВ</div><div class="k-word f-tight k01-half k01-bot">10 ЧАСОВ</div><div class="k01-seam"></div></div><div class="k-rule"></div><span class="k-kicker">ДО ОТКРЫТИЯ ПЛОЩАДКИ</span></div>`
+    },
+    {
+      id: '02-10h-fracture',
+      num: '02',
+      block: 't1',
+      blockLabel: 'Титр 1 · 10 часов',
+      mood: 'strong',
+      moodLabel: 'Сильная кинетика',
+      fontName: 'Unbounded Black',
+      title: '10 ЧАСОВ — разрыв с таймкодом',
+      recipe: 'Широкий индустриальный шрифт. Заголовок расходится вверх и вниз, открывая внутри точный интервал смены.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k02-wrap"><div class="k-word f-unb k02-top">10 ЧАСОВ</div><div class="k02-sub">21:00 — 07:00</div><div class="k-word f-unb k02-bot">10 ЧАСОВ</div></div></div>`
+    },
+    {
+      id: '03-10h-apple',
+      num: '03',
+      block: 't1',
+      blockLabel: 'Титр 1 · 10 часов',
+      mood: 'apple',
+      moodLabel: 'Лёгкий Apple',
+      fontName: 'Inter SemiBold + Light',
+      title: '10 часов — чистый подъём Apple',
+      recipe: 'Спокойный контраст веса и много воздуха: цифра и слово плавно выплывают из маски без резких ударов.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k03-apple-box"><div class="k03-mask"><div class="f-apple k03-hero"><span class="k03-num">10</span><span class="k03-unit">часов</span></div></div><span class="k03-sub">21:00 — 07:00 · ночная смена</span></div></div>`
+    },
+    {
+      id: '04-5ppl-whip',
+      num: '04',
+      block: 't2',
+      blockLabel: 'Титр 2 · 5 человек',
+      mood: 'strong',
+      moodLabel: 'Сильная кинетика',
+      fontName: 'Sofia Sans Condensed',
+      title: '5 ЧЕЛОВЕК — хлыст с фиксацией',
+      recipe: 'Высокий узкий плакатный шрифт в вертикаль 9:16: скоростной влёт с наклоном и мёртвой остановкой.',
+      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">НОЧНАЯ ЗАСТРОЙКА</span><div class="k-rule"></div><div class="k-word f-cond k04-word">5 ЧЕЛОВЕК</div><div class="k-rule"></div><span class="k-kicker">КОМАНДЫ</span></div>`
+    },
+    {
+      id: '05-5ppl-cascade',
+      num: '05',
+      block: 't2',
+      blockLabel: 'Титр 2 · 5 человек',
+      mood: 'strong',
+      moodLabel: 'Сильная кинетика',
+      fontName: 'Unbounded ExtraBold',
+      title: '5 ЧЕЛОВЕК КОМАНДЫ — каскад строк',
+      recipe: 'Три массивные строки выстреливают из-под маски с шагом 2 кадра и держат паузу на чтение.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k05-stack"><div class="k05-mask"><span class="k-word f-unb k05-line k05-l1">5 ЧЕЛОВЕК</span></div><div class="k05-mask"><span class="k-word f-unb k05-line k05-l2">КОМАНДЫ</span></div><div class="k05-mask"><span class="k-word f-unb k05-line k05-l3">В НОЧЬ</span></div></div></div>`
+    },
+    {
+      id: '06-5ppl-apple',
+      num: '06',
+      block: 't2',
+      blockLabel: 'Титр 2 · 5 человек',
+      mood: 'apple',
+      moodLabel: 'Лёгкий Apple',
+      fontName: 'Golos Text SemiBold',
+      title: '5 человек команды — фокус Apple',
+      recipe: 'Лёгкий кинетик на контрасте: мягкий выход из минимального расфокуса в чёткую живую фразу без капса.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k06-apple"><span class="f-golos k06-a1">5 человек</span><span class="f-golos k06-a2">команды на площадке</span></div></div>`
+    },
+    {
+      id: '07-50ppl-echo',
+      num: '07',
+      block: 't3',
+      blockLabel: 'Титр 3 · 50 на застройке',
+      mood: 'strong',
+      moodLabel: 'Сильная кинетика',
+      fontName: 'Inter Tight Black',
+      title: '50 ЧЕЛОВЕК — вертикальный эхо-стек',
+      recipe: 'Пять копий падают с шагом 1 кадр и затуханием, схлопываясь в плотный ударный титр.',
+      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">НОЧНАЯ СМЕНА</span><div class="k07-wrap"><div class="k-word f-tight k07-copy k07-c1">50 ЧЕЛОВЕК</div><div class="k-word f-tight k07-copy k07-c2">50 ЧЕЛОВЕК</div><div class="k-word f-tight k07-copy k07-c3">50 ЧЕЛОВЕК</div><div class="k-word f-tight k07-copy k07-c4">50 ЧЕЛОВЕК</div><div class="k-word f-tight k07-copy k07-c5">50 ЧЕЛОВЕК</div></div><span class="k-kicker">НА ЗАСТРОЙКЕ</span></div>`
+    },
+    {
+      id: '08-50ppl-stretch',
+      num: '08',
+      block: 't3',
+      blockLabel: 'Титр 3 · 50 на застройке',
+      mood: 'strong',
+      moodLabel: 'Сильная кинетика',
+      fontName: 'Unbounded Black',
+      title: '00 → 50 — стрейч-шлейф',
+      recipe: 'Монохромный контур и полутон тянутся по горизонтали на разгоне и схлопываются в цифру 50 без RGB-мыла.',
+      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">НА ЗАСТРОЙКЕ</span><div class="k-rule"></div><div class="k08-wrap"><div class="k-word f-unb k08-layer k08-e1">00 → 50</div><div class="k-word f-unb k08-layer k08-e2">00 → 50</div><div class="k-word f-unb k08-layer k08-main">00 → 50</div></div><div class="k-rule"></div><span class="k-kicker">ЧЕЛОВЕК В СМЕНЕ</span></div>`
+    },
+    {
+      id: '09-50ppl-wave',
+      num: '09',
+      block: 't3',
+      blockLabel: 'Титр 3 · 50 на застройке',
+      mood: 'strong',
+      moodLabel: 'Сильная кинетика',
+      fontName: 'Sofia Sans Condensed',
+      title: '50 НА ЗАСТРОЙКЕ — фазовая волна',
+      recipe: 'Пять плотных вертикальных строк в духе DEMO Festival раскачиваются со сдвигом фазы.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k09-stack"><div class="k-word f-cond k09-row k09-r1">50 НА ЗАСТРОЙКЕ</div><div class="k-word f-cond k09-row k09-r2">50 НА ЗАСТРОЙКЕ</div><div class="k-word f-cond k09-row k09-r3">50 НА ЗАСТРОЙКЕ</div><div class="k-word f-cond k09-row k09-r4">50 НА ЗАСТРОЙКЕ</div><div class="k-word f-cond k09-row k09-r5">50 НА ЗАСТРОЙКЕ</div></div></div>`
+    },
+    {
+      id: '10-2halls-blur',
+      num: '10',
+      block: 't4',
+      blockLabel: 'Титр 4 · 2 зала',
+      mood: 'strong',
+      moodLabel: 'Сильная кинетика',
+      fontName: 'Dela Gothic One',
+      title: '2 ЗАЛА — оптический смаз в фокус',
+      recipe: 'Мощный акцентный шрифт: вход за 4 кадра из вертикального смаза с жёсткой посадкой в резкость.',
+      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">МАСШТАБ ПЛОЩАДКИ</span><div class="k-rule"></div><div class="k-word f-dela k10-word">2 ЗАЛА</div><div class="k-rule"></div><span class="k-kicker">НОЧНАЯ ЗАСТРОЙКА</span></div>`
+    },
+    {
+      id: '11-2halls-apple',
+      num: '11',
+      block: 't4',
+      blockLabel: 'Титр 4 · 2 зала',
+      mood: 'apple',
+      moodLabel: 'Лёгкий Apple',
+      fontName: 'Inter SemiBold + Light',
+      title: '2 зала — спокойный ритм Apple',
+      recipe: 'Разбавляет сильную кинетику: крупная чистая цифра, тонкое слово и раскрывающаяся линия 1 px.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k11-apple"><div class="k11-row"><span class="f-apple k11-num">2</span><span class="f-apple k11-label">зала</span></div><div class="k11-hairline"></div><span class="k-kicker">МАСШТАБ ПЛОЩАДКИ</span></div></div>`
+    },
+    {
+      id: '12-6stands-axis',
+      num: '12',
+      block: 't5',
+      blockLabel: 'Титр 5 · 6 стендов',
+      mood: 'strong',
+      moodLabel: 'Сильная кинетика',
+      fontName: 'Inter Tight + Unbounded',
+      title: '6 | СТЕНДОВ — раздвоение из оси',
+      recipe: 'Комбинация двух шрифтов: вертикальная ось 2 px, цифра и подпись выезжают из центра без фейда.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k12-wrap"><div class="k12-left-mask"><span class="k-word f-tight k12-num">6</span></div><div class="k12-axis"></div><div class="k12-right-mask"><div class="k12-right-col"><span class="k-word f-unb k12-label">СТЕНДОВ</span><span class="k-kicker">ЗА ОДНУ НОЧЬ</span></div></div></div></div>`
+    },
+    {
+      id: '13-6stands-trail',
+      num: '13',
+      block: 't5',
+      blockLabel: 'Титр 5 · 6 стендов',
+      mood: 'strong',
+      moodLabel: 'Сильная кинетика',
+      fontName: 'Unbounded Black',
+      title: '6 СТЕНДОВ — контурный шлейф',
+      recipe: 'За плотным заголовком тянутся три контурных дубля 1 px по диагонали с задержкой в 1–2 кадра.',
+      stageHtml: `<div class="k-scene k-anim"><div class="k13-wrap"><div class="k-word f-unb k13-item k13-ghost k13-g1">6 СТЕНДОВ</div><div class="k-word f-unb k13-item k13-ghost k13-g2">6 СТЕНДОВ</div><div class="k-word f-unb k13-item k13-ghost k13-g3">6 СТЕНДОВ</div><div class="k-word f-unb k13-item k13-solid">6 СТЕНДОВ</div></div><span class="k-kicker">ЗА ОДНУ НОЧЬ</span></div>`
+    },
+    {
+      id: '14-6stands-slam',
+      num: '14',
+      block: 't5',
+      blockLabel: 'Титр 5 · 6 стендов',
+      mood: 'strong',
+      moodLabel: 'Сильная кинетика',
+      fontName: 'Dela Gothic One',
+      title: '6 СТЕНДОВ — ударный сброс кегля',
+      recipe: 'Падение масштаба с 2× до 1× за 4 кадра на склейку или бит, держит уверенную паузу поверх видео.',
+      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker">2 ЗАЛА · ОДНА НОЧЬ</span><div class="k-rule"></div><div class="k-word f-dela k14-word">6 СТЕНДОВ</div><div class="k-rule"></div><span class="k-kicker">ГОТОВО К 07:00</span></div>`
+    },
+    {
+      id: '15-timer-invert',
+      num: '15',
+      block: 'timer',
+      blockLabel: 'Сквозной таймер',
+      mood: 'strong',
+      moodLabel: 'Сильная кинетика',
+      fontName: 'Inter Tight Black',
+      title: '21:00 → 07:00 — инверсный сплит',
+      recipe: 'Переход от ночной смены к открытию площадки: время пересекает горизонт и меняет полярность.',
+      stageHtml: `<div class="k-scene k-anim" style="padding:0"><div class="k15-scene"><div class="k15-top-bg"><span class="k15-meta-top">НОЧНАЯ ЗАСТРОЙКА</span><div class="f-tight k15-txt">21:00 → 07:00</div></div><div class="k15-bot-bg"><div class="f-tight k15-txt">21:00 → 07:00</div><span class="k15-meta-bot">ОТКРЫТИЕ ПЛОЩАДКИ</span></div></div></div>`
+    },
+    {
+      id: '16-timer-apple',
+      num: '16',
+      block: 'timer',
+      blockLabel: 'Сквозной таймер',
+      mood: 'apple',
+      moodLabel: 'Лёгкий Apple',
+      fontName: 'Inter Tight + Mono',
+      title: '21:00 → 07:00 — чистый слот-таймер',
+      recipe: 'Реальные метки ролика (21:00 · 02:37 · 05:07 · 07:00) с мягкой прокруткой и тонкой полосой прогресса ночи.',
+      stageHtml: `<div class="k-scene k-anim"><span class="k-kicker" style="margin-bottom:14px">ТАЙМКОД СМЕНЫ</span><div class="k16-plate"><div class="k16-viewport"><div class="k16-reel"><span>21:00</span><span>02:37</span><span>05:07</span><span>07:00</span><span>21:00</span></div></div><div class="k16-bar-bg"><div class="k16-bar-fill"></div></div></div><span class="k-kicker" style="margin-top:14px">10 ЧАСОВ БЕЗ ОСТАНОВКИ</span></div>`
+    }
+  ];
+
+  let activeFilter = 'all';
+  let picked = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    if (Array.isArray(saved)) saved.forEach(id => picked.add(id));
+  } catch (_) {}
+
+  const gridEl = document.getElementById('cardsGrid');
+  const emptyEl = document.getElementById('emptyState');
+  const metaCounterEl = document.getElementById('metaCounter');
+  const dockCountEl = document.getElementById('dockCount');
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-open');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-open'), 1900);
+  }
+
+  function savePicked() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(picked))); } catch (_) {}
+  }
+
+  function updateCounters() {
+    const n = picked.size;
+    metaCounterEl.textContent = `${REFS.length} вариантов · ${n} выбрано`;
+    document.getElementById('cnt-picked').textContent = String(n);
+    dockCountEl.textContent = `Выбрано: ${n}`;
+    document.body.classList.toggle('has-selection', n > 0);
+  }
+
+  const observer = ('IntersectionObserver' in window)
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('is-paused', !entry.isIntersecting);
+        });
+      }, { rootMargin: '80px 0px' })
+    : null;
+
+  function buildCards() {
+    const frag = document.createDocumentFragment();
+    REFS.forEach((item) => {
+      const card = document.createElement('article');
+      card.className = 'card' + (picked.has(item.id) ? ' is-picked' : '');
+      card.dataset.id = item.id;
+      card.dataset.block = item.block;
+      card.dataset.mood = item.mood;
+      card.setAttribute('data-note-card', item.id);
+      card.setAttribute('data-note-title', `${item.num} · ${item.title}`);
+
+      const isPicked = picked.has(item.id);
+      card.innerHTML = `
+        <div class="stage-916" data-replay-stage title="Нажмите для повтора">
+          <div class="stage-hud">
+            <span class="stage-idx">${item.num} / ${REFS.length}</span>
+            <span class="stage-tag">${item.moodLabel}</span>
+          </div>
+          ${item.stageHtml}
+          <span class="stage-hint">${item.blockLabel}</span>
+          <div class="stage-controls">
+            <button type="button" class="stage-mini-btn" data-slow-btn aria-pressed="false" aria-label="Замедлить в 2 раза">0.5×</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <h2 class="card-title">${item.title}</h2>
+            <span class="card-font">${item.fontName}</span>
+          </div>
+          <p class="card-recipe">${item.recipe}</p>
+          <div data-note-preview-slot></div>
+          <div class="card-actions">
+            <button type="button" class="pick-btn" data-pick-btn="${item.id}" aria-pressed="${isPicked ? 'true' : 'false'}">${isPicked ? 'Выбрано' : 'Выбрать'}</button>
+            <span class="card-note-slot" data-note-slot></span>
+          </div>
+        </div>
+      `;
+      frag.appendChild(card);
+      if (observer) observer.observe(card);
+    });
+    gridEl.appendChild(frag);
+  }
+
+  function applyFilter() {
+    let visible = 0;
+    gridEl.querySelectorAll('.card').forEach((card) => {
+      const id = card.dataset.id;
+      const block = card.dataset.block;
+      const mood = card.dataset.mood;
+      const show =
+        activeFilter === 'all' ||
+        (activeFilter === 'picked' ? picked.has(id) :
+         activeFilter === 'apple' ? mood === 'apple' : block === activeFilter);
+      card.style.display = show ? '' : 'none';
+      if (show) visible += 1;
+    });
+    emptyEl.classList.toggle('is-visible', visible === 0);
+  }
+
+  function setFilter(next) {
+    activeFilter = next;
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.filter === next ? 'true' : 'false');
+    });
+    applyFilter();
+  }
+
+  function togglePick(id) {
+    if (picked.has(id)) picked.delete(id);
+    else picked.add(id);
+    savePicked();
+    const card = gridEl.querySelector(`.card[data-id="${id}"]`);
+    if (card) {
+      const on = picked.has(id);
+      card.classList.toggle('is-picked', on);
+      const btn = card.querySelector('[data-pick-btn]');
+      if (btn) {
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.textContent = on ? 'Выбрано' : 'Выбрать';
+      }
+    }
+    updateCounters();
+    if (activeFilter === 'picked') applyFilter();
+  }
+
+  function replayStage(stageEl) {
+    const scene = stageEl.querySelector('.k-scene');
+    if (!scene) return;
+    const clone = scene.cloneNode(true);
+    scene.parentNode.replaceChild(clone, scene);
+  }
+
+  document.addEventListener('click', (e) => {
+    const filterBtn = e.target.closest('.filter-btn');
+    if (filterBtn) { setFilter(filterBtn.dataset.filter); return; }
+
+    const slowBtn = e.target.closest('[data-slow-btn]');
+    if (slowBtn) {
+      e.stopPropagation();
+      const stage = slowBtn.closest('.stage-916');
+      const isSlow = slowBtn.getAttribute('aria-pressed') === 'true';
+      slowBtn.setAttribute('aria-pressed', isSlow ? 'false' : 'true');
+      stage.style.setProperty('--spd', isSlow ? '1' : '2');
+      replayStage(stage);
+      return;
+    }
+
+    const stageEl = e.target.closest('[data-replay-stage]');
+    if (stageEl) { replayStage(stageEl); return; }
+
+    const pickBtn = e.target.closest('[data-pick-btn]');
+    if (pickBtn) { togglePick(pickBtn.dataset.pickBtn); return; }
+
+    if (e.target.closest('#resetFilterBtn')) { setFilter('all'); return; }
+
+    if (e.target.closest('#clearPickedBtn')) {
+      picked.clear();
+      savePicked();
+      gridEl.querySelectorAll('.card').forEach((card) => {
+        card.classList.remove('is-picked');
+        const btn = card.querySelector('[data-pick-btn]');
+        if (btn) { btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Выбрать'; }
+      });
+      updateCounters();
+      if (activeFilter === 'picked') applyFilter();
+      showToast('Выбор сброшен');
+      return;
+    }
+
+    if (e.target.closest('#copyPickedBtn')) {
+      const chosen = REFS.filter((r) => picked.has(r.id));
+      if (!chosen.length) return;
+      const text = [
+        'Выбранные варианты титров — Ночная застройка (9:16):',
+        ...chosen.map((r) => `${r.num}. [${r.blockLabel}] ${r.title} (${r.moodLabel} · ${r.fontName})`)
+      ].join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(`Скопировано: ${chosen.length}`))
+          .catch(() => showToast('Не удалось скопировать'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`Скопировано: ${chosen.length}`);
+      }
+    }
+  });
+
+  buildCards();
+  updateCounters();
+})();
+</script>
+<script defer src="jarvis-notes.js" data-project="kinetic-type-refs-1012" data-api-base="https://kostas-macbook-pro-1787.tail5ff0d6.ts.net" data-page-title="Ночная застройка · 9:16" data-empty-card-text="По этому варианту пометок пока нет."></script>
+</body>
+</html>
