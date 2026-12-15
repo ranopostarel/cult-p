@@ -1,0 +1,1923 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ТЗ · Авито Путешествия — 3 зимних баннера с Равшаной Курковой</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --surface-soft: #F0F2F6;
+      --ink: #111318;
+      --ink-2: #3A404D;
+      --mute: #666F80;
+      --line: #E3E7EE;
+      --line-strong: #CBD2DF;
+
+      /* Avito brand tokens — used with restraint */
+      --av-blue: #0099F7;
+      --av-blue-soft: #E9F6FF;
+      --av-green: #02A84D;
+      --av-green-soft: #E8F9EF;
+      --av-red: #E53245;
+      --av-red-soft: #FFF0F2;
+      --av-purple: #8B52EB;
+      --av-purple-soft: #F3EDFF;
+      --av-amber: #C47600;
+      --av-amber-soft: #FFF7E6;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 2px rgba(17, 19, 24, 0.04), 0 4px 14px rgba(17, 19, 24, 0.03);
+      --shadow-md: 0 8px 28px rgba(17, 19, 24, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a { color: var(--av-blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 247, 249, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-sep { color: var(--line-strong); font-weight: 500; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a {
+      color: var(--ink-2);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav a:hover {
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .topbar-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 0.15s ease;
+    }
+    .topbar-cta:hover { opacity: 0.88; text-decoration: none; }
+
+    /* Container */
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 28px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin-bottom: 14px;
+    }
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--av-red);
+      box-shadow: 0 0 0 3px var(--av-red-soft);
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4.1vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      max-width: 880px;
+    }
+    .lead {
+      margin: 0;
+      max-width: 760px;
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--ink);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .btn-primary:hover {
+      background: #232833;
+      border-color: #232833;
+      color: #fff;
+    }
+    .btn-soft {
+      background: var(--av-blue-soft);
+      color: #006CB5;
+      border-color: #C7E8FF;
+    }
+    .btn-soft:hover {
+      border-color: var(--av-blue);
+      color: #005894;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--mute);
+      margin-bottom: 6px;
+    }
+    .kpi-val {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .kpi-val.accent-red { color: var(--av-red); }
+    .kpi-sub {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--mute);
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0 8px;
+      scroll-margin-top: 68px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .sec-num {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mute);
+      margin-bottom: 4px;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(21px, 2.5vw, 27px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+    .sec-sub {
+      margin: 6px 0 0;
+      color: var(--mute);
+      font-size: 14.5px;
+      max-width: 680px;
+    }
+
+    /* Timeline */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .t-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .t-card.is-priority {
+      border-color: #F7C2C8;
+      background: linear-gradient(180deg, #FFF9FA 0%, #FFFFFF 45%);
+    }
+    .t-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--mute);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .pill-red { background: var(--av-red-soft); color: #BF1B2E; }
+    .pill-blue { background: var(--av-blue-soft); color: #006CB5; }
+    .pill-green { background: var(--av-green-soft); color: #017A38; }
+    .pill-mute { background: var(--surface-soft); color: var(--mute); }
+    .pill-amber { background: var(--av-amber-soft); color: #9A5B00; }
+
+    .t-card h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .t-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    .callout {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3.5px solid var(--av-amber);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-size: 14px;
+      color: var(--ink-2);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .callout strong { color: var(--ink); }
+
+    /* Filter tabs */
+    .tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .tab {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--mute);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tab:hover { color: var(--ink); }
+    .tab.on {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* Cities Grid */
+    .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .city-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 164px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      transition: border-color 0.15s ease;
+    }
+    .city-card.priority-1 {
+      border-color: #F4B5BC;
+      box-shadow: 0 4px 20px rgba(229, 50, 69, 0.07);
+    }
+    .city-card.is-ref {
+      background: #FAFBFD;
+      border-style: dashed;
+      border-color: var(--line-strong);
+    }
+    .city-card.hidden { display: none; }
+
+    .banner-thumb {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #EAECEF;
+      cursor: zoom-in;
+      display: block;
+    }
+    .banner-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .banner-thumb:hover img { transform: scale(1.02); }
+    .zoom-tag {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(17, 19, 24, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .city-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .city-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .spec-list {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+    }
+    .spec-row dt {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--mute);
+      margin-bottom: 2px;
+    }
+    .spec-row dd {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--ink-2);
+      line-height: 1.48;
+    }
+    .city-note {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .city-note strong { color: var(--ink); }
+
+    /* Overview strip */
+    .overview-bar {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .overview-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .overview-mini {
+      width: 112px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      cursor: zoom-in;
+      display: block;
+    }
+
+    /* Critical rules */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .rule-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .rule-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--mute);
+    }
+    .rule-card h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+    .rule-card p, .rule-card li {
+      font-size: 14px;
+      color: var(--ink-2);
+      margin: 0;
+    }
+    .rule-card ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+    .ref-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .ref-fig {
+      margin: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      cursor: zoom-in;
+    }
+    .ref-fig img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+    .ref-fig.wide img {
+      aspect-ratio: 16 / 10;
+      object-position: center 15%;
+    }
+    .ref-fig figcaption {
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--mute);
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+    }
+    .safe-diagram {
+      margin-top: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #FAFBFD;
+      display: grid;
+      gap: 7px;
+      font-size: 12.5px;
+    }
+    .safe-zone-box {
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sz-top {
+      background: #FFFFFF;
+      border: 1.5px dashed var(--av-blue);
+      color: #006CB5;
+    }
+    .sz-mid {
+      background: #EEF8F1;
+      border: 1.5px solid var(--av-green);
+      color: #016C32;
+      min-height: 78px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .sz-corners {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    /* Deliverables 6000px */
+    .deliv-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+    }
+    .deliv-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .deliv-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .deliv-head h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .deliv-head p {
+      margin: 4px 0 0;
+      font-size: 13.8px;
+      color: var(--ink-2);
+    }
+
+    .stage-box {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #0F141D;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .stage-inner {
+      position: relative;
+      display: inline-block;
+      line-height: 0;
+    }
+    .stage-box img {
+      max-width: 100%;
+      max-height: 440px;
+      width: auto;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    /* Interactive Bleed Overlay */
+    .bleed-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      line-height: 1.35;
+      transition: opacity 0.2s ease;
+    }
+    .bleed-overlay.on { opacity: 1; }
+    .bo-header {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 46%;
+      background: rgba(0, 153, 247, 0.22);
+      border-bottom: 2px dashed #5BC8FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+    }
+    .bo-tag {
+      background: rgba(17, 19, 24, 0.85);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .bo-frame {
+      position: absolute;
+      left: 7%; right: 7%;
+      top: 48%; bottom: 5%;
+      border: 2.5px solid #04E061;
+      border-radius: 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 8px 10px;
+    }
+    .bo-badge {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: #04E061;
+      color: #092613;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* Cutout checker stage */
+    .cutout-stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      min-height: 360px;
+      max-height: 440px;
+      transition: background 0.18s ease;
+    }
+    .cutout-stage.bg-checker {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #E5E8EE 25%, transparent 25%),
+        linear-gradient(-45deg, #E5E8EE 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #E5E8EE 75%),
+        linear-gradient(-45deg, transparent 75%, #E5E8EE 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+    .cutout-stage.bg-dark { background: #141923; }
+    .cutout-stage.bg-light { background: #FFFFFF; }
+    .cutout-stage img {
+      max-height: 400px;
+      max-width: 100%;
+      width: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .mini-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .chip-btn.on {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .layer3-bar {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+    .layer-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Interactive Checklist */
+    .checklist-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .checklist-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .checklist-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
+    .progress-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    .check-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .check-col {
+      background: #FAFBFD;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .check-col h4 {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chk {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.3px;
+      color: var(--ink-2);
+      padding: 5px 0;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chk input {
+      margin-top: 3px;
+      accent-color: var(--av-green);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .chk input:checked + span {
+      text-decoration: line-through;
+      color: var(--mute);
+    }
+
+    /* Drafts v1 */
+    .drafts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .draft-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .draft-img-wrap {
+      position: relative;
+      background: #141820;
+      cursor: zoom-in;
+    }
+    .draft-img-wrap img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+    .draft-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .draft-body h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .qa-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 13.8px;
+      color: var(--ink-2);
+    }
+    .qa-ok::before {
+      content: "Плюс: ";
+      font-weight: 700;
+      color: #017A38;
+    }
+    .qa-fix::before {
+      content: "Докрутка: ";
+      font-weight: 700;
+      color: #9A5B00;
+    }
+    .draft-links {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Prompt box */
+    details.prompt-box {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+    }
+    details.prompt-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14.5px;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details.prompt-box summary::-webkit-details-marker { display: none; }
+    .prompt-pre {
+      margin: 14px 0 0;
+      padding: 14px 16px;
+      background: #F6F7FA;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      color: var(--ink-2);
+      overflow-x: auto;
+    }
+
+    /* Links Directory */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .link-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .link-card:hover {
+      border-color: var(--ink);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .link-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .link-src {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .src-figma { color: var(--av-purple); }
+    .src-drive { color: var(--av-green); }
+    .link-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .link-desc {
+      font-size: 13px;
+      color: var(--mute);
+      line-height: 1.4;
+    }
+    .link-arrow {
+      font-size: 18px;
+      color: var(--mute);
+      flex-shrink: 0;
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .link-card:hover .link-arrow { color: var(--ink); }
+
+    /* Footer */
+    footer {
+      margin-top: 44px;
+      padding: 24px 0 48px;
+      border-top: 1px solid var(--line);
+      color: var(--mute);
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(12, 15, 22, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-img {
+      max-width: min(92vw, 1180px);
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #1B202B;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .lb-img.checker {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #D9DEE7 25%, transparent 25%),
+        linear-gradient(-45deg, #D9DEE7 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #D9DEE7 75%),
+        linear-gradient(-45deg, transparent 75%, #D9DEE7 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+    .lb-cap {
+      margin-top: 14px;
+      color: #E6EAF2;
+      font-size: 14px;
+      text-align: center;
+      max-width: 760px;
+    }
+    .lb-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .lb-close:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+      box-shadow: var(--shadow-md);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cities-grid { grid-template-columns: 1fr; }
+      .rules-grid { grid-template-columns: 1fr; }
+      .deliv-grid { grid-template-columns: 1fr; }
+      .check-cols { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .wrap { padding: 0 16px; }
+      .topbar-inner { padding: 10px 16px; }
+      .topbar-cta { display: none; }
+      .hero { padding: 28px 0 18px; }
+      .timeline-grid { grid-template-columns: 1fr; }
+      .city-card { grid-template-columns: 1fr; }
+      .banner-thumb { max-width: 240px; }
+      .drafts-grid { grid-template-columns: 1fr; }
+      .links-grid { grid-template-columns: 1fr; }
+      .layer3-bar { grid-template-columns: auto 1fr; }
+      .layer3-bar .pill { grid-column: 1 / -1; justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="8" cy="15.5" r="5.5" fill="#04E061"/>
+          <circle cx="16.5" cy="7.5" r="4.5" fill="#00AAFF"/>
+          <circle cx="17.5" cy="16.5" r="3.4" fill="#FF4053"/>
+          <circle cx="8.2" cy="6.2" r="2.7" fill="#965EEB"/>
+        </svg>
+        <span>CULT <span class="brand-sep">×</span> Авито Путешествия</span>
+      </a>
+      <nav class="nav" aria-label="Разделы ТЗ">
+        <a href="#timeline">Сроки</a>
+        <a href="#cities">3 города</a>
+        <a href="#rules">Требования</a>
+        <a href="#deliverables">Выдача 6000px</a>
+        <a href="#drafts">Черновики v1</a>
+        <a href="#links">Все ссылки</a>
+      </nav>
+      <a class="topbar-cta" href="https://www.figma.com/design/zBspKqVqCGCS5zLzPzF8MX/Avito-Travel-2026?node-id=483-1048" target="_blank" rel="noopener">
+        Макеты Figma ↗
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="eyebrow">
+        <span class="dot-live"></span>
+        ТЗ для Кости и Дани · 15.12.2026 · Кампания «Путешествия 2027»
+      </div>
+      <h1>Авито Путешествия: 3 зимних баннера с Равшаной Курковой</h1>
+      <p class="lead">
+        Генерируем <strong>3 фотореалистичные зимние картинки</strong> по утверждённым драфтам из Figma — <strong>Калининград</strong> (приоритет №1), <strong>Питер</strong> и <strong>Москва</strong>. Четвёртый баннер (Сочи) уже готов и служит эталоном по реализму и сходству.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://www.figma.com/design/zBspKqVqCGCS5zLzPzF8MX/Avito-Travel-2026?node-id=483-1048" target="_blank" rel="noopener">Открыть макеты в Figma ↗</a>
+        <a class="btn btn-soft" href="https://www.figma.com/design/zBspKqVqCGCS5zLzPzF8MX/Avito-Travel-2026?node-id=487-5" target="_blank" rel="noopener">Карточка Равшаны ↗</a>
+        <a class="btn" href="https://drive.google.com/drive/folders/1jg-XlevWVW6pThYo9KT2kDj2exusk7MN" target="_blank" rel="noopener">Папка проекта на Диске ↗</a>
+        <button class="btn" type="button" id="copyTzBtn">Скопировать ТЗ текстом</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Объём работы</div>
+          <div class="kpi-val">3 города</div>
+          <div class="kpi-sub">Калининград, Питер, Москва. Сочи не делаем (референс).</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Приоритет №1</div>
+          <div class="kpi-val accent-red">Калининград</div>
+          <div class="kpi-sub">Запускаем первым — первый показ в среду 16.12.</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Финальная сдача</div>
+          <div class="kpi-val">Пятница 18.12</div>
+          <div class="kpi-sub">«Фин-фин» без выходных, с учётом аппрува Равшаны.</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Выходной формат</div>
+          <div class="kpi-val"><span class="mono">6000 px</span></div>
+          <div class="kpi-sub">По короткой стороне: фон + альфа PNG + превью-композит.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: TIMELINE -->
+    <section id="timeline">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">01 / СРОКИ И СОГЛАСОВАНИЯ</span>
+          <h2>График сдачи до пятницы 18.12</h2>
+        </div>
+      </div>
+      <div class="timeline-grid">
+        <div class="t-card is-priority">
+          <div class="t-date">
+            <span class="pill pill-red">Этап 1 · Приоритет</span>
+            <span>Вт 15.12 → Ср 16.12</span>
+          </div>
+          <h3>Калининград: первый показ</h3>
+          <p>Стартуем с Калининграда, утверждаем уровень фотореализма, портретное сходство и улыбку Равшаны на первом показе клиенту в среду 16.12.</p>
+        </div>
+        <div class="t-card">
+          <div class="t-date">
+            <span class="pill pill-blue">Этап 2 · Параллельно</span>
+            <span>Ср 16.12 → Чт 17.12</span>
+          </div>
+          <h3>Питер и Москва + слои</h3>
+          <p>После фиксации эталона по Калининграду собираем Питер и Москву, разводим чистые фоны с запасами и фигуры Равшаны на альфа-канале.</p>
+        </div>
+        <div class="t-card">
+          <div class="t-date">
+            <span class="pill pill-green">Этап 3 · Фин-фин</span>
+            <span>До вечера Пт 18.12</span>
+          </div>
+          <h3>Аппрув Равшаны и финалы 6000 px</h3>
+          <p>Передаём финальные генерации на просмотр Равшане с запасом времени на фидбек до вечера пятницы. Выносить согласования на выходные клиент не хочет.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <div>
+          <strong>Ключевое правило согласования:</strong> сама Равшана смотрит <strong>только финальные генерации</strong>. До показа ей нужно добиться максимального портретного сходства и естественной мимики, чтобы не уйти в перегенерацию в пятницу вечером.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 3 CITIES + SOCHI REF -->
+    <section id="cities">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">02 / СЮЖЕТЫ, ПОЗЫ И КОМПОЗИЦИЯ</span>
+          <h2>3 макета в работу + готовый референс Сочи</h2>
+          <p class="sec-sub">Ориентируемся на текущие драфты из Figma по позам, одежде и композиции — поднимаем их в настоящий фотореализм и докручиваем точное сходство с Равшаной.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Фильтр макетов">
+          <button class="tab on" data-filter="all" type="button">Все 4 макета</button>
+          <button class="tab" data-filter="work" type="button">В работу (3)</button>
+          <button class="tab" data-filter="p1" type="button">Приоритет №1</button>
+        </div>
+      </div>
+
+      <div class="cities-grid">
+        <!-- Kaliningrad -->
+        <article class="city-card priority-1" data-group="work p1">
+          <a class="banner-thumb js-zoom" href="assets/banner_kaliningrad.jpg" data-cap="Калининград (Приоритет №1) — макет из Figma">
+            <img src="assets/banner_kaliningrad.jpg" alt="Макет баннера Калининград">
+            <span class="zoom-tag">Увеличить</span>
+          </a>
+          <div>
+            <div class="city-head">
+              <h3 class="city-title">1. Калининград</h3>
+              <span class="pill pill-red">Приоритет №1 · В работу</span>
+            </div>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>Локация и свет</dt>
+                <dd>Ясный морозный день, набережная Рыбной деревни: фахверковые домики и белая башня «Маяк» на фоне, снег на перилах и крышах, чистое голубое небо с большим запасом сверху.</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Поза и реквизит</dt>
+                <dd>Равшана в правой части кадра делает селфи (одна рука вытянута к камере), другой рукой держит свежий румяный крендель / пончик с сахарной пудрой.</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Гардероб</dt>
+                <dd>Пыльно-розовая дутая зимняя куртка поверх тёмно-бордового узорчатого свитера, джинсы, волосы распущены.</dd>
+              </div>
+            </dl>
+            <div class="city-note">
+              <strong>Проверка архитектуры:</strong> строго реальный облик Рыбной деревни и башни «Маяк», без случайных многоэтажек и вымышленных шпилей.
+            </div>
+          </div>
+        </article>
+
+        <!-- Piter -->
+        <article class="city-card" data-group="work">
+          <a class="banner-thumb js-zoom" href="assets/banner_piter.jpg" data-cap="Питер — макет из Figma">
+            <img src="assets/banner_piter.jpg" alt="Макет баннера Питер">
+            <span class="zoom-tag">Увеличить</span>
+          </a>
+          <div>
+            <div class="city-head">
+              <h3 class="city-title">2. Питер</h3>
+              <span class="pill pill-blue">В работу</span>
+            </div>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>Локация и свет</dt>
+                <dd>Зимний Петербург (мягкий дневной / предсумеречный свет с тёплыми фонарями): балкон или набережная с чёрной кованой решёткой, канал/улица и заснеженные исторические фасады на фоне.</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Поза и реквизит</dt>
+                <dd>Равшана стоит справа у кованой решётки, держит двумя руками кружку горячего напитка с лёгким паром, смотрит в камеру.</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Гардероб</dt>
+                <dd>Светлая серо-бежевая дутая куртка и объёмный вязаный многоцветный шарф (сливово-оливково-серые оттенки), волосы распущены.</dd>
+              </div>
+            </dl>
+            <div class="city-note">
+              <strong>Проверка архитектуры:</strong> аутентичная петербургская застройка и кованая решётка — без чужих европейских крыш и поплывших фасадов.
+            </div>
+          </div>
+        </article>
+
+        <!-- Moscow -->
+        <article class="city-card" data-group="work">
+          <a class="banner-thumb js-zoom" href="assets/banner_moscow.jpg" data-cap="Москва — макет из Figma">
+            <img src="assets/banner_moscow.jpg" alt="Макет баннера Москва">
+            <span class="zoom-tag">Увеличить</span>
+          </a>
+          <div>
+            <div class="city-head">
+              <h3 class="city-title">3. Москва</h3>
+              <span class="pill pill-blue">В работу</span>
+            </div>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>Локация и свет</dt>
+                <dd>Вечерний каток на Красной площади у подсвеченного гирляндами ГУМа, новогодняя ёлка, тёплые огни на льду и глубокое тёмное зимнее небо сверху (см. пример фона от Насти ниже).</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Поза и реквизит</dt>
+                <dd>Равшана шлёт воздушный поцелуй / сдувает снег с ладони, вторая рука слегка отведена в сторону.</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Гардероб</dt>
+                <dd>Белая пушистая шубка, белая меховая шапка, светлый вязаный свитер, голубые джинсы и светлые вязаные варежки.</dd>
+              </div>
+            </dl>
+            <div class="city-note">
+              <strong>Ориентиры от Насти:</strong> по Москве приложены эталонные примеры разделения слоёв — фон ГУМа с 45–50% запаса неба и вырезка фигуры на альфе.
+            </div>
+          </div>
+        </article>
+
+        <!-- Sochi Reference -->
+        <article class="city-card is-ref" data-group="ref">
+          <a class="banner-thumb js-zoom" href="assets/banner_sochi.jpg" data-cap="Сочи (НЕ делаем — готовый референс клиента)">
+            <img src="assets/banner_sochi.jpg" alt="Референс баннера Сочи">
+            <span class="zoom-tag">Увеличить</span>
+          </a>
+          <div>
+            <div class="city-head">
+              <h3 class="city-title">4. Сочи</h3>
+              <span class="pill pill-green">Готов · Не делаем</span>
+            </div>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>Статус</dt>
+                <dd>Баннер со снеговиком на фоне заснеженных гор уже утверждён и готов у клиента — <strong>в генерацию не берём</strong>.</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Роль в проекте</dt>
+                <dd>Служит главным ориентиром по уровню фотореализма, чистоте естественного зимнего света, мягкому контрасту и точности портретного сходства с Равшаной.</dd>
+              </div>
+            </dl>
+            <div class="city-note">
+              <strong>Бенчмарк качества:</strong> все 3 новых баннера должны визуально «сидеть в одной съёмке» с Сочи.
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="overview-bar">
+        <div class="overview-bar-left">
+          <img class="overview-mini js-zoom" src="assets/00_4_banners_overview.jpg" data-src="assets/00_4_banners_overview.jpg" data-cap="Общий ряд из 4 баннеров от Насти (3 левых в работу, Сочи справа — референс)" alt="Обзор всех 4 баннеров">
+          <div>
+            <strong>Общий скрин всех 4 баннеров от Насти</strong>
+            <div style="font-size:13px;color:var(--mute)">Видна единая композиционная сетка: шапка сверху, цветная рамка, бейдж 10%, титр и 12+.</div>
+          </div>
+        </div>
+        <button class="btn js-zoom" type="button" data-src="assets/00_4_banners_overview.jpg" data-cap="Общий ряд из 4 баннеров от Насти (3 левых в работу, Сочи справа — референс)">Открыть общий обзор</button>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CRITICAL CLIENT RULES -->
+    <section id="rules">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">03 / КРИТИЧНЫЕ ТРЕБОВАНИЯ КЛИЕНТА</span>
+          <h2>3 правила, по которым примут или завернут кадры</h2>
+        </div>
+      </div>
+
+      <div class="rules-grid">
+        <!-- Rule 1: Likeness -->
+        <div class="rule-card">
+          <div class="rule-kicker">Правило 1 · Портрет и мимика</div>
+          <h3>Сходство с Равшаной и улыбка с зубами</h3>
+          <p>Отдельная боль клиента: при открытой улыбке с зубами нейросети часто ломают узнаваемость Равшаны.</p>
+          <ul>
+            <li><strong>Основная цель:</strong> удержать 100% её портретное сходство с живой открытой улыбкой с зубами — по словам Насти, так красивее и живее.</li>
+            <li><strong>Запасной план Б:</strong> если сходство начинает плыть — делаем мягкую улыбку уголками губ.</li>
+          </ul>
+          <div class="ref-pair">
+            <figure class="ref-fig js-zoom" data-src="assets/ref_ravshana_front.jpg" data-cap="Исходное студийное фото Равшаны (анфас, геометрия лица)">
+              <img src="assets/ref_ravshana_front.jpg" alt="Референс Равшаны анфас">
+              <figcaption>Реф: анфас</figcaption>
+            </figure>
+            <figure class="ref-fig js-zoom" data-src="assets/ref_ravshana_smile.jpg" data-cap="Исходное студийное фото Равшаны (настоящая улыбка с зубами)">
+              <img src="assets/ref_ravshana_smile.jpg" alt="Референс улыбки Равшаны">
+              <figcaption>Реф: улыбка</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Rule 2: Architecture -->
+        <div class="rule-card">
+          <div class="rule-kicker">Правило 2 · Достоверность местности</div>
+          <h3>0% ИИ-галлюцинаций в архитектуре</h3>
+          <p>Сюжеты и реальные локации утверждены — клиент проверяет, чтобы на фоне не вылезало того, чего там нет на самом деле.</p>
+          <ul>
+            <li><strong>Калининград:</strong> реальная Рыбная деревня и башня «Маяк».</li>
+            <li><strong>Питер:</strong> аутентичные фасады, набережная и ковка.</li>
+            <li><strong>Москва:</strong> точный фасад ГУМа и Красной площади.</li>
+            <li><strong>Запрещено:</strong> несуществующие здания, кривые башни, чужие купола и нечитаемые вывески.</li>
+          </ul>
+          <figure class="ref-fig wide js-zoom" style="margin-top:auto" data-src="assets/ref_kaliningrad_loc.jpg" data-cap="Реальное фото Рыбной деревни и башни «Маяк» в Калининграде">
+            <img src="assets/ref_kaliningrad_loc.jpg" alt="Реальное фото Рыбной деревни">
+            <figcaption>Пример чистого рефа: реальная Рыбная деревня (Калининград)</figcaption>
+          </figure>
+        </div>
+
+        <!-- Rule 3: Safe Zones -->
+        <div class="rule-card">
+          <div class="rule-kicker">Правило 3 · Композиция и ресайзы</div>
+          <h3>Запасы неба 45–50% под шапку и вёрстку</h3>
+          <p>Поверх изображения встаёт типографическая шапка и элементы интерфейса баннера — плюс нужны запасы под адаптации.</p>
+          <ul>
+            <li><strong>Верхний запас:</strong> ~45–50% высоты кадра — чистое небо (как в примере ГУМа).</li>
+            <li><strong>Боковые запасы:</strong> свободные края слева и справа под ресайзы.</li>
+            <li><strong>Элементы в кадре:</strong> цветная рамка, бейдж «10%» слева сверху, «Актриса Равшана Куркова» слева снизу, «12+» справа снизу.</li>
+          </ul>
+          <div class="safe-diagram" aria-label="Схема безопасных зон баннера">
+            <div class="safe-zone-box sz-top">
+              <span>Белая шапка с заголовком</span>
+              <span class="mono">45–50%</span>
+            </div>
+            <div class="safe-zone-box sz-mid">
+              <div class="sz-corners">
+                <span>Бейдж «10%»</span>
+                <span>Цветная рамка</span>
+              </div>
+              <div style="font-size:12px;font-weight:700;align-self:center;padding:8px 0">Рабочая сцена · Локация + Равшана</div>
+              <div class="sz-corners">
+                <span>Актриса Равшана Куркова</span>
+                <span>12+</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: DELIVERABLES 6000PX -->
+    <section id="deliverables">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">04 / ЧТО СДАЁМ НА ВЫХОДЕ</span>
+          <h2>Комплект на каждый из 3 городов — 6000 px по короткой стороне</h2>
+          <p class="sec-sub">Ниже — реальные примеры от Насти. По каждому городу сдаём 3 файла: чистый фон отдельно, фигуру Равшаны на альфе и собранный превью-композит.</p>
+        </div>
+      </div>
+
+      <div class="deliv-grid">
+        <!-- Layer 1: Clean Background -->
+        <div class="deliv-card">
+          <div class="deliv-head">
+            <div>
+              <span class="pill pill-blue" style="margin-bottom:6px">Слой 1 · Фон отдельно</span>
+              <h3>Чистый фон с запасами сверху и по краям</h3>
+              <p>Без Равшаны, <span class="mono">6000 px</span> по короткой стороне. Сверху — 45–50% чистого неба под шапку, как в примере <span class="mono">01_example_bg_with_bleeds.jpg</span>.</p>
+            </div>
+            <div class="mini-controls">
+              <button class="chip-btn on" type="button" id="toggleBleedBtn">Сетка шапки 45%: ВКЛ</button>
+            </div>
+          </div>
+
+          <div class="stage-box">
+            <div class="stage-inner">
+              <img class="js-zoom" src="assets/01_example_bg_with_bleeds.jpg" data-src="assets/01_example_bg_with_bleeds.jpg" data-cap="Пример от Насти: 01_example_bg_with_bleeds.jpg — чистый фон с запасом неба 45–50% сверху" alt="Пример чистого фона с запасами (ГУМ)">
+              <div class="bleed-overlay on" id="bleedOverlay">
+                <div class="bo-header">
+                  <span class="bo-tag">Зона белой шапки и запаса неба (~45–50% высоты)</span>
+                </div>
+                <div class="bo-frame">
+                  <span class="bo-badge">10%</span>
+                  <span class="bo-tag" style="font-size:11px;padding:3px 7px">Актриса Равшана Куркова</span>
+                  <span class="bo-tag" style="font-size:11px;padding:3px 7px">12+</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layer 2: Ravshana Alpha Cutout -->
+        <div class="deliv-card">
+          <div class="deliv-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">Слой 2 · PNG с альфой</span>
+              <h3>Фигура Равшаны на прозрачном фоне</h3>
+              <p>Чистая обтравка волос и меха, запас фигуры снизу, свет и рефлексы сведены с фоном (<span class="mono">02_example_ravshana_cutout.png</span>).</p>
+            </div>
+            <div class="mini-controls" role="group" aria-label="Фон проверки альфы">
+              <button class="chip-btn on" type="button" data-cutbg="bg-checker">Шахматка</button>
+              <button class="chip-btn" type="button" data-cutbg="bg-dark">Тёмный</button>
+              <button class="chip-btn" type="button" data-cutbg="bg-light">Белый</button>
+            </div>
+          </div>
+
+          <div class="cutout-stage bg-checker" id="cutoutStage">
+            <img class="js-zoom" src="assets/02_example_ravshana_cutout.webp" data-src="assets/02_example_ravshana_cutout.webp" data-checker="1" data-cap="Пример от Насти: 02_example_ravshana_cutout.png — чистая обтравка волос/меха и запас фигуры снизу" alt="Пример вырезки Равшаны на прозрачном фоне">
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer 3: Composite -->
+      <div class="layer3-bar">
+        <div class="layer-num">03</div>
+        <div>
+          <strong>Слой 3 · Собранный превью-композит (фигура + фон вместе)</strong>
+          <div style="font-size:13.8px;color:var(--ink-2)">Готовая сведённая картинка для быстрого согласования с клиентом и финального показа Равшане.</div>
+        </div>
+        <span class="pill pill-mute">По каждому из 3 городов</span>
+      </div>
+
+      <!-- Interactive Checklist -->
+      <div class="checklist-card">
+        <div class="checklist-head">
+          <h3>Интерактивный трекер сдачи (сохраняется в браузере)</h3>
+          <span class="progress-pill" id="chkProgress">0 / 15 готово</span>
+        </div>
+        <div class="check-cols">
+          <div class="check-col">
+            <h4>1. Калининград <span class="pill pill-red">№1</span></h4>
+            <label class="chk"><input type="checkbox" data-chk="kal-preview"><span>Превью-композит согласован (ср 16.12)</span></label>
+            <label class="chk"><input type="checkbox" data-chk="kal-arch"><span>Архитектура Рыбной деревни и Маяка проверена</span></label>
+            <label class="chk"><input type="checkbox" data-chk="kal-bg"><span>Чистый фон 6000 px с запасом неба 45–50%</span></label>
+            <label class="chk"><input type="checkbox" data-chk="kal-cut"><span>PNG Равшаны 6000 px (чистая альфа + свет)</span></label>
+            <label class="chk"><input type="checkbox" data-chk="kal-app"><span>Финальный аппрув Равшаны</span></label>
+          </div>
+          <div class="check-col">
+            <h4>2. Питер <span class="pill pill-blue">№2</span></h4>
+            <label class="chk"><input type="checkbox" data-chk="spb-preview"><span>Превью-композит согласован</span></label>
+            <label class="chk"><input type="checkbox" data-chk="spb-arch"><span>Фасады СПб и ковка без ИИ-артефактов</span></label>
+            <label class="chk"><input type="checkbox" data-chk="spb-bg"><span>Чистый фон 6000 px с запасом неба 45–50%</span></label>
+            <label class="chk"><input type="checkbox" data-chk="spb-cut"><span>PNG Равшаны 6000 px (чистая альфа + свет)</span></label>
+            <label class="chk"><input type="checkbox" data-chk="spb-app"><span>Финальный аппрув Равшаны</span></label>
+          </div>
+          <div class="check-col">
+            <h4>3. Москва <span class="pill pill-blue">№3</span></h4>
+            <label class="chk"><input type="checkbox" data-chk="msk-preview"><span>Превью-композит согласован</span></label>
+            <label class="chk"><input type="checkbox" data-chk="msk-arch"><span>ГУМ, ёлка и каток достоверны</span></label>
+            <label class="chk"><input type="checkbox" data-chk="msk-bg"><span>Чистый фон 6000 px с запасом неба 45–50%</span></label>
+            <label class="chk"><input type="checkbox" data-chk="msk-cut"><span>PNG Равшаны 6000 px (чистый мех + свет)</span></label>
+            <label class="chk"><input type="checkbox" data-chk="msk-app"><span>Финальный аппрув Равшаны</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: KALININGRAD V1 DRAFTS -->
+    <section id="drafts">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">05 / УЖЕ ЕСТЬ СТАРТОВЫЕ ЧЕРНОВИКИ</span>
+          <h2>Первые 2K-пробы Калининграда (v1)</h2>
+          <p class="sec-sub">Собраны с нуля по чистым исходникам: студийные портреты Равшаны (анфас + настоящая улыбка с зубами) + реальное фото Рыбной деревни с башней «Маяк».</p>
+        </div>
+        <a class="btn" href="https://drive.google.com/drive/folders/1WbRVfFvXUBA3eBrr35wTXXAVnHeM1hJj" target="_blank" rel="noopener">Оригиналы 2K PNG на Диске ↗</a>
+      </div>
+
+      <div class="drafts-grid">
+        <article class="draft-card">
+          <div class="draft-img-wrap js-zoom" data-src="assets/draft_kaliningrad_nb21.jpg" data-cap="Калининград v1 — Nano Banana 2.1 (1792×2400)">
+            <img src="assets/draft_kaliningrad_nb21.jpg" alt="Черновик Калининград Nano Banana 2.1">
+            <span class="zoom-tag">Увеличить</span>
+          </div>
+          <div class="draft-body">
+            <h3>
+              <span>Nano Banana 2.1</span>
+              <span class="pill pill-mute mono">1792×2400</span>
+            </h3>
+            <ul class="qa-list">
+              <li class="qa-ok">Почти 100% попадание в лицо и живую открытую улыбку Равшаны с зубами, чистая белая стена Маяка и ровный крендель/пончик.</li>
+              <li class="qa-fix">Убрать серую многоэтажку вдали справа и пару снежинок на волосах, дотянуть запас неба сверху до 45–50%.</li>
+            </ul>
+            <div class="draft-links">
+              <a class="btn btn-soft" href="https://drive.google.com/drive/folders/1WbRVfFvXUBA3eBrr35wTXXAVnHeM1hJj" target="_blank" rel="noopener">Открыть оригинал в папке v1 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="draft-card">
+          <div class="draft-img-wrap js-zoom" data-src="assets/draft_kaliningrad_sd55.jpg" data-cap="Калининград v1 — Seedream 5.5 (1760×2352)">
+            <img src="assets/draft_kaliningrad_sd55.jpg" alt="Черновик Калининград Seedream 5.5">
+            <span class="zoom-tag">Увеличить</span>
+          </div>
+          <div class="draft-body">
+            <h3>
+              <span>Seedream 5.5</span>
+              <span class="pill pill-mute mono">1760×2352</span>
+            </h3>
+            <ul class="qa-list">
+              <li class="qa-ok">Абсолютно чистый фон без лишних домов справа, точный бордовый свитер с норвежским узором и очень живая текстура кожи.</li>
+              <li class="qa-fix">Выровнять верхний край пончика, чуть освежить штукатурку на башне и расширить запас неба сверху.</li>
+            </ul>
+            <div class="draft-links">
+              <a class="btn btn-soft" href="https://drive.google.com/drive/folders/1WbRVfFvXUBA3eBrr35wTXXAVnHeM1hJj" target="_blank" rel="noopener">Открыть оригинал в папке v1 ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <details class="prompt-box">
+        <summary>
+          <span>Базовый рабочий промпт Калининграда v1 (для референса и докрутки)</span>
+          <button class="chip-btn" type="button" id="copyPromptBtn">Скопировать промпт</button>
+        </summary>
+        <pre class="prompt-pre" id="promptText">Candid winter travel photo, vertical 3:4 portrait with open clear pale-blue winter sky filling the upper third of the frame.
+
+Use @image_1 as the exact face, eyes, nose, and eyebrows of the woman. Use @image_2 for her genuine joyful open-tooth smile, tooth shape, cheek creases, and wavy dark-brown hair. Use @image_3 as the architectural reference for the half-timbered gables and white cylindrical Mayak lighthouse tower of Rybnaya Derevnya in Kaliningrad under a bright winter sky with snow on the roofs.
+
+The woman from @image_1 stands on the right half, waist-up, taking a handheld selfie with her left arm extended to the right edge. Looking straight into the lens with the warm open-tooth smile from @image_2, she holds a golden-brown ring-shaped pastry dusted with powdered sugar in her right hand near her chest, with natural fingers and short nails. She wears an open matte dusty-pink quilted puffer jacket over a deep burgundy Nordic-knit sweater and blue jeans, dark wavy hair falling loosely with stray sunlit strands.
+
+She stands on a snowy riverside promenade in Kaliningrad; a snow-topped railing leads from lower left toward Rybnaya Derevnya on the left midground: three cream half-timbered gables with dark beams and snowy red tile roofs from @image_3, plus the white Mayak tower with wrought-iron balcony, glass gallery, and copper dome behind them. Frosted bare branches touch the upper left; tiny sunlit snowflakes drift in crisp air.
+
+Low morning winter sun from back left casts warm rim light on her hair and the gables; soft snow bounce lights her face. Full-frame 35mm lens at eye level, f/2.8, sharp focus on her eyes, background softly defocused. Real skin with visible pores, fine peach fuzz, subtle smile lines, natural facial asymmetry, matte fabric weave and folds, light 35mm film grain.</pre>
+      </details>
+    </section>
+
+    <!-- SECTION 6: ALL LINKS -->
+    <section id="links">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">06 / ВСЕ ССЫЛКИ И ИСХОДНИКИ</span>
+          <h2>Рабочие файлы проекта</h2>
+        </div>
+      </div>
+
+      <div class="links-grid">
+        <a class="link-card" href="https://www.figma.com/design/zBspKqVqCGCS5zLzPzF8MX/Avito-Travel-2026?node-id=483-1048" target="_blank" rel="noopener">
+          <div class="link-meta">
+            <span class="link-src src-figma">Figma · Макеты</span>
+            <span class="link-title">Актуальные макеты 3 баннеров + готовый Сочи</span>
+            <span class="link-desc">Отредактированная ссылка от Насти: Калининград, Питер, Москва и референс Сочи.</span>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+
+        <a class="link-card" href="https://www.figma.com/design/zBspKqVqCGCS5zLzPzF8MX/Avito-Travel-2026?node-id=487-5" target="_blank" rel="noopener">
+          <div class="link-meta">
+            <span class="link-src src-figma">Figma · Персонаж</span>
+            <span class="link-title">Карточка персонажа Равшаны</span>
+            <span class="link-desc">Материалы для генерации от креатива + рефы с её открытой улыбкой с зубами.</span>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+
+        <a class="link-card" href="https://drive.google.com/drive/folders/1jg-XlevWVW6pThYo9KT2kDj2exusk7MN" target="_blank" rel="noopener">
+          <div class="link-meta">
+            <span class="link-src src-drive">Google Диск · Примеры</span>
+            <span class="link-title">Папка проекта и примеры от Насти</span>
+            <span class="link-desc">Обзор 4 баннеров, пример фона ГУМа с запасами, пример вырезки Равшаны PNG.</span>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+
+        <a class="link-card" href="https://drive.google.com/drive/folders/1WbRVfFvXUBA3eBrr35wTXXAVnHeM1hJj" target="_blank" rel="noopener">
+          <div class="link-meta">
+            <span class="link-src src-drive">Google Диск · Генерации v1</span>
+            <span class="link-title">Kaliningrad_v1_drafts (2K PNG)</span>
+            <span class="link-desc">Первые пробы Калининграда в полном качестве: Nano Banana 2.1 и Seedream 5.5.</span>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+
+        <a class="link-card" href="https://drive.google.com/drive/folders/1f_HgSWkw8jP_V5atc3zaf-cKaq5B6EUB?usp=sharing" target="_blank" rel="noopener">
+          <div class="link-meta">
+            <span class="link-src src-drive">Google Диск · Исходники</span>
+            <span class="link-title">Исходные студийные фото Равшаны</span>
+            <span class="link-desc">Хайрез-фото Равшаны от клиента с ноябрьского этапа для чистого портретного рефа.</span>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+
+        <a class="link-card" href="https://www.figma.com/design/mTO7kpgdss4muK28v6YGzV/Avito-Travel-KV?node-id=0-1" target="_blank" rel="noopener">
+          <div class="link-meta">
+            <span class="link-src src-figma">Figma · Архив CULT</span>
+            <span class="link-title">Ноябрьские КВ по Авито Путешествиям</span>
+            <span class="link-desc">Ориентир по нашей прошлой адаптации и техническим стандартам сдачи клиенту.</span>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        <span>CULT × Авито Путешествия · ТЗ для Кости и Дани · Обновлено 15.12.2026</span>
+        <span>Закрытая рабочая страница (noindex)</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <button class="lb-close" type="button" id="lbClose" aria-label="Закрыть">×</button>
+    <img class="lb-img" id="lbImg" alt="">
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const toastEl = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      // Filter tabs for cities
+      const tabs = document.querySelectorAll('.tab[data-filter]');
+      const cards = document.querySelectorAll('.city-card');
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('on'));
+          btn.classList.add('on');
+          const f = btn.dataset.filter;
+          cards.forEach(c => {
+            const groups = (c.dataset.group || '').split(' ');
+            const show = f === 'all' || groups.includes(f);
+            c.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      // Bleed grid overlay toggle
+      const toggleBleedBtn = document.getElementById('toggleBleedBtn');
+      const bleedOverlay = document.getElementById('bleedOverlay');
+      toggleBleedBtn.addEventListener('click', () => {
+        const active = bleedOverlay.classList.toggle('on');
+        toggleBleedBtn.classList.toggle('on', active);
+        toggleBleedBtn.textContent = active ? 'Сетка шапки 45%: ВКЛ' : 'Сетка шапки 45%: ВЫКЛ';
+      });
+
+      // Cutout background switcher
+      const cutBtns = document.querySelectorAll('[data-cutbg]');
+      const cutStage = document.getElementById('cutoutStage');
+      cutBtns.forEach(b => {
+        b.addEventListener('click', () => {
+          cutBtns.forEach(x => x.classList.remove('on'));
+          b.classList.add('on');
+          cutStage.className = 'cutout-stage ' + b.dataset.cutbg;
+        });
+      });
+
+      // Lightbox
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbCap = document.getElementById('lbCap');
+      const lbClose = document.getElementById('lbClose');
+
+      function openLb(src, cap, checker) {
+        lbImg.src = src;
+        lbImg.alt = cap || '';
+        lbImg.classList.toggle('checker', Boolean(checker));
+        lbCap.textContent = cap || '';
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLb() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.js-zoom').forEach(el => {
+        el.addEventListener('click', e => {
+          e.preventDefault();
+          const src = el.dataset.src || el.getAttribute('href') || (el.querySelector('img') && el.querySelector('img').src);
+          const cap = el.dataset.cap || '';
+          const checker = el.dataset.checker === '1';
+          if (src) openLb(src, cap, checker);
+        });
+      });
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+      // Checklist persistence
+      const STORAGE_KEY = 'avito_ravshana_tz_chk_v1';
+      const chks = document.querySelectorAll('input[data-chk]');
+      const progressEl = document.getElementById('chkProgress');
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (_) {}
+
+      function updateProgress() {
+        const done = Array.from(chks).filter(c => c.checked).length;
+        progressEl.textContent = done + ' / ' + chks.length + ' готово';
+      }
+      chks.forEach(c => {
+        if (saved[c.dataset.chk]) c.checked = true;
+        c.addEventListener('change', () => {
+          saved[c.dataset.chk] = c.checked;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (_) {}
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      // Copy prompt
+      const copyPromptBtn = document.getElementById('copyPromptBtn');
+      copyPromptBtn.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const text = document.getElementById('promptText').textContent;
+        navigator.clipboard.writeText(text).then(() => showToast('Промпт скопирован'));
+      });
+
+      // Copy full TZ plain text
+      const plainTz = [
+        'ТЗ: Авито Путешествия (Равшана Куркова) — 3 зимние картинки для баннеров',
+        '',
+        '1. Что делаем и приоритет:',
+        '• 1. Калининград — ПРИОРИТЕТ №1 (первый показ — ср 16.12)',
+        '• 2. Питер',
+        '• 3. Москва',
+        '• Сочи НЕ делаем — он готов и служит референсом.',
+        '',
+        '2. Сроки:',
+        '• Финальная сдача («фин-фин») — до вечера пятницы 18.12 (без выходных).',
+        '• Равшана смотрит только финальные генерации — заложить запас на её фидбек.',
+        '',
+        '3. Критичные требования:',
+        '• Сходство с Равшаной: стараемся удержать 100% узнаваемость с открытой улыбкой с зубами; план Б — мягкая улыбка уголками губ.',
+        '• Достоверность реальной архитектуры (Рыбная деревня / СПб / ГУМ) без ИИ-галлюцинаций.',
+        '• Запас чистого неба сверху 45–50% высоты + боковые запасы под ресайзы.',
+        '',
+        '4. Выдача (6000 px по короткой стороне на каждый город):',
+        '1) Чистый фон отдельно с запасами (без Равшаны).',
+        '2) Фигура Равшаны отдельно PNG с альфа-каналом (чистая обтравка волос/меха, запас снизу, свет сведён с фоном).',
+        '3) Собранный превью-композит.',
+        '',
+        '5. Ссылки:',
+        '• Figma (макеты + Сочи): https://www.figma.com/design/zBspKqVqCGCS5zLzPzF8MX/Avito-Travel-2026?node-id=483-1048',
+        '• Figma (карточка Равшаны): https://www.figma.com/design/zBspKqVqCGCS5zLzPzF8MX/Avito-Travel-2026?node-id=487-5',
+        '• Google Диск (примеры от Насти): https://drive.google.com/drive/folders/1jg-XlevWVW6pThYo9KT2kDj2exusk7MN',
+        '• Google Диск (черновики Калининграда v1): https://drive.google.com/drive/folders/1WbRVfFvXUBA3eBrr35wTXXAVnHeM1hJj',
+        '• Google Диск (исходные фото Равшаны): https://drive.google.com/drive/folders/1f_HgSWkw8jP_V5atc3zaf-cKaq5B6EUB?usp=sharing',
+        '• Figma (ноябрьские КВ): https://www.figma.com/design/mTO7kpgdss4muK28v6YGzV/Avito-Travel-KV?node-id=0-1'
+      ].join('\n');
+
+      document.getElementById('copyTzBtn').addEventListener('click', () => {
+        navigator.clipboard.writeText(plainTz).then(() => showToast('ТЗ скопировано в буфер'));
+      });
+    })();
+  </script>
+</body>
+</html>
