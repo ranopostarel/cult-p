@@ -1,0 +1,2301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>АШАН · Smart TV — Режиссёрский тритмент Кати Гранат · Digital Lab Production</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23C21027'/%3E%3Ctext x='8' y='23' font-family='Arial' font-weight='bold' font-size='20' fill='%23FFFFFF'%3E%D0%90%3C/text%3E%3C/svg%3E">
+  <style>
+@font-face {
+  font-family: 'Golos';
+  src: url('assets/fonts/GolosText-VF.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --red: #C21027;
+  --red-deep: #940B1D;
+  --red-dark: #740816;
+  --red-bright: #E0001A;
+  --red-soft: #FF5B6E;
+
+  --dark: #130B0D;
+  --dark-card: #1D1114;
+  --dark-card-2: #251519;
+
+  --cream: #FAF6F4;
+  --cream-2: rgba(250, 246, 244, 0.84);
+  --cream-3: rgba(250, 246, 244, 0.56);
+
+  --line-d: rgba(255, 236, 238, 0.14);
+  --line-r: rgba(255, 255, 255, 0.24);
+  --line-r-soft: rgba(255, 255, 255, 0.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Golos', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0D0708;
+  color: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 56px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 28px;
+  background: rgba(19, 11, 13, 0.90);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--cream);
+}
+.tb-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  text-decoration: none;
+}
+.tb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red-bright);
+  flex-shrink: 0;
+}
+.tb-sep { color: rgba(255, 255, 255, 0.26); }
+.tb-sub { color: var(--cream-3); font-weight: 400; }
+
+.tb-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tb-nav::-webkit-scrollbar { display: none; }
+.tb-nav a {
+  color: rgba(250, 246, 244, 0.58);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 400;
+  padding: 8px 11px;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tb-nav a:hover { color: #fff; }
+.tb-nav a.active { color: #fff; border-bottom-color: var(--red-bright); }
+
+.tb-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.tb-count {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cream-3);
+  min-width: 48px;
+  text-align: right;
+}
+.tb-btn {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: transparent;
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.tb-btn:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.36); }
+.tb-btn-pdf {
+  background: var(--red-bright);
+  color: #FFFFFF;
+  border-color: var(--red-bright);
+  padding: 0 16px;
+}
+.tb-btn-pdf:hover { background: #C21027; border-color: #C21027; }
+.tb-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* ── DECK STAGE ── */
+.deck {
+  padding: 80px 0 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+.slide-shell {
+  width: min(calc(100vw - 40px), 1440px);
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.56);
+  background: var(--dark);
+}
+
+.slide {
+  width: 1920px;
+  height: 1080px;
+  position: relative;
+  overflow: hidden;
+  transform-origin: top left;
+  display: flex;
+  flex-direction: column;
+  padding: 60px 88px 60px;
+}
+.slide.brand { background: var(--red); color: #FFFFFF; }
+.slide.dark { background: var(--dark); color: var(--cream); }
+.slide.full-media { padding: 0; background: #0C0607; color: #FFFFFF; }
+
+/* Presentation mode */
+body.present-mode { overflow: hidden; background: #090506; }
+body.present-mode .deck {
+  padding: 56px 0 0;
+  height: 100vh;
+  justify-content: center;
+  gap: 0;
+}
+body.present-mode .slide-shell {
+  display: none;
+  width: min(calc(100vw - 32px), calc((100vh - 80px) * 16 / 9));
+}
+body.present-mode .slide-shell.cur { display: block; }
+
+/* ── HEADER META ── */
+.s-meta {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line-d);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.brand .s-meta { color: rgba(255, 255, 255, 0.78); border-bottom-color: var(--line-r); }
+.dark .s-meta { color: var(--cream-3); border-bottom-color: var(--line-d); }
+.s-sec { display: inline-flex; align-items: center; gap: 12px; }
+.s-sec::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--red-bright);
+  border-radius: 2px;
+}
+.brand .s-sec::before { background: #FFFFFF; }
+.s-num { font-variant-numeric: tabular-nums; letter-spacing: 0.08em; }
+
+/* ── TYPOGRAPHY ── */
+.h1-cover {
+  font-size: 92px;
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.032em;
+  color: #FFFFFF;
+}
+.h2-ed {
+  font-size: 58px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  margin-bottom: 20px;
+}
+.h3-ed {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+  margin-bottom: 12px;
+}
+.eyebrow {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.dark .eyebrow { color: var(--red-soft); }
+.brand .eyebrow { color: rgba(255, 255, 255, 0.78); }
+
+.body-p {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.48;
+  letter-spacing: -0.008em;
+}
+.dark .body-p { color: var(--cream-2); }
+.brand .body-p { color: rgba(255, 255, 255, 0.92); }
+
+.body-lg {
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.46;
+  letter-spacing: -0.01em;
+}
+
+.lead-quote {
+  font-size: 54px;
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+}
+
+/* ── LINKS / CHIPS ── */
+.link-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.dark .link-chip {
+  background: rgba(224, 0, 26, 0.16);
+  border: 1px solid rgba(255, 91, 110, 0.36);
+  color: #FFFFFF;
+}
+.dark .link-chip:hover { background: var(--red-bright); border-color: var(--red-bright); }
+.dark .link-chip.alt {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--cream-2);
+}
+.dark .link-chip.alt:hover { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
+
+.brand .link-chip {
+  background: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  color: var(--red-deep);
+}
+.brand .link-chip:hover { background: #FFF0F2; }
+.brand .link-chip.alt {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #FFFFFF;
+}
+.brand .link-chip.alt:hover { background: rgba(255, 255, 255, 0.24); }
+
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-size: 19px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s, transform 0.15s;
+}
+.cta-link.white { background: #FFFFFF; color: var(--red-deep); }
+.cta-link.white:hover { background: #FFF2F4; }
+.cta-link.outline-w { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.38); color: #FFFFFF; }
+.cta-link.outline-w:hover { background: rgba(255, 255, 255, 0.22); }
+.cta-link.red { background: var(--red-bright); color: #FFFFFF; }
+.cta-link.red:hover { background: var(--red); }
+
+/* ── MEDIA & GIF CAPTION ── */
+.media-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--dark-card);
+  border: 1px solid var(--line-d);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.media-frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #0A0506;
+}
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.media-frame.contain img {
+  object-fit: contain;
+  background: #0D090A;
+}
+.zoomable { cursor: zoom-in; }
+
+.gif-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #1A0E10;
+  border-top: 1px solid var(--line-d);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(250, 246, 244, 0.86);
+  flex-shrink: 0;
+}
+.gif-cap-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.gif-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red-bright);
+  flex-shrink: 0;
+}
+.gif-tag {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cream-3);
+}
+
+/* ── SLIDE 01: COVER ── */
+.cover-slide {
+  padding: 0;
+  background: var(--red);
+  display: grid;
+  grid-template-columns: 1120px 800px;
+}
+.cover-left {
+  padding: 64px 72px 64px 88px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 3;
+}
+.cover-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dlp-logo {
+  height: 62px;
+  width: auto;
+  display: block;
+  filter: brightness(1.08);
+}
+.cover-badge {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 4px;
+}
+.cover-mid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.cover-rule {
+  width: 72px;
+  height: 4px;
+  background: #FFFFFF;
+}
+.cover-kicker {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.84);
+}
+.cover-sub {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.38;
+  color: rgba(255, 255, 255, 0.90);
+  max-width: 780px;
+}
+.cover-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 28px;
+  border-top: 1px solid var(--line-r);
+}
+.cover-dir-label {
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 6px;
+}
+.cover-dir-name {
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+.cover-year {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.82);
+}
+.cover-right {
+  position: relative;
+  overflow: hidden;
+  background: var(--red-dark);
+}
+.cover-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  display: block;
+}
+.cover-right::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(194, 16, 39, 0.96) 0%, rgba(194, 16, 39, 0.28) 28%, rgba(19, 11, 13, 0.14) 100%);
+}
+
+/* ── SLIDE 02: DIRECTOR ── */
+.dir-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 560px;
+  gap: 72px;
+  min-height: 0;
+  align-items: stretch;
+}
+.dir-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.dir-head { margin-bottom: 24px; }
+.dir-name {
+  font-size: 72px;
+  font-weight: 500;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+}
+.dir-role {
+  font-size: 24px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
+}
+.dir-paras {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 980px;
+}
+.dir-paras p {
+  font-size: 22.5px;
+  line-height: 1.46;
+  color: rgba(255, 255, 255, 0.94);
+}
+.dir-hello {
+  font-size: 26px !important;
+  font-weight: 500;
+  color: #FFFFFF !important;
+}
+.dir-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-r);
+  margin-top: 24px;
+}
+.stat-val {
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+.stat-lbl {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 4px;
+}
+.dir-photo-wrap {
+  height: 100%;
+  background: #FAF6F4;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(80, 5, 14, 0.35);
+}
+.dir-photo-frame {
+  flex: 1;
+  min-height: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.dir-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+  display: block;
+}
+.dir-photo-cap {
+  padding: 12px 4px 2px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--red-deep);
+}
+
+/* ── SLIDE 03: PORTFOLIO 1 ── */
+.pf-top-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.pf-sub {
+  font-size: 20px;
+  color: var(--cream-3);
+}
+.pf-featured {
+  background: var(--dark-card);
+  border: 1px solid var(--line-d);
+  border-left: 4px solid var(--red-bright);
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+.pf-block-title {
+  font-size: 22px;
+  font-weight: 500;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pf-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--red-bright);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+}
+.pf-feat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.pf-feat-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line-d);
+  border-radius: 6px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pf-item-name {
+  font-size: 21px;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+.pf-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pf-cols {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 24px;
+  min-height: 0;
+}
+.pf-panel {
+  background: var(--dark-card);
+  border: 1px solid var(--line-d);
+  border-radius: 8px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+}
+.pf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+}
+.pf-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-d);
+}
+.pf-row:last-child { border-bottom: none; padding-bottom: 0; }
+.pf-row-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--cream);
+}
+.pf-row-meta {
+  font-size: 16px;
+  color: var(--cream-3);
+  margin-left: 8px;
+  font-weight: 400;
+}
+.pf-note {
+  font-size: 16px;
+  color: var(--red-soft);
+  margin: 14px 0 4px;
+  font-weight: 500;
+}
+
+/* ── SLIDE 04: PORTFOLIO 2 (RED) ── */
+.pf2-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 24px;
+  min-height: 0;
+}
+.pf2-card {
+  background: var(--red-deep);
+  border: 1px solid var(--line-r);
+  border-radius: 10px;
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.pf2-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.pf2-idx {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 5px;
+  background: #FFFFFF;
+  color: var(--red-deep);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.pf2-title {
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+}
+.pf2-desc {
+  font-size: 20px;
+  line-height: 1.46;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 18px;
+}
+.pf2-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-r-soft);
+}
+.pf2-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pf2-row-name {
+  font-size: 20px;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+/* ── SLIDE 05: TOOLS ── */
+.tools-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 44px;
+  min-height: 0;
+}
+.tools-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 0;
+}
+.tools-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--dark-card);
+  border: 1px solid var(--line-d);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.tools-table th {
+  text-align: left;
+  padding: 16px 22px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cream-3);
+  background: rgba(224, 0, 26, 0.14);
+  border-bottom: 1px solid var(--line-d);
+}
+.tools-table td {
+  padding: 20px 22px;
+  font-size: 20px;
+  color: var(--cream);
+  border-bottom: 1px solid var(--line-d);
+}
+.tools-table tr:last-child td { border-bottom: none; }
+.tariff-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 4px;
+  background: var(--red-bright);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 600;
+}
+.tools-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+.info-card {
+  background: var(--dark-card);
+  border: 1px solid var(--line-d);
+  border-radius: 8px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.info-card.accent {
+  border-left: 4px solid var(--red-bright);
+  background: linear-gradient(135deg, rgba(194, 16, 39, 0.22) 0%, var(--dark-card) 65%);
+}
+
+/* ── FULL-BLEED SECTION COVERS (06, 11, 15) ── */
+.section-cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.section-cover .bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.section-cover .scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(19, 11, 13, 0.56) 0%, rgba(19, 11, 13, 0.14) 40%, rgba(116, 8, 22, 0.86) 100%);
+}
+.section-cover-inner {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  padding: 60px 88px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.section-cover .s-meta {
+  border-bottom-color: rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.86);
+}
+.sc-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+.sc-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.sc-red-bar {
+  width: 88px;
+  height: 5px;
+  background: var(--red-bright);
+}
+.sc-title {
+  font-size: 86px;
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.032em;
+  color: #FFFFFF;
+}
+.sc-gif-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: rgba(19, 11, 13, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: 500;
+  color: #FFFFFF;
+  backdrop-filter: blur(8px);
+}
+
+/* ── TWO-COLUMN TEXT + 2 GIF STACK (07, 08, 16) ── */
+.split-gif-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 52px;
+  min-height: 0;
+}
+.split-gif-grid.flip {
+  grid-template-columns: 1.12fr 0.88fr;
+}
+.copy-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+.copy-block {
+  padding-left: 24px;
+  border-left: 3px solid var(--red-bright);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gif-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+  min-height: 0;
+}
+
+/* ── SLIDE 09: SPACE MANIFESTO (RED) ── */
+.manifesto-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 0 16px;
+}
+.manifesto-top {
+  max-width: 1460px;
+}
+.manifesto-bottom {
+  display: grid;
+  grid-template-columns: 1fr 780px;
+  align-items: end;
+  padding-top: 36px;
+  border-top: 1px solid var(--line-r);
+}
+.manifesto-tag {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+.manifesto-sub {
+  font-size: 28px;
+  line-height: 1.44;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+/* ── SLIDE 10: POV (2 GIF TOP + 2 TEXT BOTTOM) ── */
+.pov-layout {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 520px 1fr;
+  gap: 32px;
+  min-height: 0;
+}
+.pov-gifs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  min-height: 0;
+}
+.pov-texts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  padding-top: 12px;
+}
+.pov-col {
+  border-top: 2px solid var(--red-bright);
+  padding-top: 20px;
+}
+.pov-col h3 {
+  font-size: 24px;
+  font-weight: 500;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+}
+
+/* ── SLIDE 12: SPOT 2 (RED) ── */
+.spot-top {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+.spot-synopsis {
+  background: var(--red-deep);
+  border: 1px solid var(--line-r);
+  border-radius: 8px;
+  padding: 20px 26px;
+  font-size: 19px;
+  line-height: 1.44;
+  color: rgba(255, 255, 255, 0.92);
+}
+.spot-premise {
+  font-size: 22px;
+  line-height: 1.42;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 24px;
+  max-width: 1520px;
+}
+.spot-beats {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 24px;
+}
+.beat-card {
+  background: var(--red-deep);
+  border: 1px solid var(--line-r);
+  border-radius: 8px;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+.beat-num {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+.beat-title {
+  font-size: 27px;
+  font-weight: 500;
+  color: #FFFFFF;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+.beat-text {
+  font-size: 22px;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.92);
+}
+.beat-foot {
+  padding-top: 14px;
+  border-top: 1px solid var(--line-r-soft);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.74);
+}
+.spot-punch {
+  background: #FFFFFF;
+  color: var(--red-deep);
+  border-radius: 8px;
+  padding: 22px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.spot-punch-q {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  color: var(--red-deep);
+}
+.spot-punch-slogan {
+  font-size: 20px;
+  font-weight: 500;
+  color: #130B0D;
+  white-space: nowrap;
+}
+
+/* ── SLIDE 13: CASTING ── */
+.cast-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 52px;
+  min-height: 0;
+  align-items: stretch;
+}
+.cast-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 26px;
+}
+
+/* ── SLIDE 14: BRAND VOICE (RED) ── */
+.voice-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: stretch;
+}
+.voice-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 12px;
+}
+.voice-paras {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.voice-card {
+  background: var(--red-deep);
+  border: 1px solid var(--line-r);
+  border-radius: 10px;
+  padding: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.voice-rec-name {
+  font-size: 52px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin: 12px 0 20px;
+}
+
+/* ── SLIDE 17: MUSIC DIRECTIONS (RED) ── */
+.music-intro {
+  font-size: 23px;
+  line-height: 1.44;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 1460px;
+  margin-bottom: 28px;
+}
+.music-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  min-height: 0;
+}
+.music-card {
+  background: var(--red-deep);
+  border: 1px solid var(--line-r);
+  border-radius: 10px;
+  padding: 34px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+.music-num {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 10px;
+}
+.music-title {
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+}
+.music-desc {
+  font-size: 20.5px;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.90);
+}
+.music-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-r-soft);
+}
+.music-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 16.5px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+.music-link-row.primary {
+  background: #FFFFFF;
+  color: var(--red-deep);
+}
+.music-link-row.primary:hover { background: #FFF2F4; }
+.music-link-row.secondary {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  font-size: 15px;
+  min-height: 58px;
+}
+.music-link-row.secondary:hover { background: rgba(255, 255, 255, 0.22); }
+
+/* ── SLIDE 18: THANKS (RED) ── */
+.fin-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.fin-mid {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+.fin-thanks {
+  font-size: 132px;
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.038em;
+  color: #FFFFFF;
+}
+.fin-sign {
+  text-align: right;
+  padding-bottom: 12px;
+}
+.fin-role {
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.74);
+  margin-bottom: 8px;
+}
+.fin-name {
+  font-size: 44px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+.fin-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 32px;
+  border-top: 1px solid var(--line-r);
+}
+.fin-logo {
+  height: 76px;
+  width: auto;
+  display: block;
+  filter: brightness(1.08);
+}
+
+/* ── LIGHTBOX ── */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(10, 5, 6, 0.94);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px;
+  cursor: zoom-out;
+}
+.lb.open { display: flex; }
+.lb img {
+  max-width: 92vw;
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+}
+.lb-cap {
+  margin-top: 16px;
+  font-size: 15px;
+  color: var(--cream-2);
+  text-align: center;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 820px) {
+  .topbar { padding: 0 14px; gap: 8px; height: 52px; }
+  .tb-sub, .tb-sep, .tb-nav, .tb-count, #tb-mode { display: none; }
+  .deck { padding: 68px 0 40px; gap: 14px; }
+  .slide-shell { width: calc(100vw - 16px); border-radius: 2px; }
+}
+
+/* ── PRINT / PDF EXPORT (EXACT 1920x1080 PAGES) ── */
+@page {
+  size: 1920px 1080px;
+  margin: 0;
+}
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html, body { background: #130B0D !important; margin: 0 !important; padding: 0 !important; }
+  .topbar, .lb, .no-print { display: none !important; }
+  .deck {
+    padding: 0 !important;
+    gap: 0 !important;
+    display: block !important;
+  }
+  .slide-shell {
+    width: 1920px !important;
+    height: 1080px !important;
+    aspect-ratio: auto !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    overflow: hidden !important;
+  }
+  .slide-shell:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  .slide {
+    transform: none !important;
+    width: 1920px !important;
+    height: 1080px !important;
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="tb-left" href="#slide-cover">
+      <span class="tb-dot"></span>
+      <span>АШАН · Тритмент</span>
+      <span class="tb-sep">/</span>
+      <span class="tb-sub">Катя Гранат</span>
+    </a>
+    <nav class="tb-nav" aria-label="Разделы тритмента">
+      <a href="#slide-cover" data-chapter="Обложка" class="active">Обложка</a>
+      <a href="#slide-director" data-chapter="Режиссёр">Режиссёр</a>
+      <a href="#slide-portfolio-1" data-chapter="Портфолио">Портфолио</a>
+      <a href="#slide-tools" data-chapter="Инструменты">Инструменты</a>
+      <a href="#slide-atmosphere-cover" data-chapter="Атмосфера">Атмосфера</a>
+      <a href="#slide-idea-cover" data-chapter="Идея">Идея</a>
+      <a href="#slide-casting" data-chapter="Озвучка">Озвучка</a>
+      <a href="#slide-sound-cover" data-chapter="Звук">Звук</a>
+    </nav>
+    <div class="tb-right">
+      <span class="tb-count" id="tb-count">01 / 18</span>
+      <button type="button" class="tb-btn" id="tb-mode">Слайды</button>
+      <a class="tb-btn tb-btn-pdf" href="Auchan_Treatment_Katya_Granat.pdf" download="Auchan_Treatment_Katya_Granat.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Скачать PDF</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="deck">
+
+    <!-- SLIDE 01: COVER -->
+    <div class="slide-shell" id="slide-cover" data-chapter="Обложка">
+      <section class="slide cover-slide">
+        <div class="cover-left">
+          <div class="cover-top">
+            <img src="assets/img/dlp_logo.png" alt="Digital Lab Production" class="dlp-logo">
+            <span class="cover-badge">АШАН · Smart TV</span>
+          </div>
+          <div class="cover-mid">
+            <div class="cover-rule"></div>
+            <div class="cover-kicker">Режиссёрский тритмент · ИИ-ролик</div>
+            <h1 class="h1-cover">Праздник начинается с покупательных цен</h1>
+            <p class="cover-sub">Кинематографический подход к генерации, живой POV-шопинг и тактильный мир гипермаркета АШАН</p>
+          </div>
+          <div class="cover-foot">
+            <div>
+              <div class="cover-dir-label">AI-режиссёр / Арт-директор</div>
+              <div class="cover-dir-name">Катя Гранат</div>
+            </div>
+            <div class="cover-year">Digital Lab Production · 2026</div>
+          </div>
+        </div>
+        <div class="cover-right">
+          <img src="assets/img/atmosphere_strawberries.jpg" alt="АШАН — свежая клубника в гипермаркете">
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 02: DIRECTOR (SOURCE S02) -->
+    <div class="slide-shell" id="slide-director" data-chapter="Режиссёр">
+      <section class="slide brand">
+        <div class="s-meta">
+          <span class="s-sec">01 · Режиссёр</span>
+          <span class="s-num">02 / 18</span>
+        </div>
+        <div class="dir-grid">
+          <div class="dir-copy">
+            <div>
+              <div class="dir-head">
+                <h2 class="dir-name">Катя Гранат</h2>
+                <div class="dir-role">AI-режиссёр / Арт-директор</div>
+              </div>
+              <div class="dir-paras">
+                <p class="dir-hello">Всем привет!</p>
+                <p>Меня зовут Катя Гранат. Я режиссёр мультимедиа, окончила ВГИК в 2020 году. В рекламе работаю уже 13 лет, пройдя путь от моушен-дизайнера до арт-директора и режиссёра. Последние три года активно работаю с генеративными технологиями.</p>
+                <p>За это время успела поработать с такими брендами, как Яндекс, Сбер, Мираторг, Островок, VK, Škoda, inDrive, Самолёт и Т-Банк.</p>
+                <p>В своей работе я придерживаюсь кинематографического подхода к генерации. Для меня важны драматургия, мизансцена, работа с камерой и оптикой, художественное решение кадра и, конечно, живые человеческие эмоции.</p>
+                <p>Мне нравится находить в возможностях и даже ограничениях нейросетей интересные творческие решения, которые помогают раскрывать идею и создавать убедительные, визуально выразительные истории.</p>
+              </div>
+            </div>
+            <div class="dir-stats">
+              <div>
+                <div class="stat-val">13 лет</div>
+                <div class="stat-lbl">опыта в рекламе</div>
+              </div>
+              <div>
+                <div class="stat-val">3 года</div>
+                <div class="stat-lbl">в генеративных технологиях</div>
+              </div>
+              <div>
+                <div class="stat-val">ВГИК 2020</div>
+                <div class="stat-lbl">режиссура мультимедиа</div>
+              </div>
+            </div>
+          </div>
+          <div class="dir-photo-wrap">
+            <div class="dir-photo-frame">
+              <img src="assets/img/katya_granat.jpg" alt="Катя Гранат — AI-режиссёр" class="zoomable" data-cap="Катя Гранат · AI-режиссёр / Арт-директор">
+            </div>
+            <div class="dir-photo-cap">
+              <span>Катя Гранат</span>
+              <span>AI-режиссёр · Арт-директор</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 03: PORTFOLIO PART 1 (SOURCE S03) -->
+    <div class="slide-shell" id="slide-portfolio-1" data-chapter="Портфолио">
+      <section class="slide dark">
+        <div class="s-meta">
+          <span class="s-sec">02 · Портфолио</span>
+          <span class="s-num">03 / 18</span>
+        </div>
+        <div class="pf-top-head">
+          <h2 class="h2-ed" style="margin-bottom:0;">Портфолио</h2>
+          <span class="pf-sub">Лучшие рекламные ролики с ИИ-генерацией для ТВ, Smart TV и ОЛВ</span>
+        </div>
+
+        <div class="pf-featured">
+          <div class="pf-block-title">Избранные рекламные ролики для ТВ, Smart TV и ОЛВ</div>
+          <div class="pf-feat-grid">
+            <div class="pf-feat-item">
+              <div class="pf-item-name">Яндекс Пэй</div>
+              <div class="pf-links">
+                <a class="link-chip" href="https://disk.yandex.ru/i/Vs70mPJU_A_mxA" target="_blank" rel="noopener">Яндекс Диск ↗</a>
+                <a class="link-chip alt" href="https://vimeo.com/showcase/12489803?video=1245109239" target="_blank" rel="noopener">Vimeo ↗</a>
+              </div>
+            </div>
+            <div class="pf-feat-item">
+              <div class="pf-item-name">Минздрав «Донорство»</div>
+              <div class="pf-links">
+                <a class="link-chip" href="https://disk.yandex.ru/i/lHDStM6NfUw7WA" target="_blank" rel="noopener">Яндекс Диск ↗</a>
+                <a class="link-chip alt" href="https://vimeo.com/showcase/12489803?video=1248928363" target="_blank" rel="noopener">Vimeo ↗</a>
+              </div>
+            </div>
+            <div class="pf-feat-item">
+              <div class="pf-item-name">ДОМ.РФ</div>
+              <div class="pf-links">
+                <a class="link-chip" href="https://disk.yandex.ru/i/YslR_aAH88z9Wg" target="_blank" rel="noopener">Яндекс Диск ↗</a>
+                <a class="link-chip alt" href="https://vimeo.com/showcase/12489803?video=1245108229" target="_blank" rel="noopener">Vimeo ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pf-cols">
+          <div class="pf-panel">
+            <div class="pf-block-title"><span class="pf-num">1</span> Релевантный опыт (реклама, формат до 30 сек.)</div>
+            <div class="pf-list">
+              <div class="pf-row">
+                <div><span class="pf-row-title">Минздрав «Донорство»</span><span class="pf-row-meta">· 20 сек.</span></div>
+                <div class="pf-links">
+                  <a class="link-chip" href="https://disk.yandex.ru/i/lHDStM6NfUw7WA" target="_blank" rel="noopener">Яндекс Диск ↗</a>
+                  <a class="link-chip alt" href="https://vimeo.com/showcase/12489803?video=1248928363" target="_blank" rel="noopener">Vimeo ↗</a>
+                </div>
+              </div>
+              <div class="pf-row">
+                <div><span class="pf-row-title">Semper</span><span class="pf-row-meta">· 20 сек.</span></div>
+                <div class="pf-links">
+                  <a class="link-chip" href="https://disk.yandex.ru/i/hHjm4Jo1PR57Uw" target="_blank" rel="noopener">Яндекс Диск ↗</a>
+                  <a class="link-chip alt" href="https://vimeo.com/showcase/12489803?video=1245110623" target="_blank" rel="noopener">Vimeo ↗</a>
+                </div>
+              </div>
+              <div class="pf-row">
+                <div><span class="pf-row-title">Ozon Fresh</span><span class="pf-row-meta">· 16 сек.</span></div>
+                <div class="pf-links">
+                  <a class="link-chip" href="https://disk.yandex.ru/i/PyifF4wk8zLyyA" target="_blank" rel="noopener">Яндекс Диск ↗</a>
+                  <a class="link-chip alt" href="https://vimeo.com/showcase/12489803?video=1254551774" target="_blank" rel="noopener">Vimeo ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pf-panel">
+            <div class="pf-block-title"><span class="pf-num">2</span> Кейсы с FMCG-товарами и фотореалистичной генерацией еды</div>
+            <div class="pf-list">
+              <div class="pf-row">
+                <span class="pf-row-title">Ozon Fresh 01</span>
+                <div class="pf-links">
+                  <a class="link-chip" href="https://disk.yandex.ru/i/yEvdnBqd-T5skA" target="_blank" rel="noopener">Яндекс Диск ↗</a>
+                  <a class="link-chip alt" href="https://vimeo.com/showcase/12489803?video=1254552070" target="_blank" rel="noopener">Vimeo ↗</a>
+                </div>
+              </div>
+              <div class="pf-row">
+                <span class="pf-row-title">Ozon Fresh 02</span>
+                <div class="pf-links">
+                  <a class="link-chip" href="https://disk.yandex.ru/i/PyifF4wk8zLyyA" target="_blank" rel="noopener">Яндекс Диск ↗</a>
+                  <a class="link-chip alt" href="https://vimeo.com/showcase/12489803?video=1254551774" target="_blank" rel="noopener">Vimeo ↗</a>
+                </div>
+              </div>
+              <div class="pf-row">
+                <span class="pf-row-title">Semper</span>
+                <div class="pf-links">
+                  <a class="link-chip" href="https://disk.yandex.ru/i/hHjm4Jo1PR57Uw" target="_blank" rel="noopener">Яндекс Диск ↗</a>
+                  <a class="link-chip alt" href="https://vimeo.com/showcase/12489803?video=1245110623" target="_blank" rel="noopener">Vimeo ↗</a>
+                </div>
+              </div>
+            </div>
+            <div class="pf-note">В следующих проектах участвовали в качестве AI-дженералистов:</div>
+            <div class="pf-list" style="margin-top:0;">
+              <div class="pf-row">
+                <span class="pf-row-title">Мираторг 01</span>
+                <div class="pf-links">
+                  <a class="link-chip" href="https://disk.yandex.ru/i/t43E898bp1myCg" target="_blank" rel="noopener">Яндекс Диск ↗</a>
+                  <a class="link-chip alt" href="https://vimeo.com/showcase/12489803?video=1245113364" target="_blank" rel="noopener">Vimeo ↗</a>
+                </div>
+              </div>
+              <div class="pf-row">
+                <span class="pf-row-title">Мираторг 02</span>
+                <div class="pf-links">
+                  <a class="link-chip" href="https://disk.yandex.ru/i/yamUbVCPJBK1Ww" target="_blank" rel="noopener">Яндекс Диск ↗</a>
+                  <a class="link-chip alt" href="https://vimeo.com/showcase/12489803?video=1245113897" target="_blank" rel="noopener">Vimeo ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 04: PORTFOLIO PART 2 (SOURCE S03 #3 + S04 #4-6) -->
+    <div class="slide-shell" id="slide-portfolio-2" data-chapter="Портфолио">
+      <section class="slide brand">
+        <div class="s-meta">
+          <span class="s-sec">02 · Портфолио · Специализация</span>
+          <span class="s-num">04 / 18</span>
+        </div>
+        <h2 class="h2-ed">Опыт по ключевым критериям проекта</h2>
+        <div class="pf2-grid">
+          <div class="pf2-card">
+            <div>
+              <div class="pf2-card-head">
+                <span class="pf2-idx">03</span>
+                <h3 class="pf2-title">Консистентные AI-персонажи, руки и съёмка от первого лица (POV)</h3>
+              </div>
+              <p class="pf2-desc">Примеры работы с данными задачами представлены в полном портфолио.</p>
+            </div>
+            <div class="pf2-rows">
+              <div class="pf2-row">
+                <span class="pf2-row-name">AI-режиссура</span>
+                <div class="pf-links">
+                  <a class="link-chip" href="https://disk.yandex.ru/d/Gxk0KqeodqsqPg" target="_blank" rel="noopener">Яндекс Диск ↗</a>
+                  <a class="link-chip alt" href="https://vimeo.com/showcase/12489800?fl=so&fe=fs" target="_blank" rel="noopener">Vimeo ↗</a>
+                </div>
+              </div>
+              <div class="pf2-row">
+                <span class="pf2-row-name">DUO AI Artists</span>
+                <div class="pf-links">
+                  <a class="link-chip" href="https://disk.yandex.ru/d/-WBO7G0giM-BvQ" target="_blank" rel="noopener">Яндекс Диск ↗</a>
+                  <a class="link-chip alt" href="https://vimeo.com/showcase/12489803?fl=so&fe=fs" target="_blank" rel="noopener">Vimeo ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pf2-card">
+            <div>
+              <div class="pf2-card-head">
+                <span class="pf2-idx">04</span>
+                <h3 class="pf2-title">Генерация интерьеров магазинов и массовых сцен</h3>
+              </div>
+              <p class="pf2-desc">Пример работы с генерацией отдельных массовых сцен.</p>
+            </div>
+            <div class="pf2-rows">
+              <div class="pf2-row">
+                <span class="pf2-row-name">Красный путь</span>
+                <div class="pf-links">
+                  <a class="link-chip" href="https://disk.yandex.ru/i/xeYiiyLrN1aEag" target="_blank" rel="noopener">Яндекс Диск ↗</a>
+                  <a class="link-chip alt" href="https://vimeo.com/showcase/12489803?video=1245105904" target="_blank" rel="noopener">Vimeo ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pf2-card">
+            <div>
+              <div class="pf2-card-head">
+                <span class="pf2-idx">05</span>
+                <h3 class="pf2-title">Опыт работы с живыми актёрами озвучания</h3>
+              </div>
+              <p class="pf2-desc">Имею опыт работы с живыми актёрами озвучания в рамках рекламных проектов.</p>
+            </div>
+            <div class="pf2-rows">
+              <div class="pf2-row">
+                <span class="pf2-row-name" style="opacity:0.84;font-weight:400;">Живая студийная запись · кастинг 2–3 голосов на каждую роль</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pf2-card">
+            <div>
+              <div class="pf2-card-head">
+                <span class="pf2-idx">06</span>
+                <h3 class="pf2-title">Не менее 3 рекламных роликов, полностью или преимущественно созданных ИИ</h3>
+              </div>
+              <p class="pf2-desc">В портфолио представлены рекламные проекты, полностью или преимущественно реализованные с помощью генеративных технологий.</p>
+            </div>
+            <div class="pf2-rows">
+              <div class="pf2-row">
+                <span class="pf2-row-name">AI-режиссура</span>
+                <div class="pf-links">
+                  <a class="link-chip" href="https://disk.yandex.ru/d/Gxk0KqeodqsqPg" target="_blank" rel="noopener">Яндекс Диск ↗</a>
+                  <a class="link-chip alt" href="https://vimeo.com/showcase/12489800?fl=so&fe=fs" target="_blank" rel="noopener">Vimeo ↗</a>
+                </div>
+              </div>
+              <div class="pf2-row">
+                <span class="pf2-row-name">DUO AI Artists</span>
+                <div class="pf-links">
+                  <a class="link-chip" href="https://disk.yandex.ru/d/-WBO7G0giM-BvQ" target="_blank" rel="noopener">Яндекс Диск ↗</a>
+                  <a class="link-chip alt" href="https://vimeo.com/showcase/12489803?fl=so&fe=fs" target="_blank" rel="noopener">Vimeo ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 05: AI TOOLS & POWER (SOURCE S07) -->
+    <div class="slide-shell" id="slide-tools" data-chapter="Инструменты">
+      <section class="slide dark">
+        <div class="s-meta">
+          <span class="s-sec">03 · Инструменты и мощности</span>
+          <span class="s-num">05 / 18</span>
+        </div>
+        <h2 class="h2-ed">ИИ-инструменты и мощности</h2>
+        <div class="tools-grid">
+          <div class="tools-left">
+            <table class="tools-table">
+              <thead>
+                <tr>
+                  <th>Платформа</th>
+                  <th>Назначение</th>
+                  <th>Тариф</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Higgsfield</strong></td>
+                  <td>Генерация изображений и видео</td>
+                  <td><span class="tariff-badge">Ultra</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Freepik (Magnific)</strong></td>
+                  <td>Генерация изображений, апскейл и звуковые эффекты</td>
+                  <td><span class="tariff-badge">Plus</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="media-card" style="flex:1;">
+              <div class="media-frame contain">
+                <img src="assets/img/tools_ui.jpg" alt="Рабочий интерфейс генерации шотов в Higgsfield" class="zoomable" data-cap="Рабочий процесс генерации тестовых шотов для АШАН">
+              </div>
+            </div>
+          </div>
+          <div class="tools-right">
+            <div class="info-card">
+              <div class="eyebrow">Коммерческая лицензия и GPU</div>
+              <p class="body-p">Оба тарифа предусматривают коммерческое использование сгенерированных материалов.</p>
+              <p class="body-p">Для генерации материалов используем облачные GPU обеих платформ.</p>
+              <div style="margin-top:8px;">
+                <a class="link-chip" href="https://higgsfield.ai/blog/higgsfield-pricing-explained" target="_blank" rel="noopener">higgsfield.ai — условия тарифов ↗</a>
+              </div>
+            </div>
+            <div class="info-card accent">
+              <div class="eyebrow">Прозрачность производства</div>
+              <h3 class="h3-ed" style="color:#FFFFFF;">AI-лог</h3>
+              <p class="body-p">Для каждого утверждённого шота планируем вести проектную таблицу, в которой фиксируем используемые ИИ-инструменты, промпты, источники референсов и перечень ручных доработок (по запросу).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 06: ATMOSPHERE COVER (SOURCE S08) -->
+    <div class="slide-shell" id="slide-atmosphere-cover" data-chapter="Атмосфера">
+      <section class="slide full-media">
+        <div class="section-cover">
+          <img src="assets/img/atmosphere_strawberries.jpg" alt="Атмосфера гипермаркета — свежая клубника" class="bg-img">
+          <div class="scrim"></div>
+          <div class="section-cover-inner">
+            <div class="s-meta">
+              <span class="s-sec">04 · Визуальный мир</span>
+              <span class="s-num">06 / 18</span>
+            </div>
+            <div class="sc-bottom">
+              <div class="sc-title-wrap">
+                <div class="sc-red-bar"></div>
+                <h2 class="sc-title">Атмосфера</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 07: REALISM & CINEMATIC APPROACH (SOURCE S09) -->
+    <div class="slide-shell" id="slide-approach" data-chapter="Атмосфера">
+      <section class="slide dark">
+        <div class="s-meta">
+          <span class="s-sec">04 · Атмосфера · Кинематографичный подход</span>
+          <span class="s-num">07 / 18</span>
+        </div>
+        <div class="split-gif-grid">
+          <div class="copy-stack">
+            <div>
+              <div class="eyebrow">«Кинематографичный» подход</div>
+              <h2 class="h2-ed">Реалистичность изображения</h2>
+            </div>
+            <p class="body-lg" style="color:var(--cream-2);">Прежде чем перейти к визуальным решениям, мне хотелось бы немного рассказать о своём подходе к работе с ИИ и о том, как я переношу принципы классического кинопроизводства в процесс создания нейрошотов.</p>
+            <div class="copy-block">
+              <h3 class="h3-ed" style="margin-bottom:4px;">Визуальная основа</h3>
+              <p class="body-p">На основе видеореференсов из кино и рекламы определяем характер освещения, цвет и контрастность изображения. Эти параметры закладываем уже при создании ассетов — локаций, героев и продуктов.</p>
+            </div>
+          </div>
+          <div class="gif-stack">
+            <figure class="media-card">
+              <div class="media-frame">
+                <img src="assets/gif/test_cart_pov.gif" alt="Сгенерированный тест — тележка и выбор продуктов" class="zoomable" data-cap="Сгенерированный тест · Визуальная основа и свет в зале">
+              </div>
+              <figcaption class="gif-cap">
+                <span class="gif-cap-left"><span class="gif-dot"></span>Сгенерированный тест</span>
+                <span class="gif-tag">AI-тест · GIF</span>
+              </figcaption>
+            </figure>
+            <figure class="media-card">
+              <div class="media-frame">
+                <img src="assets/gif/test_greens_couple.gif" alt="Сгенерированный тест — выбор зелени в овощном отделе" class="zoomable" data-cap="Сгенерированный тест · Живая мизансцена и цвет в отделе овощей">
+              </div>
+              <figcaption class="gif-cap">
+                <span class="gif-cap-left"><span class="gif-dot"></span>Сгенерированный тест</span>
+                <span class="gif-tag">AI-тест · GIF</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 08: FRAMING & REALISM CONTROL (SOURCE S10) -->
+    <div class="slide-shell" id="slide-framing" data-chapter="Атмосфера">
+      <section class="slide dark">
+        <div class="s-meta">
+          <span class="s-sec">04 · Атмосфера · Кадр и дубли</span>
+          <span class="s-num">08 / 18</span>
+        </div>
+        <div class="split-gif-grid flip">
+          <div class="gif-stack">
+            <figure class="media-card">
+              <div class="media-frame">
+                <img src="assets/gif/test_produce_aisle.gif" alt="Сгенерированный тест — выбор яблока в овощном ряду" class="zoomable" data-cap="Сгенерированный тест · Работа с кадром, оптикой и пространством">
+              </div>
+              <figcaption class="gif-cap">
+                <span class="gif-cap-left"><span class="gif-dot"></span>Сгенерированный тест</span>
+                <span class="gif-tag">AI-тест · GIF</span>
+              </figcaption>
+            </figure>
+            <figure class="media-card">
+              <div class="media-frame">
+                <img src="assets/gif/test_basket_motion.gif" alt="Сгенерированный тест — движение корзины с фруктами" class="zoomable" data-cap="Сгенерированный тест · Контроль реалистичности, тени и блики">
+              </div>
+              <figcaption class="gif-cap">
+                <span class="gif-cap-left"><span class="gif-dot"></span>Сгенерированный тест</span>
+                <span class="gif-tag">AI-тест · GIF</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="copy-stack">
+            <div class="copy-block">
+              <div class="eyebrow">Режиссура и оптика</div>
+              <h3 class="h3-ed" style="font-size:38px;margin-bottom:8px;">Работа с кадром</h3>
+              <p class="body-lg" style="color:var(--cream-2);">Каждую сцену продумываем с точки зрения режиссуры и операторской работы. Заранее определяем расположение героев в пространстве, оптику и движение камеры. Массовке оставляем свободу действий, чтобы избежать синхронных, постановочных движений.</p>
+            </div>
+            <div style="height:1px;background:var(--line-d);"></div>
+            <div class="copy-block">
+              <div class="eyebrow">Принцип съёмочных дублей</div>
+              <h3 class="h3-ed" style="font-size:38px;margin-bottom:8px;">Контроль реалистичности</h3>
+              <p class="body-lg" style="color:var(--cream-2);">Работаем по принципу съёмочных дублей. При отборе оцениваем, как рука взаимодействует с продуктом, как меняются тени и блики при движении, сохраняются ли естественные фактуры кожи, продуктов и упаковки.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 09: WIDE ANGLE & HYPERMARKET SCALE (SOURCE S11) -->
+    <div class="slide-shell" id="slide-space" data-chapter="Атмосфера">
+      <section class="slide brand">
+        <div class="s-meta">
+          <span class="s-sec">04 · Атмосфера · Масштаб зала</span>
+          <span class="s-num">09 / 18</span>
+        </div>
+        <div class="manifesto-wrap">
+          <div class="manifesto-top">
+            <div class="eyebrow">Оптика и присутствие</div>
+            <p class="lead-quote">Показываем крупно руку с товаром, но «снимаем» широким углом, чтобы за ней были видны ряды, уходящие вглубь.</p>
+          </div>
+          <div class="manifesto-bottom">
+            <div class="manifesto-tag">Контекст большого гипермаркета</div>
+            <p class="manifesto-sub">Звуки тележек, голоса и дальние кассы добавляют ощущение большого зала. Так мы держим внимание на выборе продукта и не теряем контекст гипермаркета.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 10: POV & TACTILITY (SOURCE S12) -->
+    <div class="slide-shell" id="slide-pov" data-chapter="Атмосфера">
+      <section class="slide dark">
+        <div class="s-meta">
+          <span class="s-sec">04 · Атмосфера · POV и тактильность</span>
+          <span class="s-num">10 / 18</span>
+        </div>
+        <div class="pov-layout">
+          <div class="pov-gifs">
+            <figure class="media-card">
+              <div class="media-frame">
+                <img src="assets/gif/test_hand_tomatoes.gif" alt="Сгенерированный тест — рука выбирает спелые томаты" class="zoomable" data-cap="Сгенерированный тест · Плавный POV и взаимодействие руки с продуктом">
+              </div>
+              <figcaption class="gif-cap">
+                <span class="gif-cap-left"><span class="gif-dot"></span>Сгенерированный тест</span>
+                <span class="gif-tag">AI-тест · GIF</span>
+              </figcaption>
+            </figure>
+            <figure class="media-card">
+              <div class="media-frame">
+                <img src="assets/gif/test_flowers_macro.gif" alt="Сгенерированный тест — макро-фактура живых цветов" class="zoomable" data-cap="Сгенерированный тест · Тактильность и живые фактуры крупным планом">
+              </div>
+              <figcaption class="gif-cap">
+                <span class="gif-cap-left"><span class="gif-dot"></span>Сгенерированный тест</span>
+                <span class="gif-tag">AI-тест · GIF</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="pov-texts">
+            <div class="pov-col">
+              <h3>Эмоция шоппинга и плавный POV</h3>
+              <p class="body-p">Эмоцию шоппинга показываем через плавный POV — взгляд и рука выбирают товар, камера следует за движением и останавливается на продукте, создавая ощущение личного выбора.</p>
+            </div>
+            <div class="pov-col">
+              <h3>Тактильность в кадре</h3>
+              <p class="body-p">Тактильность в кадре передаём через выразительные фактуры продукта, одежды и окружения так, чтобы зритель мог визуально почувствовать мягкость ткани, шероховатость поверхности или прохладу запотевшего стекла.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 11: IDEA APPROACH COVER (SOURCE S13 FULL-BLEED GIF) -->
+    <div class="slide-shell" id="slide-idea-cover" data-chapter="Идея">
+      <section class="slide full-media">
+        <div class="section-cover">
+          <img src="assets/gif/test_tulips_hero.gif" alt="Сгенерированный тест — тюльпаны крупным планом" class="bg-img zoomable" data-cap="Сгенерированный тест · Подход к демонстрации идеи">
+          <div class="scrim"></div>
+          <div class="section-cover-inner">
+            <div class="s-meta">
+              <span class="s-sec">05 · Драматургия и сцены</span>
+              <span class="s-num">11 / 18</span>
+            </div>
+            <div class="sc-bottom">
+              <div class="sc-title-wrap">
+                <div class="sc-red-bar"></div>
+                <h2 class="sc-title">Подход к демонстрации идеи</h2>
+              </div>
+              <div class="sc-gif-badge">
+                <span class="gif-dot"></span>
+                <span>Сгенерированный тест · GIF</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 12: SPOT 2 "BOTH!" (SOURCE S16) -->
+    <div class="slide-shell" id="slide-spot-2" data-chapter="Идея">
+      <section class="slide brand">
+        <div class="s-meta">
+          <span class="s-sec">05 · Подход к демонстрации идеи</span>
+          <span class="s-num">12 / 18</span>
+        </div>
+        <div class="spot-top">
+          <div>
+            <div class="eyebrow">Режиссёрская разработка</div>
+            <h2 class="h2-ed" style="margin-bottom:0;">Ролик 2. «И то, и другое»</h2>
+          </div>
+          <div class="spot-synopsis">
+            Во втором ролике мы глазами покупателя мечемся между тюльпанами и герберами, по пути хватаем тортик и ягоды, возвращаемся к цветам, смотрим на ценники и кладём в корзину оба букета, отвечая действием прямо в кадре: «И то, и другое!» — праздник начинается с покупательных цен в Ашане.
+          </div>
+        </div>
+
+        <p class="spot-premise">В основе ролика — знакомое каждому ощущение, когда от обилия выбора буквально разбегаются глаза. Предлагаю обыграть его через динамику POV-камеры и взаимодействие героя с продуктами.</p>
+
+        <div class="spot-beats">
+          <article class="beat-card">
+            <div>
+              <div class="beat-num">Сцена 01 · Старт</div>
+              <h3 class="beat-title">Цветочный отдел</h3>
+              <p class="beat-text">Начинаем с цветочного отдела. Взгляд перескакивает с тюльпанов на герберы, рука слегка запаздывает за движением камеры, добавляя происходящему лёгкую комедийность.</p>
+            </div>
+            <div class="beat-foot">Динамичный POV · выбор между тюльпанами и герберами</div>
+          </article>
+          <article class="beat-card">
+            <div>
+              <div class="beat-num">Сцена 02 · Матч-кат</div>
+              <h3 class="beat-title">Тортики и свежие ягоды</h3>
+              <p class="beat-text">Перемещаемся к витрине с тортиками. Через матч-кат по крупному плану ягоды на креме оказываемся у прилавка со свежими ягодами. Герой отправляет в корзину и тортик, и ягоды.</p>
+            </div>
+            <div class="beat-foot">Крупный план ягоды · переход к свежему прилавку</div>
+          </article>
+          <article class="beat-card">
+            <div>
+              <div class="beat-num">Сцена 03 · Кульминация</div>
+              <h3 class="beat-title">Возврат к цветам и ценники</h3>
+              <p class="beat-text">Возвращаемся к цветам. «Тюльпаны или герберы?» Взгляд опускается на ценники. Небольшая пауза. Герой кладёт в корзину тюльпаны, а следом — герберы.</p>
+            </div>
+            <div class="beat-foot">Акцент на ценники · оба букета в корзине</div>
+          </article>
+        </div>
+
+        <div class="spot-punch">
+          <div class="spot-punch-q">Зачем выбирать, когда можно позволить себе и то, и другое?</div>
+          <div class="spot-punch-slogan">«Праздник начинается с покупательных цен в Ашане»</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 13: VOICE CASTING (SOURCE S27) -->
+    <div class="slide-shell" id="slide-casting" data-chapter="Озвучка">
+      <section class="slide dark">
+        <div class="s-meta">
+          <span class="s-sec">06 · Кастинг дикторов и озвучка</span>
+          <span class="s-num">13 / 18</span>
+        </div>
+        <div class="cast-grid">
+          <div class="cast-left">
+            <h2 class="h2-ed" style="margin-bottom:4px;">Работа с кастингом дикторов и озвучкой</h2>
+            <div class="copy-block">
+              <h3 class="h3-ed">Кастинг и работа с голосами</h3>
+              <p class="body-p">Проведём кастинг профессиональных дикторов и актёров озвучания, предложив по 2–3 варианта голоса для каждой роли. Все голоса запишем вживую, без использования синтеза и клонирования.</p>
+            </div>
+            <div class="copy-block">
+              <h3 class="h3-ed">Героиня / Герой</h3>
+              <p class="body-p">Будем искать молодой, звонкий голос с лёгкой задоринкой и естественной разговорной интонацией. Её реплики должны звучать как мысли, рождающиеся здесь и сейчас. Хочется, чтобы в её «Цветы подарю!» мы услышали и радость спонтанного решения, и предвкушение того, как обрадуется близкий человек.</p>
+            </div>
+          </div>
+          <div class="media-card" style="background:#101010;">
+            <div class="media-frame" style="background:#101010;">
+              <img src="assets/img/casting_grid.jpg" alt="Кастинг и подбор типажа героини" class="zoomable" data-cap="Подбор образа и живая работа с голосами" style="object-fit:contain;object-position:center center;background:#101010;">
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 14: BRAND VOICE (SOURCE S28) -->
+    <div class="slide-shell" id="slide-brand-voice" data-chapter="Озвучка">
+      <section class="slide brand">
+        <div class="s-meta">
+          <span class="s-sec">06 · Озвучка · Голос бренда</span>
+          <span class="s-num">14 / 18</span>
+        </div>
+        <div class="voice-grid">
+          <div class="voice-left">
+            <div>
+              <div class="eyebrow">Финальный слоган</div>
+              <h2 class="h2-ed">Голос бренда</h2>
+              <div class="voice-paras">
+                <p class="body-lg">Яркий, выразительный голос с мягким, тёплым тембром. Диктор с улыбкой подхватит эмоциональное состояние героини, чтобы финальный слоган стал естественным продолжением её истории.</p>
+                <p class="body-lg">Ведь именно это ощущение нам и хочется передать зрителю. Праздник начинается задолго до самого торжества, уже в тот момент, когда мы с удовольствием выбираем, чем порадовать любимых.</p>
+              </div>
+            </div>
+            <div>
+              <a class="cta-link outline-w" href="https://disk.yandex.ru/d/9slfR9ZzFa12fA" target="_blank" rel="noopener">Примеры голосов на Яндекс Диске ↗</a>
+            </div>
+          </div>
+
+          <div class="voice-card">
+            <div>
+              <div class="eyebrow">Рекомендация на роль голоса бренда</div>
+              <div class="voice-rec-name">Павел Конышев</div>
+              <p class="body-lg" style="color:rgba(255,255,255,0.92);">На роль голоса бренда рекомендуем Павла Конышева. В приложенном примере слышно тепло и мягкость тембра, которые мы ищем. Мы считаем, что на записи Павел сможет сделать подачу ярче и прочитать финальный слоган с улыбкой, сохранив это тепло.</p>
+            </div>
+            <div>
+              <a class="cta-link white" href="https://disk.yandex.ru/d/Py65dD-FXR9pOA" target="_blank" rel="noopener">Слушать пример Павла Конышева · Яндекс Диск ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 15: MUSIC & SOUND DESIGN COVER (SOURCE S29) -->
+    <div class="slide-shell" id="slide-sound-cover" data-chapter="Звук">
+      <section class="slide full-media">
+        <div class="section-cover">
+          <img src="assets/img/sound_tarts.jpg" alt="Музыка и саунд-дизайн — ягодные тарталетки" class="bg-img">
+          <div class="scrim"></div>
+          <div class="section-cover-inner">
+            <div class="s-meta">
+              <span class="s-sec">07 · Аудиорешение</span>
+              <span class="s-num">15 / 18</span>
+            </div>
+            <div class="sc-bottom">
+              <div class="sc-title-wrap">
+                <div class="sc-red-bar"></div>
+                <h2 class="sc-title">Музыка и саунд-дизайн</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 16: SOUND DESIGN (SOURCE S30) -->
+    <div class="slide-shell" id="slide-sound-design" data-chapter="Звук">
+      <section class="slide dark">
+        <div class="s-meta">
+          <span class="s-sec">07 · Звук · Саунд-дизайн</span>
+          <span class="s-num">16 / 18</span>
+        </div>
+        <div class="split-gif-grid">
+          <div class="copy-stack">
+            <div>
+              <div class="eyebrow">Сенсорное присутствие</div>
+              <h2 class="h2-ed">Саунд-дизайн</h2>
+            </div>
+            <div class="copy-block" style="gap:16px;">
+              <p class="body-p">Параллельно мы выстроим живую, «дышащую» звуковую среду гипермаркета: приглушённые разговоры, шаги, лёгкий гул тележек. Это создаст ощущение реального пространства, а не стерильной картинки.</p>
+              <p class="body-p">В моменты, когда героиня взаимодействует с товарами, мы будем деликатно выводить на первый план тактильные звуки. Зритель должен буквально кончиками пальцев почувствовать фактуру упаковки и услышать, как под рукой шелестит обёртка букета.</p>
+              <p class="body-p">Так мы усилим эффект присутствия и превратим обычный процесс выбора в настоящее сенсорное удовольствие.</p>
+            </div>
+            <div>
+              <a class="cta-link red" href="https://disk.yandex.ru/i/JvcE3TiFducAwQ" target="_blank" rel="noopener">Референс саунд-дизайна · Яндекс Диск ↗</a>
+            </div>
+          </div>
+          <div class="gif-stack">
+            <figure class="media-card">
+              <div class="media-frame">
+                <img src="assets/gif/test_fridge_shoppers.gif" alt="Сгенерированный тест — покупатели у витрины супермаркета" class="zoomable" data-cap="Сгенерированный тест · Живая звуковая среда и взаимодействие с товарами">
+              </div>
+              <figcaption class="gif-cap">
+                <span class="gif-cap-left"><span class="gif-dot"></span>Сгенерированный тест</span>
+                <span class="gif-tag">AI-тест · GIF</span>
+              </figcaption>
+            </figure>
+            <figure class="media-card">
+              <div class="media-frame">
+                <img src="assets/gif/test_drinks_family.gif" alt="Сгенерированный тест — семья в зале гипермаркета" class="zoomable" data-cap="Сгенерированный тест · Атмосфера торгового зала">
+              </div>
+              <figcaption class="gif-cap">
+                <span class="gif-cap-left"><span class="gif-dot"></span>Сгенерированный тест</span>
+                <span class="gif-tag">AI-тест · GIF</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 17: MUSIC DIRECTIONS (SOURCE S31) -->
+    <div class="slide-shell" id="slide-music" data-chapter="Звук">
+      <section class="slide brand">
+        <div class="s-meta">
+          <span class="s-sec">07 · Звук · Музыкальные референсы</span>
+          <span class="s-num">17 / 18</span>
+        </div>
+        <h2 class="h2-ed" style="margin-bottom:14px;">Три музыкальных направления на выбор</h2>
+        <p class="music-intro">Мы хотим передать то самое лёгкое, почти физическое волнение, с которым человек готовится к романтическому вечеру. Музыка должна не просто идти фоном — она будет мягко сопровождать героиню, поддерживать её настроение и усиливать предвкушение приближающегося праздника.</p>
+
+        <div class="music-grid">
+          <article class="music-card">
+            <div>
+              <div class="music-num">Направление 01</div>
+              <h3 class="music-title">Indie Pop</h3>
+              <p class="music-desc">Лёгкий грув, акустические гитары и воздушные синтезаторы. Свежесть, непосредственность и чистая радость от процесса выбора. Музыка, которая как будто улыбается вместе с героиней.</p>
+            </div>
+            <div class="music-links">
+              <a class="music-link-row primary" href="https://disk.yandex.ru/d/vXbRNjqyrgGnlQ" target="_blank" rel="noopener">
+                <span>Пример на Яндекс Диске</span>
+                <span>↗</span>
+              </a>
+              <a class="music-link-row secondary" href="https://artlist.io/royalty-free-music/song/drawn-home-instrumental-version/36012" target="_blank" rel="noopener">
+                <span>Оригинал: Low Light — Drawn Home (Instrumental)</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="music-card">
+            <div>
+              <div class="music-num">Направление 02</div>
+              <h3 class="music-title">Modern Bossa Nova</h3>
+              <p class="music-desc">Мягкая, чуть покачивающаяся ритмика, тёплые клавишные и нежные гитарные переборы. Романтика, лёгкий флирт и то самое тёплое предвкушение вечера, когда всё ещё только начинается.</p>
+            </div>
+            <div class="music-links">
+              <a class="music-link-row primary" href="https://disk.yandex.ru/d/-B68MbDa477dww" target="_blank" rel="noopener">
+                <span>Пример на Яндекс Диске</span>
+                <span>↗</span>
+              </a>
+              <a class="music-link-row secondary" href="https://artlist.io/royalty-free-music/song/bossa-de-leon/131662" target="_blank" rel="noopener">
+                <span>Оригинал: Alex Berglund — Bossa de Leon</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="music-card">
+            <div>
+              <div class="music-num">Направление 03</div>
+              <h3 class="music-title">Chamber Pop</h3>
+              <p class="music-desc">Игривое пиццикато струнных, фортепиано и деликатная перкуссия. Кинематографичность и атмосфера умной романтической комедии — когда обычный поход в магазин уже ощущается как сцена из фильма.</p>
+            </div>
+            <div class="music-links">
+              <a class="music-link-row primary" href="https://disk.yandex.ru/d/iI7e6MDYl0ldNg" target="_blank" rel="noopener">
+                <span>Пример на Яндекс Диске</span>
+                <span>↗</span>
+              </a>
+              <a class="music-link-row secondary" href="https://artlist.io/royalty-free-music/song/endless-fields-pizzicato-version/4783" target="_blank" rel="noopener">
+                <span>Оригинал: Ian Post — Endless Fields (Pizzicato Version)</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 18: THANKS / CLOSING -->
+    <div class="slide-shell" id="slide-thanks" data-chapter="Звук">
+      <section class="slide brand">
+        <div class="s-meta">
+          <span class="s-sec">АШАН · ИИ-ролик Smart TV · 2026</span>
+          <span class="s-num">18 / 18</span>
+        </div>
+        <div class="fin-wrap">
+          <div></div>
+          <div class="fin-mid">
+            <div class="fin-thanks">Спасибо</div>
+            <div class="fin-sign">
+              <div class="fin-role">AI-режиссёр / Арт-директор</div>
+              <div class="fin-name">Катя Гранат</div>
+            </div>
+          </div>
+          <div class="fin-bottom">
+            <img src="assets/img/dlp_logo.png" alt="Digital Lab Production" class="fin-logo">
+            <a class="cta-link white no-print" href="Auchan_Treatment_Katya_Granat.pdf" download="Auchan_Treatment_Katya_Granat.pdf">
+              Скачать тритмент в PDF ↓
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true">
+    <img id="lb-img" alt="">
+    <div class="lb-cap" id="lb-cap"></div>
+  </div>
+
+  <script>
+(function() {
+  const shells = Array.from(document.querySelectorAll('.slide-shell'));
+  const navLinks = Array.from(document.querySelectorAll('.tb-nav a'));
+  const countEl = document.getElementById('tb-count');
+  const modeBtn = document.getElementById('tb-mode');
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lb-img');
+  const lbCap = document.getElementById('lb-cap');
+  let current = 0;
+
+  function scaleSlides() {
+    shells.forEach(sh => {
+      const s = sh.querySelector('.slide');
+      const w = sh.getBoundingClientRect().width;
+      if (w > 0) s.style.transform = `scale(${w / 1920})`;
+    });
+  }
+
+  function updateUI(idx) {
+    current = Math.max(0, Math.min(shells.length - 1, idx));
+    countEl.textContent = `${String(current + 1).padStart(2, '0')} / ${shells.length}`;
+    const ch = shells[current].dataset.chapter;
+    navLinks.forEach(a => a.classList.toggle('active', a.dataset.chapter === ch));
+    if (document.body.classList.contains('present-mode')) {
+      shells.forEach((sh, i) => sh.classList.toggle('cur', i === current));
+      scaleSlides();
+    }
+  }
+
+  window.addEventListener('resize', scaleSlides);
+  window.addEventListener('load', () => { scaleSlides(); updateUI(0); });
+  scaleSlides();
+
+  const io = new IntersectionObserver(entries => {
+    if (document.body.classList.contains('present-mode')) return;
+    let best = null;
+    entries.forEach(e => {
+      if (e.isIntersecting && (!best || e.intersectionRatio > best.intersectionRatio)) best = e;
+    });
+    if (best) updateUI(shells.indexOf(best.target));
+  }, { threshold: [0.35, 0.6] });
+  shells.forEach(sh => io.observe(sh));
+
+  navLinks.forEach(a => {
+    a.addEventListener('click', e => {
+      if (!document.body.classList.contains('present-mode')) return;
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) updateUI(shells.indexOf(target));
+    });
+  });
+
+  modeBtn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('present-mode');
+    modeBtn.textContent = on ? 'Лента' : 'Слайды';
+    updateUI(current);
+    if (!on) shells[current].scrollIntoView({ behavior: 'instant', block: 'center' });
+  });
+
+  document.addEventListener('keydown', e => {
+    if (lb.classList.contains('open')) {
+      if (e.key === 'Escape') lb.classList.remove('open');
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && document.body.classList.contains('present-mode'))) {
+      e.preventDefault();
+      const nxt = Math.min(shells.length - 1, current + 1);
+      updateUI(nxt);
+      if (!document.body.classList.contains('present-mode')) shells[nxt].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      const prv = Math.max(0, current - 1);
+      updateUI(prv);
+      if (!document.body.classList.contains('present-mode')) shells[prv].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  document.querySelectorAll('.zoomable').forEach(img => {
+    img.addEventListener('click', () => {
+      lbImg.src = img.src;
+      lbCap.textContent = img.dataset.cap || img.alt || '';
+      lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+})();
+  </script>
+</body>
+</html>
