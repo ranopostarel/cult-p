@@ -1239,10 +1239,10 @@ body.present-mode .slide-shell.cur { display: block; }
 /* ── SLIDES 22-24: TECHNICAL IMPLEMENTATION ── */
 .tech-cover-head {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 40px;
-  margin-bottom: 28px;
+  margin-bottom: 18px;
 }
 .tech-cover-title {
   font-size: 72px;
@@ -1271,11 +1271,11 @@ body.present-mode .slide-shell.cur { display: block; }
 .tech-board-frame {
   flex: 1;
   min-height: 0;
-  padding: 20px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0B0A0B;
+  background: #111111;
 }
 .tech-board-frame img {
   width: 100%;
@@ -1604,15 +1604,15 @@ body.present-mode .slide-shell.cur { display: block; }
   height: 540px;
   border-radius: 6px;
   overflow: hidden;
-  background: #0F0D0E;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   flex-shrink: 0;
 }
 .spec-square-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center 10%;
   display: block;
 }
 .spec-meta-card {
@@ -2045,9 +2045,9 @@ body.present-mode .slide-shell.cur { display: block; }
     </a>
     <nav class="tb-nav" aria-label="Разделы тритмента">
       <a href="#slide-cover" data-chapter="Обложка" class="active">Обложка</a>
-      <a href="#slide-team" data-chapter="Команда">Команда</a>
       <a href="#slide-director" data-chapter="Режиссёр">Режиссёр</a>
       <a href="#slide-portfolio-1" data-chapter="Портфолио">Портфолио</a>
+      <a href="#slide-sup-kirill" data-chapter="Команда">Команда</a>
       <a href="#slide-tools" data-chapter="Инструменты">Инструменты</a>
       <a href="#slide-atmosphere-cover" data-chapter="Атмосфера">Атмосфера</a>
       <a href="#slide-idea-cover" data-chapter="Идея">Идея</a>
@@ -2057,7 +2057,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <a href="#slide-timeline" data-chapter="Таймлайн">Таймлайн</a>
     </nav>
     <div class="tb-right">
-      <span class="tb-count" id="tb-count">01 / 31</span>
+      <span class="tb-count" id="tb-count">01 / 29</span>
       <button type="button" class="tb-btn" id="tb-mode">Слайды</button>
       <a class="tb-btn tb-btn-pdf" href="Auchan_Treatment_Katya_Granat.pdf" download="Auchan_Treatment_Katya_Granat.pdf">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -2074,7 +2074,6 @@ body.present-mode .slide-shell.cur { display: block; }
         <div class="cover-v2-left">
           <div class="cover-v2-top">
             <img src="assets/img/dlp_logo.png" alt="Digital Lab Production" class="dlp-logo">
-            <span class="cover-v2-index">01 / 31</span>
           </div>
           <div class="cover-v2-mid">
             <div class="cover-v2-kicker">Режиссёрский тритмент</div>
@@ -2096,85 +2095,12 @@ body.present-mode .slide-shell.cur { display: block; }
       </section>
     </div>
 
-    <!-- SLIDE 02: PROJECT TEAM OVERVIEW (FROM LIVE SLIDE 01) -->
-    <div class="slide-shell" id="slide-team" data-chapter="Команда">
-      <section class="slide dark">
-        <div class="s-meta">
-          <span class="s-sec">01 · Команда проекта</span>
-          <span class="s-num">02 / 31</span>
-        </div>
-        <div class="team-head">
-          <div>
-            <div class="eyebrow">Продакшен-группа</div>
-            <h2 class="h2-ed" style="margin-bottom:0;">Команда проекта</h2>
-          </div>
-          <div class="team-studio">
-            <img src="assets/img/dlp_logo.png" alt="Digital Lab">
-            <div class="team-studio-sep"></div>
-            <div class="team-studio-meta">
-              <div class="team-studio-name">Digital Lab</div>
-              <div class="team-studio-legal">ООО «Квадрат»</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="team-grid">
-          <article class="team-card">
-            <div class="team-photo studio-white">
-              <img src="assets/img/katya_granat.jpg" alt="Катя Гранат" style="object-position: center top;" class="zoomable" data-cap="Катя Гранат · AI-режиссёр / AI-супервайзер">
-              <span class="team-photo-badge">01</span>
-            </div>
-            <div class="team-info">
-              <div>
-                <div class="team-role">AI-режиссёр · AI-супервайзер</div>
-                <h3 class="team-name">Катя Гранат</h3>
-              </div>
-              <p class="team-desc">Режиссура, арт-дирекшн, авторские AI-пайплайны и контроль художественной выразительности каждого кадра.</p>
-            </div>
-          </article>
-
-          <article class="team-card">
-            <div class="team-photo studio-white">
-              <img src="assets/img/kirill_molchanov.jpg" alt="Кирилл Молчанов" style="object-position: center top;" class="zoomable" data-cap="Кирилл Молчанов · AI-супервайзер">
-              <span class="team-photo-badge">02</span>
-            </div>
-            <div class="team-info">
-              <div>
-                <div class="team-role">AI-супервайзер</div>
-                <h3 class="team-name">Кирилл Молчанов</h3>
-              </div>
-              <p class="team-desc">Генерация статики и анимации, консистентность персонажей, замена фонов и эффективные производственные пайплайны.</p>
-            </div>
-          </article>
-
-          <article class="team-card">
-            <div class="team-photo">
-              <img src="assets/img/artem_tkach.jpg" alt="Артём Ткач" style="object-position: center 18%;" class="zoomable" data-cap="Артём Ткач · Худпост / композитинг">
-              <span class="team-photo-badge">03</span>
-            </div>
-            <div class="team-info">
-              <div>
-                <div class="team-role">Худпост / Композитинг</div>
-                <h3 class="team-name">Артём Ткач</h3>
-              </div>
-              <p class="team-desc">CG-дженералист с фокусом на композитинг, точную интеграцию интерфейсов, упаковок и графики в AI-ролик.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="team-foot">
-          <div><strong>Digital Lab</strong> · ООО «Квадрат»</div>
-          <div>AI-режиссёр — <strong>Катя Гранат</strong> · AI-супервайзеры — <strong>Кирилл Молчанов и Катя Гранат</strong> · Худпост (композитинг) — <strong>Артём Ткач</strong></div>
-        </div>
-      </section>
-    </div>
-
     <!-- SLIDE 02: DIRECTOR (CLEANED — NO STATS, NO PHOTO CAPTION) -->
     <div class="slide-shell" id="slide-director" data-chapter="Режиссёр">
       <section class="slide brand">
         <div class="s-meta">
-          <span class="s-sec">02 · Режиссёр</span>
-          <span class="s-num">03 / 31</span>
+          <span class="s-sec">01 · Режиссёр</span>
+          <span class="s-num">02 / 29</span>
         </div>
         <div class="dir-grid">
           <div class="dir-copy">
@@ -2201,8 +2127,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-portfolio-1" data-chapter="Портфолио">
       <section class="slide dark">
         <div class="s-meta">
-          <span class="s-sec">03 · Портфолио</span>
-          <span class="s-num">04 / 31</span>
+          <span class="s-sec">02 · Портфолио</span>
+          <span class="s-num">03 / 29</span>
         </div>
         <div class="pf-top-head">
           <h2 class="h2-ed" style="margin-bottom:0;">Портфолио</h2>
@@ -2315,8 +2241,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-portfolio-2" data-chapter="Портфолио">
       <section class="slide brand">
         <div class="s-meta">
-          <span class="s-sec">03 · Портфолио · Специализация</span>
-          <span class="s-num">05 / 31</span>
+          <span class="s-sec">02 · Портфолио · Специализация</span>
+          <span class="s-num">04 / 29</span>
         </div>
         <h2 class="h2-ed">Опыт по ключевым критериям проекта</h2>
         <div class="pf2-grid">
@@ -2413,8 +2339,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-sup-kirill" data-chapter="Команда">
       <section class="slide dark">
         <div class="s-meta">
-          <span class="s-sec">04 · Команда · AI-супервайзер</span>
-          <span class="s-num">06 / 31</span>
+          <span class="s-sec">03 · Команда · AI-супервайзер</span>
+          <span class="s-num">05 / 29</span>
         </div>
         <div class="spec-grid">
           <div class="spec-photo-box">
@@ -2448,56 +2374,17 @@ body.present-mode .slide-shell.cur { display: block; }
       </section>
     </div>
 
-    <!-- SLIDE 07: AI-SUPERVISOR KATYA GRANAT (FROM LIVE SLIDE 06) -->
-    <div class="slide-shell" id="slide-sup-katya" data-chapter="Команда">
-      <section class="slide brand">
-        <div class="s-meta">
-          <span class="s-sec">04 · Команда · AI-супервайзер</span>
-          <span class="s-num">07 / 31</span>
-        </div>
-        <div class="spec-grid flip">
-          <div class="spec-copy">
-            <div>
-              <div class="eyebrow">AI-супервайзер · Авторские пайплайны</div>
-              <h2 class="spec-name">Катя Гранат</h2>
-              <p class="spec-bio">Для Кати AI — не просто технология, а новый язык кинематографа, открывающий пространство для смелых идей и визуальных экспериментов. Она тонко чувствует возможности и ограничения генеративных инструментов, разрабатывает собственные пайплайны и умеет находить неожиданные решения даже в самых сложных производственных условиях. В её подходе технологическая свобода всегда подчинена режиссёрскому замыслу, а главным критерием остаётся не эффектность кадра сама по себе, а эмоция, которую он оставляет у зрителя.</p>
-            </div>
-            <div class="spec-works">
-              <div class="spec-works-head">Примеры работ · Консистентность в генерации</div>
-              <div class="spec-work-row">
-                <div>
-                  <div class="spec-work-title">Пример консистентности персонажей</div>
-                  <div class="spec-work-sub">Удержание образа героя на протяжении серии шотов</div>
-                </div>
-                <a class="link-chip" href="https://disk.360.yandex.ru/i/_eVJdlzClIulWA" target="_blank" rel="noopener">Яндекс Диск ↗</a>
-              </div>
-              <div class="spec-work-row">
-                <div>
-                  <div class="spec-work-title">Пример консистентности персонажей и продукта</div>
-                  <div class="spec-work-sub">Совместная стабильность героя и продуктовых деталей</div>
-                </div>
-                <a class="link-chip" href="https://disk.360.yandex.ru/i/RArEZwvrpkdD1w" target="_blank" rel="noopener">Яндекс Диск ↗</a>
-              </div>
-            </div>
-          </div>
-          <div class="spec-photo-box">
-            <img src="assets/img/katya_granat.jpg" alt="Катя Гранат" style="object-position: center 12%;" class="zoomable" data-cap="Катя Гранат · AI-супервайзер">
-          </div>
-        </div>
-      </section>
-    </div>
-
     <!-- SLIDE 08: POST-PRODUCTION / COMPOSITING ARTEM TKACH (FROM LIVE SLIDE 07) -->
     <div class="slide-shell" id="slide-comp-artem" data-chapter="Команда">
       <section class="slide obsidian">
         <div class="s-meta">
-          <span class="s-sec">04 · Команда · Худпост и композитинг</span>
-          <span class="s-num">08 / 31</span>
+          <span class="s-sec">03 · Команда · Худпост и композитинг</span>
+          <span class="s-num">06 / 29</span>
         </div>
         <div class="spec-grid">
           <div class="spec-left-col">
             <div class="spec-square-photo">
-              <img src="assets/img/artem_tkach.jpg" alt="Артём Ткач" class="zoomable" data-cap="Артём Ткач · Худпост / композитинг">
+              <img src="assets/img/artem_tkach.jpg?v=4" alt="Артём Ткач" class="zoomable" data-cap="Артём Ткач · Худпост / композитинг">
             </div>
             <div class="spec-meta-card">
               <div class="spec-meta-label">Зона ответственности</div>
@@ -2529,8 +2416,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-tools" data-chapter="Инструменты">
       <section class="slide dark">
         <div class="s-meta">
-          <span class="s-sec">05 · Инструменты и мощности</span>
-          <span class="s-num">09 / 31</span>
+          <span class="s-sec">04 · Инструменты и мощности</span>
+          <span class="s-num">07 / 29</span>
         </div>
         <h2 class="h2-ed">ИИ-инструменты и мощности</h2>
         <div class="tools-grid">
@@ -2586,10 +2473,8 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide chapter-split">
         <div class="chapter-panel">
           <div class="s-meta">
-            <span class="s-sec">06 · Визуальный мир</span>
-            <span class="s-num">10 / 31</span>
+            <span class="s-sec">05 · Визуальный мир</span>
           </div>
-          <div class="chapter-ghost">06</div>
           <div class="chapter-body">
             <div class="chapter-rule"></div>
             <h2 class="chapter-title">Атмосфера</h2>
@@ -2613,8 +2498,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-approach" data-chapter="Атмосфера">
       <section class="slide dark">
         <div class="s-meta">
-          <span class="s-sec">06 · Атмосфера · Кинематографичный подход</span>
-          <span class="s-num">11 / 31</span>
+          <span class="s-sec">05 · Атмосфера · Кинематографичный подход</span>
+          <span class="s-num">09 / 29</span>
         </div>
         <div class="split-gif-grid">
           <div class="copy-stack">
@@ -2656,8 +2541,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-framing" data-chapter="Атмосфера">
       <section class="slide dark">
         <div class="s-meta">
-          <span class="s-sec">06 · Атмосфера · Кадр и дубли</span>
-          <span class="s-num">12 / 31</span>
+          <span class="s-sec">05 · Атмосфера · Кадр и дубли</span>
+          <span class="s-num">10 / 29</span>
         </div>
         <div class="split-gif-grid flip">
           <div class="gif-stack">
@@ -2701,8 +2586,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-pov" data-chapter="Атмосфера">
       <section class="slide dark">
         <div class="s-meta">
-          <span class="s-sec">06 · Атмосфера · POV, масштаб и тактильность</span>
-          <span class="s-num">13 / 31</span>
+          <span class="s-sec">05 · Атмосфера · POV, масштаб и тактильность</span>
+          <span class="s-num">11 / 29</span>
         </div>
         <div class="split-gif-grid balanced">
           <div class="copy-stack compact">
@@ -2757,8 +2642,8 @@ body.present-mode .slide-shell.cur { display: block; }
           <div class="hero-loop-scrim"></div>
           <div class="hero-loop-inner">
             <div class="s-meta">
-              <span class="s-sec">07 · Драматургия и сцены</span>
-              <span class="s-num">14 / 31</span>
+              <span class="s-sec">06 · Драматургия и сцены</span>
+              <span class="s-num">12 / 29</span>
             </div>
             <div class="hero-loop-bottom">
               <div class="hero-title-wrap">
@@ -2780,8 +2665,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-idea-vision" data-chapter="Идея">
       <section class="slide dark">
         <div class="s-meta">
-          <span class="s-sec">07 · Подход к демонстрации идеи · Общее видение</span>
-          <span class="s-num">15 / 31</span>
+          <span class="s-sec">06 · Подход к демонстрации идеи · Общее видение</span>
+          <span class="s-num">13 / 29</span>
         </div>
         <div class="split-gif-grid balanced">
           <div class="copy-stack">
@@ -2832,8 +2717,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-crowd-details" data-chapter="Идея">
       <section class="slide dark">
         <div class="s-meta">
-          <span class="s-sec">07 · Подход к демонстрации идеи · Среда и планы</span>
-          <span class="s-num">16 / 31</span>
+          <span class="s-sec">06 · Подход к демонстрации идеи · Среда и планы</span>
+          <span class="s-num">14 / 29</span>
         </div>
         <div class="split-gif-grid flip">
           <div class="gif-stack">
@@ -2883,8 +2768,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-heroine" data-chapter="Идея">
       <section class="slide dark">
         <div class="s-meta">
-          <span class="s-sec">07 · Подход к демонстрации идеи · Персонаж</span>
-          <span class="s-num">17 / 31</span>
+          <span class="s-sec">06 · Подход к демонстрации идеи · Персонаж</span>
+          <span class="s-num">15 / 29</span>
         </div>
         <div class="split-gif-grid balanced">
           <div class="heroine-left">
@@ -2940,8 +2825,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-environment" data-chapter="Идея">
       <section class="slide dark">
         <div class="s-meta">
-          <span class="s-sec">07 · Подход к демонстрации идеи · Отделы гипермаркета</span>
-          <span class="s-num">18 / 31</span>
+          <span class="s-sec">06 · Подход к демонстрации идеи · Отделы гипермаркета</span>
+          <span class="s-num">16 / 29</span>
         </div>
         <div class="env-grid">
           <div class="env-title-cell">
@@ -2994,8 +2879,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-space-display" data-chapter="Идея">
       <section class="slide brand">
         <div class="s-meta">
-          <span class="s-sec">07 · Подход к демонстрации идеи · Пространство и выкладка</span>
-          <span class="s-num">19 / 31</span>
+          <span class="s-sec">06 · Подход к демонстрации идеи · Пространство и выкладка</span>
+          <span class="s-num">17 / 29</span>
         </div>
         <div class="space-grid">
           <div class="space-left">
@@ -3033,8 +2918,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-transitions" data-chapter="Идея">
       <section class="slide dark">
         <div class="s-meta">
-          <span class="s-sec">07 · Подход к демонстрации идеи · Камера и монтаж</span>
-          <span class="s-num">20 / 31</span>
+          <span class="s-sec">06 · Подход к демонстрации идеи · Камера и монтаж</span>
+          <span class="s-num">18 / 29</span>
         </div>
         <div class="split-gif-grid balanced">
           <div class="copy-stack compact">
@@ -3093,8 +2978,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-casting" data-chapter="Озвучка">
       <section class="slide dark">
         <div class="s-meta">
-          <span class="s-sec">08 · Кастинг дикторов и озвучка</span>
-          <span class="s-num">21 / 31</span>
+          <span class="s-sec">07 · Кастинг дикторов и озвучка</span>
+          <span class="s-num">19 / 29</span>
         </div>
         <div class="cast-grid">
           <div class="cast-left">
@@ -3121,8 +3006,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-brand-voice" data-chapter="Озвучка">
       <section class="slide brand">
         <div class="s-meta">
-          <span class="s-sec">08 · Озвучка · Голос бренда</span>
-          <span class="s-num">22 / 31</span>
+          <span class="s-sec">07 · Озвучка · Голос бренда</span>
+          <span class="s-num">20 / 29</span>
         </div>
         <div class="voice-grid">
           <div class="voice-left">
@@ -3161,22 +3046,15 @@ body.present-mode .slide-shell.cur { display: block; }
         </div>
         <div class="chapter-panel">
           <div class="s-meta">
-            <span class="s-sec">09 · Аудиорешение</span>
-            <span class="s-num">23 / 31</span>
+            <span class="s-sec">08 · Аудиорешение</span>
+            <span class="s-num">21 / 29</span>
           </div>
-          <div class="chapter-ghost">09</div>
           <div class="chapter-body">
             <div class="chapter-rule"></div>
             <h2 class="chapter-title sm">Музыка и<br>саунд-дизайн</h2>
             <p class="chapter-desc">Живая звуковая среда гипермаркета, деликатный тактильный фоли и три музыкальных направления на выбор.</p>
           </div>
-          <div class="chapter-tags">
-            <span>Атмосфера зала</span>
-            <span>·</span>
-            <span>Фоли</span>
-            <span>·</span>
-            <span>3 трека</span>
-          </div>
+          <div aria-hidden="true"></div>
         </div>
       </section>
     </div>
@@ -3185,8 +3063,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-sound-design" data-chapter="Звук">
       <section class="slide dark">
         <div class="s-meta">
-          <span class="s-sec">09 · Звук · Саунд-дизайн</span>
-          <span class="s-num">24 / 31</span>
+          <span class="s-sec">08 · Звук · Саунд-дизайн</span>
+          <span class="s-num">22 / 29</span>
         </div>
         <div class="split-gif-grid">
           <div class="copy-stack">
@@ -3231,8 +3109,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-music" data-chapter="Звук">
       <section class="slide brand">
         <div class="s-meta">
-          <span class="s-sec">09 · Звук · Музыкальные референсы</span>
-          <span class="s-num">25 / 31</span>
+          <span class="s-sec">08 · Звук · Музыкальные референсы</span>
+          <span class="s-num">23 / 29</span>
         </div>
         <h2 class="h2-ed" style="margin-bottom:14px;">Три музыкальных направления на выбор</h2>
         <p class="music-intro">Мы хотим передать то самое лёгкое, почти физическое волнение, с которым человек готовится к романтическому вечеру. Музыка должна не просто идти фоном — она будет мягко сопровождать героиню, поддерживать её настроение и усиливать предвкушение приближающегося праздника.</p>
@@ -3299,21 +3177,18 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-tech-cover" data-chapter="Технология">
       <section class="slide obsidian">
         <div class="s-meta">
-          <span class="s-sec">10 · Техническая реализация</span>
-          <span class="s-num">26 / 31</span>
+          <span class="s-sec">09 · Технология</span>
+          <span class="s-num">24 / 29</span>
         </div>
         <div class="tech-cover-head">
-          <div>
-            <div class="eyebrow">Производственный пайплайн</div>
-            <h2 class="tech-cover-title">Техническая реализация</h2>
-          </div>
-          <div class="tech-cover-meta">
+          <div class="eyebrow" style="margin-bottom:0;">Производственный пайплайн</div>
+          <div class="tech-cover-meta" style="max-width:760px;">
             Нодовая сборка ассетов, контроль консистентности сцен и разделение задач между ИИ-генерацией и постпродакшеном
           </div>
         </div>
         <figure class="tech-board">
           <div class="tech-board-frame">
-            <img src="assets/img/tech_pipeline.png" alt="Схема нодового пайплайна генерации сцен для АШАН" class="zoomable" data-cap="Пайплайн генерации и сборки тестовых шотов по сценам">
+            <img src="assets/img/tech_pipeline.png?v=4" alt="Схема нодового пайплайна генерации сцен для АШАН" class="zoomable" data-cap="Пайплайн генерации и сборки тестовых шотов по сценам">
           </div>
           <figcaption class="gif-cap">
             <span class="gif-cap-left"><span class="gif-dot"></span>Рабочий нодовый пайплайн генерации сцен</span>
@@ -3327,12 +3202,11 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-tech-stack" data-chapter="Технология">
       <section class="slide brand">
         <div class="s-meta">
-          <span class="s-sec">10 · Техническая реализация · Инструменты генерации</span>
-          <span class="s-num">27 / 31</span>
+          <span class="s-sec">09 · Техническая реализация · Инструменты генерации</span>
+          <span class="s-num">25 / 29</span>
         </div>
         <div class="stack-head">
           <div>
-            <div class="eyebrow">Стек производства</div>
             <h2 class="h2-ed" style="margin-bottom:0;">Инструменты и сервисы<br>для создания ИИ-генераций</h2>
           </div>
           <div class="stack-sub">Комбинация профильных моделей для фотореалистичной статики, ретуши и плавной видеоанимации</div>
@@ -3413,8 +3287,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-tech-1" data-chapter="Технология">
       <section class="slide dark">
         <div class="s-meta">
-          <span class="s-sec">10 · Техническая реализация · Матрица сцен</span>
-          <span class="s-num">28 / 31</span>
+          <span class="s-sec">09 · Техническая реализация · Матрица сцен</span>
+          <span class="s-num">26 / 29</span>
         </div>
         <div class="pipe-head">
           <h2 class="h2-ed" style="margin-bottom:0;">Разделение задач по кадрам</h2>
@@ -3468,8 +3342,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-tech-2" data-chapter="Технология">
       <section class="slide dark">
         <div class="s-meta">
-          <span class="s-sec">10 · Техническая реализация · Матрица сцен</span>
-          <span class="s-num">29 / 31</span>
+          <span class="s-sec">09 · Техническая реализация · Матрица сцен</span>
+          <span class="s-num">27 / 29</span>
         </div>
         <div class="pipe-head">
           <h2 class="h2-ed" style="margin-bottom:0;">Разделение задач по кадрам</h2>
@@ -3531,8 +3405,8 @@ body.present-mode .slide-shell.cur { display: block; }
     <div class="slide-shell" id="slide-timeline" data-chapter="Таймлайн">
       <section class="slide brand">
         <div class="s-meta">
-          <span class="s-sec">11 · Таймлайн производства</span>
-          <span class="s-num">30 / 31</span>
+          <span class="s-sec">10 · Таймлайн производства</span>
+          <span class="s-num">28 / 29</span>
         </div>
         <div class="tl-head">
           <div>
@@ -3635,7 +3509,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide fin-v2">
         <div class="s-meta">
           <span class="s-sec">Режиссёрский тритмент · АШАН</span>
-          <span class="s-num">31 / 31</span>
+          <span class="s-num">29 / 29</span>
         </div>
         <div class="fin-v2-wrap">
           <div></div>
@@ -3645,7 +3519,6 @@ body.present-mode .slide-shell.cur { display: block; }
             <div class="fin-v2-credit">
               <div class="fin-v2-role">AI-режиссёр / Арт-директор</div>
               <div class="fin-v2-name">Катя Гранат</div>
-              <div class="fin-v2-team">AI-супервайзеры: <strong>Кирилл Молчанов</strong>, <strong>Катя Гранат</strong> · Худпост (композитинг): <strong>Артём Ткач</strong></div>
             </div>
           </div>
           <div class="fin-v2-bottom">
