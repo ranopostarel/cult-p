@@ -2081,6 +2081,215 @@ body.present-mode .slide-shell.cur { display: block; }
   font-size: 19.5px;
 }
 
+
+/* ── STORYBOARD SLIDES (30–33) ── */
+.slide.sb-slide {
+  padding: 46px 96px 46px;
+}
+.slide.sb-slide .s-meta {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+}
+.sb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+.sb-title {
+  font-size: 46px;
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.026em;
+  color: #FFFFFF;
+}
+.sb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  background: rgba(224, 0, 26, 0.14);
+  border: 1px solid rgba(255, 91, 110, 0.34);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.sb-badge-sep {
+  color: rgba(255, 91, 110, 0.55);
+  font-weight: 400;
+}
+.sb-badge-part {
+  color: var(--red-soft);
+}
+.sb-badge.solid {
+  background: var(--red-bright);
+  border-color: var(--red-bright);
+  color: #FFFFFF;
+}
+
+.sb-grid-6 {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 20px 26px;
+  min-height: 0;
+}
+.sb-card {
+  display: flex;
+  flex-direction: column;
+  background: #140F11;
+  border: 1px solid rgba(255, 240, 242, 0.13);
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 0;
+}
+.sb-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+  background: #080607;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 240, 242, 0.10);
+}
+.sb-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+  transition: transform 0.25s ease;
+}
+.sb-frame img:hover {
+  transform: scale(1.018);
+}
+.sb-body {
+  flex: 1;
+  padding: 11px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 5px;
+  min-height: 0;
+}
+.sb-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.sb-meta-left {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.sb-kadr {
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+.sb-tc {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--red-soft);
+  letter-spacing: -0.01em;
+}
+.sb-dur {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--cream-3);
+}
+.sb-desc {
+  font-size: 16.5px;
+  line-height: 1.34;
+  color: var(--cream-2);
+  letter-spacing: -0.006em;
+}
+
+/* 5-SECOND PRODUCT TEMPLATE SLIDE (SLIDE 33) */
+.slide.sb-slide-5s {
+  padding: 54px 96px 58px;
+}
+.slide.sb-slide-5s .s-meta {
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+}
+.slide.sb-slide-5s .sb-title {
+  font-size: 54px;
+}
+.sb-5s-lead {
+  font-size: 24px;
+  line-height: 1.44;
+  color: var(--cream-2);
+  margin-top: -4px;
+  margin-bottom: 48px;
+  max-width: 1360px;
+}
+.sb-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+.sb-card-5s {
+  display: flex;
+  flex-direction: column;
+  background: var(--dark-card);
+  border: 1px solid rgba(255, 240, 242, 0.14);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.sb-card-5s .sb-body {
+  padding: 24px 26px 32px;
+  gap: 10px;
+}
+.sb-card-5s .sb-kadr {
+  font-size: 18px;
+}
+.sb-card-5s .sb-tc {
+  font-size: 17.5px;
+}
+.sb-card-5s .sb-dur {
+  font-size: 16.5px;
+}
+.sb-5s-card-title {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin-top: 8px;
+}
+.sb-card-5s .sb-desc {
+  font-size: 20px;
+  line-height: 1.46;
+  color: var(--cream-2);
+}
+.sb-5s-foot {
+  margin-top: auto;
+  padding: 24px 32px;
+  background: var(--dark-card);
+  border: 1px solid var(--line-d);
+  border-left: 4px solid var(--red-bright);
+  border-radius: 6px;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.38;
+  color: #FFFFFF;
+  letter-spacing: -0.012em;
+  flex-shrink: 0;
+}
+
 /* ── LIGHTBOX ── */
 .lb {
   position: fixed;
@@ -2175,10 +2384,11 @@ body.present-mode .slide-shell.cur { display: block; }
       <a href="#slide-voice-cover" data-chapter="Озвучка">Озвучка</a>
       <a href="#slide-sound-cover" data-chapter="Звук">Звук</a>
       <a href="#slide-tech-cover" data-chapter="Технология">Технология</a>
+      <a href="#slide-storyboard-1" data-chapter="Раскадровка">Раскадровка</a>
       <a href="#slide-timeline" data-chapter="Таймлайн">Таймлайн</a>
     </nav>
     <div class="tb-right">
-      <span class="tb-count" id="tb-count">01 / 31</span>
+      <span class="tb-count" id="tb-count">01 / 35</span>
       <button type="button" class="tb-btn" id="tb-mode">Слайды</button>
       <a class="tb-btn tb-btn-pdf" href="Auchan_Treatment_Katya_Granat.pdf" download="Auchan_Treatment_Katya_Granat.pdf">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -2248,7 +2458,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide brand">
         <div class="s-meta">
           <span class="s-sec">01 · Режиссёр</span>
-          <span class="s-num">03 / 31</span>
+          <span class="s-num">03 / 35</span>
         </div>
         <div class="dir-grid">
           <div class="dir-copy">
@@ -2276,7 +2486,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">02 · Портфолио</span>
-          <span class="s-num">04 / 31</span>
+          <span class="s-num">04 / 35</span>
         </div>
         <div class="pf-top-head">
           <h2 class="h2-ed" style="margin-bottom:0;">Портфолио</h2>
@@ -2390,7 +2600,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide brand">
         <div class="s-meta">
           <span class="s-sec">02 · Портфолио · Специализация</span>
-          <span class="s-num">05 / 31</span>
+          <span class="s-num">05 / 35</span>
         </div>
         <h2 class="h2-ed">Опыт по ключевым критериям проекта</h2>
         <div class="pf2-grid">
@@ -2488,7 +2698,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">03 · Команда · AI-супервайзер</span>
-          <span class="s-num">06 / 31</span>
+          <span class="s-num">06 / 35</span>
         </div>
         <div class="spec-grid">
           <div class="spec-photo-box">
@@ -2527,7 +2737,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide obsidian">
         <div class="s-meta">
           <span class="s-sec">03 · Команда · Худпост и композитинг</span>
-          <span class="s-num">07 / 31</span>
+          <span class="s-num">07 / 35</span>
         </div>
         <div class="spec-grid">
           <div class="spec-left-col">
@@ -2583,7 +2793,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">04 · Инструменты и мощности</span>
-          <span class="s-num">08 / 31</span>
+          <span class="s-num">08 / 35</span>
         </div>
         <h2 class="h2-ed">ИИ-инструменты и мощности</h2>
         <div class="tools-grid">
@@ -2639,7 +2849,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide brand">
         <div class="s-meta">
           <span class="s-sec">04 · Инструменты и сервисы</span>
-          <span class="s-num">09 / 31</span>
+          <span class="s-num">09 / 35</span>
         </div>
         <div class="stack-head">
           <div>
@@ -2751,7 +2961,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">05 · Атмосфера · Кинематографичный подход</span>
-          <span class="s-num">11 / 31</span>
+          <span class="s-num">11 / 35</span>
         </div>
         <div class="split-gif-grid">
           <div class="copy-stack">
@@ -2794,7 +3004,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">05 · Атмосфера · Кадр и дубли</span>
-          <span class="s-num">12 / 31</span>
+          <span class="s-num">12 / 35</span>
         </div>
         <div class="split-gif-grid flip">
           <div class="gif-stack">
@@ -2845,7 +3055,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">05 · Атмосфера · POV, масштаб и тактильность</span>
-          <span class="s-num">13 / 31</span>
+          <span class="s-num">13 / 35</span>
         </div>
         <div class="split-gif-grid balanced">
           <div class="copy-stack compact">
@@ -2901,7 +3111,7 @@ body.present-mode .slide-shell.cur { display: block; }
           <div class="hero-loop-inner">
             <div class="s-meta">
               <span class="s-sec">06 · Драматургия и сцены</span>
-              <span class="s-num">14 / 31</span>
+              <span class="s-num">14 / 35</span>
             </div>
             <div class="hero-loop-bottom">
               <div class="hero-title-wrap">
@@ -2924,7 +3134,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">06 · Подход к демонстрации идеи · Общее видение</span>
-          <span class="s-num">15 / 31</span>
+          <span class="s-num">15 / 35</span>
         </div>
         <div class="split-gif-grid balanced">
           <div class="copy-stack">
@@ -2976,7 +3186,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">06 · Подход к демонстрации идеи · Среда и планы</span>
-          <span class="s-num">16 / 31</span>
+          <span class="s-num">16 / 35</span>
         </div>
         <div class="split-gif-grid flip">
           <div class="gif-stack">
@@ -3027,7 +3237,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">06 · Подход к демонстрации идеи · Персонаж</span>
-          <span class="s-num">17 / 31</span>
+          <span class="s-num">17 / 35</span>
         </div>
         <div class="split-gif-grid balanced">
           <div class="heroine-left">
@@ -3084,7 +3294,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">06 · Подход к демонстрации идеи · Отделы гипермаркета</span>
-          <span class="s-num">18 / 31</span>
+          <span class="s-num">18 / 35</span>
         </div>
         <div class="env-grid">
           <div class="env-title-cell">
@@ -3138,7 +3348,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide brand">
         <div class="s-meta">
           <span class="s-sec">06 · Подход к демонстрации идеи · Пространство и выкладка</span>
-          <span class="s-num">19 / 31</span>
+          <span class="s-num">19 / 35</span>
         </div>
         <div class="space-grid">
           <div class="space-left">
@@ -3177,7 +3387,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">06 · Подход к демонстрации идеи · Камера и монтаж</span>
-          <span class="s-num">20 / 31</span>
+          <span class="s-num">20 / 35</span>
         </div>
         <div class="split-gif-grid balanced">
           <div class="copy-stack compact">
@@ -3238,7 +3448,7 @@ body.present-mode .slide-shell.cur { display: block; }
         <div class="chapter-panel">
           <div class="s-meta">
             <span class="s-sec">07 · Озвучка</span>
-            <span class="s-num">21 / 31</span>
+            <span class="s-num">21 / 35</span>
           </div>
           <div class="chapter-body">
             <div class="chapter-rule"></div>
@@ -3258,7 +3468,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">07 · Кастинг дикторов и озвучка</span>
-          <span class="s-num">22 / 31</span>
+          <span class="s-num">22 / 35</span>
         </div>
         <div class="cast-grid">
           <div class="cast-left">
@@ -3286,7 +3496,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide brand">
         <div class="s-meta">
           <span class="s-sec">07 · Озвучка · Голос бренда</span>
-          <span class="s-num">23 / 31</span>
+          <span class="s-num">23 / 35</span>
         </div>
         <div class="voice-grid">
           <div class="voice-left">
@@ -3326,7 +3536,7 @@ body.present-mode .slide-shell.cur { display: block; }
         <div class="chapter-panel">
           <div class="s-meta">
             <span class="s-sec">08 · Аудиорешение</span>
-            <span class="s-num">24 / 31</span>
+            <span class="s-num">24 / 35</span>
           </div>
           <div class="chapter-body">
             <div class="chapter-rule"></div>
@@ -3343,7 +3553,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">08 · Звук · Саунд-дизайн</span>
-          <span class="s-num">25 / 31</span>
+          <span class="s-num">25 / 35</span>
         </div>
         <div class="split-gif-grid">
           <div class="copy-stack">
@@ -3389,7 +3599,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide brand">
         <div class="s-meta">
           <span class="s-sec">08 · Звук · Музыкальные референсы</span>
-          <span class="s-num">26 / 31</span>
+          <span class="s-num">26 / 35</span>
         </div>
         <h2 class="h2-ed" style="margin-bottom:14px;">Три музыкальных направления на выбор</h2>
         <p class="music-intro">Мы хотим передать то самое лёгкое, почти физическое волнение, с которым человек готовится к романтическому вечеру. Музыка должна не просто идти фоном — она будет мягко сопровождать героиню, поддерживать её настроение и усиливать предвкушение приближающегося праздника.</p>
@@ -3457,7 +3667,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide obsidian">
         <div class="s-meta">
           <span class="s-sec">09 · Технология</span>
-          <span class="s-num">27 / 31</span>
+          <span class="s-num">27 / 35</span>
         </div>
         <div class="tech-cover-head">
           <div class="eyebrow" style="margin-bottom:0;">Производственный пайплайн</div>
@@ -3481,7 +3691,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">09 · Техническая реализация · Матрица сцен</span>
-          <span class="s-num">28 / 31</span>
+          <span class="s-num">28 / 35</span>
         </div>
         <div class="pipe-head">
           <h2 class="h2-ed" style="margin-bottom:0;">Разделение задач по кадрам</h2>
@@ -3536,7 +3746,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">09 · Техническая реализация · Матрица сцен</span>
-          <span class="s-num">29 / 31</span>
+          <span class="s-num">29 / 35</span>
         </div>
         <div class="pipe-head">
           <h2 class="h2-ed" style="margin-bottom:0;">Разделение задач по кадрам</h2>
@@ -3594,12 +3804,408 @@ body.present-mode .slide-shell.cur { display: block; }
       </section>
     </div>
 
+    <!-- STORYBOARD 15s (1 из 3) -->
+    <div class="slide-shell" id="slide-storyboard-1" data-chapter="Раскадровка">
+      <section class="slide obsidian sb-slide">
+        <div class="s-meta">
+          <span class="s-sec">10 · Раскадровка · Ролик 15 с</span>
+          <span class="s-num">30 / 35</span>
+        </div>
+        <div class="sb-head">
+          <h2 class="sb-title">Клубника и мясная витрина</h2>
+          <div class="sb-badge">
+            <span>15 секунд</span>
+            <span class="sb-badge-sep">/</span>
+            <span class="sb-badge-part">1 из 3</span>
+          </div>
+        </div>
+        <div class="sb-grid-6">
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_01.jpg" alt="Кадр 01 — Белый логотип АШАН появляется на красном фоне." class="zoomable" data-cap="Кадр 01 · 00,00–00,60 с (0,60 с) — Белый логотип АШАН появляется на красном фоне.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 01</span>
+                  <span class="sb-tc">00,00–00,60 с</span>
+                </span>
+                <span class="sb-dur">0,60 с</span>
+              </div>
+              <p class="sb-desc">Белый логотип АШАН появляется на красном фоне.</p>
+            </div>
+          </article>
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_02.jpg" alt="Кадр 02 — Героиня катит тележку к острову с фруктами и ягодами." class="zoomable" data-cap="Кадр 02 · 00,60–01,16 с (0,56 с) — Героиня катит тележку к острову с фруктами и ягодами.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 02</span>
+                  <span class="sb-tc">00,60–01,16 с</span>
+                </span>
+                <span class="sb-dur">0,56 с</span>
+              </div>
+              <p class="sb-desc">Героиня катит тележку к острову с фруктами и ягодами.</p>
+            </div>
+          </article>
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_03.jpg" alt="Кадр 03 — Камера движется вдоль выкладки. Взгляд останавливается на клубнике." class="zoomable" data-cap="Кадр 03 · 01,16–01,68 с (0,52 с) — Камера движется вдоль выкладки. Взгляд останавливается на клубнике.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 03</span>
+                  <span class="sb-tc">01,16–01,68 с</span>
+                </span>
+                <span class="sb-dur">0,52 с</span>
+              </div>
+              <p class="sb-desc">Камера движется вдоль выкладки. Взгляд останавливается на клубнике.</p>
+            </div>
+          </article>
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_04.jpg" alt="Кадр 04 — Левой рукой героиня берёт ягоду, правой придерживает пакет." class="zoomable" data-cap="Кадр 04 · 01,68–02,44 с (0,76 с) — Левой рукой героиня берёт ягоду, правой придерживает пакет.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 04</span>
+                  <span class="sb-tc">01,68–02,44 с</span>
+                </span>
+                <span class="sb-dur">0,76 с</span>
+              </div>
+              <p class="sb-desc">Левой рукой героиня берёт ягоду, правой придерживает пакет.</p>
+            </div>
+          </article>
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_05.jpg" alt="Кадр 05 — Камера следует за рукой. Пакет с клубникой опускается в тележку." class="zoomable" data-cap="Кадр 05 · 02,44–03,00 с (0,56 с) — Камера следует за рукой. Пакет с клубникой опускается в тележку.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 05</span>
+                  <span class="sb-tc">02,44–03,00 с</span>
+                </span>
+                <span class="sb-dur">0,56 с</span>
+              </div>
+              <p class="sb-desc">Камера следует за рукой. Пакет с клубникой опускается в тележку.</p>
+            </div>
+          </article>
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_06.jpg" alt="Кадр 06 — Героиня поворачивает налево, к витрине с мясными деликатесами." class="zoomable" data-cap="Кадр 06 · 03,00–03,40 с (0,40 с) — Героиня поворачивает налево, к витрине с мясными деликатесами.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 06</span>
+                  <span class="sb-tc">03,00–03,40 с</span>
+                </span>
+                <span class="sb-dur">0,40 с</span>
+              </div>
+              <p class="sb-desc">Героиня поворачивает налево, к витрине с мясными деликатесами.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- STORYBOARD 15s (2 из 3) -->
+    <div class="slide-shell" id="slide-storyboard-2" data-chapter="Раскадровка">
+      <section class="slide obsidian sb-slide">
+        <div class="s-meta">
+          <span class="s-sec">10 · Раскадровка · Ролик 15 с</span>
+          <span class="s-num">31 / 35</span>
+        </div>
+        <div class="sb-head">
+          <h2 class="sb-title">Колбаски и шоколадный торт</h2>
+          <div class="sb-badge">
+            <span>15 секунд</span>
+            <span class="sb-badge-sep">/</span>
+            <span class="sb-badge-part">2 из 3</span>
+          </div>
+        </div>
+        <div class="sb-grid-6">
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_07.jpg" alt="Кадр 07 — Камера скользит вдоль витрины от мясной нарезки к колбаскам." class="zoomable" data-cap="Кадр 07 · 03,40–03,96 с (0,56 с) — Камера скользит вдоль витрины от мясной нарезки к колбаскам.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 07</span>
+                  <span class="sb-tc">03,40–03,96 с</span>
+                </span>
+                <span class="sb-dur">0,56 с</span>
+              </div>
+              <p class="sb-desc">Камера скользит вдоль витрины от мясной нарезки к колбаскам.</p>
+            </div>
+          </article>
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_08.jpg" alt="Кадр 08 — Левой рукой героиня берёт упаковку колбасок с прилавка." class="zoomable" data-cap="Кадр 08 · 03,96–04,52 с (0,56 с) — Левой рукой героиня берёт упаковку колбасок с прилавка.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 08</span>
+                  <span class="sb-tc">03,96–04,52 с</span>
+                </span>
+                <span class="sb-dur">0,56 с</span>
+              </div>
+              <p class="sb-desc">Левой рукой героиня берёт упаковку колбасок с прилавка.</p>
+            </div>
+          </article>
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_09.jpg" alt="Кадр 09 — Она кладёт колбаски в тележку рядом с пакетом клубники." class="zoomable" data-cap="Кадр 09 · 04,52–05,00 с (0,48 с) — Она кладёт колбаски в тележку рядом с пакетом клубники.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 09</span>
+                  <span class="sb-tc">04,52–05,00 с</span>
+                </span>
+                <span class="sb-dur">0,48 с</span>
+              </div>
+              <p class="sb-desc">Она кладёт колбаски в тележку рядом с пакетом клубники.</p>
+            </div>
+          </article>
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_10.jpg" alt="Кадр 10 — Камера движется вдоль двухъярусной витрины с тортами." class="zoomable" data-cap="Кадр 10 · 05,00–05,64 с (0,64 с) — Камера движется вдоль двухъярусной витрины с тортами.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 10</span>
+                  <span class="sb-tc">05,00–05,64 с</span>
+                </span>
+                <span class="sb-dur">0,64 с</span>
+              </div>
+              <p class="sb-desc">Камера движется вдоль двухъярусной витрины с тортами.</p>
+            </div>
+          </article>
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_11.jpg" alt="Кадр 11 — Героиня берёт шоколадный торт обеими руками за основание упаковки." class="zoomable" data-cap="Кадр 11 · 05,64–06,40 с (0,76 с) — Героиня берёт шоколадный торт обеими руками за основание упаковки.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 11</span>
+                  <span class="sb-tc">05,64–06,40 с</span>
+                </span>
+                <span class="sb-dur">0,76 с</span>
+              </div>
+              <p class="sb-desc">Героиня берёт шоколадный торт обеими руками за основание упаковки.</p>
+            </div>
+          </article>
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_12.jpg" alt="Кадр 12 — Она ставит торт в тележку перед клубникой и колбасками." class="zoomable" data-cap="Кадр 12 · 06,40–07,00 с (0,60 с) — Она ставит торт в тележку перед клубникой и колбасками.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 12</span>
+                  <span class="sb-tc">06,40–07,00 с</span>
+                </span>
+                <span class="sb-dur">0,60 с</span>
+              </div>
+              <p class="sb-desc">Она ставит торт в тележку перед клубникой и колбасками.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- STORYBOARD 15s (3 из 3) -->
+    <div class="slide-shell" id="slide-storyboard-3" data-chapter="Раскадровка">
+      <section class="slide obsidian sb-slide">
+        <div class="s-meta">
+          <span class="s-sec">10 · Раскадровка · Ролик 15 с</span>
+          <span class="s-num">32 / 35</span>
+        </div>
+        <div class="sb-head">
+          <h2 class="sb-title">Цветы и финальный пэкшот</h2>
+          <div class="sb-badge">
+            <span>15 секунд</span>
+            <span class="sb-badge-sep">/</span>
+            <span class="sb-badge-part">3 из 3</span>
+          </div>
+        </div>
+        <div class="sb-grid-6">
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_13.jpg" alt="Кадр 13 — Поворачиваем к стойке с букетами. Дальше снимаем без склеек." class="zoomable" data-cap="Кадр 13 · 07,00–07,64 с (0,64 с) — Поворачиваем к стойке с букетами. Дальше снимаем без склеек.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 13</span>
+                  <span class="sb-tc">07,00–07,64 с</span>
+                </span>
+                <span class="sb-dur">0,64 с</span>
+              </div>
+              <p class="sb-desc">Поворачиваем к стойке с букетами. Дальше снимаем без склеек.</p>
+            </div>
+          </article>
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_14.jpg" alt="Кадр 14 — Героиня кончиками пальцев касается бутонов тюльпанов." class="zoomable" data-cap="Кадр 14 · 07,64–08,60 с (0,96 с) — Героиня кончиками пальцев касается бутонов тюльпанов.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 14</span>
+                  <span class="sb-tc">07,64–08,60 с</span>
+                </span>
+                <span class="sb-dur">0,96 с</span>
+              </div>
+              <p class="sb-desc">Героиня кончиками пальцев касается бутонов тюльпанов.</p>
+            </div>
+          </article>
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_15.jpg" alt="Кадр 15 — Героиня берёт тюльпаны и герберы и поворачивается к тележке." class="zoomable" data-cap="Кадр 15 · 08,60–10,00 с (1,40 с) — Героиня берёт тюльпаны и герберы и поворачивается к тележке.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 15</span>
+                  <span class="sb-tc">08,60–10,00 с</span>
+                </span>
+                <span class="sb-dur">1,40 с</span>
+              </div>
+              <p class="sb-desc">Героиня берёт тюльпаны и герберы и поворачивается к тележке.</p>
+            </div>
+          </article>
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_16.jpg" alt="Кадр 16 — Героиня кладёт оба букета в тележку. Завершаем непрерывный план." class="zoomable" data-cap="Кадр 16 · 10,00–11,40 с (1,40 с) — Героиня кладёт оба букета в тележку. Завершаем непрерывный план.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 16</span>
+                  <span class="sb-tc">10,00–11,40 с</span>
+                </span>
+                <span class="sb-dur">1,40 с</span>
+              </div>
+              <p class="sb-desc">Героиня кладёт оба букета в тележку. Завершаем непрерывный план.</p>
+            </div>
+          </article>
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_17.jpg" alt="Кадр 17 — Героиня везёт тележку вперёд и поднимает взгляд к кассам." class="zoomable" data-cap="Кадр 17 · 11,40–12,40 с (1,00 с) — Героиня везёт тележку вперёд и поднимает взгляд к кассам.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 17</span>
+                  <span class="sb-tc">11,40–12,40 с</span>
+                </span>
+                <span class="sb-dur">1,00 с</span>
+              </div>
+              <p class="sb-desc">Героиня везёт тележку вперёд и поднимает взгляд к кассам.</p>
+            </div>
+          </article>
+          <article class="sb-card">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb15_18.jpg" alt="Кадр 18 — В фокусе ягоды в коробке-сердце. Справа появляется слоган АШАН." class="zoomable" data-cap="Кадр 18 · 12,40–15,00 с (2,60 с) — В фокусе ягоды в коробке-сердце. Справа появляется слоган АШАН.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 18</span>
+                  <span class="sb-tc">12,40–15,00 с</span>
+                </span>
+                <span class="sb-dur">2,60 с</span>
+              </div>
+              <p class="sb-desc">В фокусе ягоды в коробке-сердце. Справа появляется слоган АШАН.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- STORYBOARD 5s PRODUCT TEMPLATE -->
+    <div class="slide-shell" id="slide-storyboard-4" data-chapter="Раскадровка">
+      <section class="slide dark sb-slide sb-slide-5s">
+        <div class="s-meta">
+          <span class="s-sec">10 · Раскадровка · Товарный ролик 5 с</span>
+          <span class="s-num">33 / 35</span>
+        </div>
+        <div class="sb-head">
+          <h2 class="sb-title">Шаблон товарного ролика</h2>
+          <div class="sb-badge solid">5 секунд</div>
+        </div>
+        <p class="sb-5s-lead">Камера следует за взглядом покупательницы. Когда она берёт товар, рядом появляется цена.</p>
+        <div class="sb-grid-3">
+          <article class="sb-card-5s">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb5_01.jpg" alt="Кадр 01 — Проезд вдоль витрины" class="zoomable" data-cap="Шаблон 5 с · Кадр 01 (00,00–00,60 с) · Проезд вдоль витрины — Взгляд скользит вдоль витрины и останавливается на шоколадном торте.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 01</span>
+                  <span class="sb-tc">00,00–00,60 с</span>
+                </span>
+                <span class="sb-dur">0,60 с</span>
+              </div>
+              <h3 class="sb-5s-card-title">Проезд вдоль витрины</h3>
+              <p class="sb-desc">Взгляд скользит вдоль витрины и останавливается на шоколадном торте.</p>
+            </div>
+          </article>
+          <article class="sb-card-5s">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb5_02.jpg" alt="Кадр 02 — Выбор товара" class="zoomable" data-cap="Шаблон 5 с · Кадр 02 (00,60–01,40 с) · Выбор товара — Героиня берёт торт обеими руками. Камера следует за движением рук.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 02</span>
+                  <span class="sb-tc">00,60–01,40 с</span>
+                </span>
+                <span class="sb-dur">0,80 с</span>
+              </div>
+              <h3 class="sb-5s-card-title">Выбор товара</h3>
+              <p class="sb-desc">Героиня берёт торт обеими руками. Камера следует за движением рук.</p>
+            </div>
+          </article>
+          <article class="sb-card-5s">
+            <div class="sb-frame">
+              <img src="assets/img/storyboard/sb5_03.jpg" alt="Кадр 03 — Пэкшот с ценой" class="zoomable" data-cap="Шаблон 5 с · Кадр 03 (01,40–05,00 с) · Пэкшот с ценой — Торт остаётся слева. Справа на красной плашке показываем цену, условия акции и логотип АШАН.">
+            </div>
+            <div class="sb-body">
+              <div class="sb-meta-row">
+                <span class="sb-meta-left">
+                  <span class="sb-kadr">Кадр 03</span>
+                  <span class="sb-tc">01,40–05,00 с</span>
+                </span>
+                <span class="sb-dur">3,60 с</span>
+              </div>
+              <h3 class="sb-5s-card-title">Пэкшот с ценой</h3>
+              <p class="sb-desc">Торт остаётся слева. Справа на красной плашке показываем цену, условия акции и логотип АШАН.</p>
+            </div>
+          </article>
+        </div>
+        <div class="sb-5s-foot">Для другого товара меняем кадры у витрины, название, фасовку, цену и сроки акции.</div>
+      </section>
+    </div>
+
     <!-- SLIDE 30: PRODUCTION TIMELINE (FROM LIVE SLIDE 31) -->
     <div class="slide-shell" id="slide-timeline" data-chapter="Таймлайн">
       <section class="slide brand">
         <div class="s-meta">
-          <span class="s-sec">10 · Таймлайн производства</span>
-          <span class="s-num">30 / 31</span>
+          <span class="s-sec">11 · Таймлайн производства</span>
+          <span class="s-num">34 / 35</span>
         </div>
         <div class="tl-head">
           <div>
@@ -3702,7 +4308,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide fin-v2">
         <div class="s-meta">
           <span class="s-sec">Режиссёрский тритмент · АШАН</span>
-          <span class="s-num">31 / 31</span>
+          <span class="s-num">35 / 35</span>
         </div>
         <div class="fin-v2-wrap">
           <div></div>
