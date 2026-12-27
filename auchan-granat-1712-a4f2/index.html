@@ -54,8 +54,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 0 20px;
+  gap: 10px;
+  padding: 0 16px;
   background: rgba(10, 10, 12, 0.90);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -95,9 +95,9 @@ body {
 .tb-nav a {
   color: rgba(250, 246, 244, 0.56);
   text-decoration: none;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 400;
-  padding: 8px 7px;
+  padding: 8px 5px;
   white-space: nowrap;
   border-bottom: 2px solid transparent;
   transition: color 0.15s, border-color 0.15s;
@@ -2315,6 +2315,304 @@ body.present-mode .slide-shell.cur { display: block; }
   flex-shrink: 0;
 }
 
+/* ── PRODUCTION PROCESS Q&A SLIDES (35–39) ── */
+.proc-hl {
+  background: var(--red-bright);
+  color: #FFFFFF;
+  padding: 1px 7px 2px;
+  border-radius: 4px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.brand .proc-hl {
+  background: #FFFFFF;
+  color: var(--red-deep);
+}
+.proc-tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 4px;
+  background: var(--red-bright);
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+.brand .proc-tag {
+  background: #FFFFFF;
+  color: var(--red-deep);
+}
+
+/* Slide 35: Process overview + 2-up asset comparison */
+.proc-top-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+  margin-bottom: 30px;
+  flex-shrink: 0;
+}
+.proc-lead-p {
+  font-size: 22px;
+  line-height: 1.46;
+  color: var(--cream-2);
+  letter-spacing: -0.008em;
+}
+.proc-media-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-bottom: 26px;
+}
+.proc-photo-card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line-d);
+  background: #080607;
+  min-height: 0;
+}
+.proc-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.proc-foot {
+  margin-top: auto;
+  padding: 20px 28px;
+  background: var(--dark-card);
+  border: 1px solid var(--line-d);
+  border-left: 4px solid var(--red-bright);
+  border-radius: 6px;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.42;
+  color: var(--cream);
+  letter-spacing: -0.008em;
+  flex-shrink: 0;
+}
+.brand .proc-foot {
+  background: rgba(116, 8, 22, 0.56);
+  border-color: var(--line-r);
+  border-left: 4px solid #FFFFFF;
+  color: #FFFFFF;
+}
+
+/* Slide 36: Pre-vis storyboard split */
+.proc-split-vis {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 64px;
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: stretch;
+}
+.proc-vis-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+.proc-vis-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 24px;
+  min-height: 0;
+}
+.proc-vis-card {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line-d);
+  background: #0C0A0B;
+  min-height: 0;
+}
+.proc-vis-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Slide 37: 3-stage approval cards on brand red */
+.proc-stages-lead {
+  font-size: 24px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.90);
+  margin-bottom: 36px;
+  flex-shrink: 0;
+}
+.proc-stages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-bottom: 30px;
+}
+.proc-stage-card {
+  background: rgba(116, 8, 22, 0.52);
+  border: 1px solid var(--line-r);
+  border-radius: 8px;
+  padding: 40px 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.proc-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-r-soft);
+}
+.proc-stage-num {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.68);
+  font-variant-numeric: tabular-nums;
+}
+.proc-stage-title {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: var(--red-deep);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.proc-stage-body {
+  font-size: 24px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.94);
+  letter-spacing: -0.008em;
+}
+
+/* Slide 38: Fewer revisions + 4-photo mosaic */
+.proc-rev-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 24px;
+  flex-shrink: 0;
+}
+.proc-rev-p {
+  font-size: 20px;
+  line-height: 1.44;
+  color: var(--cream-2);
+  letter-spacing: -0.006em;
+}
+.proc-mosaic {
+  display: grid;
+  grid-template-columns: 1fr 0.96fr 2fr;
+  gap: 18px;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-bottom: 24px;
+}
+.proc-mosaic-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+  min-height: 0;
+}
+
+/* Slide 39: Tools & Compositing */
+.proc-tools-lead {
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--cream-2);
+  margin-bottom: 26px;
+  flex-shrink: 0;
+}
+.proc-tools-grid {
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: 44px;
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: stretch;
+}
+.proc-tools-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 0;
+}
+.proc-tool-box {
+  background: var(--dark-card);
+  border: 1px solid var(--line-d);
+  border-radius: 8px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+.proc-tool-box-title {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 4px;
+  background: var(--red-bright);
+  color: #FFFFFF;
+  font-size: 18.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.28;
+}
+.proc-tool-box p,
+.proc-tool-box li {
+  font-size: 20px;
+  line-height: 1.44;
+  color: var(--cream-2);
+  letter-spacing: -0.006em;
+}
+.proc-tool-box ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.proc-tool-box li strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+.proc-tools-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 0;
+}
+.proc-comp-card {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--dark-card);
+  border: 1px solid var(--line-d);
+  border-radius: 8px;
+  padding: 26px 32px;
+  font-size: 21px;
+  line-height: 1.48;
+  color: var(--cream-2);
+  letter-spacing: -0.008em;
+}
+.proc-comp-card.accent {
+  flex: 1.45 1 auto;
+  background: var(--dark-card-2);
+  border-left: 4px solid var(--red-bright);
+  color: var(--cream);
+}
+
 /* ── LIGHTBOX ── */
 .lb {
   position: fixed;
@@ -2411,9 +2709,10 @@ body.present-mode .slide-shell.cur { display: block; }
       <a href="#slide-tech-cover" data-chapter="Технология">Технология</a>
       <a href="#slide-storyboard-1" data-chapter="Раскадровка">Раскадровка</a>
       <a href="#slide-timeline" data-chapter="Таймлайн">Таймлайн</a>
+      <a href="#slide-process-1" data-chapter="Процесс">Процесс</a>
     </nav>
     <div class="tb-right">
-      <span class="tb-count" id="tb-count">01 / 35</span>
+      <span class="tb-count" id="tb-count">01 / 40</span>
       <button type="button" class="tb-btn" id="tb-mode">Слайды</button>
       <a class="tb-btn tb-btn-pdf" href="Auchan_Treatment_Katya_Granat.pdf" download="Auchan_Treatment_Katya_Granat.pdf">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -2483,7 +2782,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide brand">
         <div class="s-meta">
           <span class="s-sec">01 · Режиссёр</span>
-          <span class="s-num">03 / 35</span>
+          <span class="s-num">03 / 40</span>
         </div>
         <div class="dir-grid">
           <div class="dir-copy">
@@ -2511,7 +2810,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">02 · Портфолио</span>
-          <span class="s-num">04 / 35</span>
+          <span class="s-num">04 / 40</span>
         </div>
         <div class="pf-top-head">
           <h2 class="h2-ed" style="margin-bottom:0;">Портфолио</h2>
@@ -2625,7 +2924,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide brand">
         <div class="s-meta">
           <span class="s-sec">02 · Портфолио · Специализация</span>
-          <span class="s-num">05 / 35</span>
+          <span class="s-num">05 / 40</span>
         </div>
         <h2 class="h2-ed">Опыт по ключевым критериям проекта</h2>
         <div class="pf2-grid">
@@ -2723,7 +3022,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">03 · Команда · AI-супервайзер</span>
-          <span class="s-num">06 / 35</span>
+          <span class="s-num">06 / 40</span>
         </div>
         <div class="spec-grid">
           <div class="spec-photo-box">
@@ -2762,7 +3061,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide obsidian">
         <div class="s-meta">
           <span class="s-sec">03 · Команда · Худпост и композитинг</span>
-          <span class="s-num">07 / 35</span>
+          <span class="s-num">07 / 40</span>
         </div>
         <div class="spec-grid">
           <div class="spec-left-col">
@@ -2818,7 +3117,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">04 · Инструменты и мощности</span>
-          <span class="s-num">08 / 35</span>
+          <span class="s-num">08 / 40</span>
         </div>
         <h2 class="h2-ed">ИИ-инструменты и мощности</h2>
         <div class="tools-grid">
@@ -2874,7 +3173,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide brand">
         <div class="s-meta">
           <span class="s-sec">04 · Инструменты и сервисы</span>
-          <span class="s-num">09 / 35</span>
+          <span class="s-num">09 / 40</span>
         </div>
         <div class="stack-head">
           <div>
@@ -2986,7 +3285,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">05 · Атмосфера · Кинематографичный подход</span>
-          <span class="s-num">11 / 35</span>
+          <span class="s-num">11 / 40</span>
         </div>
         <div class="split-gif-grid">
           <div class="copy-stack">
@@ -3029,7 +3328,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">05 · Атмосфера · Кадр и дубли</span>
-          <span class="s-num">12 / 35</span>
+          <span class="s-num">12 / 40</span>
         </div>
         <div class="split-gif-grid flip">
           <div class="gif-stack">
@@ -3080,7 +3379,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">05 · Атмосфера · POV, масштаб и тактильность</span>
-          <span class="s-num">13 / 35</span>
+          <span class="s-num">13 / 40</span>
         </div>
         <div class="split-gif-grid balanced">
           <div class="copy-stack compact">
@@ -3136,7 +3435,7 @@ body.present-mode .slide-shell.cur { display: block; }
           <div class="hero-loop-inner">
             <div class="s-meta">
               <span class="s-sec">06 · Драматургия и сцены</span>
-              <span class="s-num">14 / 35</span>
+              <span class="s-num">14 / 40</span>
             </div>
             <div class="hero-loop-bottom">
               <div class="hero-title-wrap">
@@ -3159,7 +3458,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">06 · Подход к демонстрации идеи · Общее видение</span>
-          <span class="s-num">15 / 35</span>
+          <span class="s-num">15 / 40</span>
         </div>
         <div class="split-gif-grid balanced">
           <div class="copy-stack">
@@ -3211,7 +3510,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">06 · Подход к демонстрации идеи · Среда и планы</span>
-          <span class="s-num">16 / 35</span>
+          <span class="s-num">16 / 40</span>
         </div>
         <div class="split-gif-grid flip">
           <div class="gif-stack">
@@ -3262,7 +3561,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">06 · Подход к демонстрации идеи · Персонаж</span>
-          <span class="s-num">17 / 35</span>
+          <span class="s-num">17 / 40</span>
         </div>
         <div class="split-gif-grid balanced">
           <div class="heroine-left">
@@ -3319,7 +3618,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">06 · Подход к демонстрации идеи · Отделы гипермаркета</span>
-          <span class="s-num">18 / 35</span>
+          <span class="s-num">18 / 40</span>
         </div>
         <div class="env-grid">
           <div class="env-title-cell">
@@ -3373,7 +3672,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide brand">
         <div class="s-meta">
           <span class="s-sec">06 · Подход к демонстрации идеи · Пространство и выкладка</span>
-          <span class="s-num">19 / 35</span>
+          <span class="s-num">19 / 40</span>
         </div>
         <div class="space-grid">
           <div class="space-left">
@@ -3412,7 +3711,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">06 · Подход к демонстрации идеи · Камера и монтаж</span>
-          <span class="s-num">20 / 35</span>
+          <span class="s-num">20 / 40</span>
         </div>
         <div class="split-gif-grid balanced">
           <div class="copy-stack compact">
@@ -3473,7 +3772,7 @@ body.present-mode .slide-shell.cur { display: block; }
         <div class="chapter-panel">
           <div class="s-meta">
             <span class="s-sec">07 · Озвучка</span>
-            <span class="s-num">21 / 35</span>
+            <span class="s-num">21 / 40</span>
           </div>
           <div class="chapter-body">
             <div class="chapter-rule"></div>
@@ -3493,7 +3792,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">07 · Кастинг дикторов и озвучка</span>
-          <span class="s-num">22 / 35</span>
+          <span class="s-num">22 / 40</span>
         </div>
         <div class="cast-grid">
           <div class="cast-left">
@@ -3529,7 +3828,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide brand">
         <div class="s-meta">
           <span class="s-sec">07 · Озвучка · Голос бренда</span>
-          <span class="s-num">23 / 35</span>
+          <span class="s-num">23 / 40</span>
         </div>
         <div class="voice-grid">
           <div class="voice-left">
@@ -3569,7 +3868,7 @@ body.present-mode .slide-shell.cur { display: block; }
         <div class="chapter-panel">
           <div class="s-meta">
             <span class="s-sec">08 · Аудиорешение</span>
-            <span class="s-num">24 / 35</span>
+            <span class="s-num">24 / 40</span>
           </div>
           <div class="chapter-body">
             <div class="chapter-rule"></div>
@@ -3586,7 +3885,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">08 · Звук · Саунд-дизайн</span>
-          <span class="s-num">25 / 35</span>
+          <span class="s-num">25 / 40</span>
         </div>
         <div class="split-gif-grid">
           <div class="copy-stack">
@@ -3632,7 +3931,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide brand">
         <div class="s-meta">
           <span class="s-sec">08 · Звук · Музыкальные референсы</span>
-          <span class="s-num">26 / 35</span>
+          <span class="s-num">26 / 40</span>
         </div>
         <h2 class="h2-ed" style="margin-bottom:14px;">Три музыкальных направления на выбор</h2>
         <p class="music-intro">Мы хотим передать то самое лёгкое, почти физическое волнение, с которым человек готовится к романтическому вечеру. Музыка должна не просто идти фоном — она будет мягко сопровождать героиню, поддерживать её настроение и усиливать предвкушение приближающегося праздника.</p>
@@ -3700,7 +3999,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide obsidian">
         <div class="s-meta">
           <span class="s-sec">09 · Технология</span>
-          <span class="s-num">27 / 35</span>
+          <span class="s-num">27 / 40</span>
         </div>
         <div class="tech-cover-head">
           <div class="eyebrow" style="margin-bottom:0;">Производственный пайплайн</div>
@@ -3724,7 +4023,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">09 · Техническая реализация · Матрица сцен</span>
-          <span class="s-num">28 / 35</span>
+          <span class="s-num">28 / 40</span>
         </div>
         <div class="pipe-head">
           <h2 class="h2-ed" style="margin-bottom:0;">Разделение задач по кадрам</h2>
@@ -3779,7 +4078,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark">
         <div class="s-meta">
           <span class="s-sec">09 · Техническая реализация · Матрица сцен</span>
-          <span class="s-num">29 / 35</span>
+          <span class="s-num">29 / 40</span>
         </div>
         <div class="pipe-head">
           <h2 class="h2-ed" style="margin-bottom:0;">Разделение задач по кадрам</h2>
@@ -3842,7 +4141,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide obsidian sb-slide">
         <div class="s-meta">
           <span class="s-sec">10 · Раскадровка · Ролик 15 с</span>
-          <span class="s-num">30 / 35</span>
+          <span class="s-num">30 / 40</span>
         </div>
         <div class="sb-head">
           <h2 class="sb-title">Клубника и мясная витрина</h2>
@@ -3952,7 +4251,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide obsidian sb-slide">
         <div class="s-meta">
           <span class="s-sec">10 · Раскадровка · Ролик 15 с</span>
-          <span class="s-num">31 / 35</span>
+          <span class="s-num">31 / 40</span>
         </div>
         <div class="sb-head">
           <h2 class="sb-title">Колбаски и шоколадный торт</h2>
@@ -4062,7 +4361,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide obsidian sb-slide">
         <div class="s-meta">
           <span class="s-sec">10 · Раскадровка · Ролик 15 с</span>
-          <span class="s-num">32 / 35</span>
+          <span class="s-num">32 / 40</span>
         </div>
         <div class="sb-head">
           <h2 class="sb-title">Цветы и финальный пэкшот</h2>
@@ -4172,7 +4471,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide dark sb-slide sb-slide-5s">
         <div class="s-meta">
           <span class="s-sec">10 · Раскадровка · Товарный ролик 5 с</span>
-          <span class="s-num">33 / 35</span>
+          <span class="s-num">33 / 40</span>
         </div>
         <div class="sb-head">
           <h2 class="sb-title">Шаблон товарного ролика</h2>
@@ -4238,7 +4537,7 @@ body.present-mode .slide-shell.cur { display: block; }
       <section class="slide brand">
         <div class="s-meta">
           <span class="s-sec">11 · Таймлайн производства</span>
-          <span class="s-num">34 / 35</span>
+          <span class="s-num">34 / 40</span>
         </div>
         <div class="tl-head">
           <div>
@@ -4336,12 +4635,176 @@ body.present-mode .slide-shell.cur { display: block; }
       </section>
     </div>
 
-    <!-- SLIDE 25: CLOSING SLATE (NO "СПАСИБО" — OBSIDIAN STUDIO FINISH) -->
-    <div class="slide-shell" id="slide-closing" data-chapter="Таймлайн">
+    <!-- SLIDE 35: PROCESS OVERVIEW (FROM GOOGLE SLIDE 36) -->
+    <div class="slide-shell" id="slide-process-1" data-chapter="Процесс">
+      <section class="slide dark">
+        <div class="s-meta">
+          <span class="s-sec">12 · Процесс производства</span>
+          <span class="s-num">35 / 40</span>
+        </div>
+        <div class="proc-top-2col">
+          <div>
+            <h2 class="h2-ed" style="margin-bottom:18px;">Процесс производства</h2>
+            <p class="proc-lead-p">При создании ролика мы планируем использовать ИИ-генерацию с последующей выборочной доработкой отдельных элементов на этапе композитинга.</p>
+          </div>
+          <div>
+            <div class="proc-tag">Как будет создаваться изображение?</div>
+            <p class="proc-lead-p">Мы работаем ассетным методом. Отдельно создаём персонажей, локации, продукты и реквизит, после чего объединяем их в видеомодели, задавая необходимые действия, взаимодействие объектов и движение камеры.</p>
+          </div>
+        </div>
+        <div class="proc-media-2">
+          <div class="proc-photo-card">
+            <img src="assets/img/process/meat_ref.jpg" alt="Референс мясного отдела АШАН" class="zoomable" data-cap="Процесс производства · Референс реального торгового зала (отдел «Мясо»)">
+          </div>
+          <div class="proc-photo-card">
+            <img src="assets/img/process/meat_asset.jpg" alt="Ассет локации мясного отдела АШАН" class="zoomable" data-cap="Процесс производства · Сгенерированный ассет локации отдела «Мясо»">
+          </div>
+        </div>
+        <div class="proc-foot">По нашему опыту, такой подход позволяет добиться более естественного движения персонажей и динамики сцены, чем анимация заранее подготовленного статичного изображения.</div>
+      </section>
+    </div>
+
+    <!-- SLIDE 36: PRE-VISUALIZATION / STORYBOARD (FROM GOOGLE SLIDE 37) -->
+    <div class="slide-shell" id="slide-process-2" data-chapter="Процесс">
+      <section class="slide obsidian">
+        <div class="s-meta">
+          <span class="s-sec">12 · Процесс производства · Предварительная отрисовка</span>
+          <span class="s-num">36 / 40</span>
+        </div>
+        <div class="proc-split-vis">
+          <div class="proc-vis-copy">
+            <div>
+              <div class="eyebrow">Раскадровка и стиллшоты</div>
+              <h2 class="h2-ed" style="margin-bottom:0;">Предусмотрена ли предварительная отрисовка?</h2>
+            </div>
+            <p class="body-lg" style="color:var(--cream-2);">Да. Мы создаём раскадровку в рисованной либо реалистичной стилистике, приближенной к финальному виду ролика.</p>
+            <div class="copy-block">
+              <p class="body-lg" style="color:var(--cream-2);">Раскадровка служит режиссёрским ориентиром. При необходимости мы дополнительно создаём полноценные <mark class="proc-hl">стартовые и промежуточные кадры</mark> (стиллшоты), если для генерации конкретной сцены требуется более точный визуальный ориентир.</p>
+            </div>
+          </div>
+          <div class="proc-vis-stack">
+            <div class="proc-vis-card">
+              <img src="assets/img/storyboard/sb15_11.jpg" alt="Пример раскадровки — выбор шоколадного торта" class="zoomable" data-cap="Предварительная отрисовка · Пример рисованной раскадровки (выбор торта)">
+            </div>
+            <div class="proc-vis-card">
+              <img src="assets/img/storyboard/sb15_12.jpg" alt="Пример раскадровки — торт в тележке" class="zoomable" data-cap="Предварительная отрисовка · Пример рисованной раскадровки (торт в тележке)">
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 37: 3-STAGE APPROVAL (FROM GOOGLE SLIDE 38) -->
+    <div class="slide-shell" id="slide-process-3" data-chapter="Процесс">
+      <section class="slide brand">
+        <div class="s-meta">
+          <span class="s-sec">12 · Процесс производства · Этапы согласования</span>
+          <span class="s-num">37 / 40</span>
+        </div>
+        <h2 class="h2-ed" style="margin-bottom:14px;">Как будет проходить согласование каждого кадра?</h2>
+        <p class="proc-stages-lead">Согласование предлагаем разделить на три этапа.</p>
+        <div class="proc-stages-grid">
+          <article class="proc-stage-card">
+            <div class="proc-stage-head">
+              <span class="proc-stage-title">Раскадровка</span>
+              <span class="proc-stage-num">01</span>
+            </div>
+            <p class="proc-stage-body">Утверждаем ракурсы, композицию и крупность каждого плана.</p>
+          </article>
+          <article class="proc-stage-card">
+            <div class="proc-stage-head">
+              <span class="proc-stage-title">Ассеты</span>
+              <span class="proc-stage-num">02</span>
+            </div>
+            <p class="proc-stage-body">Параллельно с раскадровкой утверждаем внешний вид персонажей, продуктов, предметов и локаций. На примере локаций также согласовываем оптику, освещение и цветовое решение.</p>
+          </article>
+          <article class="proc-stage-card">
+            <div class="proc-stage-head">
+              <span class="proc-stage-title">Видеоматериал</span>
+              <span class="proc-stage-num">03</span>
+            </div>
+            <p class="proc-stage-body">Утверждаем действия персонажей, естественность движений, работу камеры, динамику сцены, композицию, свет и цвет.</p>
+          </article>
+        </div>
+        <div class="proc-foot">На этапе согласования видео отдельные детали, требующие дальнейшего композитинга, могут быть представлены <mark class="proc-hl">в предварительном виде</mark>.</div>
+      </section>
+    </div>
+
+    <!-- SLIDE 38: REDUCING REVISIONS (FROM GOOGLE SLIDE 39) -->
+    <div class="slide-shell" id="slide-process-4" data-chapter="Процесс">
+      <section class="slide obsidian">
+        <div class="s-meta">
+          <span class="s-sec">12 · Процесс производства · Контроль качества</span>
+          <span class="s-num">38 / 40</span>
+        </div>
+        <h2 class="h2-ed" style="font-size:48px;margin-bottom:22px;">Как мы планируем сократить количество правок с вашей стороны?</h2>
+        <div class="proc-rev-cols">
+          <p class="proc-rev-p"><mark class="proc-hl">До начала производства</mark> запросим у вас актуальные изображения витрин, полок, примеры выкладки товаров, финальные макеты афиш, ценников и других графических материалов. При необходимости проведём дополнительный брифинг.</p>
+          <p class="proc-rev-p">Также у нас есть возможность самостоятельно выехать в указанный вами магазин в пределах Москвы и провести фотосъёмку необходимых объектов и торговых зон. Для этого нам потребуется ваша помощь в определении конкретных локаций, объектов и деталей, которые необходимо зафиксировать.</p>
+        </div>
+        <div class="proc-mosaic">
+          <div class="proc-mosaic-stack">
+            <div class="proc-photo-card">
+              <img src="assets/img/process/shelf_top.jpg" alt="Фотофиксация витрины с тортами — верхняя полка" class="zoomable" data-cap="Фотофиксация торговых зон · Выкладка кондитерского отдела (верхние полки)">
+            </div>
+            <div class="proc-photo-card">
+              <img src="assets/img/process/shelf_bottom.jpg" alt="Фотофиксация витрины с тортами — нижняя полка" class="zoomable" data-cap="Фотофиксация торговых зон · Выкладка кондитерского отдела (нижние полки)">
+            </div>
+          </div>
+          <div class="proc-photo-card">
+            <img src="assets/img/process/aisle_cart.jpg" alt="Проезд с тележкой вдоль витрины магазина АШАН" class="zoomable" data-cap="Фотофиксация торговых зон · Проезд вдоль витрины кулинарии">
+          </div>
+          <div class="proc-photo-card">
+            <img src="assets/img/process/cakes_showcase.jpg" alt="Сгенерированная витрина с тортами АШАН" class="zoomable" data-cap="Создание ассетов · Витрина кондитерского отдела по референсам магазина">
+          </div>
+        </div>
+        <div class="proc-foot" style="font-size:19.5px;padding:18px 26px;">Замечания, касающиеся оформления полок, витрин, расположения продукции и рекламных материалов, будем учитывать уже на этапе создания ассетов. <mark class="proc-hl">Перед каждым согласованием</mark> будем проводить внутреннюю проверку материала на соответствие утверждённым решениям.</div>
+      </section>
+    </div>
+
+    <!-- SLIDE 39: TOOLS & COMPOSITING (FROM GOOGLE SLIDE 40) -->
+    <div class="slide-shell" id="slide-process-5" data-chapter="Процесс">
+      <section class="slide dark">
+        <div class="s-meta">
+          <span class="s-sec">12 · Процесс производства · Инструменты и композитинг</span>
+          <span class="s-num">39 / 40</span>
+        </div>
+        <h2 class="h2-ed" style="font-size:46px;margin-bottom:14px;">Какие инструменты планируем использовать<br>и что будет дорабатываться на композитинге?</h2>
+        <p class="proc-tools-lead">Как мы уже сообщали ранее, в производстве используем следующие нейросети и программное обеспечение.</p>
+        <div class="proc-tools-grid">
+          <div class="proc-tools-left">
+            <div class="proc-tool-box">
+              <div class="proc-tool-box-title">Генерация и доработка статичных изображений (ассетов и стиллшотов)</div>
+              <p>Seedream 5.5, Seedream 5.0 PRO, Nano Banana 3, Adobe Firefly (в составе Adobe Photoshop)</p>
+            </div>
+            <div class="proc-tool-box">
+              <div class="proc-tool-box-title">Генерация видеоматериала</div>
+              <p>Seedance 2.5, Seedance 2.6, Happy Wan, Muse Video 2.0, Kling 4.5</p>
+            </div>
+            <div class="proc-tool-box" style="flex:1;">
+              <div class="proc-tool-box-title">Дополнительная обработка и постпродакшен</div>
+              <ul>
+                <li><strong>Adobe Photoshop</strong> — ретушь, коррекция и доработка статичных изображений.</li>
+                <li><strong>Adobe After Effects</strong> — композитинг, интеграция графических элементов и ретушь видеоматериала.</li>
+                <li><strong>Adobe Premiere Pro</strong> — монтаж и финальная сборка ролика.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="proc-tools-right">
+            <div class="proc-comp-card"><p>Выбор конкретных инструментов и их сочетание определяются индивидуально в зависимости от художественных и технических задач каждого кадра.</p></div>
+            <div class="proc-comp-card accent"><p><mark class="proc-hl">К финальному композитингу</mark> будем приступать после утверждения соответствующих видеопланов и только там, где это необходимо. В первую очередь это касается ценников, мелких надписей, интеграции оригинальных макетов афиш, локальной ретуши и устранения отдельных артефактов генерации.</p></div>
+            <div class="proc-comp-card"><p>Такая последовательность позволит избежать повторной технической доработки материала при изменении движения камеры, действий персонажей или других параметров сцены в процессе согласования.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 40: CLOSING SLATE (NO "СПАСИБО" — OBSIDIAN STUDIO FINISH) -->
+    <div class="slide-shell" id="slide-closing" data-chapter="Процесс">
       <section class="slide fin-v2">
         <div class="s-meta">
           <span class="s-sec">Режиссёрский тритмент · АШАН</span>
-          <span class="s-num">35 / 35</span>
+          <span class="s-num">40 / 40</span>
         </div>
         <div class="fin-v2-wrap">
           <div></div>
